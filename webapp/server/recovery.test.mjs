@@ -54,6 +54,144 @@ const options=(f,dbPath,action)=>({...keys(f),dbPath,action,journalPath:journalP
 const takeBackup=async(f,name)=>{const path=join(f.dir,name),db=new DatabaseSync(f.dbPath);try{await backup(db,path);}finally{db.close();}return path;};
 const removeSubject=async(f,retain=[])=>{const r=await f.verify(await f.create('deletion')),d=decisions(f,retain),p=await preview(f,r,d);return (await execute(f,r,d,p)).request;};
 const frames=async f=>(await readFile(journalPath(f),'utf8')).trimEnd().split('\n').map(JSON.parse);
+const koreanDate=at=>new Date(at+9*3600000).toISOString().slice(0,10);
+const intake=async(f,type='access',extra={})=>{
+ const request=(await f.owner('/rights/requests',{requestId:randomUUID(),subjectId:f.roster.student.id,
+  type,details:'가상 서면 권리 요청',scopes:['profile'],origin:'offline',identityChecked:true,
+  intakeReference:'FIXTURE-INTAKE-01',currentPassword:password,...extra})).request;
+ return f.verify(request);
+};
+const deliver=(f,r,body={},expected=200)=>f.action(r,'delivery',{
+ deliveredOn:koreanDate(f.now()),channel:'written',reference:'PRIVATE-DELIVERY-FIXTURE-001',confirmed:true,...body,
+},expected);
+const storedRights=(f,path,id)=>{
+ const db=new DatabaseSync(path,{readOnly:true});
+ try{
+  const row=db.prepare('SELECT * FROM privacy_requests WHERE id=?').get(id);
+  if(!row)return null;
+  const vault=createPrivacyVault({dbPath:path,keyring:f.dataKeyring,hasRecords:true});
+  return vault.open(JSON.parse(row.payload),{tenantId:row.tenant_id,id:row.id});
+ }finally{db.close();}
+};
+
+test('an encrypted snapshot replays a later signed delivery receipt once without restoring account access',async t=>{
+ const f=await fixture(t),prepared=await f.provide(await intake(f));
+ const backupKeyring=ring(),archive=join(f.dir,'before-delivery.readxbackup');
+ const made=await createEncryptedBackup({...options(f,f.dbPath,'verify'),outPath:archive,backupKeyring,expiresAt:f.now()+86400000});
+ const marker='PRIVATE-PAPER-FIXTURE-ASYNC';
+ const retry={mutationId:randomUUID(),reference:marker};
+ f.failWrites(true);
+ await deliver(f,prepared,retry,503);
+ f.failWrites(false);
+ const confirmed=await deliver(f,prepared,retry);
+ assert.equal(confirmed.directDelivery.reference,marker);
+ const log=await frames(f);
+ assert.equal(log.length,2);
+ assert.deepEqual(log.map(frame=>frame.v),[1,2]);
+ const event=log[1].event;
+ assert.equal(event.type,'rights_delivery_state');
+ assert.equal(event.kind,'confirmed');
+ assert.deepEqual(Object.keys(event.payload).sort(),['ciphertext','iv','keyId','tag','v']);
+ for(const plain of [marker,prepared.response,f.roster.student.name]){
+  assert.ok(!JSON.stringify(log).includes(plain));
+ }
+ const latestArchive=join(f.dir,'delivery-in-snapshot.readxbackup');
+ const latest=await createEncryptedBackup({...options(f,f.dbPath,'verify'),outPath:latestArchive,
+  backupKeyring,expiresAt:f.now()+86400000});
+ await f.close();
+ const journal=await readFile(journalPath(f),'utf8');
+ await writeFile(journalPath(f),log.map(frame=>JSON.stringify({...frame,v:1})).join('\n')+'\n');
+ try{assert.throws(()=>maintainDatabase(options(f,f.dbPath,'verify')),/별도 삭제 원장/);}
+ finally{await writeFile(journalPath(f),journal);}
+ const target=join(f.dir,'receipt-recovered.sqlite');
+ const restored=await restoreEncryptedBackup({...options(f,target,'replay'),archivePath:archive,targetDbPath:target,
+  expectedSha256:made.sha256,backupKeyring});
+ assert.equal(restored.recovery.replay.rightsDeliveryChecked,1);
+ assert.equal(restored.recovery.replay.rightsDeliveryReapplied,1);
+ const saved=storedRights(f,target,prepared.id);
+ assert.equal(saved.revision,confirmed.revision);
+ assert.equal(saved.history.at(-1).delivery.reference,marker);
+ assert.equal(saved.mutations.filter(m=>m.id===retry.mutationId).length,1);
+ const replay=maintainDatabase(options(f,target,'replay')).replay;
+ assert.equal(replay.rightsDeliveryReapplied,0);
+ assert.deepEqual(storedRights(f,target,prepared.id),saved);
+ const currentTarget=join(f.dir,'receipt-already-in-snapshot.sqlite');
+ const currentRestore=await restoreEncryptedBackup({...options(f,currentTarget,'replay'),archivePath:latestArchive,
+  targetDbPath:currentTarget,expectedSha256:latest.sha256,backupKeyring});
+ assert.equal(currentRestore.recovery.replay.rightsDeliveryChecked,1);
+ assert.equal(currentRestore.recovery.replay.rightsDeliveryReapplied,0);
+ assert.deepEqual(storedRights(f,currentTarget,prepared.id),saved);
+ const current=new DatabaseSync(target,{readOnly:true});
+ try{
+  const {sessions,users}=JSON.parse(current.prepare('SELECT body FROM exam_state WHERE id=1').get().body);
+  assert.deepEqual(sessions,{});
+  assert.ok(users.find(u=>u.id===f.roster.parent.id).restoreCredentialHold);
+ }finally{current.close();}
+});
+
+test('restoring behind a later rights review or the exact prepared result leaves the copy quarantined',async t=>{
+ const f=await fixture(t),verified=await intake(f);
+ const missingResult=await takeBackup(f,'before-reviewed-result.sqlite');
+ const postponed=await f.action(verified,'resolve',{outcome:'deferred',reviewReference:'FIXTURE-DEFER-01',
+  response:'가상 연기 사유와 후속 안내',reviewed:true});
+ const mismatched=await takeBackup(f,'same-revision-with-different-notice.sqlite');
+ const mismatchDb=new DatabaseSync(mismatched),mismatchRecord=storedRights(f,mismatched,verified.id);
+ try{
+  mismatchRecord.response='다른 가상 결과 안내';
+  const context={tenantId:mismatchRecord.tenantId,id:mismatchRecord.id};
+  const vault=createPrivacyVault({dbPath:mismatched,keyring:f.dataKeyring,hasRecords:true});
+  mismatchDb.prepare('UPDATE privacy_requests SET payload=? WHERE id=?')
+   .run(JSON.stringify(vault.seal(mismatchRecord,context)),context.id);
+ }finally{mismatchDb.close();}
+ const claimed=await deliver(f,postponed);
+ const old=await takeBackup(f,'after-original-notice.sqlite');
+ // A result from the same request never stands in for the actual result that was sent.
+ assert.throws(()=>maintainDatabase(options(f,missingResult,'replay')),/직접 전달 기록과 요청의 검토 상태/);
+ assert.equal(storedRights(f,missingResult,verified.id).status,'verified');
+ assert.ok(await readFile(missingResult+'.restore.pending'));
+ assert.throws(()=>maintainDatabase(options(f,mismatched,'replay')),/직접 전달 기록과 요청의 검토 상태/);
+ assert.equal(storedRights(f,mismatched,verified.id).response,mismatchRecord.response);
+ const newResult=await f.provide(claimed);
+ const current=await takeBackup(f,'latest-review-with-delivery-still-pending.sqlite');
+ const history=await frames(f);
+ assert.deepEqual(history.slice(1).map(frame=>frame.event.kind),['confirmed','updated']);
+ await f.close();
+ assert.throws(()=>maintainDatabase(options(f,old,'replay')),/최신 검토 이력/);
+ assert.ok(await readFile(old+'.restore.pending'));
+ assert.equal(storedRights(f,old,verified.id).status,'deferred');
+ const replay=maintainDatabase(options(f,current,'replay')).replay;
+ assert.equal(replay.rightsDeliveryChecked,1);
+ assert.equal(replay.rightsDeliveryReapplied,0);
+ const recovered=storedRights(f,current,newResult.id);
+ assert.equal(recovered.status,'provided');
+ assert.equal(recovered.history.at(-1).action,'resolve');
+ assert.equal(recovered.history.filter(h=>h.delivery).length,1);
+});
+
+test('replay skips erased delivery evidence and preserves later offline requests for the deleted subject',async t=>{
+ const f=await fixture(t);
+ const receivedOn=koreanDate(f.now()-86400000);
+ const earlier=await deliver(f,await f.provide(await intake(f)));
+ f.advance(30000);
+ const erasure=await removeSubject(f);
+ assert.equal(storedRights(f,f.dbPath,earlier.id),null);
+ f.advance(30000);
+ const later=await intake(f,'correction',{receivedOn,correction:{field:'other',value:'가상 별도 자료의 현재 상태 확인'}});
+ const resolved=await f.action(later,'resolve',{outcome:'denied',reviewed:true,reviewReference:'FIXTURE-DENY-01',
+  response:'존재를 확인하지 못한 운영 자료에 대한 가상 안내'});
+ const previous=await takeBackup(f,'deleted-with-new-offline-request.sqlite');
+ const confirmed=await deliver(f,resolved,{reference:'FIXTURE-POST-DELETE-01'});
+ await f.close();
+ const report=maintainDatabase(options(f,previous,'replay')).replay;
+ assert.equal(report.eraseEvents,1);
+ assert.equal(report.rightsDeliveryChecked,1);
+ assert.equal(report.rightsDeliveryReapplied,1);
+ assert.equal(storedRights(f,previous,earlier.id),null);
+ assert.equal(storedRights(f,previous,erasure.id).status,'live_data_removed');
+ const saved=storedRights(f,previous,later.id);
+ assert.equal(saved.history.at(-1).delivery.reference,confirmed.directDelivery.reference);
+ assert.equal(saved.receivedOn,receivedOn);
+});
 
 test('a signed reading availability change survives an older backup without reviving prior approval',async t=>{
  const f=await fixture(t),lesson=(await f.owner('/learning/catalog')).lessons[0];

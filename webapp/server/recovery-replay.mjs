@@ -5,6 +5,7 @@ import {addVerifiedTuitionPayment,tuitionAccountingHash,tuitionEntryHash,tuition
 import {refundReservationMatches} from './tuition-refunds.mjs';
 import {replayTuitionReceipt} from './tuition-receipts.mjs';
 import {replayLearningHold,validLearningHold} from './learning-content-hold.mjs';
+import {readRightsRecoveryRow,replayRightsDelivery,rightsDeliveryEventType,rightsRequestsAfterErasure,validRightsDeliveryEvent} from './rights-delivery-recovery.mjs';
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const fail=message=>{throw Object.assign(Error(message),{code:'RECOVERY_REPLAY_REQUIRED'});};
 const reference=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{2,99}$/.test(v);
@@ -15,7 +16,7 @@ export function replayRecovery({db,dbPath,journal,dataKeyring,at=Date.now(),revi
  const frames=journal.verify(),events=frames.slice(1).map(f=>f.event),head=frames.at(-1),pending=db.prepare('SELECT COUNT(*) n FROM recovery_events').get().n;
  if(pending>head.seq)fail('별도 원장에 전달되지 않은 DB 사건이 있습니다. 원본의 전달 상태를 먼저 복구해 주세요.');
  const vault=createPrivacyVault({dbPath,keyring:dataKeyring,hasRecords:events.some(e=>['tuition_payment_posted','tuition_refund_posted','tuition_refund_opened',
-  'tuition_receipt_registered','tuition_receipt_voided'].includes(e.type))||
+  'tuition_receipt_registered','tuition_receipt_voided',rightsDeliveryEventType].includes(e.type))||
   !!db.prepare('SELECT 1 FROM privacy_requests LIMIT 1').get()||!!db.prepare('SELECT 1 FROM retained_personal_records LIMIT 1').get()});
  db.exec('BEGIN IMMEDIATE');
  try{
@@ -24,9 +25,17 @@ export function replayRecovery({db,dbPath,journal,dataKeyring,at=Date.now(),revi
   const retiredInvoices=new Set(),erasedTuitionSubjects=new Set(),reservations=new Map();
   const invoiceKey=e=>JSON.stringify([e.tenantId,e.subjectId,e.recordId]);
   const subjectKey=e=>JSON.stringify([e.tenantId,e.subjectId]);
-  const learningHolds=new Map();
-  for(const event of events){
+  const learningHolds=new Map(),rightsDeliveryStates=new Map(),rightsErasures=new Map();
+  for(const [order,event] of events.entries()){
    if(['backup_purge_prepared','backup_purged','access_archive_purge_prepared','access_archive_purged'].includes(event.type))continue;
+   if(event.type===rightsDeliveryEventType){
+    const key=JSON.stringify([event.tenantId,event.requestId]),previous=rightsDeliveryStates.get(key)?.event;
+    if(!validRightsDeliveryEvent(event)||previous&&(previous.subjectId!==event.subjectId||previous.revision>=event.revision)){
+     fail('직접 전달 증거의 대상이나 검토 순서를 확인해 주세요.');
+    }
+    rightsDeliveryStates.set(key,{event,order});
+    continue;
+   }
    if(event.type==='learning_content_hold'){
     const key=JSON.stringify([event.tenantId,event.lessonId]),previous=learningHolds.get(key);
     if(!s.organizations.some(org=>org.id===event.tenantId)||!validLearningHold(event)||
@@ -80,16 +89,25 @@ export function replayRecovery({db,dbPath,journal,dataKeyring,at=Date.now(),revi
     erasedTuitionSubjects.add(subjectKey(event));
     if(!['teacher','student','parent'].includes(event.role)||!event.requestId||!event.jobId||event.execution?.kind!=='live_erasure'||!Array.isArray(event.required))fail('삭제 원장에 필요한 복원 정보가 없습니다.');
     const u=s.users.find(u=>u.id===event.subjectId&&u.tenantId===event.tenantId),tombstone={id:event.subjectId,tenantId:event.tenantId,role:event.role,name:'삭제된 계정',username:'deleted.'+event.subjectId,active:false,childIds:[],classIds:[],isOwner:false,revision:(u?.revision||0)+1,deletedAt:event.at,erasureId:event.jobId,processingRestriction:{id:'recovery-'+event.eventId,requestId:event.requestId,at:event.at,by:'recovery',scope:'ordinary_service'}};
-    eraseOwned({db,state:s,tenantId:event.tenantId,subjectId:event.subjectId,tombstone,keepRequestId:event.requestId});
+    const keepRequestIds=rightsRequestsAfterErasure(db,vault,event,u);
+    eraseOwned({db,state:s,tenantId:event.tenantId,subjectId:event.subjectId,tombstone,keepRequestId:event.requestId,keepRequestIds});
+    rightsErasures.set(subjectKey(event),{requestId:event.requestId,order});
     for(const [id,held] of tuitionHolds)if(held.tenantId===event.tenantId&&held.subjectId===event.subjectId)tuitionHolds.delete(id);
     const row=db.prepare('SELECT * FROM privacy_requests WHERE id=? AND tenant_id=?').get(event.requestId,event.tenantId);
-    let r;if(row){r=vault.open(JSON.parse(row.payload),{tenantId:event.tenantId,id:event.requestId});if(r.id!==row.id||r.tenantId!==row.tenant_id||r.subjectId!==event.subjectId||r.type!=='deletion'||r.revision!==row.revision||r.status!==row.status)fail('복원할 삭제 요청의 색인이 일치하지 않습니다.');}
+    let r;if(row){r=readRightsRecoveryRow(row,vault);if(r.subjectId!==event.subjectId||r.type!=='deletion')fail('복원할 삭제 요청의 색인이 일치하지 않습니다.');}
     else r={id:event.requestId,tenantId:event.tenantId,subjectId:event.subjectId,requesterId:event.requesterId||null,submittedBy:'recovery',origin:'recovery',clientKey:hash('recovery:'+event.requestId),fingerprint:hash(event.eventId),type:'deletion',details:'별도 삭제 원장에 따라 격리 복원 중 운영 자료를 다시 제거했습니다. 이전 원본 확인·안내 증거는 별도 보관 자료로 점검해야 합니다.',scopes:[],correction:null,revision:0,receivedAt:event.at,targetAt:at,history:[],mutations:[]};
     if(r.execution?.jobId!==event.jobId){r.status='live_data_removed';r.execution=event.execution;r.revision++;r.response='운영 자료 삭제 재적용. 매체·백업·원본 통지 증거는 별도 검토 대상입니다.';r.history.push({at,action:'recovery.reapplied',actorId:'local-server-admin',reference:reviewReference});}
     db.prepare('INSERT INTO privacy_requests(id,tenant_id,subject_id,requester_id,client_key,status,revision,received_at,payload) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,revision=excluded.revision,payload=excluded.payload').run(r.id,r.tenantId,r.subjectId,r.requesterId,r.clientKey,r.status,r.revision,r.receivedAt,JSON.stringify(vault.seal(r,{tenantId:r.tenantId,id:r.id})));
     for(const required of event.required)holds.set(required.id,{...required,tenantId:event.tenantId,subjectId:event.subjectId});
    }else if(event.type==='retained_extended')holds.set(event.recordId,{...event.required,tenantId:event.tenantId,subjectId:event.subjectId});
    else{holds.delete(event.recordId);db.prepare('DELETE FROM retained_personal_bodies WHERE id=? AND tenant_id=?').run(event.recordId,event.tenantId);db.prepare('DELETE FROM retained_personal_records WHERE id=? AND tenant_id=?').run(event.recordId,event.tenantId);}
+  }
+  let rightsDeliveryChecked=0,rightsDeliveryReapplied=0;
+  for(const {event,order} of rightsDeliveryStates.values()){
+   const erasure=rightsErasures.get(subjectKey(event));
+   if(erasure&&erasure.order>order&&erasure.requestId!==event.requestId)continue;
+   if(replayRightsDelivery({db,vault,event}))rightsDeliveryReapplied++;
+   rightsDeliveryChecked++;
   }
   for(const hold of learningHolds.values())replayLearningHold(db,hold);
   for(const payment of payments){
@@ -169,6 +187,7 @@ export function replayRecovery({db,dbPath,journal,dataKeyring,at=Date.now(),revi
   db.prepare('UPDATE exam_state SET body=? WHERE id=1').run(JSON.stringify(s));
   db.exec('DELETE FROM recovery_events');for(const f of frames.slice(1))db.prepare('INSERT INTO recovery_events(seq,event_id,event) VALUES(?,?,?)').run(f.seq,f.event.eventId,JSON.stringify(f.event));
   db.prepare('UPDATE recovery_state SET seq=?,hash=?,database_id=? WHERE id=1').run(head.seq,head.hash,journal.databaseId);db.exec('COMMIT');
-  return {ok:true,databaseId:journal.databaseId,journalSeq:head.seq,eraseEvents:events.filter(e=>e.type==='erase_owned').length,requiredRetainedRecords:holds.size,credentialsHeld:true,guardianReverificationRequired:true};
+  return {ok:true,databaseId:journal.databaseId,journalSeq:head.seq,eraseEvents:events.filter(e=>e.type==='erase_owned').length,requiredRetainedRecords:holds.size,
+   rightsDeliveryChecked,rightsDeliveryReapplied,credentialsHeld:true,guardianReverificationRequired:true};
  }catch(e){db.exec('ROLLBACK');throw e;}
 }

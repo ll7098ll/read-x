@@ -5,6 +5,7 @@ import {buildRightsBundle,bundleScopes,bundleHash,redactBundle,redactionFields} 
 import {ACCESS_META} from '../shared/access-meta.mjs';
 import {createLiveErasure} from './live-erasure.mjs';
 import {directRestriction} from '../shared/processing-restrictions.mjs';
+import {rightsDeliveryEvent,rightsRequestHash} from './rights-delivery-recovery.mjs';
 const fail=(status,message)=>{throw Object.assign(Error(message),{status});};
 const text=(v,max=2000)=>typeof v==='string'&&v.trim()&&v.trim().length<=max?v.trim():'';
 const reference=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{2,99}$/.test(v);
@@ -157,7 +158,7 @@ export function createRightsService({db,dbPath,keyring,confirmAccount,processing
   if(previous){if(previous.fingerprint!==fp)fail(409,'같은 처리 식별자로 내용을 바꿀 수 없습니다.');return {request:view(s,u,r,at),[ACCESS_META]:meta(r)};}
   if(body.revision!==r.revision)fail(409,'요청 이력이 변경되었습니다. 새로고침해 주세요.');if(r.mutations.length>=100)fail(409,'추가 접수로 처리 이력을 분리해 주세요.');const denied=auth(s,u,body,at);if(denied)return denied;
   const subject=member(s,u,r.subjectId);
-  let delivery;
+  let delivery,deliveryBaseHash;
   if(action==='verify'){
    if(r.status==='live_data_removed'||r.status==='cancelled'||!reference(body.reference)||!['in_person','signed_document','existing_guardian'].includes(body.method)||body.confirmed!==true)fail(400,'실제 본인·대리인 확인 방법과 문서 참조를 기록해 주세요.');
    const requester=member(s,u,r.requesterId),relation=r.requesterId&&r.requesterId!==r.subjectId?guardianRelation(s,requester,subject,at):null;
@@ -191,6 +192,7 @@ export function createRightsService({db,dbPath,keyring,confirmAccount,processing
     fail(400,'실제 전달 날짜·방법과 확인 문서 번호를 기록해 주세요.');
    }
    delivery={channel:body.channel,deliveredOn:body.deliveredOn,reference:body.reference};
+   deliveryBaseHash=rightsRequestHash(r);
   }else if(action==='lift'){
    if(r.execution?.kind!=='restriction'||r.execution.liftedAt||!text(body.response))fail(409,'현재 적용된 정지와 해제 안내를 확인해 주세요.');verifyLive(s,u,r,at);
    r.execution=processing.change({state:s,subject,request:r,body,at,actor:u,mode:'lift'});r.response=body.response.trim();r.status='restriction_lifted';
@@ -200,7 +202,14 @@ export function createRightsService({db,dbPath,keyring,confirmAccount,processing
   }else if(action==='cancel'){
    if(r.requesterId!==u.id||terminal.has(r.status)||r.execution&&!r.execution.liftedAt)fail(409,'현재 본인이 제출한 미완료 요청만 취소할 수 있습니다. 적용된 정지는 별도 해제 절차가 필요합니다.');r.status='cancelled';removeBundle(r);delete r.bundle;
   }else fail(404,'처리 요청을 찾을 수 없습니다.');
-  r.revision++;r.history.push({at,action,actorId:u.id,...(delivery?{delivery}:r.response?{response:r.response}:{})});r.mutations.push({id:body.mutationId,fingerprint:fp});put(r);if(action==='resolve'&&body.outcome==='erase_live')recovery.queue(erasureRecoveryEvent(db,r,subject.role));s.audit.push({at,actor:u.id,action:'rights.'+action,id:r.id});return {request:view(s,u,r,at),[ACCESS_META]:meta(r)};
+  r.revision++;
+  r.history.push({at,action,actorId:u.id,...(delivery?{delivery}:r.response?{response:r.response}:{})});
+  r.mutations.push({id:body.mutationId,fingerprint:fp});
+  put(r);
+  if(action==='resolve'&&body.outcome==='erase_live')recovery.queue(erasureRecoveryEvent(db,r,subject.role));
+  if(r.history.some(entry=>entry.action==='delivery'))recovery.queue(rightsDeliveryEvent(r,vault,at,deliveryBaseHash));
+  s.audit.push({at,actor:u.id,action:'rights.'+action,id:r.id});
+  return {request:view(s,u,r,at),[ACCESS_META]:meta(r)};
  };
  return {route,vault};
 }
