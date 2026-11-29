@@ -38,6 +38,7 @@ import type {
 } from "../../types/courseware";
 import { VocabDuelArena } from "./VocabDuelArena";
 import { GalaxyExpeditionMap } from "./GalaxyExpeditionMap";
+import { readDemoOption } from '../../services/demoView';
 import { OnboardingCatModal } from "./OnboardingCatModal";
 
 export function StudentJourneyHub({
@@ -59,14 +60,14 @@ export function StudentJourneyHub({
   const { lastSlotId, sessions } = useReadingWorkspace();
   const journeyAttempts = useLearningJourney((s) => s.attempts);
   const [tab, setTab] = useState<"today" | "practice" | "records" | "vocab" | "curriculum">(
-    "today",
+    () => readDemoOption('view', ['today','practice','records','vocab','curriculum'] as const, 'today'),
   );
   const [error, setError] = useState("");
   const [library, setLibrary] = useState(false);
   const [query, setQuery] = useState("");
-  const [showVocab, setShowVocab] = useState(false),
-    [showGalaxy, setShowGalaxy] = useState(false),
-    [showCat, setShowCat] = useState(false);
+  const [showVocab, setShowVocab] = useState(() => readDemoOption('activity',['duel','galaxy','diagnostic','none'] as const,'none')==='duel'),
+    [showGalaxy, setShowGalaxy] = useState(() => readDemoOption('activity',['duel','galaxy','diagnostic','none'] as const,'none')==='galaxy'),
+    [showCat, setShowCat] = useState(() => readDemoOption('activity',['duel','galaxy','diagnostic','none'] as const,'none')==='diagnostic');
   const pending = assignments.filter((a) => a.status === "pending");
   const readingTitle = (id:string,fallback:string) => customSlotsById[id] ? fallback : revisedLessonForSlot(id)?.title || fallback;
   const lastLesson =

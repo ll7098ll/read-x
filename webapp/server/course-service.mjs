@@ -2,6 +2,7 @@ import { canTeachClass, activeAccount } from '../shared/organization.mjs';
 import { courseBundle, courseOrder, courseNames, coursePolicy } from './course-content.mjs';
 import { rankedChecks, checkSelectionComparison } from './calibration-application.mjs';
 import { matchesAssessmentEvidence } from './assessment-review.mjs';
+import {createPlacementFitService} from './placement-fit.mjs';
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status});};
 const day=at=>new Date(at+9*3600000).toISOString().slice(0,10);
 const dayMs=86400000;
@@ -30,7 +31,7 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
  const safeCheck=a=>{const c=a.content;const content=Object.fromEntries(['id','familyId','title','paragraphs','prompt','options','grade','oralAllowed','version'].filter(k=>k in c).map(k=>[k,c[k]]));const feedback=a.status==='reviewed'&&c.explanation?{answer:c.answer,evidence:c.evidence,evidenceQuotes:c.evidenceQuotes,explanation:c.explanation,optionReasons:c.optionReasons,sampleResponse:c.sampleResponse,scoringGuide:c.scoringGuide}:undefined;const {selectionComparison,...safe}=a;return {...safe,content,...(feedback?{feedback}:{})};};
  const view=(u,r,at,teacher)=>{
   if(!r)return null;
-  const show=p=>{const {checkBank,calibrationContext,selectionComparison,...publicPlan}=p;return {...publicPlan,...(teacher?{calibrationContext,selectionComparison}:{}),checks:teacher?p.checks:p.checks.map(safeCheck),attainment:attainment(p,at),
+  const show=p=>{const {checkBank,calibrationContext,selectionComparison,fitReview,...publicPlan}=p;return {...publicPlan,...(teacher?{calibrationContext,selectionComparison}:{}),checks:teacher?p.checks:p.checks.map(safeCheck),attainment:attainment(p,at),
    training:p.training.map(t=>({...t,status:runFor(u,t.assignmentId)?.status||'not_started'})),remediations:(p.remediations||[]).map(t=>({...t,status:runFor(u,t.assignmentId)?.status||'not_started'}))};};
   return {...r,serverNow:at,plan:show(r.plan),history:r.history.map(show),nextCourse:courseOrder[courseOrder.indexOf(r.plan.course)+1]||null};
  };
@@ -47,7 +48,9 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
   return {id,course,name:bundle.name,grade:bundle.grade,profile:bundle.profile,level,policyVersion:coursePolicy,startedAt:at,contentHash:bundle.hash,...(bundle.calibrationContext?{calibrationContext:bundle.calibrationContext,selectionComparison:bundle.selectionComparison}:{}),checkBank:structuredClone(bundle.checks),training,checks:[],
    sessions:kinds.map((kind,i)=>({number:i+1,week:Math.floor(i/2)+1,kind,scheduledAt:at+offsets[i]*dayMs,trainingIndex:kind==='training'?[0,1,3].indexOf(i):null,checkCount:kind==='independent'?(i===5?1:2):kind==='training'?0:1})),status:'learning'};
  };
+ const fit=createPlacementFitService({db,lessons,delegate,randomUUID,calibration,makePlan,view});
  return ({user:u,state,path,method,body,at})=>{
+  if(path.startsWith('/learning/course/fit'))return fit({user:u,state,path,method,body,at});
   const target=id=>{const s=state.users.find(s=>s.id===id&&s.tenantId===u.tenantId&&s.role==='student');if(!s||!canTeachClass(u,s.classId)||!activeAccount(s,at))fail(404,'담당 재원 학생을 확인해 주세요.');return s;};
   const audit=(action,id)=>state.audit.push({at,actor:u.id,action,id});
   const studentOnly=()=>{if(u.role!=='student')fail(403,'학생 계정으로 진행해 주세요.');};
@@ -87,6 +90,7 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
   if(path==='/learning/course/check/start'&&method==='POST'){
    studentOnly();const r=current(u);if(!r)fail(409,'선생님이 4주 계획을 먼저 확인해야 합니다.');
    const plan=[r.plan,...r.history].find(p=>p.id===body.planId);if(!plan)fail(404,'본인 학습 계획을 확인해 주세요.');
+   if(plan.status==='reassigned')fail(409,'재배치 전 계획입니다. 현재 계획에서 학습해 주세요.');
    const purpose=body.purpose;if(!['independent','transfer','maintenance'].includes(purpose)||plan!==r.plan&&purpose!=='maintenance')fail(400,'확인 활동의 종류를 확인해 주세요.');
    const pending=plan.checks.find(a=>a.status==='in_progress');if(pending){if(pending.purpose!==purpose)fail(409,'풀고 있는 확인 활동을 먼저 마쳐 주세요.');return {check:safeCheck(pending),course:view(u,r,at,false)};}
    const trainingDone=plan.training.slice(0,2).every(t=>{const run=runFor(u,t.assignmentId);return run&&run.status!=='in_progress';});
@@ -125,7 +129,7 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
   }
   if(path==='/learning/course/check/review'&&method==='POST'){
    const s=target(body.studentId),r=current(s),plan=r&&[r.plan,...r.history].find(p=>p.checks.some(a=>a.id===body.checkId)),check=plan?.checks.find(a=>a.id===body.checkId);
-   if(!check||check.status==='in_progress')fail(409,'제출된 확인 답안을 선택해 주세요.');
+   if(!check||!['submitted','reviewed'].includes(check.status))fail(409,'제출된 확인 답안을 선택해 주세요.');
    if(body.revision!==check.revision)fail(409,'최신 검토 기록을 불러와 주세요.');
    if(!['success','needs_support'].includes(body.outcome)||!clean(body.note))fail(400,'설명 판단과 지도 의견을 남겨 주세요.');
    if(check.answer.responseMode==='oral_requested'){
@@ -141,6 +145,7 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
   if(path==='/learning/course/remediate'&&method==='POST'){
    const s=target(body.studentId),r=current(s),plan=r&&[r.plan,...r.history].find(p=>p.checks.some(a=>a.id===body.checkId)),failed=plan?.checks.find(a=>a.id===body.checkId&&a.status==='reviewed'&&!successful(a));
    if(!failed)fail(409,'추가 지도가 필요한 현재 코스의 확인 기록을 선택해 주세요.');
+   if(plan.status==='reassigned')fail(409,'재배치 전 계획에는 새 보충 수업을 배정하지 않습니다.');
    plan.remediations||=[];
    if(plan.remediations.some(t=>t.checkId===failed.id))return {course:view(s,r,at,true)};
    const lessonId=plan.training[2].lessonId;

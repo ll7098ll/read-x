@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "browser": "Microsoft Edge 157.0.4341.60",
+  "testedFilter": "plan-G6-information-11/S4",
+  "localResponseReload": true,
+  "downloadJson": true,
+  "teacherExplanationsExpanded": true,
+  "studentWorkbookHash": "62d2aaefaae81c7097824d6cff8d8cc13547397f421d59a8bda222e6511c3130",
+  "teacherWorkbookHash": "5baf84b4f36d4f88dd25825512afa804ed51091144de6db2de494e4259e67bf3"
+}

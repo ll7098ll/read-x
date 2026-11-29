@@ -16,11 +16,81 @@ async function fixture(t,options={}){
  const dir=await mkdtemp(join(tmpdir(),'readx-access-')),dbPath=join(dir,'test.sqlite'),auditKeyring=ring();let service,server,origin,closed=true;
  const open=async()=>{service=createExamService({dbPath,timer:false,privacyMode:'synthetic',auditKeyring,...options});server=createServer(service.handler);await new Promise(r=>server.listen(0,'127.0.0.1',r));origin=`http://127.0.0.1:${server.address().port}`;closed=false;};
  const close=async()=>{if(closed)return;closed=true;server.closeAllConnections();await new Promise(r=>server.close(r));service.close();};t.after(async()=>{await close();await rm(dir,{recursive:true,force:true});});await open();
- const client=()=>{let cookie='';return async(path,body,expected=200,headers={})=>{const r=await fetch(origin+'/api/exam'+path,{method:body===undefined?'GET':'POST',headers:{Cookie:cookie,'Content-Type':'application/json',Origin:origin,...headers},...(body===undefined?{}:{body:JSON.stringify(body)})});if(r.headers.get('set-cookie'))cookie=r.headers.get('set-cookie').split(';')[0];const d=await r.json();assert.equal(r.status,expected,path+': '+JSON.stringify(d));return d;};};
+ const request=(path,body,headers={})=>fetch(origin+'/api/exam'+path,{method:body===undefined?'GET':'POST',headers:{'Content-Type':'application/json',Origin:origin,...headers},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const client=()=>{let cookie='';return async(path,body,expected=200,headers={})=>{const r=await request(path,body,{Cookie:cookie,...headers});if(r.headers.get('set-cookie'))cookie=r.headers.get('set-cookie').split(';')[0];const d=await r.json();assert.equal(r.status,expected,path+': '+JSON.stringify(d));return d;};};
  const owner=client(),setup=await owner('/setup',{name:'가상 운영자',username:'owner',password});const state=()=>{const db=new DatabaseSync(dbPath),s=JSON.parse(db.prepare('SELECT body FROM exam_state WHERE id=1').get().body);db.close();return s;};
  const entries=()=>{const db=new DatabaseSync(dbPath),rows=db.prepare('SELECT seq,body FROM access_log ORDER BY seq').all().map(r=>({seq:r.seq,...JSON.parse(r.body)}));db.close();return rows;};
- return {owner,setup,client,state,entries,dbPath,dir,auditKeyring,close,restart:async()=>{await close();await open();}};
+ return {owner,setup,client,request,state,entries,dbPath,dir,auditKeyring,close,restart:async()=>{await close();await open();}};
 }
+
+test('credential throttling survives restart, counts concurrent failures, and expires at the retry boundary',async t=>{
+ const started=Date.UTC(2026,10,19,6);
+ let at=started;
+ const f=await fixture(t,{now:()=>at,proxyIps:[]}),guest=f.client();
+ const wrong={username:'owner',password:'synthetic wrong password'};
+ await guest('/login',null,400);
+ for(let i=0;i<3;i++)await guest('/login',wrong,401);
+ await guest('/login',{username:'owner',password});
+ const responses=await Promise.all(Array.from({length:8},(_,i)=>
+   f.request('/login',{...wrong,username:i%2?' OWNER ':'owner'},{'X-Forwarded-For':`192.0.2.${i+1}`})));
+ assert.deepEqual(responses.map(r=>r.status),Array(8).fill(401));
+ await Promise.all(responses.map(r=>r.json()));
+ const credentials={username:'owner',password};
+ const blocked=await f.request('/login',credentials,{'X-Forwarded-For':'192.0.2.222'});
+ assert.equal(blocked.status,429);
+ assert.equal(blocked.headers.get('Retry-After'),'900');
+ assert.equal(blocked.headers.get('Set-Cookie'),null);
+ assert.equal((await blocked.json()).code,'AUTH_RATE_LIMITED');
+ await f.restart();
+ at=started+899999;
+ const pending=await f.request('/login',credentials);
+ assert.equal(pending.status,429);
+ assert.equal(pending.headers.get('Retry-After'),'1');
+ await pending.json();
+ at=started+900000;
+ await guest('/login',credentials);
+ const db=new DatabaseSync(f.dbPath);
+ try{assert.equal(db.prepare('SELECT COUNT(*) AS total FROM credential_failures').get().total,0);}
+ finally{db.close();}
+ assert.equal(f.entries().filter(r=>r.route==='/login'&&r.status===429&&r.address==='127.0.0.1').length,2);
+});
+
+test('trusted IPv6 network throttle counts failures across all credential routes and leaves other networks independent',async t=>{
+ const f=await fixture(t,{now:()=>Date.UTC(2026,10,19,6),proxyIps:['127.0.0.1','10.0.0.2']});
+ const guest=f.client(),paths=['/login','/activate','/recover'];
+ for(let i=0;i<48;i++){
+   const address=i%2?'2001:db8:8:12::7':'2001:0db8:0008:0012::11';
+   await guest(paths[i%3],{username:'unused_'+i,code:'synthetic invalid code',password:'synthetic invalid password'},
+     i%3===0?401:400,{'X-Forwarded-For':`192.0.2.${i+1}, ${address}, 10.0.0.2`});
+ }
+ const blocked=await f.request('/login',{username:'owner',password},{'X-Forwarded-For':'2001:db8:8:12::4'});
+ assert.equal(blocked.status,429);
+ assert.equal(blocked.headers.get('Retry-After'),'900');
+ await blocked.json();
+ await guest('/login',{username:'owner',password},200,{'X-Forwarded-For':'2001:db8:8:13::4'});
+ const db=new DatabaseSync(f.dbPath);
+ try{
+   const rows=db.prepare('SELECT * FROM credential_failures').all();
+   assert.equal(rows.length,48);
+   assert.equal(new Set(rows.map(r=>r.network_bucket)).size,1);
+   assert.ok(rows.every(r=>/^[0-9a-f]{64}$/.test(r.account_bucket)&&/^[0-9a-f]{64}$/.test(r.network_bucket)));
+   assert.equal(f.entries().find(r=>r.status===429).addressSource,'trusted-proxy');
+ }finally{db.close();}
+});
+
+test('a credential rejection and its signed access record roll back together',async t=>{
+ const f=await fixture(t),guest=f.client(),db=new DatabaseSync(f.dbPath);
+ try{
+   db.exec("CREATE TRIGGER fail_access BEFORE INSERT ON access_log BEGIN SELECT RAISE(ABORT,'simulated audit outage'); END;");
+   await guest('/recover',{username:'owner',code:'invalid'},500);
+   assert.equal(db.prepare('SELECT COUNT(*) AS total FROM credential_failures').get().total,0);
+   db.exec('DROP TRIGGER fail_access');
+   await guest('/recover',{username:'owner',code:'invalid'},400);
+   assert.equal(db.prepare('SELECT COUNT(*) AS total FROM credential_failures').get().total,1);
+   assert.equal(f.entries().at(-1).route,'/recover');
+   assert.equal(f.entries().at(-1).status,400);
+ }finally{db.close();}
+});
 
 test('HTTP reads, writes, failed access and downloads commit minimal metadata without credentials or answers',async t=>{
  const f=await fixture(t),roster=await f.owner('/roster',{student:{name:'가상 원생',username:'student',password},parent:{name:'가상 보호자',username:'parent',password}});await f.owner('/dashboard',undefined,200,{'X-Forwarded-For':'198.51.100.99'});

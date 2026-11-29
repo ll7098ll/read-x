@@ -5,13 +5,15 @@ import {randomBytes} from 'node:crypto';
 import {mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {execFileSync} from 'node:child_process';
+import {execFile,execFileSync} from 'node:child_process';
+import {promisify} from 'node:util';
 import {DatabaseSync} from 'node:sqlite';
 import {createExamService} from './exam-service.mjs';
 import {totp,encodeBase32,decodeBase32,matchTotp} from './totp.mjs';
 import {createMfaProtector} from './mfa-keys.mjs';
 import {passwordOK} from './credentials.mjs';
 const password='Mfa-Synthetic-Test-2026!';
+const run=promisify(execFile);
 
 test('TOTP matches all 18 RFC 6238 vectors and enforces skew and replay boundaries',()=>{
   const times=[59,1111111109,1111111111,1234567890,2000000000,20000000000];
@@ -44,11 +46,16 @@ async function fixture(t,options={}) {
 
 test('default staff sessions cannot read or mutate private routes until MFA enrollment; status does not disclose seed or codes',async t=>{
   const f=await fixture(t);assert.equal(f.setup.auth.stage,'enroll');
-  for(const path of ['/dashboard','/org/dashboard','/learning/catalog','/learning/dashboard','/learning/placement','/overview','/form','/privacy/dashboard'])assert.equal((await f.owner(path,undefined,403)).code,'MFA_REQUIRED');
+  for(const path of ['/ops/status','/dashboard','/org/dashboard','/learning/catalog','/learning/dashboard','/learning/placement','/overview','/form','/privacy/dashboard'])assert.equal((await f.owner(path,undefined,403)).code,'MFA_REQUIRED');
   for(const path of ['/account/device-key','/roster','/assignments','/overview/export','/org/teachers'])await f.owner(path,{},403);
   const e=await f.enroll();assert.equal(e.codes.length,10);assert.equal((await f.owner('/session')).auth.stage,'full');assert.ok((await f.owner('/dashboard')).user.isOwner);
   for(const path of ['/session','/auth/mfa/status','/org/dashboard']){const d=JSON.stringify(await f.owner(path));assert.equal(d.includes(e.secret),false);assert.equal(e.codes.some(code=>d.includes(code)),false);}
   await f.owner('/auth/mfa/disable',{currentPassword:password,code:totp(e.secret,f.now())},409);
+  const {id:lessonId}=(await f.owner('/learning/catalog')).lessons[0];
+  const {contentHash}=await f.owner('/learning/catalog/'+lessonId);
+  const availability={lessonId,contentHash,holdRevision:0,paused:true,reason:'accuracy',reference:'MFA-READING-01',confirmed:true};
+  await f.owner('/learning/availability',{...availability,currentPassword:password},400);
+  assert.equal((await f.owner('/learning/availability',{...availability,...f.proof()})).paused,true);
 });
 
 test('first factor cannot evict an authenticated device; replay, session scope and single-device full login are enforced',async t=>{
@@ -96,8 +103,9 @@ test('failed factor limits survive rollback boundaries and server restart; encry
 
 test('local administrator recovery cannot create users or grant ownership and requires password before restricted reenrollment',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'readx-mfa-recovery-'));let f;t.after(async()=>{await f?.close();await rm(dir,{recursive:true,force:true});});const dbPath=join(dir,'test.sqlite');f=await fixture(t,{dbPath});const enrollment=await f.enroll();
-  assert.throws(()=>execFileSync(process.execPath,['server/recover-mfa.mjs','--db',dbPath,'--username','absent','--reason','가상 확인','--reference','TEST-001','--verified-identity'],{stdio:'pipe'}));
-  const output=execFileSync(process.execPath,['server/recover-mfa.mjs','--db',dbPath,'--username','owner','--reason','가상 본인 확인','--reference','TEST-002','--verified-identity'],{encoding:'utf8',stdio:'pipe'});const code=output.trim().split(/\r?\n/).at(-1);assert.match(code,/^[a-f0-9]{64}$/);
+  await assert.rejects(run(process.execPath,['server/recover-mfa.mjs','--db',dbPath,'--username','absent','--reason','가상 확인','--reference','TEST-001','--verified-identity']));
+  const {stdout}=await run(process.execPath,['server/recover-mfa.mjs','--db',dbPath,'--username','owner','--reason','가상 본인 확인','--reference','TEST-002','--verified-identity'],{encoding:'utf8'});
+  const code=stdout.trim().split(/\r?\n/).at(-1);assert.match(code,/^[a-f0-9]{64}$/);
   await f.owner('/dashboard',undefined,401);const c=f.client();await c('/login',{username:'owner',password:'wrong'},401);await c('/login',{username:'owner',password});f.advance();await c('/auth/mfa/challenge',{method:'totp',code:totp(enrollment.secret,f.now())},400);await c('/auth/mfa/challenge',{method:'server-recovery',code});await c('/dashboard',undefined,403);await f.enroll(c);assert.equal((await c('/dashboard')).user.isOwner,true);assert.equal((await c('/org/dashboard')).audit.find(a=>a.action==='auth.mfa.recovery.local').actor,'local-server-admin');
   const other=f.client();await other('/login',{username:'owner',password});await other('/auth/mfa/challenge',{method:'server-recovery',code},400);
 });

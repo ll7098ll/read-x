@@ -1,0 +1,78 @@
+{
+  "asOf": "2026-11-19",
+  "contentSnapshotHash": "268ac9e3b8d9c92c31be08f014136c3e3084baec76e9e33ee1389d7c33e6d879",
+  "passed": true,
+  "files": [
+    {
+      "path": "output/expansion-v2-11/학생용_초1_첫응답_문자대체.txt",
+      "grade": 1,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G1-media-06-S2-A-Q1",
+        "PV2-G1-media-06-S3-A-Q1",
+        "PV2-G1-media-06-S5-A-Q1"
+      ],
+      "sha256": "a2c97568ef2a28b4a05a4da9860f93b01a6be85689f3b7556534195c48b60f7c"
+    },
+    {
+      "path": "output/expansion-v2-11/학생용_초2_첫응답_문자대체.txt",
+      "grade": 2,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G2-media-05-S2-A-Q1",
+        "PV2-G2-media-05-S3-A-Q1",
+        "PV2-G2-media-05-S5-A-Q1"
+      ],
+      "sha256": "a00220ffa7bb4a8651c9210a155dcbf930ac05555978e8983424ffa6b589eefb"
+    },
+    {
+      "path": "output/expansion-v2-11/학생용_초3_첫응답_문자대체.txt",
+      "grade": 3,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G3-media-03-S2-A-Q1",
+        "PV2-G3-media-03-S3-A-Q1",
+        "PV2-G3-media-03-S5-A-Q1"
+      ],
+      "sha256": "10ff4f1a36877aa172cad7062fa0bb6355706d900540a41654ac5637cb7ddc4e"
+    },
+    {
+      "path": "output/expansion-v2-11/학생용_초4_첫응답_문자대체.txt",
+      "grade": 4,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G4-media-07-S2-A-Q1",
+        "PV2-G4-media-07-S3-A-Q1",
+        "PV2-G4-media-07-S5-A-Q1"
+      ],
+      "sha256": "2abffc0d2930a7fadcc6483c3214bfdf7209c8750a8b14334d0f784bbc21f1d9"
+    },
+    {
+      "path": "output/expansion-v2-11/학생용_초5_첫응답_문자대체.txt",
+      "grade": 5,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G5-media-04-S2-A-Q1",
+        "PV2-G5-media-04-S3-A-Q1",
+        "PV2-G5-media-04-S5-A-Q1"
+      ],
+      "sha256": "f6518e4a9f59734cbe5086da2e751b15efe1cf4a5500f0660cea4a7b0068dac5"
+    },
+    {
+      "path": "output/expansion-v2-11/학생용_초6_첫응답_문자대체.txt",
+      "grade": 6,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G6-media-06-S2-A-Q1",
+        "PV2-G6-media-06-S3-A-Q1",
+        "PV2-G6-media-06-S5-A-Q1"
+      ],
+      "sha256": "f039e8d9c2997ab8d9dd244338bf36ee85c17def12f490ec299be33aa3c6055a"
+    }
+  ],
+  "uniquePrimaryTasks": 18,
+  "limits": [
+    "문자 대체로 응답한 것을 시각 지도 판독이나 실제 클릭·이동 수행으로 바꾸어 집계하지 않음.",
+    "실제 인쇄 페이지 배치·첫 응답 잠금·불변 보관은 별도. 전체 HTML의 보조 문항을 먼저 보았으면 노출 기록."
+  ]
+}

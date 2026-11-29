@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "asOf": "2026-11-19",
+  "contentSnapshotHash": "ee738753c259797f0afa1b232144c326c8732c35a9ed31511352c175c59f2acf",
+  "mediaAssetsHash": "0447b208fdb06f698797f33c33e633c2db963cc81dc336d4c8b3e4faf8ace1aa",
+  "assetsSeenInContactSheets": 31,
+  "contactSheets": [
+    {
+      "path": "media-preview-1.png",
+      "sha256": "796458e96654b785f45763b98639dc1224a76da7b9eb8523c87f05aced547612"
+    },
+    {
+      "path": "media-preview-2.png",
+      "sha256": "5fa461798886b2bf18c4c3aafb0ec25aeea345641d66a7b33e0c8d9f186e8b3c"
+    },
+    {
+      "path": "media-preview-3.png",
+      "sha256": "865f15c538dfbfdaaf0cdb3806d2ce797a221b1798c894b9ed53c1ed9cfcfc82"
+    },
+    {
+      "path": "media-preview-4.png",
+      "sha256": "993604e083b5afb9d526e6950c0c23cc03bd6070b5c63ea38e55e076ffb7d449"
+    }
+  ],
+  "checkedAtFullSize": [
+    "PV2-G3-media-03-S3-B-MP1",
+    "PV2-G5-media-04-S2-B-MP1",
+    "PV2-G6-media-06-S5-B-MP1"
+  ],
+  "reviewed": [
+    "화면 상태와 버튼 글의 분리",
+    "지도 연결선·막힘 글과 기호",
+    "표의 머리글·수·단위와 안내의 강조"
+  ],
+  "limits": [
+    "편집 시안의 시각 점검. 실제 학습자의 판독·색각·인쇄와 교사 승인 대기."
+  ]
+}

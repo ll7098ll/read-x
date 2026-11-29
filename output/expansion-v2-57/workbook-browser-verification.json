@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "browser": "Microsoft Edge 158.0.4370.33",
+  "mobileWidth": 390,
+  "gradeStageCombinations": 36,
+  "firstResponseQuestionCount": 36,
+  "studentQuestionCount": 156,
+  "checkedStudentChoiceQuestionIds": [
+    "PV2-G1-writing-03-S2-A-Q2",
+    "PV2-G2-writing-05-S2-A-Q2",
+    "PV2-G3-writing-04-S2-A-Q2",
+    "PV2-G4-writing-05-S2-A-Q2",
+    "PV2-G5-writing-02-S2-A-Q2",
+    "PV2-G6-writing-04-S2-A-Q2"
+  ],
+  "teacherStage6SolutionsChecked": 6,
+  "revisionChecksOpened": 72,
+  "firstDraftAndRevisionStoredSeparately": true,
+  "firstResponseDownloadVerified": true,
+  "firstResponseRestored": true,
+  "editionIsolation": true,
+  "studentWorkbookHash": "ebfb8ccab2164846537333a1378c253ff4533c58ac004f37a2943f2e454e21ee",
+  "teacherWorkbookHash": "e479276f11bd1cfe735e8faaab0abed3fb3a16a8a31c77df441bbcc2c7a11aa2",
+  "firstResponseWorkbookHash": "a9cf791ff0aaed09502d9677f3e52906954fb631a21dabd8ecc3c0006d39c14d"
+}

@@ -1,0 +1,32 @@
+{
+  "asOf": "2026-11-26",
+  "passed": true,
+  "contentSnapshotHash": "c99928916ec642a23453a266ae8f51509d5512163abcf30b829ba1022809d15b",
+  "mediaAssetsHash": "e1adebbb99dda3528f2adc64ffaac4d61962638ba161dc0640da82b9b7ec6806",
+  "reviewedPanels": 12,
+  "allPanelsBoundsChecked": 76,
+  "barChartVisualChecks": {
+    "panels": 6,
+    "barMarksCheckedAgainstRenderedPixels": 12
+  },
+  "previews": [
+    {
+      "path": "output/expansion-v2-45/media-review-tables-and-maps.png",
+      "sha256": "82bc63d2eb8dd781f05aa0439b979f2ba7beacbe4cf3f11fbd7781e1775d5b61"
+    },
+    {
+      "path": "output/expansion-v2-45/media-review-bar-charts.png",
+      "sha256": "3ad3ec889ed10d459d9bb0150bbcb24cb38abfb7fc5ce142cb4f574ad71f08cb"
+    }
+  ],
+  "checks": [
+    "파란 천 줄의 빈칸과 열 이름",
+    "붓 그림과 권하는 큰 문구",
+    "막힌 길의 빗금과 우회로",
+    "안내대에 접근하는 두 방향",
+    "공연 뒤 시간을 확인해야 하는 갈색 선과 범례",
+    "남쪽 0개와 북쪽의 다른 요일",
+    "막대그래프 6장의 영점, 눈금, 단위, 막대 끝의 값"
+  ],
+  "limits": "독립 교사의 적합성 판단과 실제 학생에게서 확인하는 단계 난도는 별도 확인이 필요함."
+}

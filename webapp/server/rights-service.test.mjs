@@ -47,6 +47,128 @@ test('withdrawal of learning access does not remove verified rights; guardian re
  f.state(s=>{s.privacy.verifications[0].revokedAt=f.now();});await f.parent(`/rights/requests/${r.id}`,undefined,404);await f.parent(`/rights/requests/${r.id}/download`,{currentPassword:password},404);assert.equal((await f.parent('/rights/requests')).requests.length,0);await f.owner(`/rights/requests/${r.id}/preview`,{scopes:r.scopes,currentPassword:password},409);
 });
 
+test('a replacement guardian confirmation does not reopen pending requests, old receipts or reviewed copies',async t=>{
+ const f=await fixture(t);
+ const subjectId=f.roster.student.id;
+ const relation={id:'original-guardian',tenantId:f.roster.student.tenantId,studentId:subjectId,parentId:f.roster.parent.id,at:f.now(),method:'in_person'};
+ f.state(s=>{s.privacy.verifications.push(relation);s.users.find(u=>u.id===relation.parentId).childIds=[];});
+ const body={requestId:randomUUID(),type:'access',subjectId,scopes:['profile'],details:'가상 열람 상세',currentPassword:password};
+ const pending=(await f.parent('/rights/requests',body)).request;
+ const published=await f.provide(await f.verify(await f.create()));
+ const rows=(await f.parent('/rights/query',{summary:true})).requests;
+ assert.deepEqual(rows.map(v=>v.id),[published.id,pending.id]);
+ assert.ok(rows.every(v=>!('details' in v)&&!('history' in v)&&!('bundle' in v)&&!('response' in v)));
+ const rotate=id=>f.state(s=>{
+  s.privacy.verifications.filter(v=>!v.revokedAt).forEach(v=>{v.revokedAt=f.now();});
+  s.privacy.verifications.push({...relation,id,at:f.now()});
+ });
+ rotate('replacement-guardian');
+ assert.equal((await f.parent('/rights/requests')).requests.length,0);
+ await f.parent('/rights/requests',body,404);
+ for(const request of [pending,published])await f.parent('/rights/requests/'+request.id,undefined,404);
+ await f.parent('/rights/requests/'+published.id+'/download',{currentPassword:password},404);
+ await f.owner('/rights/requests/'+published.id+'/preview',{scopes:published.scopes,currentPassword:password},409);
+ assert.equal((await f.owner('/rights/requests/'+published.id)).request.accountReviewRequired,true);
+ // Newly submitted requests still work with a currently verified relation.
+ const fresh=await f.create('deletion');assert.equal((await f.parent('/rights/requests/'+fresh.id)).request.id,fresh.id);
+ let reviewed=await f.action(published,'verify',{method:'existing_guardian',reference:'RELATION-REVIEW-002',confirmed:true});
+ assert.equal(reviewed.accountReviewRequired,false);
+ assert.equal((await f.parent('/rights/requests/'+reviewed.id)).request.status,'verified');
+ await f.parent('/rights/requests/'+reviewed.id+'/download',{currentPassword:password},410);
+ reviewed=await f.provide(reviewed);
+ assert.ok((await f.parent('/rights/requests/'+reviewed.id+'/download',{currentPassword:password})).json);
+ const appeal=await f.parent('/rights/requests/'+reviewed.id+'/appeal',{revision:reviewed.revision,mutationId:randomUUID(),message:'새 검토 요청',currentPassword:password});
+ assert.equal(appeal.request.status,'submitted');
+ assert.equal((await f.parent('/rights/requests/'+reviewed.id)).request.status,'submitted');
+ rotate('third-guardian-confirmation');
+ await f.parent('/rights/requests/'+reviewed.id,undefined,404);
+});
+
+test('offline intake and direct delivery remain private even if the original account keeps a current relation',async t=>{
+ const f=await fixture(t);
+ const intake=(await f.owner('/rights/requests',{requestId:randomUUID(),type:'access',subjectId:f.roster.student.id,scopes:['profile'],details:'가상 대면 접수',origin:'offline',identityChecked:true,intakeReference:'PAPER-001',currentPassword:password})).request;
+ await f.action(intake,'verify',{method:'existing_guardian',reference:'IDENTITY-001',confirmed:true},400);
+ const offline=await f.verify(intake);
+ assert.equal(offline.verification.offlineOnly,true);
+ assert.equal((await f.provide(offline)).bundle.delivery,'offline');
+ const online=await f.create();
+ const direct=await f.action(online,'verify',{method:'signed_document',reference:'PAPER-002',confirmed:true,offlineOnly:true});
+ const delivered=await f.provide(direct);
+ assert.equal(delivered.bundle.delivery,'offline');
+ assert.ok((await f.owner('/rights/requests/'+delivered.id+'/download',{currentPassword:password,purpose:'data_subject_request',reference:'RIGHTS-001'})).json);
+ assert.equal((await f.parent('/rights/query',{summary:true})).requests.length,0);
+ await f.parent('/rights/requests/'+delivered.id,undefined,404);
+ await f.parent('/rights/requests/'+delivered.id+'/download',{currentPassword:password},404);
+});
+
+test('owner queues keep overdue offline requests visible until the applicable result is delivered',async t=>{
+ const f=await fixture(t);
+ const localDay=at=>new Date(at+9*3600000).toISOString().slice(0,10);
+ const receivedOn=localDay(f.now()-8*86400000);
+ const deliveryOn=localDay(f.now());
+ const sameDay=await f.create('deletion');
+ const body={requestId:randomUUID(),subjectId:f.roster.student.id,type:'access',details:'가상 방문 열람',scopes:['profile'],
+  origin:'offline',receivedOn,identityChecked:true,intakeReference:'PAPER-001',currentPassword:password};
+ await f.owner('/rights/requests',{...body,receivedOn:'2026-02-30'},400);
+ await f.owner('/rights/requests',{...body,receivedOn:localDay(f.now()+86400000)},400);
+ const older=(await f.owner('/rights/requests',body)).request;
+ const path='/rights/requests/'+older.id;
+ const list=async(queue)=>(await f.owner('/rights/query',{queue})).requests;
+ assert.equal(older.receivedOn,receivedOn);
+ assert.equal(older.targetAt-older.receivedAt,7*86400000);
+ assert.equal(older.history[0].at,f.now());
+ assert.deepEqual((await list('pending')).map(row=>row.id),[older.id,sameDay.id]);
+ assert.deepEqual((await list('overdue')).map(row=>row.id),[older.id]);
+ await f.parent('/rights/query',{queue:'pending'},403);
+ await f.owner('/rights/query',{queue:'previous'},400);
+ await f.owner('/rights/query',{queue:'pending',beforeSeq:3},400);
+ await f.owner('/rights/query',{queue:'pending',after:{receivedAt:older.receivedAt,seq:-1}},400);
+
+ const verified=await f.verify(older);
+ await f.action(verified,'delivery',{reference:'PAPER-DELIVERY-001',channel:'written',deliveredOn:deliveryOn,confirmed:true},409);
+ const postponed=await f.action(verified,'resolve',{outcome:'deferred',response:'가상 정당한 연기 사유',
+  reviewReference:'POSTPONE-001',reviewed:true});
+ assert.equal(postponed.directDelivery.status,'pending');
+ const seen=await f.action(postponed,'delivery',{reference:'PAPER-DEFERRED-001',channel:'written',deliveredOn:deliveryOn,confirmed:true});
+ assert.equal(seen.directDelivery.status,'confirmed');
+ assert.deepEqual((await list('delivery')).map(row=>row.id),[]);
+ assert.deepEqual((await list('overdue')).map(row=>row.id),[older.id]);
+
+ const published=await f.provide(seen);
+ assert.equal(published.directDelivery.status,'pending');
+ assert.equal(published.history.filter(h=>h.delivery).length,1);
+ const [row]=await list('delivery');
+ assert.equal(row.id,older.id);assert.equal(row.deliveryStatus,'pending');assert.ok(row.overdue);
+ for(const key of ['details','history','directDelivery','response'])assert.equal(row[key],undefined);
+ await f.owner(path+'/download',{purpose:'data_subject_request',reference:'RIGHTS-TEST-01',currentPassword:password});
+ assert.equal((await list('delivery')).length,1);
+ const delivery={revision:published.revision,mutationId:randomUUID(),reference:'PAPER-DELIVERY-002',channel:'in_person',
+  deliveredOn:deliveryOn,confirmed:true,currentPassword:password};
+ await f.owner(path+'/delivery',{...delivery,revision:seen.revision},409);
+ await f.owner(path+'/delivery',{...delivery,confirmed:false},400);
+ await f.owner(path+'/delivery',{...delivery,deliveredOn:localDay(f.now()+86400000)},400);
+ const actual=(await f.owner(path+'/delivery',delivery)).request;
+ assert.equal(actual.status,'provided');
+ assert.equal(actual.directDelivery.status,'confirmed');
+ assert.equal(actual.directDelivery.reference,delivery.reference);
+ const replay=(await f.owner(path+'/delivery',delivery)).request;
+ assert.equal(replay.revision,actual.revision);
+ assert.equal(replay.history.length,actual.history.length);
+ assert.equal((await list('delivery')).length,0);
+ assert.equal((await list('overdue')).length,0);
+ await f.parent(path,undefined,404);
+ await f.restart();
+ assert.deepEqual((await f.owner(path)).request.directDelivery,actual.directDelivery);
+ const db=new DatabaseSync(f.dbPath,{readOnly:true});
+ try{
+  const raw=db.prepare('SELECT payload FROM privacy_requests WHERE id=?').get(older.id).payload;
+  assert.ok(!raw.includes(delivery.reference));
+  const logs=JSON.stringify(db.prepare('SELECT body FROM access_log').all());
+  assert.ok(logs.includes('/rights/requests/:id/delivery'));
+  assert.ok(!logs.includes(delivery.reference));
+ }finally{db.close();}
+});
+
 test('ordinary teacher and another guardian cannot process or view requests, and offline intake requires documented identity',async t=>{
  const f=await fixture(t),r=await f.create(),classId=f.state().classes[0].id;await f.owner('/org/teachers',{name:'일반 교사',username:'teacher',password,classIds:[classId]});const teacher=f.client();await teacher('/login',{username:'teacher',password});await teacher(`/rights/requests/${r.id}`,undefined,404);
  const second=f.client();await f.owner('/org/parents',{name:'다른 보호자',username:'parent2',password});await second('/login',{username:'parent2',password});await second('/rights/requests',undefined,409);await second('/account/password',{currentPassword:password,newPassword:password+'Own'});await second('/rights/requests',{requestId:randomUUID(),type:'access',subjectId:f.roster.student.id,scopes:['profile'],details:'우회 시도',currentPassword:password+'Own'},403);
@@ -80,6 +202,10 @@ test('bundle excludes credential keys, other students and private course questio
 test('expired snapshots stop delivery and old requests remain reachable through sequence pagination',async t=>{
  const f=await fixture(t);let first=await f.verify(await f.create());first=await f.provide(first);for(let i=0;i<51;i++)await f.create('deletion');
  const page=await f.parent('/rights/requests');assert.equal(page.requests.length,50);assert.ok(page.nextBeforeSeq);const older=await f.parent('/rights/query',{beforeSeq:page.nextBeforeSeq,tenantId:'ignored'});assert.equal(older.requests.length,2);assert.ok(older.requests.some(r=>r.id===first.id));assert.ok(older.requests.every(r=>!page.requests.some(p=>p.id===r.id)));
+ const queue=await f.owner('/rights/query',{queue:'pending'});assert.equal(queue.requests.length,50);assert.ok(queue.nextAfter);
+ assert.ok(queue.requests.every((r,i)=>i===0||r.seq>queue.requests[i-1].seq));
+ const next=await f.owner('/rights/query',{queue:'pending',after:queue.nextAfter});
+ assert.equal(next.requests.length,1);assert.equal(next.nextAfter,null);assert.ok(next.requests[0].seq>queue.nextAfter.seq);
  f.advance(7*86400000+1);await f.parent('/login',{username:'parent',password});await f.parent(`/rights/requests/${first.id}/download`,{currentPassword:password},410);assert.equal((await f.parent(`/rights/requests/${first.id}`)).request.bundle.available,false);
 });
 

@@ -26,6 +26,7 @@
 .ex-card>h2{display:flex;align-items:center;gap:8px}
 .ex-muted{font-size:13px;color:var(--muted)}
 .ex-card>.ex-muted{margin:12px 0}
+.ex-transaction-reference{overflow-wrap:anywhere}
 .ex-section-title{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
 .ex-section-title p{font-size:13px;color:var(--muted);margin-top:6px}
 .ex-two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
@@ -62,6 +63,10 @@
 .ex-login form>.ex-primary{width:100%;margin-top:8px}
 .ex-login form>small{display:block;margin-top:15px;text-align:center}
 .ex-table-wrap{overflow-x:auto}
+.ex-reading-table{margin:12px 0;break-inside:avoid}
+.ex-reading-table.ex-evidence{background:#fff7df;border-left:3px solid #c48e2c;border-radius:6px;padding:8px}
+.ex-reading-table caption{font-weight:700;text-align:left}
+.ex-reading-table :is(th,td){overflow-wrap:anywhere}
 .ex-app table{border-collapse:collapse;width:100%;font-size:13px}
 .ex-app th,.ex-app td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);white-space:normal}
 .ex-app th{background:var(--rx-surface);font-weight:700}
@@ -117,8 +122,15 @@
 .ex-reading-column{position:sticky;top:96px;max-height:calc(100vh - 116px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--rx-paper);padding:28px}
 .ex-passage h2{font-family:MaruBuri,Batang,serif;font-size:26px;line-height:1.5;margin:12px 0 28px}
 .ex-passage>p{font-family:MaruBuri,Batang,serif;font-size:18px;line-height:2.05;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 23px;position:relative;padding-left:22px}
+.ex-source-label{display:block;margin-bottom:4px;font-weight:750;line-height:1.55}
 .ex-paragraph-number{position:absolute;left:0;top:4px;font-size:11px;color:#64748b}
 .ex-passage .ex-evidence{background:#fff1c7;border-left:3px solid #c48e2c;padding:12px 12px 12px 25px;border-radius:6px}
+.ex-illustration{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:8px;break-inside:avoid}
+.ex-illustration img{display:block;width:100%;height:auto;object-fit:contain;max-height:520px;background:#fff}
+.ex-illustration figcaption{font-weight:700;margin-top:8px}
+.ex-illustration details{margin-top:8px}
+.ex-illustration details p{margin:8px 0 0;line-height:1.65}
+.ex-illustration.ex-evidence{background:#fff1c7;border-left:3px solid #c48e2c}
 .ex-question{background:white;border:1px solid var(--line);border-radius:14px;padding:23px;margin-bottom:18px;scroll-margin-top:110px}
 .ex-question-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
 .ex-question-heading>span{font-size:12px;font-weight:800;color:var(--accent)}
@@ -131,7 +143,8 @@
 .ex-option>input{margin-top:4px}
 .ex-option>span{color:var(--muted);font-size:13px;font-weight:700}
 .ex-option>b{font-weight:500}
-.ex-option:hover,.ex-option.selected{border-color:var(--rx-blue);background:#eff6ff}
+.ex-option.selected{border-color:var(--rx-blue);background:#eff6ff}
+@media (hover:hover){.ex-option:not(.selected):hover{border-color:var(--readx-control-line);background:#f7f8fa}}
 .ex-clear{font-size:11px!important;min-height:30px!important;padding:4px 9px!important;margin-top:8px}
 .ex-answer-map{position:sticky;top:96px;background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
 .ex-answer-map h3{font-size:14px;display:flex;justify-content:space-between;margin-bottom:16px}
@@ -243,7 +256,7 @@
 .ex-tabs button{padding:8px 12px;font-size:13px}
 .ex-release{flex-direction:column;align-items:start}
 .ex-table-wrap table{min-width:480px}
-.ex-passage .ex-table-wrap table{min-width:0}
+.ex-table-wrap.ex-reading-table table{min-width:0}
 .ex-item-stat summary{flex-wrap:wrap;gap:8px}
 .ex-item-stat summary>b{flex-basis:80%;font-size:13px}
 .ex-item-stat summary>em{margin-left:auto}

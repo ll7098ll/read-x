@@ -1,0 +1,24 @@
+{
+  "checkedOn": "2026-11-29",
+  "scope": "초2의 띄어쓰기, 초4의 문장 성분, 초6의 문장 성분 간 호응에 참고한 국립국어원 자료. 학습 상황과 문장은 자체 집필했다.",
+  "sources": [
+    {
+      "id": "nikl-teacher-spacing",
+      "publisher": "국립국어원",
+      "title": "바른 국어 생활 교사 직무 연수 교재",
+      "url": "https://www.korean.go.kr/common/download.do?c_file_name=20aa0bf1-15cd-4bfc-8576-b0b4093cdfc6_0.pdf&file_path=reportData&o_file_name=%EB%B0%94%EB%A5%B8%EA%B5%AD%EC%96%B4%EC%83%9D%ED%99%9C+%EA%B5%90%EC%82%AC%EC%A7%81%EB%AC%B4%EC%97%B0%EC%88%98%EA%B5%90%EC%9E%AC.pdf",
+      "locator": "띄어쓰기의 원리와 자립성·의존성, 본문 42~44쪽",
+      "grades": [2],
+      "checkedUsage": "문장의 단어는 띄어 쓰는 것이 원칙이며 조사는 앞말에 붙인다. 이 표기 기준과 독자가 소리 내어 읽으며 고르는 쉼은 과제에서 구별한다."
+    },
+    {
+      "id": "nikl-sentence-agreement",
+      "publisher": "국립국어원",
+      "title": "행정문서 표현 개선 및 쉬운 공공언어 쓰기 지침 개발",
+      "url": "https://www.korean.go.kr/common/download.do?c_file_name=4b822627-0996-4319-abe8-833b1248da4e.pdf&file_path=reportData&o_file_name=%ED%96%89%EC%A0%95%EB%AC%B8%EC%84%9C+%ED%91%9C%ED%98%84+%EA%B0%9C%EC%84%A0+%EB%B0%8F+%EC%89%AC%EC%9A%B4+%EA%B3%B5%EA%B3%B5%EC%96%B8%EC%96%B4+%EC%93%B0%EA%B8%B0+%EC%A7%80%EC%B9%A8+%EA%B0%9C%EB%B0%9C%282021%29.pdf",
+      "locator": "어법에 맞는 문장, 문장 성분 간 호응 중 주어·목적어·서술어, 본문 123~126쪽",
+      "grades": [4, 6],
+      "checkedUsage": "문장에는 움직임이나 상태의 주체와 그 움직임·상태를 말하는 서술어가 있다. 동작의 대상이 필요한 동사를 쓰면 목적어가 맞는지 확인하고, 서술어가 여럿이면 각 주어와의 관계를 살핀다."
+    }
+  ]
+}

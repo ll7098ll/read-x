@@ -1,0 +1,81 @@
+{
+  "checkedOn": "2026-11-29",
+  "scope": "기관의 개념 설명을 한국어 지문의 일반 문장과 대조했다. 학습 상황과 관찰값, 배수 모형의 수치와 시설은 자체 창작했다.",
+  "sources": [
+    {
+      "id": "nasa-moon-phases",
+      "publisher": "미국 항공우주국",
+      "title": "Moon Phases",
+      "url": "https://science.nasa.gov/moon/moon-phases/",
+      "locator": "3 Quick Facts, All Moon Phases의 Waxing Crescent와 Full Moon",
+      "exposureFamilyIds": ["lunar-phases-seen-from-earth"],
+      "facts": {
+        "reflected-light": "달빛은 달 표면에서 반사된 햇빛이다.",
+        "view": "달이 지구 둘레를 돌면서 지구에서 보이는 햇빛 받은 부분의 넓이와 모양이 변한다.",
+        "waxing-crescent": "초승달은 햇빛을 받는 달의 반쪽 중 일부만 지구에서 가늘게 보이는 때다.",
+        "full-moon": "보름달 때에는 달에서 햇빛을 받는 면을 거의 전부 볼 수 있다."
+      }
+    },
+    {
+      "id": "nasa-earth-seasons",
+      "publisher": "미국 항공우주국",
+      "title": "Facts About Earth",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "locator": "Orbit and Rotation의 지구 자전축 기울기와 계절에 관한 단락",
+      "exposureFamilyIds": ["earth-tilt-opposite-hemisphere-seasons"],
+      "facts": {
+        "tilt": "지구가 태양 둘레를 돌 때 자전축의 기울기가 계절의 변화를 일으킨다.",
+        "season-reversal": "북반구와 남반구 가운데 태양 쪽으로 기운 쪽에서 여름일 때 다른 쪽은 겨울이며 약 반년 뒤에는 반대다."
+      }
+    },
+    {
+      "id": "usgs-runoff",
+      "publisher": "미국 지질조사국",
+      "title": "Surface Runoff and the Water Cycle",
+      "url": "https://www.usgs.gov/water-science-school/science/surface-runoff-and-water-cycle?page=0",
+      "locator": "Surface Runoff와 Urban development and flooding의 지표 유출·침투 설명",
+      "exposureFamilyIds": ["surface-runoff-infiltration-saturated-ground"],
+      "facts": {
+        "infiltration": "침투에서는 강수 일부가 지표 아래로 스며든다.",
+        "runoff": "지표 유출에서 물은 땅 표면 위를 따라 낮은 쪽으로 흐른다.",
+        "saturated": "이미 물로 찬 땅에 내린 빗물은 땅에 더 잘 들어가지 못하고 지표로 흐를 수 있다."
+      }
+    },
+    {
+      "id": "epa-rain-garden",
+      "publisher": "미국 환경보호청",
+      "title": "Types of Green Infrastructure",
+      "url": "https://www.epa.gov/green-infrastructure/types-green-infrastructure",
+      "locator": "Bioretention (Rain Gardens)",
+      "exposureFamilyIds": ["rain-garden-runoff-collection-and-filtration"],
+      "facts": {
+        "collection": "빗물 정원은 얕고 낮은 식재 공간으로 표면을 흘러온 물을 모으도록 만든다.",
+        "filtration": "빗물 정원으로 들어온 물은 흙과 모래, 자갈 같은 재료를 지나며 걸러질 수 있다."
+      }
+    },
+    {
+      "id": "epa-pavement-path",
+      "publisher": "미국 환경보호청",
+      "title": "Types of Green Infrastructure",
+      "url": "https://www.epa.gov/green-infrastructure/types-green-infrastructure",
+      "locator": "Permeable Pavements",
+      "exposureFamilyIds": ["permeable-pavement-surface-infiltration"],
+      "facts": {
+        "underlayer": "투수 포장은 빗물이 표면을 통해 아래의 자갈 등으로 내려갈 수 있게 만든다.",
+        "two-paths": "자갈을 통과한 물은 땅으로 스며들거나 아래쪽 배수관을 따라 갈 수 있다."
+      }
+    },
+    {
+      "id": "epa-rain-barrel",
+      "publisher": "미국 환경보호청",
+      "title": "WaterSense Resource Manual for Building WaterSense Labeled New Homes",
+      "url": "https://www.epa.gov/sites/default/files/2017-01/documents/ws-homes-builder-resource-manual.pdf",
+      "locator": "Rainwater Harvesting의 빗물통과 overflow spout 안내",
+      "exposureFamilyIds": ["roof-rain-barrel-storage-and-overflow"],
+      "facts": {
+        "storage": "빗물통은 지붕에 내린 물을 홈통을 통해 받아 저장할 수 있다.",
+        "overflow": "받아 둘 수 있는 양보다 더 들어온 물을 따로 내보내는 넘침 관이나 연결 호스를 둔 빗물통이 있다."
+      }
+    }
+  ]
+}

@@ -34,7 +34,7 @@ async function fixture(t){
  const verify=r=>action(r,'verify',{method:'in_person',reference:'IDENTITY-001',confirmed:true});
  const preview=(r,scopes=r.scopes)=>owner(`/rights/requests/${r.id}/preview`,{scopes,currentPassword:password});
  const provide=async(r,extra={})=>{const p=await preview(r);return action(r,'resolve',{outcome:'provide',scopes:r.scopes,sourceHash:p.sourceHash,redactions:[],response:'검토한 본인 기록을 제공합니다.',reviewReference:'REVIEW-001',reviewed:true,...extra});};
- return {owner,parent,student,client,create,action,verify,preview,provide,roster,other,setup,state,dbPath,dir,cleanupHooks,dataKeyring,mfaKeyring,auditKeyring,recoveryKeyring,failWrites:v=>{writeFail=v;},close,restart:async()=>{await close();await open();},now:()=>at,advance:ms=>{at+=ms;}};
+ return {owner,parent,student,client,create,action,verify,preview,provide,roster,other,setup,state,dbPath,dir,cleanupHooks,dataKeyring,mfaKeyring,auditKeyring,recoveryKeyring,health:()=>service.checkHealth('ready'),failWrites:v=>{writeFail=v;},close,restart:async()=>{await close();await open();},now:()=>at,advance:ms=>{at+=ms;}};
 }
 const decisions=(f,retain=[])=>({policy:Object.fromEntries(erasureGroups.map(g=>[g,{action:retain.includes(g)?'retain':'delete',reference:'REVIEW-'+g,reason:'가상 자료의 목적 종료 및 별도 보존 필요성 검토',...(retain.includes(g)?{until:f.now()+86400000}:{})}])),residuals:Object.fromEntries(residualGroups.map(g=>[g,{reference:'LEGAL-'+g,reason:'가상 권리·보안·공동 기록 검토, 별도 만료 집행 대기',until:f.now()+30*86400000}]))});
 const preview=(f,r,d)=>f.owner(`/rights/requests/${r.id}/erasure-preview`,{...d,currentPassword:password});
@@ -54,10 +54,84 @@ const options=(f,dbPath,action)=>({...keys(f),dbPath,action,journalPath:journalP
 const takeBackup=async(f,name)=>{const path=join(f.dir,name),db=new DatabaseSync(f.dbPath);try{await backup(db,path);}finally{db.close();}return path;};
 const removeSubject=async(f,retain=[])=>{const r=await f.verify(await f.create('deletion')),d=decisions(f,retain),p=await preview(f,r,d);return (await execute(f,r,d,p)).request;};
 const frames=async f=>(await readFile(journalPath(f),'utf8')).trimEnd().split('\n').map(JSON.parse);
+
+test('a signed reading availability change survives an older backup without reviving prior approval',async t=>{
+ const f=await fixture(t),lesson=(await f.owner('/learning/catalog')).lessons[0];
+ const {contentHash}=await f.owner('/learning/catalog/'+lesson.id);
+ await f.owner('/learning/approvals',{lessonId:lesson.id,contentHash,note:'가상 검토 의견',pilot:true});
+ const before=await takeBackup(f,'before-reading-hold.sqlite');
+ const body={lessonId:lesson.id,contentHash,holdRevision:0,paused:true,reason:'rights',reference:'READING-REVIEW-01',
+  confirmed:true,currentPassword:password};
+ await f.owner('/learning/availability',body);
+ const [event]=(await frames(f)).slice(1).map(frame=>frame.event);
+ assert.equal(event.type,'learning_content_hold');
+ assert.ok(!JSON.stringify(event).includes(password));
+ assert.ok(!JSON.stringify(event).includes(f.roster.student.name));
+ const whilePaused=await takeBackup(f,'paused-reading.sqlite');
+ await f.close();
+ maintainDatabase(options(f,before,'replay'));
+ const recovered=path=>{
+  const db=new DatabaseSync(path);
+  try{return JSON.parse(db.prepare('SELECT body FROM learning_approvals WHERE id=?').get(f.roster.student.tenantId+':'+lesson.id).body);}
+  finally{db.close();}
+ };
+ assert.equal(recovered(before).hold.reference,body.reference);
+ assert.equal(recovered(before).contentHash,null);
+
+ await f.restart();
+ await f.owner('/learning/availability',{...body,holdRevision:1,paused:false,reference:'READING-REVIEW-02'});
+ await f.close();
+ maintainDatabase(options(f,whilePaused,'replay'));
+ assert.deepEqual(recovered(whilePaused),{id:lesson.id,holdRevision:2,contentHash:null,hold:null});
+});
+
+test('tuition holds block stale restore and expired purge is reapplied without other students’ data loss',async t=>{
+ const f=await fixture(t),hour=3600000;
+ const charge=async(studentId,retentionUntil)=>(await f.owner('/tuition',{
+  studentId,period:'2026-11',amount:754301,reference:'PRIVATE-TUITION-CHECK',retentionReference:'PRIVATE-HOLD-CHECK',
+  retentionUntil,confirmed:true,requestId:randomUUID(),currentPassword:password
+ })).invoice;
+ const target=await charge(f.roster.student.id,f.now()+hour),other=await charge(f.other.student.id,f.now()+4*hour);
+ const before=await takeBackup(f,'before-tuition-hold.sqlite'),base='/tuition/'+target.id;
+ const mutation={requestId:randomUUID(),confirmed:true,currentPassword:password};
+ const extension={...mutation,revision:0,reference:'SYNTHETIC-EXTENSION-001',retentionUntil:f.now()+2*hour};
+ assert.equal((await f.owner(base+'/extend',extension)).invoice.revision,1);
+ assert.equal((await f.owner(base+'/extend',extension)).invoice.revision,1);
+ await f.close();
+ assert.throws(()=>maintainDatabase(options(f,before,'replay')),/최신 수강료 보유 검토/);
+ await f.restart();
+ f.advance(2*hour+1);
+ await f.owner('/login',{username:'owner',password});
+ assert.equal((await f.owner(base+'/purge',{...mutation,requestId:randomUUID(),revision:1,reference:'SYNTHETIC-PURGE-001'})).purged,true);
+ await f.close();
+ const events=(await frames(f)).slice(1).map(frame=>frame.event);
+ assert.deepEqual(events.map(event=>event.type),['tuition_retention_extended','tuition_purged']);
+ for(const marker of ['754301','PRIVATE-TUITION-CHECK',f.roster.student.name])assert.ok(!JSON.stringify(events).includes(marker));
+ assert.equal(maintainDatabase(options(f,before,'replay')).replay.eraseEvents,0);
+ const db=new DatabaseSync(before);
+ try{
+  const stored=JSON.parse(db.prepare('SELECT body FROM exam_state WHERE id=1').get().body);
+  assert.deepEqual(stored.tuitionInvoices.map(row=>row.id),[other.id]);
+ }finally{db.close();}
+});
+
 test('newer audit history and the independent erasure journal replay together without resurrecting deleted student data',async t=>{
- const f=await fixture(t);await populate(f);const old=await takeBackup(f,'before-erase-and-audit.sqlite');await removeSubject(f);const backupKeyring=ring(),saved=createAccessArchive({...options(f,f.dbPath,'verify'),backupKeyring,outPath:join(f.dir,'after-erasure.readxaudit'),expiresAt:f.now()+86400000});await f.close();
+ const f=await fixture(t),records=await populate(f);
+ const [notice]=(await f.student('/notifications')).items;
+ await f.student('/notifications/read',{ids:[notice.id]});
+ await f.student('/assistance/request',{kind:'reading',recordId:records.run.id,topic:'directions',requestId:randomUUID()});
+ assert.equal(f.state().noticeReads[0].recipientId,f.roster.student.id);
+ const guest=f.client();
+ await guest('/login',{username:'student',password:'synthetic wrong password'},401);
+ await guest('/login',{username:'other',password:'synthetic wrong password'},401);
+ const comparisonDb=new DatabaseSync(f.dbPath);
+ let remainingBucket;
+ try{remainingBucket=comparisonDb.prepare('SELECT subject_bucket FROM credential_failures ORDER BY id DESC LIMIT 1').get().subject_bucket;}
+ finally{comparisonDb.close();}
+ assert.ok(remainingBucket);
+ const old=await takeBackup(f,'before-erase-and-audit.sqlite');await removeSubject(f);const backupKeyring=ring(),saved=createAccessArchive({...options(f,f.dbPath,'verify'),backupKeyring,outPath:join(f.dir,'after-erasure.readxaudit'),expiresAt:f.now()+86400000});await f.close();
  const target=join(f.dir,'restored-audit-and-erasure.sqlite');await copyFile(old,target);const result=maintainDatabase({...options(f,target,'replay'),backupKeyring,accessArchivePath:saved.path,accessArchiveSha256:saved.sha256,auditAnchor:saved.checkpoint});assert.equal(result.replay.eraseEvents,1);assert.ok(result.accessArchive.imported>0);
- const db=new DatabaseSync(target);try{const s=JSON.parse(db.prepare('SELECT body FROM exam_state WHERE id=1').get().body);assert.ok(s.users.find(u=>u.id===f.roster.student.id).deletedAt);assert.equal(db.prepare("SELECT COUNT(*) n FROM learning_runs WHERE json_extract(body,'$.studentId')=?").get(f.roster.student.id).n,0);assert.ok(createAccessLog({db,dbPath:target,keyring:f.auditKeyring,readOnly:true}).verify(saved.checkpoint).ok);}finally{db.close();}
+ const db=new DatabaseSync(target);try{const s=JSON.parse(db.prepare('SELECT body FROM exam_state WHERE id=1').get().body);assert.ok(s.users.find(u=>u.id===f.roster.student.id).deletedAt);assert.deepEqual(s.noticeReads,[]);assert.deepEqual(s.helpRequests,[]);assert.equal(db.prepare("SELECT COUNT(*) n FROM learning_runs WHERE json_extract(body,'$.studentId')=?").get(f.roster.student.id).n,0);assert.deepEqual(db.prepare('SELECT subject_bucket FROM credential_failures ORDER BY id').all().map(v=>v.subject_bucket),[remainingBucket]);assert.ok(createAccessLog({db,dbPath:target,keyring:f.auditKeyring,readOnly:true}).verify(saved.checkpoint).ok);}finally{db.close();}
 });
 async function restoredApi(f,target){const service=createExamService({...keys(f),dbPath:target,recoveryJournalPath:journalPath(f),timer:false,privacyMode:'synthetic'}),server=createServer(service.handler);await new Promise(r=>server.listen(0,'127.0.0.1',r));f.cleanupHooks.push(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));service.close();});let cookie='';return async(path,body)=>{const origin=`http://127.0.0.1:${server.address().port}`,res=await fetch(origin+'/api/exam'+path,{method:body?'POST':'GET',headers:{Cookie:cookie,Origin:origin,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});if(res.headers.get('set-cookie'))cookie=res.headers.get('set-cookie').split(';')[0];return {status:res.status,data:await res.json()};};}
 
@@ -74,7 +148,13 @@ test('a failed business transaction cannot put an uncommitted erasure into the i
 });
 
 test('post-commit journal failure reports an unconfirmed delivery, gates further service and recovers the outbox without repeating deletion',async t=>{
- const f=await fixture(t),r=await f.verify(await f.create('deletion')),d=decisions(f),p=await preview(f,r,d);f.failWrites(true);const failed=await execute(f,r,d,p,{},503);assert.equal(failed.code,'RECOVERY_SYNC_REQUIRED');assert.match(failed.error,/DB에 저장/);assert.ok(f.state().users.find(u=>u.id===f.roster.student.id).deletedAt);assert.equal((await frames(f)).length,1);await f.owner('/session',undefined,503);f.failWrites(false);assert.equal((await f.owner(`/rights/requests/${r.id}`)).request.status,'live_data_removed');assert.equal((await frames(f)).length,2);const db=new DatabaseSync(f.dbPath);assert.equal(db.prepare('SELECT COUNT(*) n FROM recovery_events').get().n,1);db.close();
+ const f=await fixture(t),r=await f.verify(await f.create('deletion')),d=decisions(f),p=await preview(f,r,d);f.failWrites(true);const failed=await execute(f,r,d,p,{},503);assert.equal(failed.code,'RECOVERY_SYNC_REQUIRED');assert.match(failed.error,/DB에 저장/);assert.ok(f.state().users.find(u=>u.id===f.roster.student.id).deletedAt);assert.equal((await frames(f)).length,1);await f.owner('/session',undefined,503);
+ f.failWrites(false);
+ assert.equal(f.health(),'RECOVERY_SYNC_REQUIRED');
+ assert.equal((await frames(f)).length,1,'a health check must not push a queued erasure event into the journal');
+ assert.equal((await f.owner(`/rights/requests/${r.id}`)).request.status,'live_data_removed');assert.equal((await frames(f)).length,2);
+ assert.equal(f.health(),'OK');
+ const db=new DatabaseSync(f.dbPath);assert.equal(db.prepare('SELECT COUNT(*) n FROM recovery_events').get().n,1);db.close();
 });
 
 test('old backup cannot serve before replay; replay removes erased data, compacts WAL and holds restored credentials and guardian grants',async t=>{
@@ -109,6 +189,50 @@ test('modified ciphertext, wrong keys, truncated envelopes and mismatched file h
  const f=await fixture(t),backupKeyring=ring(),archive=join(f.dir,'protected.readxbackup'),made=await createEncryptedBackup({...options(f,f.dbPath,'verify'),outPath:archive,backupKeyring,expiresAt:f.now()+86400000}),original=await readFile(archive);let number=0;
  const attempt=async(bytes,key=backupKeyring,sha)=>{const input=join(f.dir,'bad-'+(++number)+'.readxbackup'),target=join(f.dir,'bad-target-'+number+'.sqlite');await writeFile(input,bytes);const expected=sha||createHash('sha256').update(bytes).digest('hex');await assert.rejects(restoreEncryptedBackup({...options(f,target,'replay'),archivePath:input,targetDbPath:target,expectedSha256:expected,backupKeyring:key}));await assert.rejects(readFile(target));assert.equal((await readdir(f.dir)).some(name=>name.startsWith('.readx-backup-stage-')),false);};
  const changed=Buffer.from(original);changed[changed.length-20]^=1;await attempt(changed);await attempt(original,ring());await attempt(original.subarray(0,original.length-12));await attempt(original,backupKeyring,'0'.repeat(64));assert.ok(made.sha256);
+});
+
+test('student submissions continue after the snapshot and later erasures still apply when that backup is restored',async t=>{
+ const f=await fixture(t),{attempt}=await populate(f),backupKeyring=ring(),archive=join(f.dir,'concurrent.readxbackup');
+ const made=await createEncryptedBackup({...options(f,f.dbPath,'verify'),outPath:archive,backupKeyring,expiresAt:f.now()+60000,
+  onSnapshotReady:async()=>{
+   assert.equal(f.health(),'OK');
+   const answer=await f.student(`/attempts/${attempt.id}/answers`,{changes:[{id:'g5-01-q1',choice:2,seq:1}]});
+   assert.equal(answer.answers['g5-01-q1'],2);
+   await f.student(`/attempts/${attempt.id}/submit`,{});
+   assert.equal((await f.student(`/attempts/${attempt.id}`)).attempt.status,'submitted');
+   await removeSubject(f);
+  }
+ });
+ assert.equal(made.journalHead.seq,0);
+ assert.equal((await frames(f)).length,2);
+ assert.equal(f.health(),'OK');
+ const target=join(f.dir,'after-concurrent.sqlite');
+ const restored=await restoreEncryptedBackup({...options(f,target,'replay'),targetDbPath:target,archivePath:archive,expectedSha256:made.sha256,backupKeyring});
+ assert.equal(restored.recovery.replay.eraseEvents,1);
+ const copy=new DatabaseSync(target,{readOnly:true});
+ try{
+  const state=JSON.parse(copy.prepare('SELECT body FROM exam_state').get().body);
+  assert.ok(state.users.find(user=>user.id===f.roster.student.id).deletedAt);
+  assert.ok(!state.attempts.some(item=>item.studentId===f.roster.student.id));
+ }finally{copy.close();}
+});
+
+test('backup publication rechecks source history and preserves a file created at the destination during encryption',async t=>{
+ const f=await fixture(t),backupKeyring=ring(),archive=join(f.dir,'protected-output.readxbackup');
+ const now=f.now();
+ const start={...options(f,f.dbPath,'verify'),outPath:archive,backupKeyring,now,expiresAt:now+60000};
+ const original=await readFile(journalPath(f));
+ try{
+  await assert.rejects(createEncryptedBackup({...start,onSnapshotReady:()=>writeFile(journalPath(f),original.subarray(0,-1))}));
+  await assert.rejects(readFile(archive),{code:'ENOENT'});
+ }finally{await writeFile(journalPath(f),original);}
+ await assert.rejects(createEncryptedBackup({...start,onSnapshotReady:()=>writeFile(archive,'다른 작업의 검사용 파일',{flag:'wx'})}),{code:'EEXIST'});
+ assert.equal(await readFile(archive,'utf8'),'다른 작업의 검사용 파일');
+ assert.equal((await readdir(f.dir)).some(name=>name.startsWith('.readx-backup-stage-')||name.includes('.readxbackup.partial-')),false);
+ const originalDb=new DatabaseSync(f.dbPath,{readOnly:true});
+ try{
+  assert.equal(originalDb.prepare("SELECT COUNT(*) AS n FROM access_log WHERE json_extract(body,'$.route')='local/backup.created'").get().n,0);
+ }finally{originalDb.close();}
 });
 
 test('expired encrypted backups are blocked from restore, verified unlink has durable receipts and removed backup IDs cannot be reused',async t=>{

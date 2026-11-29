@@ -1,0 +1,143 @@
+{
+  "scope": "6수행의 선언한 단계·자료 공급",
+  "expectedStageCounts": {
+    "plan-G1-literature-10": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G2-literature-10": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G3-literature-10": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G4-literature-07": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G5-literature-09": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G6-literature-05": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    }
+  },
+  "targetSets": 36,
+  "targetQuestions": 156,
+  "authoredSets": 36,
+  "authoredQuestions": 156,
+  "approvedSets": 0,
+  "remainingSets": 0,
+  "remainingQuestions": 0,
+  "skills": [
+    {
+      "skillId": "plan-G1-literature-10",
+      "grade": 1,
+      "track": "literature",
+      "name": "작품과 경험 나누기",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G2-literature-10",
+      "grade": 2,
+      "track": "literature",
+      "name": "작품과 경험 나누기",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G3-literature-10",
+      "grade": 3,
+      "track": "literature",
+      "name": "다른 해석의 근거",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G4-literature-07",
+      "grade": 4,
+      "track": "literature",
+      "name": "감각과 비유의 효과",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G5-literature-09",
+      "grade": 5,
+      "track": "literature",
+      "name": "해석 비교와 타당성",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G6-literature-05",
+      "grade": 6,
+      "track": "literature",
+      "name": "말과 행동의 불일치",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    }
+  ],
+  "audioDraftSetsTechnicallyVerified": 0,
+  "listeningAudioDraftSets": 0,
+  "readingModelAudioDraftSets": 0
+}

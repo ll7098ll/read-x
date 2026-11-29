@@ -1,0 +1,143 @@
+{
+  "scope": "6수행의 선언한 단계·자료 공급",
+  "expectedStageCounts": {
+    "plan-G1-media-02": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G2-media-06": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G3-media-07": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G4-media-06": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G5-media-03": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G6-media-08": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    }
+  },
+  "targetSets": 36,
+  "targetQuestions": 156,
+  "authoredSets": 36,
+  "authoredQuestions": 156,
+  "approvedSets": 0,
+  "remainingSets": 0,
+  "remainingQuestions": 0,
+  "skills": [
+    {
+      "skillId": "plan-G1-media-02",
+      "grade": 1,
+      "track": "media",
+      "name": "그림과 글 연결",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G2-media-06",
+      "grade": 2,
+      "track": "media",
+      "name": "화면의 버튼과 행동",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G3-media-07",
+      "grade": 3,
+      "track": "media",
+      "name": "매체의 의도와 독자",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G4-media-06",
+      "grade": 4,
+      "track": "media",
+      "name": "작성 날짜와 변경",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G5-media-03",
+      "grade": 5,
+      "track": "media",
+      "name": "시각적 강조의 효과",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G6-media-08",
+      "grade": 6,
+      "track": "media",
+      "name": "목적에 따른 정보 재구성",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    }
+  ],
+  "audioDraftSetsTechnicallyVerified": 0,
+  "listeningAudioDraftSets": 0,
+  "readingModelAudioDraftSets": 0
+}

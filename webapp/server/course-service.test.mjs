@@ -9,6 +9,7 @@ import { createHttpExamClient } from '../shared/http-exam-client.mjs';
 import { courseBundle, courseOrder } from './course-content.mjs';
 import { placementForm, placementFormAtVersion, publicForm, legacyPlacementForm, courseLessons } from './placement-content.mjs';
 import { DatabaseSync } from 'node:sqlite';
+import {randomUUID} from 'node:crypto';
 const lessons=JSON.parse(readFileSync(new URL('../src/data/corpusLessons.generated.json',import.meta.url)));
 import {gradeProfiles,learningGrades} from '../shared/learning-config.mjs';
 const password='Course-Testing-2026!';
@@ -53,6 +54,64 @@ test('six course bundles: distinct families, exact keys, training prerequisites,
   for(const c of b.checks){assert.equal(c.options.length,gradeProfiles[grade].choiceCount);assert.equal(new Set(c.options).size,gradeProfiles[grade].choiceCount);assert.ok(c.options[c.answer]);assert.ok(c.evidence.every(i=>c.paragraphs[i]));assert.ok(c.rubric);if(grade===3){assert.ok(!families.has(c.familyId));families.add(c.familyId);}}
  }
  assert.equal(families.size,48);
+});
+test('course activation cannot automatically reopen paused or unreviewed training',async t=>{
+ const f=await fixture(t);
+ const before=(await f.student('/learning/dashboard')).assignments.length;
+ const preview=await f.teacher('/learning/course/preview',{studentId:f.studentId});
+ const lessonId=preview.bundle.training.at(-1).id;
+ const {contentHash}=await f.teacher('/learning/catalog/'+lessonId);
+ const pause={lessonId,contentHash,holdRevision:0,paused:true,reason:'accuracy',reference:'COURSE-REVIEW-01',
+  confirmed:true,currentPassword:password};
+ await f.teacher('/learning/availability',pause);
+ await assert.rejects(f.initialize(),/중지된 수업 자료/);
+ assert.equal((await f.student('/learning/dashboard')).assignments.length,before);
+ await f.teacher('/learning/availability',{...pause,holdRevision:1,paused:false,reference:'COURSE-REVIEW-02'});
+ await assert.rejects(f.initialize(),/현재 자료를 다시 검토/);
+ await f.teacher('/learning/approvals',{lessonId,contentHash,holdRevision:2,note:'현재 수업을 다시 검토했습니다.',pilot:true});
+ assert.equal((await f.initialize()).plan.training.length,3);
+});
+test('an approved reading replacement rewires placement and the active course without replacing the assessment plan',async t=>{
+ const f=await fixture(t);
+ const initial=await f.initialize(),placement=(await f.student('/learning/placement')).placement;
+ const training=initial.plan.training[0],lessonId=training.lessonId;
+ assert.equal(placement.assignmentId,training.assignmentId);
+ const {contentHash}=await f.teacher('/learning/catalog/'+lessonId);
+ const hold={lessonId,contentHash,holdRevision:0,paused:true,reason:'accuracy',reference:'REPLACE-COURSE-01',
+  confirmed:true,currentPassword:password};
+ await f.teacher('/learning/availability',hold);
+ await f.teacher('/learning/availability',{...hold,holdRevision:1,paused:false,reference:'REPLACE-COURSE-02'});
+ await f.teacher('/learning/approvals',{lessonId,contentHash,holdRevision:2,note:'정정한 본문에 맞춰 승인',pilot:true});
+ const db=new DatabaseSync(f.dbPath);
+ try{
+  const row=db.prepare('SELECT id,body FROM learning_assignments WHERE json_extract(body,\'$.id\')=?').get(training.assignmentId);
+  const old={...JSON.parse(row.body),contentHash:'e'.repeat(64)};
+  db.prepare('UPDATE learning_assignments SET body=? WHERE id=?').run(JSON.stringify(old),row.id);
+ }finally{db.close();}
+ const path='/learning/assignments/'+training.assignmentId+'/replace';
+ const request={
+  requestId:randomUUID(),contentHash,dueAt:f.now()+7*86400000,confirmed:true
+ };
+ const before=(await f.student('/learning/dashboard')).assignments.map(a=>a.id);
+ const failingDb=new DatabaseSync(f.dbPath);
+ try{
+  failingDb.exec("CREATE TRIGGER synthetic_replacement_failure BEFORE UPDATE ON learning_courses BEGIN SELECT RAISE(ABORT,'synthetic course failure'); END");
+  await assert.rejects(f.teacher(path,request),error=>error.status===500);
+  assert.deepEqual((await f.student('/learning/dashboard')).assignments.map(a=>a.id),before);
+  assert.equal((await f.student('/learning/placement')).placement.assignmentId,training.assignmentId);
+ }finally{failingDb.exec('DROP TRIGGER IF EXISTS synthetic_replacement_failure');failingDb.close();}
+ const result=await f.teacher(path,request);
+ const updated=(await f.student('/learning/course')).course,newPlacement=(await f.student('/learning/placement')).placement;
+ assert.equal(updated.revision,initial.revision+1);
+ assert.equal(updated.plan.id,initial.plan.id);
+ assert.equal(updated.plan.contentHash,initial.plan.contentHash);
+ assert.equal(updated.plan.training[0].assignmentId,result.assignmentId);
+ assert.equal(newPlacement.assignmentId,result.assignmentId);
+ assert.equal(newPlacement.revision,placement.revision+1);
+ assert.deepEqual(updated.plan.training.slice(1),initial.plan.training.slice(1));
+ await train(f,result.assignmentId);
+ await train(f,updated.plan.training[1].assignmentId);
+ assert.ok((await f.student('/learning/course/check/start',{planId:updated.plan.id,purpose:'independent'})).check.id);
 });
 for(const grade of [1,2])test(`초${grade} 말로 설명: 교사 관찰 전·도움받은 응답은 독립 성취로 승격하지 않는다`,async t=>{
  const f=await fixture(t,grade,'connect',true),r=await f.initialize(),p=r.plan;

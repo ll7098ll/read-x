@@ -37,6 +37,7 @@ import {
   LearningEvidenceReport,
 } from "../common/LearningEvidenceReport";
 import { useLearningJourney } from "../../store/useLearningJourney";
+import { readDemoOption } from '../../services/demoView';
 
 function ReviewNote({ draftKey, text }: { draftKey: string; text: string }) {
   const lesson = findLesson(draftKey.split(":")[0]);
@@ -87,7 +88,7 @@ export function TeacherJourneyHub({ data }: { data: CommercialMasterData }) {
     selectGradeAndSlot,
     setActiveRole,
   } = useCoursewareStore();
-  const [tab, setTab] = useState(useDemoAcademy.getState().teacherView),
+  const [tab, setTab] = useState(() => readDemoOption('view',['today','library','review','reports','class','curriculum'],useDemoAcademy.getState().teacherView)),
     [query, setQuery] = useState(""),
     [grade, setGrade] = useState(3);
   const [selected, setSelected] = useState<SlotLessonPackage | null>(null);

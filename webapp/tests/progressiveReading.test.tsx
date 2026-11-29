@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { progressiveLessons, progressivePassage, thinkingLadder } from "../src/data/progressiveReading";
 import { readingLevels, assessPassage } from "../src/data/readingPolicy";
 import { createProgressiveRun, editProgressiveResponse, submitProgressiveResponse, advanceProgressive, canAdvanceProgressive, restartProgressive } from "../src/services/progressiveReading";
-import { ProgressiveLessonPlayer } from "../src/components/student/ProgressiveReadingStudio";
+import { ProgressiveLessonPlayer, ProgressiveLessonView } from "../src/components/student/ProgressiveReadingStudio";
 import { useReadingWorkspace } from "../src/store/useReadingWorkspace";
 
 const at = "2026-10-14T12:00:00Z";
@@ -79,6 +79,16 @@ test("독립 단계의 답·오답 해설은 응답 전 렌더에 포함하지 �
   assert.ok(html.includes(q.scenario!));assert.ok(!html.includes(q.explanation));
   assert.ok(!html.includes(q.optionReasons[0]));assert.ok(!html.includes(lesson.model[0].thought));
   assert.match(html,/disabled/);
+});
+test("저장한 풀이를 열면 문항을 한 번 표시하고 작성하던 답과 선택한 근거를 보여준다",()=>{
+  const run = answer();
+  const html = renderToStaticMarkup(<ProgressiveLessonView sourceLesson={lesson} level="standard" run={run} setRun={()=>{}} serverManaged/>);
+  const prompt = renderToStaticMarkup(<>{q.prompt}</>);
+  assert.match(html, /data-pane="activity"/);
+  assert.equal(html.split(prompt).length - 1, 1);
+  assert.ok(html.includes(run.responses[q.id].reason));
+  assert.ok(html.includes("지문에서 근거 고르기"));
+  assert.ok(q.evidence.every(id=>html.includes(`${progressivePassage(lesson,"standard").paragraphs.findIndex(p=>p.id===id)+1}문단 근거 해제`)));
 });
 test("18개 글의 시범과 90개 단계 화면이 독립 저장 키로 렌더된다",()=>{
   for(const l of progressiveLessons)for(const level of readingLevels){

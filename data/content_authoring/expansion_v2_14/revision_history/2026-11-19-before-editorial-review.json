@@ -1,0 +1,4125 @@
+{
+  "schemaVersion": "readx-six-stage-pilot-1",
+  "batch": "expansion-v2-14",
+  "asOf": "2026-11-19",
+  "scope": "문장 기능 여섯 개의 S1·S6에 각 한 자료를 공급. 12자료·54문항.",
+  "sets": [
+    {
+      "id": "PV2-G1-language-08-S1-A",
+      "version": 1,
+      "microSkillId": "plan-G1-language-08",
+      "skillName": "대상과 행동 연결",
+      "grade": 1,
+      "track": "language",
+      "stage": "S1",
+      "stageLabel": "뜻 익히기",
+      "variant": "A",
+      "title": "누가 무엇을 할까요",
+      "purpose": "practice",
+      "familyId": "PV2-G1-language-08-S1-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G1-language-08-S1-A-p1",
+          "text": "함께 보기. “여우가 문을 밀어요.”에서 문을 미는 것은 여우예요. 문은 여우가 미는 것이에요.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-08-S1-A-p1-s1",
+              "text": "함께 보기."
+            },
+            {
+              "id": "PV2-G1-language-08-S1-A-p1-s2",
+              "text": "“여우가 문을 밀어요.”에서 문을 미는 것은 여우예요."
+            },
+            {
+              "id": "PV2-G1-language-08-S1-A-p1-s3",
+              "text": "문은 여우가 미는 것이에요."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G1-language-08-S1-A-p2",
+          "text": "혼자 읽기. 은우가 수레를 끌어요. 리아가 수레 위에 상자를 올려요.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-08-S1-A-p2-s1",
+              "text": "혼자 읽기."
+            },
+            {
+              "id": "PV2-G1-language-08-S1-A-p2-s2",
+              "text": "은우가 수레를 끌어요."
+            },
+            {
+              "id": "PV2-G1-language-08-S1-A-p2-s3",
+              "text": "리아가 수레 위에 상자를 올려요."
+            }
+          ]
+        }
+      ],
+      "charCount": 92,
+      "contentHash": "0337ee85035f78a6c2bcfc1e77425e7ddf6b6df2d646f092f4c9703cc24d5da7",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "생활어·짧은 문장·직접 관찰 가능한 대상. 두 특징이나 행동을 연결하고 한두 문장으로 표현.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "누가 무엇을 하는지 알기",
+        "evidenceDistance": "가까움",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G1-language-08-S1-A-Q1",
+          "kind": "explanation",
+          "prompt": "은우와 리아가 각각 무엇을 하는지 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-08-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S1-A-p2",
+              "sentenceId": "PV2-G1-language-08-S1-A-p2-s2",
+              "quote": "은우가 수레를 끌어요.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G1-language-08-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S1-A-p2",
+              "sentenceId": "PV2-G1-language-08-S1-A-p2-s3",
+              "quote": "리아가 수레 위에 상자를 올려요.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "은우는 수레를 끌어요. 리아는 수레 위에 상자를 올려요.",
+          "rubric": [
+            {
+              "criterion": "은우가 하는 일",
+              "levels": {
+                "0": "리아가 수레를 끈다고 쓴다.",
+                "1": "수레나 끄는 일 중 하나만 쓴다.",
+                "2": "은우가 수레를 끈다고 쓴다."
+              }
+            },
+            {
+              "criterion": "리아가 하는 일",
+              "levels": {
+                "0": "상자가 수레를 끈다고 쓴다.",
+                "1": "상자를 든다고만 하거나 올린 곳이 흐리다.",
+                "2": "리아가 수레에 상자를 올린다고 쓴다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G1-language-08-S1-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G1-language-08-S1-A-Q2",
+          "kind": "explanation",
+          "prompt": "혼자 읽기에서 두 사람이 함께 쓰는 물건은 무엇인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-08-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S1-A-p2",
+              "sentenceId": "PV2-G1-language-08-S1-A-p2-s2",
+              "quote": "은우가 수레를 끌어요.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G1-language-08-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S1-A-p2",
+              "sentenceId": "PV2-G1-language-08-S1-A-p2-s3",
+              "quote": "리아가 수레 위에",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "수레예요. 은우가 끌고 리아가 그 위에 상자를 올려요.",
+          "rubric": [
+            {
+              "criterion": "혼자 읽기에서 두 사람이 함께 쓰는 물건은 무엇인가요?",
+              "levels": {
+                "0": "문이라고 답함",
+                "1": "수레라고만 답함",
+                "2": "수레예요. 은우가 끌고 리아가 그 위에 상자를 올려요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G1-language-08-S1-A-Q3",
+          "kind": "revision",
+          "prompt": "“상자가 리아를 올려요.”를 장면에 맞게 고쳐 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-08-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S1-A-p2",
+              "sentenceId": "PV2-G1-language-08-S1-A-p2-s3",
+              "quote": "리아가 수레 위에 상자를 올려요.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "리아가 상자를 올려요.",
+          "rubric": [
+            {
+              "criterion": "“상자가 리아를 올려요.”를 장면에 맞게 고쳐 쓰세요.",
+              "levels": {
+                "0": "상자가 리아를 올린다고 그대로 씀",
+                "1": "리아와 상자의 관계가 흐림",
+                "2": "리아가 상자를 올려요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "짧은 문장에서 대상과 행동을 연결하는 문장 이해 준비 활동",
+          "remainingGap": "생략·중의성은 그 자체로 문법 오류가 아님. 준비·명료화 활동을 해당 성취기준의 직접 측정이라고 주장하지 않음.",
+          "links": [
+            {
+              "id": "PV2-G1-language-08-S1-A-C1",
+              "code": "2국04-03",
+              "subject": "국어",
+              "statement": "문장과 문장 부호를 알맞게 쓰고 한글에 호기심을 가진다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 539,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "문장 이해·명료한 표현의 보조",
+              "includedComponent": "짧은 문장에서 대상과 행동을 연결하는 문장 이해 준비 활동",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G1-language-08-S1-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "f459585e75dbc5161116b7251be5ee7926fc1ffe1ab4d26dfd8ea1081e9eb0a2"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "누가 무엇을 하는지 알기",
+      "presentationOrder": [
+        "PV2-G1-language-08-S1-A-Q1",
+        "PV2-G1-language-08-S1-A-Q2",
+        "PV2-G1-language-08-S1-A-Q3"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G1-language-08-S1-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      }
+    },
+    {
+      "id": "PV2-G1-language-08-S6-A",
+      "version": 1,
+      "microSkillId": "plan-G1-language-08",
+      "skillName": "대상과 행동 연결",
+      "grade": 1,
+      "track": "language",
+      "stage": "S6",
+      "stageLabel": "새롭게 엮기",
+      "variant": "A",
+      "title": "사진에 붙일 한 줄",
+      "purpose": "transfer_check",
+      "familyId": "PV2-G1-language-08-S6-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G1-language-08-S6-A-p1",
+          "text": "사진 메모 가. 선아가 작은 북을 쳐요. 다솔이가 종이 깃발을 흔들어요.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-08-S6-A-p1-s1",
+              "text": "사진 메모 가."
+            },
+            {
+              "id": "PV2-G1-language-08-S6-A-p1-s2",
+              "text": "선아가 작은 북을 쳐요."
+            },
+            {
+              "id": "PV2-G1-language-08-S6-A-p1-s3",
+              "text": "다솔이가 종이 깃발을 흔들어요."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G1-language-08-S6-A-p2",
+          "text": "사진 메모 나. 사진을 보지 못한 친구에게 보낼 글이에요. 누가 무엇을 하는지 이름을 넣어 알려 주세요. 사진 속 두 사람은 나란히 서 있어요.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-08-S6-A-p2-s1",
+              "text": "사진 메모 나."
+            },
+            {
+              "id": "PV2-G1-language-08-S6-A-p2-s2",
+              "text": "사진을 보지 못한 친구에게 보낼 글이에요."
+            },
+            {
+              "id": "PV2-G1-language-08-S6-A-p2-s3",
+              "text": "누가 무엇을 하는지 이름을 넣어 알려 주세요."
+            },
+            {
+              "id": "PV2-G1-language-08-S6-A-p2-s4",
+              "text": "사진 속 두 사람은 나란히 서 있어요."
+            }
+          ]
+        }
+      ],
+      "charCount": 121,
+      "contentHash": "606ad2529cd774732ce5633f3ded8272e45ebdb7141d5558dcaf2ffa27d8a87e",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "생활어·짧은 문장·직접 관찰 가능한 대상. 두 특징이나 행동을 연결하고 한두 문장으로 표현.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "사진을 못 본 친구에게 장면 전하기",
+        "evidenceDistance": "복수 자료",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G1-language-08-S6-A-Q1",
+          "kind": "revision",
+          "prompt": "사진을 못 본 친구가 두 사람을 구별하도록 사진에 붙일 말을 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S6-A-p1",
+              "sentenceId": "PV2-G1-language-08-S6-A-p1-s2",
+              "quote": "선아가 작은 북을 쳐요.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G1-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S6-A-p1",
+              "sentenceId": "PV2-G1-language-08-S6-A-p1-s3",
+              "quote": "다솔이가 종이 깃발을 흔들어요.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G1-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S6-A-p2",
+              "sentenceId": "PV2-G1-language-08-S6-A-p2-s3",
+              "quote": "이름을 넣어 알려 주세요.",
+              "start": 11
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "선아는 작은 북을 치고, 다솔이는 종이 깃발을 흔들어요.",
+          "rubric": [
+            {
+              "criterion": "선아와 북",
+              "levels": {
+                "0": "선아에게 깃발 흔들기를 연결한다.",
+                "1": "북을 친다고만 하고 이름을 쓰지 않는다.",
+                "2": "선아가 북을 친다는 관계를 드러낸다."
+              }
+            },
+            {
+              "criterion": "다솔이와 깃발",
+              "levels": {
+                "0": "다솔이에게 북 치기를 연결한다.",
+                "1": "깃발을 흔든다고만 하고 이름을 쓰지 않는다.",
+                "2": "다솔이가 깃발을 흔든다는 관계를 드러낸다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G1-language-08-S6-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G1-language-08-S6-A-Q2",
+          "kind": "evidence_selection",
+          "prompt": "북을 치는 사람의 이름을 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S6-A-p1",
+              "sentenceId": "PV2-G1-language-08-S6-A-p1-s2",
+              "quote": "선아가 작은 북을 쳐요.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "선아예요.",
+          "rubric": [
+            {
+              "criterion": "북을 치는 사람의 이름을 쓰세요.",
+              "levels": {
+                "0": "다솔이라고 함",
+                "1": "북만 짚음",
+                "2": "선아예요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G1-language-08-S6-A-Q3",
+          "kind": "explanation",
+          "prompt": "다솔이가 흔드는 물건을 적으세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S6-A-p1",
+              "sentenceId": "PV2-G1-language-08-S6-A-p1-s3",
+              "quote": "종이 깃발을 흔들어요.",
+              "start": 5
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "종이 깃발이에요.",
+          "rubric": [
+            {
+              "criterion": "다솔이가 흔드는 물건을 적으세요.",
+              "levels": {
+                "0": "북을 흔든다고 함",
+                "1": "종이라고만 답함",
+                "2": "종이 깃발이에요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G1-language-08-S6-A-Q4",
+          "kind": "explanation",
+          "prompt": "“흔들어요.”라고만 쓰면 사진을 못 본 친구는 무엇을 모를까요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S6-A-p2",
+              "sentenceId": "PV2-G1-language-08-S6-A-p2-s2",
+              "quote": "사진을 보지 못한 친구에게",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G1-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S6-A-p2",
+              "sentenceId": "PV2-G1-language-08-S6-A-p2-s3",
+              "quote": "이름을 넣어 알려 주세요.",
+              "start": 11
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "누가 무엇을 흔드는지 모를 수 있어요.",
+          "rubric": [
+            {
+              "criterion": "“흔들어요.”라고만 쓰면 사진을 못 본 친구는 무엇을 모를까요?",
+              "levels": {
+                "0": "흔드는 소리의 크기만 알려 달라고 함",
+                "1": "누구나 물건 중 하나만 씀",
+                "2": "누가 무엇을 흔드는지 모를 수 있어요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G1-language-08-S6-A-Q5",
+          "kind": "revision",
+          "prompt": "“북을 쳐요.”를 사진 메모에 맞게 이름을 넣어 다시 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S6-A-p1",
+              "sentenceId": "PV2-G1-language-08-S6-A-p1-s2",
+              "quote": "선아가 작은 북을 쳐요.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "선아가 북을 쳐요.",
+          "rubric": [
+            {
+              "criterion": "“북을 쳐요.”를 사진 메모에 맞게 이름을 넣어 다시 쓰세요.",
+              "levels": {
+                "0": "다솔이가 북을 친다고 함",
+                "1": "행동은 맞지만 이름이 빠짐",
+                "2": "선아가 북을 쳐요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G1-language-08-S6-A-Q6",
+          "kind": "explanation",
+          "prompt": "두 사람이 나란히 있다는 말만으로 같은 일을 한다고 알 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S6-A-p2",
+              "sentenceId": "PV2-G1-language-08-S6-A-p2-s4",
+              "quote": "나란히 서 있어요.",
+              "start": 11
+            },
+            {
+              "materialId": "PV2-G1-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G1-language-08-S6-A-p1",
+              "sentenceId": "PV2-G1-language-08-S6-A-p1-s3",
+              "quote": "종이 깃발을 흔들어요.",
+              "start": 5
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "아니요. 나란히 있어도 한 사람은 북을 치고 한 사람은 깃발을 흔들어요.",
+          "rubric": [
+            {
+              "criterion": "두 사람이 나란히 있다는 말만으로 같은 일을 한다고 알 수 있나요?",
+              "levels": {
+                "0": "나란히 서면 꼭 같은 일을 한다고 함",
+                "1": "같은 일이 아니라고만 함",
+                "2": "아니요. 나란히 있어도 한 사람은 북을 치고 한 사람은 깃발을 흔들어요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "짧은 문장에서 대상과 행동을 연결하는 문장 이해 준비 활동",
+          "remainingGap": "생략·중의성은 그 자체로 문법 오류가 아님. 준비·명료화 활동을 해당 성취기준의 직접 측정이라고 주장하지 않음.",
+          "links": [
+            {
+              "id": "PV2-G1-language-08-S6-A-C1",
+              "code": "2국04-03",
+              "subject": "국어",
+              "statement": "문장과 문장 부호를 알맞게 쓰고 한글에 호기심을 가진다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 539,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "문장 이해·명료한 표현의 보조",
+              "includedComponent": "짧은 문장에서 대상과 행동을 연결하는 문장 이해 준비 활동",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G1-language-08-S6-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "1b55f38c8cfba999fd582dd45d45181c914dfe8c82ba3f0e303983bf4af56a38"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "사진을 못 본 친구에게 장면 전하기",
+      "presentationOrder": [
+        "PV2-G1-language-08-S6-A-Q1",
+        "PV2-G1-language-08-S6-A-Q2",
+        "PV2-G1-language-08-S6-A-Q3",
+        "PV2-G1-language-08-S6-A-Q4",
+        "PV2-G1-language-08-S6-A-Q5",
+        "PV2-G1-language-08-S6-A-Q6"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G1-language-08-S6-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      },
+      "readingExercise": {
+        "sourceParagraphIds": [
+          "PV2-G1-language-08-S6-A-p1",
+          "PV2-G1-language-08-S6-A-p2"
+        ]
+      }
+    },
+    {
+      "id": "PV2-G2-language-10-S1-A",
+      "version": 1,
+      "microSkillId": "plan-G2-language-10",
+      "skillName": "문장 끝과 뜻",
+      "grade": 2,
+      "track": "language",
+      "stage": "S1",
+      "stageLabel": "뜻 익히기",
+      "variant": "A",
+      "title": "끝말을 바꾸어 전해요",
+      "purpose": "practice",
+      "familyId": "PV2-G2-language-10-S1-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G2-language-10-S1-A-p1",
+          "text": "함께 보기. “지금 문을 열어요.”는 문을 여는 것을 말할 때 쓸 수 있어요. “지금 문을 열까요?”는 함께 문을 열지 물을 때 쓸 수 있어요. 같은 일을 두고도 끝말과 문장 끝의 표시를 다르게 써요.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-10-S1-A-p1-s1",
+              "text": "함께 보기."
+            },
+            {
+              "id": "PV2-G2-language-10-S1-A-p1-s2",
+              "text": "“지금 문을 열어요.”는 문을 여는 것을 말할 때 쓸 수 있어요."
+            },
+            {
+              "id": "PV2-G2-language-10-S1-A-p1-s3",
+              "text": "“지금 문을 열까요?”는 함께 문을 열지 물을 때 쓸 수 있어요."
+            },
+            {
+              "id": "PV2-G2-language-10-S1-A-p1-s4",
+              "text": "같은 일을 두고도 끝말과 문장 끝의 표시를 다르게 써요."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G2-language-10-S1-A-p2",
+          "text": "혼자 읽기. 하린은 만든 배를 책상에 놓아요. 아직 배를 물에 띄우지 않았어요. 하린은 짝에게 이제 함께 배를 띄울지 묻고 싶어요.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-10-S1-A-p2-s1",
+              "text": "혼자 읽기."
+            },
+            {
+              "id": "PV2-G2-language-10-S1-A-p2-s2",
+              "text": "하린은 만든 배를 책상에 놓아요."
+            },
+            {
+              "id": "PV2-G2-language-10-S1-A-p2-s3",
+              "text": "아직 배를 물에 띄우지 않았어요."
+            },
+            {
+              "id": "PV2-G2-language-10-S1-A-p2-s4",
+              "text": "하린은 짝에게 이제 함께 배를 띄울지 묻고 싶어요."
+            }
+          ]
+        }
+      ],
+      "charCount": 186,
+      "contentHash": "69b72ca7702ab4901cb2e8c5be22a0048768ce3b7751fb3d6e7ba78d32f0b76a",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "짧은 문단·생활 규칙·두 조건. 가까운 정보의 관계와 단순 예외를 설명.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "끝말이 달라지면 뜻이 달라지는 경우 알기",
+        "evidenceDistance": "가까움",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G2-language-10-S1-A-Q1",
+          "kind": "revision",
+          "prompt": "하린이 짝에게 할 말을 쓰세요. 묻는 뜻이 드러나는 끝말과 문장 끝의 표시를 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-10-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S1-A-p2",
+              "sentenceId": "PV2-G2-language-10-S1-A-p2-s3",
+              "quote": "아직 배를 물에 띄우지 않았어요.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G2-language-10-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S1-A-p2",
+              "sentenceId": "PV2-G2-language-10-S1-A-p2-s4",
+              "quote": "함께 배를 띄울지 묻고 싶어요.",
+              "start": 11
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "이제 우리 배를 물에 띄울까요?",
+          "rubric": [
+            {
+              "criterion": "전할 뜻",
+              "levels": {
+                "0": "배를 이미 띄웠다고 알린다.",
+                "1": "배나 물만 언급하거나 함께하는 뜻이 흐리다.",
+                "2": "함께 배를 띄울지 묻는다."
+              }
+            },
+            {
+              "criterion": "문장 끝",
+              "levels": {
+                "0": "선언만 하거나 글을 문장으로 완성하지 않는다.",
+                "1": "끝말과 물음표 중 하나만 분명하다.",
+                "2": "묻는 뜻이 드러나는 끝말과 물음표를 쓴다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "component_candidate",
+            "linkIds": [
+              "PV2-G2-language-10-S1-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G2-language-10-S1-A-Q2",
+          "kind": "evidence_selection",
+          "prompt": "배를 책상에 놓았다는 일을 알리는 문장을 하나 찾아 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-10-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S1-A-p2",
+              "sentenceId": "PV2-G2-language-10-S1-A-p2-s2",
+              "quote": "하린은 만든 배를 책상에 놓아요.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "하린은 만든 배를 책상에 놓아요.",
+          "rubric": [
+            {
+              "criterion": "배를 책상에 놓았다는 일을 알리는 문장을 하나 찾아 쓰세요.",
+              "levels": {
+                "0": "배를 띄울까요라는 질문을 찾음",
+                "1": "문장 일부만 쓰고 하는 일이 빠짐",
+                "2": "하린은 만든 배를 책상에 놓아요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G2-language-10-S1-A-Q3",
+          "kind": "explanation",
+          "prompt": "“우리 배를 띄울까요?”를 듣고 아직 준비되지 않은 짝이 어떻게 답할 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-10-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S1-A-p2",
+              "sentenceId": "PV2-G2-language-10-S1-A-p2-s4",
+              "quote": "함께 배를 띄울지 묻고 싶어요.",
+              "start": 11
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "잠깐만 기다려 주세요. 물을 준비하고 함께 띄워요.",
+          "rubric": [
+            {
+              "criterion": "“우리 배를 띄울까요?”를 듣고 아직 준비되지 않은 짝이 어떻게 답할 수 있나요?",
+              "levels": {
+                "0": "이미 준비가 끝났다고만 답함",
+                "1": "기다려라고만 답함",
+                "2": "잠깐만 기다려 주세요. 물을 준비하고 함께 띄워요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [
+          {
+            "id": "PV2-G2-language-10-S1-A-C1",
+            "code": "2국04-03",
+            "subject": "국어",
+            "statement": "문장과 문장 부호를 알맞게 쓰고 한글에 호기심을 가진다.",
+            "gradeBand": [
+              1,
+              2
+            ],
+            "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+            "sourceLine": 539,
+            "noticeVersion": "2022-33",
+            "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+            "alignmentState": "source_text_checked_candidate",
+            "role": "direct_component",
+            "roleLabel": "언어 성취요소 일부 후보",
+            "includedComponent": "상황의 뜻에 맞게 문장 끝과 문장 부호를 살피고 문장을 쓰는 일부 수행",
+            "notAssessed": [
+              "실제 발음·억양·말하기 상호작용은 별도 관찰",
+              "학년 난도와 전체 성취기준 달성은 별도 검토",
+              "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+            ],
+            "questionIds": [
+              "PV2-G2-language-10-S1-A-Q1"
+            ]
+          }
+        ],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "direct_component_candidate",
+          "scope": "상황의 뜻에 맞게 문장 끝과 문장 부호를 살피고 문장을 쓰는 일부 수행",
+          "remainingGap": "",
+          "links": [
+            {
+              "id": "PV2-G2-language-10-S1-A-C1",
+              "code": "2국04-03",
+              "subject": "국어",
+              "statement": "문장과 문장 부호를 알맞게 쓰고 한글에 호기심을 가진다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 539,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "direct_component",
+              "roleLabel": "언어 성취요소 일부 후보",
+              "includedComponent": "상황의 뜻에 맞게 문장 끝과 문장 부호를 살피고 문장을 쓰는 일부 수행",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G2-language-10-S1-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "dd9841138c5922d5a9ac739086c6e8d3b6155228bac9ce1a9bd1daa11e30e9db"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_teacher_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "끝말이 달라지면 뜻이 달라지는 경우 알기",
+      "presentationOrder": [
+        "PV2-G2-language-10-S1-A-Q1",
+        "PV2-G2-language-10-S1-A-Q2",
+        "PV2-G2-language-10-S1-A-Q3"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G2-language-10-S1-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      }
+    },
+    {
+      "id": "PV2-G2-language-10-S6-A",
+      "version": 1,
+      "microSkillId": "plan-G2-language-10",
+      "skillName": "문장 끝과 뜻",
+      "grade": 2,
+      "track": "language",
+      "stage": "S6",
+      "stageLabel": "새롭게 엮기",
+      "variant": "A",
+      "title": "확인하는 말과 부탁하는 말",
+      "purpose": "transfer_check",
+      "familyId": "PV2-G2-language-10-S6-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G2-language-10-S6-A-p1",
+          "text": "상황 가. 다인이가 행사 꾸러미를 받으러 왔어요. 담당자가 꾸러미를 갖고 왔는지 알고 싶어요. 다인이는 담당자에게 지금 가지러 가 달라고 부탁할 생각은 없어요.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-10-S6-A-p1-s1",
+              "text": "상황 가."
+            },
+            {
+              "id": "PV2-G2-language-10-S6-A-p1-s2",
+              "text": "다인이가 행사 꾸러미를 받으러 왔어요."
+            },
+            {
+              "id": "PV2-G2-language-10-S6-A-p1-s3",
+              "text": "담당자가 꾸러미를 갖고 왔는지 알고 싶어요."
+            },
+            {
+              "id": "PV2-G2-language-10-S6-A-p1-s4",
+              "text": "다인이는 담당자에게 지금 가지러 가 달라고 부탁할 생각은 없어요."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G2-language-10-S6-A-p2",
+          "text": "상황 나. 지후는 색종이가 없어서 친구에게 한 장 건네 달라고 부탁하고 싶어요. 친구 손에는 색종이가 여러 장 있어요.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-10-S6-A-p2-s1",
+              "text": "상황 나."
+            },
+            {
+              "id": "PV2-G2-language-10-S6-A-p2-s2",
+              "text": "지후는 색종이가 없어서 친구에게 한 장 건네 달라고 부탁하고 싶어요."
+            },
+            {
+              "id": "PV2-G2-language-10-S6-A-p2-s3",
+              "text": "친구 손에는 색종이가 여러 장 있어요."
+            }
+          ]
+        }
+      ],
+      "charCount": 156,
+      "contentHash": "d6e976f2d0f884c5fab78f0c42cc024914f6885e5394a5602c80cdc9a70625c7",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "짧은 문단·생활 규칙·두 조건. 가까운 정보의 관계와 단순 예외를 설명.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "묻거나 부탁하는 말을 상황에 맞게 쓰기",
+        "evidenceDistance": "복수 자료",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G2-language-10-S6-A-Q1",
+          "kind": "revision",
+          "prompt": "다인이가 묻는 말과 지후가 부탁하는 말을 각각 쓰세요. 듣는 사람이 해야 할 일이 왜 다른지도 설명해요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S6-A-p1",
+              "sentenceId": "PV2-G2-language-10-S6-A-p1-s3",
+              "quote": "꾸러미를 갖고 왔는지 알고 싶어요.",
+              "start": 5
+            },
+            {
+              "materialId": "PV2-G2-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S6-A-p2",
+              "sentenceId": "PV2-G2-language-10-S6-A-p2-s2",
+              "quote": "한 장 건네 달라고 부탁하고 싶어요.",
+              "start": 18
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "다인: 꾸러미를 가져오셨나요? 지후: 색종이 한 장만 건네줄 수 있어? 다인은 가져왔는지 답을 알고 싶고, 지후는 친구가 색종이를 건네주기를 바라요.",
+          "rubric": [
+            {
+              "criterion": "있었는지 확인",
+              "levels": {
+                "0": "지금 꾸러미를 가지러 가라고 부탁한다.",
+                "1": "꾸러미를 물으나 가져왔는지가 불분명하다.",
+                "2": "꾸러미를 이미 가져왔는지 확인하는 질문을 쓴다."
+              }
+            },
+            {
+              "criterion": "부탁과 두 뜻",
+              "levels": {
+                "0": "색종이가 몇 장인지 세는 질문만 한다.",
+                "1": "부탁이나 뜻 차이 중 하나만 분명하다.",
+                "2": "색종이 한 장을 건네 달라는 말을 쓰고 두 말의 목적 차이를 밝힌다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "component_candidate",
+            "linkIds": [
+              "PV2-G2-language-10-S6-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G2-language-10-S6-A-Q2",
+          "kind": "explanation",
+          "prompt": "상황 가에서 담당자가 아직 꾸러미를 가져오지 않았다면 어떤 답을 할 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S6-A-p1",
+              "sentenceId": "PV2-G2-language-10-S6-A-p1-s3",
+              "quote": "꾸러미를 갖고 왔는지 알고 싶어요.",
+              "start": 5
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "아직 가져오지 않았어요.",
+          "rubric": [
+            {
+              "criterion": "상황 가에서 담당자가 아직 꾸러미를 가져오지 않았다면 어떤 답을 할 수 있나요?",
+              "levels": {
+                "0": "건네줬다고 답함",
+                "1": "아니요라고만 답함",
+                "2": "아직 가져오지 않았어요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G2-language-10-S6-A-Q3",
+          "kind": "explanation",
+          "prompt": "상황 나에서 친구가 부탁을 들어주는 모습을 행동으로 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S6-A-p2",
+              "sentenceId": "PV2-G2-language-10-S6-A-p2-s2",
+              "quote": "한 장 건네 달라고",
+              "start": 18
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "친구가 지후에게 색종이 한 장을 건네요.",
+          "rubric": [
+            {
+              "criterion": "상황 나에서 친구가 부탁을 들어주는 모습을 행동으로 쓰세요.",
+              "levels": {
+                "0": "꾸러미를 건넨다고 씀",
+                "1": "색종이를 준다고만 씀",
+                "2": "친구가 지후에게 색종이 한 장을 건네요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G2-language-10-S6-A-Q4",
+          "kind": "explanation",
+          "prompt": "지후가 “색종이 한 장만 건네줄 수 있어?”라고 하면 물음표가 있어도 무엇을 바라는 말인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S6-A-p2",
+              "sentenceId": "PV2-G2-language-10-S6-A-p2-s2",
+              "quote": "한 장 건네 달라고 부탁하고 싶어요.",
+              "start": 18
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "친구가 색종이 한 장을 건네주기를 바라요.",
+          "rubric": [
+            {
+              "criterion": "지후가 “색종이 한 장만 건네줄 수 있어?”라고 하면 물음표가 있어도 무엇을 바라는 말인가요?",
+              "levels": {
+                "0": "색종이가 몇 장인지 알기만 바란다고 함",
+                "1": "도와 달라고만 함",
+                "2": "친구가 색종이 한 장을 건네주기를 바라요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G2-language-10-S6-A-Q5",
+          "kind": "revision",
+          "prompt": "같은 부탁을 “건네줄래?” 대신 다른 끝말로 써 보세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S6-A-p2",
+              "sentenceId": "PV2-G2-language-10-S6-A-p2-s2",
+              "quote": "한 장 건네 달라고",
+              "start": 18
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "색종이 한 장만 건네줘.",
+          "rubric": [
+            {
+              "criterion": "같은 부탁을 “건네줄래?” 대신 다른 끝말로 써 보세요.",
+              "levels": {
+                "0": "색종이를 뺏겠다고 함",
+                "1": "색종이라고만 씀",
+                "2": "색종이 한 장만 건네줘."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G2-language-10-S6-A-Q6",
+          "kind": "explanation",
+          "prompt": "“꾸러미를 가져왔어요.”라고 쓰면 다인이의 원래 말과 달라지는 점이 무엇인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G2-language-10-S6-A-p1",
+              "sentenceId": "PV2-G2-language-10-S6-A-p1-s3",
+              "quote": "꾸러미를 갖고 왔는지",
+              "start": 5
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "누군가 가져왔다는 일을 알리는 말이 돼요. 가져왔는지 묻는 뜻이 사라져요.",
+          "rubric": [
+            {
+              "criterion": "“꾸러미를 가져왔어요.”라고 쓰면 다인이의 원래 말과 달라지는 점이 무엇인가요?",
+              "levels": {
+                "0": "두 말의 뜻이 반드시 같다고 함",
+                "1": "물음표가 없다고만 함",
+                "2": "누군가 가져왔다는 일을 알리는 말이 돼요. 가져왔는지 묻는 뜻이 사라져요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [
+          {
+            "id": "PV2-G2-language-10-S6-A-C1",
+            "code": "2국04-03",
+            "subject": "국어",
+            "statement": "문장과 문장 부호를 알맞게 쓰고 한글에 호기심을 가진다.",
+            "gradeBand": [
+              1,
+              2
+            ],
+            "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+            "sourceLine": 539,
+            "noticeVersion": "2022-33",
+            "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+            "alignmentState": "source_text_checked_candidate",
+            "role": "direct_component",
+            "roleLabel": "언어 성취요소 일부 후보",
+            "includedComponent": "상황의 뜻에 맞게 문장 끝과 문장 부호를 살피고 문장을 쓰는 일부 수행",
+            "notAssessed": [
+              "실제 발음·억양·말하기 상호작용은 별도 관찰",
+              "학년 난도와 전체 성취기준 달성은 별도 검토",
+              "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+            ],
+            "questionIds": [
+              "PV2-G2-language-10-S6-A-Q1"
+            ]
+          }
+        ],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "direct_component_candidate",
+          "scope": "상황의 뜻에 맞게 문장 끝과 문장 부호를 살피고 문장을 쓰는 일부 수행",
+          "remainingGap": "",
+          "links": [
+            {
+              "id": "PV2-G2-language-10-S6-A-C1",
+              "code": "2국04-03",
+              "subject": "국어",
+              "statement": "문장과 문장 부호를 알맞게 쓰고 한글에 호기심을 가진다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 539,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "direct_component",
+              "roleLabel": "언어 성취요소 일부 후보",
+              "includedComponent": "상황의 뜻에 맞게 문장 끝과 문장 부호를 살피고 문장을 쓰는 일부 수행",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G2-language-10-S6-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "4db80911b40bb351a645f467cb6e16bed0f743af98214dd353643ebd3fda2b6e"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_teacher_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "묻거나 부탁하는 말을 상황에 맞게 쓰기",
+      "presentationOrder": [
+        "PV2-G2-language-10-S6-A-Q1",
+        "PV2-G2-language-10-S6-A-Q2",
+        "PV2-G2-language-10-S6-A-Q3",
+        "PV2-G2-language-10-S6-A-Q4",
+        "PV2-G2-language-10-S6-A-Q5",
+        "PV2-G2-language-10-S6-A-Q6"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G2-language-10-S6-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      },
+      "readingExercise": {
+        "sourceParagraphIds": [
+          "PV2-G2-language-10-S6-A-p1",
+          "PV2-G2-language-10-S6-A-p2"
+        ]
+      }
+    },
+    {
+      "id": "PV2-G3-language-06-S1-A",
+      "version": 1,
+      "microSkillId": "plan-G3-language-06",
+      "skillName": "문장 성분의 역할",
+      "grade": 3,
+      "track": "language",
+      "stage": "S1",
+      "stageLabel": "뜻 익히기",
+      "variant": "A",
+      "title": "문장에서 맡은 일을 찾아요",
+      "purpose": "practice",
+      "familyId": "PV2-G3-language-06-S1-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G3-language-06-S1-A-p1",
+          "text": "함께 보기. “유진이 종이를 접었다.”에서 유진이는 접는 사람, 종이는 접는 대상이다. “접었다”는 유진이가 무엇을 했는지 말해 준다. 말의 자리가 조금 바뀌거나 말이 줄어도 문맥을 보면 맡은 일을 알 때가 있다.",
+          "sentences": [
+            {
+              "id": "PV2-G3-language-06-S1-A-p1-s1",
+              "text": "함께 보기."
+            },
+            {
+              "id": "PV2-G3-language-06-S1-A-p1-s2",
+              "text": "“유진이 종이를 접었다.”에서 유진이는 접는 사람, 종이는 접는 대상이다."
+            },
+            {
+              "id": "PV2-G3-language-06-S1-A-p1-s3",
+              "text": "“접었다”는 유진이가 무엇을 했는지 말해 준다."
+            },
+            {
+              "id": "PV2-G3-language-06-S1-A-p1-s4",
+              "text": "말의 자리가 조금 바뀌거나 말이 줄어도 문맥을 보면 맡은 일을 알 때가 있다."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G3-language-06-S1-A-p2",
+          "text": "혼자 읽기. 도윤이 젖은 수건을 펼쳤다. 나리는 빈 의자를 옮겼다.",
+          "sentences": [
+            {
+              "id": "PV2-G3-language-06-S1-A-p2-s1",
+              "text": "혼자 읽기."
+            },
+            {
+              "id": "PV2-G3-language-06-S1-A-p2-s2",
+              "text": "도윤이 젖은 수건을 펼쳤다."
+            },
+            {
+              "id": "PV2-G3-language-06-S1-A-p2-s3",
+              "text": "나리는 빈 의자를 옮겼다."
+            }
+          ]
+        }
+      ],
+      "charCount": 157,
+      "contentHash": "280cef64f410653c241def1b6227bfb9909eb0c64622af0809e6bf8c6bfaf8a3",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "문단 중심 생각·기초 교과어·간단한 표. 중심과 세부, 문단 사이 관계를 짧은 글로 설명.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "말이 문장에서 맡은 일 살피기",
+        "evidenceDistance": "가까움",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G3-language-06-S1-A-Q1",
+          "kind": "explanation",
+          "prompt": "두 문장에서 각각 행동하는 사람과 행동의 대상을 찾아 어떤 일을 했는지 연결해 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G3-language-06-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S1-A-p2",
+              "sentenceId": "PV2-G3-language-06-S1-A-p2-s2",
+              "quote": "도윤이 젖은 수건을 펼쳤다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G3-language-06-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S1-A-p2",
+              "sentenceId": "PV2-G3-language-06-S1-A-p2-s3",
+              "quote": "나리는 빈 의자를 옮겼다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "도윤이는 젖은 수건을 펼쳤다. 나리는 빈 의자를 옮겼다.",
+          "rubric": [
+            {
+              "criterion": "펼치는 일",
+              "levels": {
+                "0": "도윤이가 의자를 펼쳤다고 한다.",
+                "1": "한 요소가 빠지지만 뒤바뀌지는 않는다.",
+                "2": "도윤·젖은 수건·펼침을 맞게 잇는다."
+              }
+            },
+            {
+              "criterion": "옮기는 일",
+              "levels": {
+                "0": "빈 의자가 나리를 옮겼다고 한다.",
+                "1": "한 요소가 빠지지만 뒤바뀌지는 않는다.",
+                "2": "나리·빈 의자·옮김을 맞게 잇는다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "component_candidate",
+            "linkIds": [
+              "PV2-G3-language-06-S1-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G3-language-06-S1-A-Q2",
+          "kind": "explanation",
+          "prompt": "첫 문장에서 도윤이가 무엇을 했는지 알려 주는 말은 무엇인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G3-language-06-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S1-A-p2",
+              "sentenceId": "PV2-G3-language-06-S1-A-p2-s2",
+              "quote": "젖은 수건을 펼쳤다.",
+              "start": 4
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "“펼쳤다”이다.",
+          "rubric": [
+            {
+              "criterion": "첫 문장에서 도윤이가 무엇을 했는지 알려 주는 말은 무엇인가요?",
+              "levels": {
+                "0": "도윤이라고 답함",
+                "1": "젖은 수건만 답함",
+                "2": "“펼쳤다”이다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G3-language-06-S1-A-Q3",
+          "kind": "explanation",
+          "prompt": "“빈 의자를 나리는 옮겼다.”라고 순서를 바꾸어도 누가 무엇을 했는지 설명할 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G3-language-06-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S1-A-p2",
+              "sentenceId": "PV2-G3-language-06-S1-A-p2-s3",
+              "quote": "나리는 빈 의자를 옮겼다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "나리가 의자를 옮겼다는 뜻이다. 말의 순서는 바뀌었지만 이름과 대상은 그대로다.",
+          "rubric": [
+            {
+              "criterion": "“빈 의자를 나리는 옮겼다.”라고 순서를 바꾸어도 누가 무엇을 했는지 설명할 수 있나요?",
+              "levels": {
+                "0": "의자가 나리를 옮겼다고 함",
+                "1": "같다고만 함",
+                "2": "나리가 의자를 옮겼다는 뜻이다. 말의 순서는 바뀌었지만 이름과 대상은 그대로다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [
+          {
+            "id": "PV2-G3-language-06-S1-A-C1",
+            "code": "4국04-03",
+            "subject": "국어",
+            "statement": "기본적인 문장의 짜임을 이해하고 적절하게 사용한다.",
+            "gradeBand": [
+              3,
+              4
+            ],
+            "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+            "sourceLine": 630,
+            "noticeVersion": "2022-33",
+            "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+            "alignmentState": "source_text_checked_candidate",
+            "role": "direct_component",
+            "roleLabel": "언어 성취요소 일부 후보",
+            "includedComponent": "누가·무엇을·어찌하다의 기본 짜임을 이해하고 사용하는 일부 수행",
+            "notAssessed": [
+              "실제 발음·억양·말하기 상호작용은 별도 관찰",
+              "학년 난도와 전체 성취기준 달성은 별도 검토",
+              "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+            ],
+            "questionIds": [
+              "PV2-G3-language-06-S1-A-Q1"
+            ]
+          }
+        ],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "direct_component_candidate",
+          "scope": "누가·무엇을·어찌하다의 기본 짜임을 이해하고 사용하는 일부 수행",
+          "remainingGap": "",
+          "links": [
+            {
+              "id": "PV2-G3-language-06-S1-A-C1",
+              "code": "4국04-03",
+              "subject": "국어",
+              "statement": "기본적인 문장의 짜임을 이해하고 적절하게 사용한다.",
+              "gradeBand": [
+                3,
+                4
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 630,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "direct_component",
+              "roleLabel": "언어 성취요소 일부 후보",
+              "includedComponent": "누가·무엇을·어찌하다의 기본 짜임을 이해하고 사용하는 일부 수행",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G3-language-06-S1-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "759ca1f219bac088f9525c5725fb5f49a88bbf090d1c16a055d1af323627a914"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_teacher_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "말이 문장에서 맡은 일 살피기",
+      "presentationOrder": [
+        "PV2-G3-language-06-S1-A-Q1",
+        "PV2-G3-language-06-S1-A-Q2",
+        "PV2-G3-language-06-S1-A-Q3"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G3-language-06-S1-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      }
+    },
+    {
+      "id": "PV2-G3-language-06-S6-A",
+      "version": 1,
+      "microSkillId": "plan-G3-language-06",
+      "skillName": "문장 성분의 역할",
+      "grade": 3,
+      "track": "language",
+      "stage": "S6",
+      "stageLabel": "새롭게 엮기",
+      "variant": "A",
+      "title": "누가 무엇을 건넸는지 기록하기",
+      "purpose": "transfer_check",
+      "familyId": "PV2-G3-language-06-S6-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G3-language-06-S6-A-p1",
+          "text": "작업 메모 가. 지후가 초록 끈을 단아에게 건넸다. 단아가 그 끈으로 상자를 묶었다. 지후는 단아에게 빈 바구니를 받았다.",
+          "sentences": [
+            {
+              "id": "PV2-G3-language-06-S6-A-p1-s1",
+              "text": "작업 메모 가."
+            },
+            {
+              "id": "PV2-G3-language-06-S6-A-p1-s2",
+              "text": "지후가 초록 끈을 단아에게 건넸다."
+            },
+            {
+              "id": "PV2-G3-language-06-S6-A-p1-s3",
+              "text": "단아가 그 끈으로 상자를 묶었다."
+            },
+            {
+              "id": "PV2-G3-language-06-S6-A-p1-s4",
+              "text": "지후는 단아에게 빈 바구니를 받았다."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G3-language-06-S6-A-p2",
+          "text": "정리 초고 나. 지후와 단아가 작업했다. 끈을 건네고 상자를 묶었다. 바구니도 받았다. 이 글은 두 사람의 일을 본 적 없는 다음 모둠이 읽는다.",
+          "sentences": [
+            {
+              "id": "PV2-G3-language-06-S6-A-p2-s1",
+              "text": "정리 초고 나."
+            },
+            {
+              "id": "PV2-G3-language-06-S6-A-p2-s2",
+              "text": "지후와 단아가 작업했다."
+            },
+            {
+              "id": "PV2-G3-language-06-S6-A-p2-s3",
+              "text": "끈을 건네고 상자를 묶었다."
+            },
+            {
+              "id": "PV2-G3-language-06-S6-A-p2-s4",
+              "text": "바구니도 받았다."
+            },
+            {
+              "id": "PV2-G3-language-06-S6-A-p2-s5",
+              "text": "이 글은 두 사람의 일을 본 적 없는 다음 모둠이 읽는다."
+            }
+          ]
+        }
+      ],
+      "charCount": 150,
+      "contentHash": "bbebd5c9955596e851674c4eb8c2417ccc945ac552ba4c1cc41d0c3481b10c1a",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "문단 중심 생각·기초 교과어·간단한 표. 중심과 세부, 문단 사이 관계를 짧은 글로 설명.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "주고받은 일이 드러나게 기록 고치기",
+        "evidenceDistance": "복수 자료",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G3-language-06-S6-A-Q1",
+          "kind": "revision",
+          "prompt": "초고 나를 다음 모둠이 알아듣도록 고쳐 쓰세요. 누가 무엇을 누구에게 건네거나 받았고 누가 상자를 묶었는지 밝혀 주세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G3-language-06-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S6-A-p1",
+              "sentenceId": "PV2-G3-language-06-S6-A-p1-s2",
+              "quote": "지후가 초록 끈을 단아에게 건넸다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G3-language-06-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S6-A-p1",
+              "sentenceId": "PV2-G3-language-06-S6-A-p1-s3",
+              "quote": "단아가 그 끈으로 상자를 묶었다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G3-language-06-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S6-A-p1",
+              "sentenceId": "PV2-G3-language-06-S6-A-p1-s4",
+              "quote": "지후는 단아에게 빈 바구니를 받았다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G3-language-06-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S6-A-p2",
+              "sentenceId": "PV2-G3-language-06-S6-A-p2-s5",
+              "quote": "두 사람의 일을 본 적 없는",
+              "start": 5
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "지후는 단아에게 초록 끈을 건넸다. 단아는 그 끈으로 상자를 묶었다. 지후는 단아에게서 빈 바구니를 받았다.",
+          "rubric": [
+            {
+              "criterion": "전달의 방향",
+              "levels": {
+                "0": "두 물건의 전달 방향을 바꾼다.",
+                "1": "한 관계만 분명하거나 물건 이름이 빠진다.",
+                "2": "지후에서 단아로 끈, 단아에서 지후로 바구니가 전달된 관계를 드러낸다."
+              }
+            },
+            {
+              "criterion": "묶은 사람과 도구",
+              "levels": {
+                "0": "지후가 바구니로 묶었다고 쓴다.",
+                "1": "단아나 끈 중 하나가 빠진다.",
+                "2": "단아가 초록 끈으로 상자를 묶었음을 분명히 쓴다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "component_candidate",
+            "linkIds": [
+              "PV2-G3-language-06-S6-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G3-language-06-S6-A-Q2",
+          "kind": "explanation",
+          "prompt": "초고의 “바구니도 받았다.”만 읽으면 새 독자가 모를 수 있는 것은 무엇인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G3-language-06-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S6-A-p2",
+              "sentenceId": "PV2-G3-language-06-S6-A-p2-s4",
+              "quote": "바구니도 받았다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "누가 누구에게서 받았는지 모를 수 있다.",
+          "rubric": [
+            {
+              "criterion": "초고의 “바구니도 받았다.”만 읽으면 새 독자가 모를 수 있는 것은 무엇인가요?",
+              "levels": {
+                "0": "받았다는 행동 자체가 없다고 함",
+                "1": "바구니라고만 함",
+                "2": "누가 누구에게서 받았는지 모를 수 있다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G3-language-06-S6-A-Q3",
+          "kind": "revision",
+          "prompt": "끈을 받는 사람의 눈으로 첫 일을 다시 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G3-language-06-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S6-A-p1",
+              "sentenceId": "PV2-G3-language-06-S6-A-p1-s2",
+              "quote": "지후가 초록 끈을 단아에게 건넸다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "단아가 지후에게서 초록 끈을 받았다.",
+          "rubric": [
+            {
+              "criterion": "끈을 받는 사람의 눈으로 첫 일을 다시 쓰세요.",
+              "levels": {
+                "0": "단아가 지후에게 끈을 건넸다고 함",
+                "1": "단아가 받았다고만 함",
+                "2": "단아가 지후에게서 초록 끈을 받았다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G3-language-06-S6-A-Q4",
+          "kind": "explanation",
+          "prompt": "“단아가 초록 끈으로 상자를 묶었다.”에서 끈과 상자가 맡은 일을 구별하세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G3-language-06-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S6-A-p1",
+              "sentenceId": "PV2-G3-language-06-S6-A-p1-s3",
+              "quote": "단아가 그 끈으로 상자를 묶었다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "끈은 묶는 데 쓴 도구이고, 상자는 묶은 대상이다.",
+          "rubric": [
+            {
+              "criterion": "“단아가 초록 끈으로 상자를 묶었다.”에서 끈과 상자가 맡은 일을 구별하세요.",
+              "levels": {
+                "0": "상자로 끈을 묶었다고 함",
+                "1": "한 대상의 역할만 말함",
+                "2": "끈은 묶는 데 쓴 도구이고, 상자는 묶은 대상이다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G3-language-06-S6-A-Q5",
+          "kind": "revision",
+          "prompt": "“지후에게 바구니를 주었다.”에서 작업 메모에 맞게 주는 사람만 보태세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G3-language-06-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S6-A-p1",
+              "sentenceId": "PV2-G3-language-06-S6-A-p1-s4",
+              "quote": "지후는 단아에게 빈 바구니를 받았다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "단아가 지후에게 빈 바구니를 주었다.",
+          "rubric": [
+            {
+              "criterion": "“지후에게 바구니를 주었다.”에서 작업 메모에 맞게 주는 사람만 보태세요.",
+              "levels": {
+                "0": "지후가 자기에게 주었다고 함",
+                "1": "주는 사람을 밝히지 않음",
+                "2": "단아가 지후에게 빈 바구니를 주었다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G3-language-06-S6-A-Q6",
+          "kind": "explanation",
+          "prompt": "두 사람 모두 앞에 있고 누구를 말하는지 알고 있다면 언제 이름 없이 말해도 뜻을 알아들을 수 있을까요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G3-language-06-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S6-A-p1",
+              "sentenceId": "PV2-G3-language-06-S6-A-p1-s3",
+              "quote": "단아가 그 끈으로 상자를 묶었다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G3-language-06-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G3-language-06-S6-A-p2",
+              "sentenceId": "PV2-G3-language-06-S6-A-p2-s5",
+              "quote": "두 사람의 일을 본 적 없는",
+              "start": 5
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "앞에서 단아가 하는 일을 말했고 서로 그 사람을 가리킨다는 걸 알면 “상자를 묶었어.”만으로도 알아들을 수 있다.",
+          "rubric": [
+            {
+              "criterion": "두 사람 모두 앞에 있고 누구를 말하는지 알고 있다면 언제 이름 없이 말해도 뜻을 알아들을 수 있을까요?",
+              "levels": {
+                "0": "누가 하는 일인지 언제나 이름 없이 알 수 있다고 함",
+                "1": "알 때도 있다고만 함",
+                "2": "앞에서 단아가 하는 일을 말했고 서로 그 사람을 가리킨다는 걸 알면 “상자를 묶었어.”만으로도 알아들을 수 있다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [
+          {
+            "id": "PV2-G3-language-06-S6-A-C1",
+            "code": "4국04-03",
+            "subject": "국어",
+            "statement": "기본적인 문장의 짜임을 이해하고 적절하게 사용한다.",
+            "gradeBand": [
+              3,
+              4
+            ],
+            "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+            "sourceLine": 630,
+            "noticeVersion": "2022-33",
+            "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+            "alignmentState": "source_text_checked_candidate",
+            "role": "direct_component",
+            "roleLabel": "언어 성취요소 일부 후보",
+            "includedComponent": "누가·무엇을·어찌하다의 기본 짜임을 이해하고 사용하는 일부 수행",
+            "notAssessed": [
+              "실제 발음·억양·말하기 상호작용은 별도 관찰",
+              "학년 난도와 전체 성취기준 달성은 별도 검토",
+              "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+            ],
+            "questionIds": [
+              "PV2-G3-language-06-S6-A-Q1"
+            ]
+          }
+        ],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "direct_component_candidate",
+          "scope": "누가·무엇을·어찌하다의 기본 짜임을 이해하고 사용하는 일부 수행",
+          "remainingGap": "",
+          "links": [
+            {
+              "id": "PV2-G3-language-06-S6-A-C1",
+              "code": "4국04-03",
+              "subject": "국어",
+              "statement": "기본적인 문장의 짜임을 이해하고 적절하게 사용한다.",
+              "gradeBand": [
+                3,
+                4
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 630,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "direct_component",
+              "roleLabel": "언어 성취요소 일부 후보",
+              "includedComponent": "누가·무엇을·어찌하다의 기본 짜임을 이해하고 사용하는 일부 수행",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G3-language-06-S6-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "998d378e276c88fe1e0db942ce73bf25b3daaa7eeb144785b7c5955cd70acc28"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_teacher_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "주고받은 일이 드러나게 기록 고치기",
+      "presentationOrder": [
+        "PV2-G3-language-06-S6-A-Q1",
+        "PV2-G3-language-06-S6-A-Q2",
+        "PV2-G3-language-06-S6-A-Q3",
+        "PV2-G3-language-06-S6-A-Q4",
+        "PV2-G3-language-06-S6-A-Q5",
+        "PV2-G3-language-06-S6-A-Q6"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G3-language-06-S6-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      },
+      "readingExercise": {
+        "sourceParagraphIds": [
+          "PV2-G3-language-06-S6-A-p1",
+          "PV2-G3-language-06-S6-A-p2"
+        ]
+      }
+    },
+    {
+      "id": "PV2-G4-language-10-S1-A",
+      "version": 1,
+      "microSkillId": "plan-G4-language-10",
+      "skillName": "접속어와 관계",
+      "grade": 4,
+      "track": "language",
+      "stage": "S1",
+      "stageLabel": "뜻 익히기",
+      "variant": "A",
+      "title": "두 문장을 어떤 뜻으로 이을까요",
+      "purpose": "practice",
+      "familyId": "PV2-G4-language-10-S1-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G4-language-10-S1-A-p1",
+          "text": "함께 보기. “길이 젖었다. 그리고 우산 끝에서 물이 떨어졌다.”에서 그리고는 내용을 덧붙인다. “우산을 천천히 접었다. 그래도 물이 떨어졌다.”에서 그래도는 앞의 행동으로 예상한 것과 다른 결과를 이어 준다.",
+          "sentences": [
+            {
+              "id": "PV2-G4-language-10-S1-A-p1-s1",
+              "text": "함께 보기."
+            },
+            {
+              "id": "PV2-G4-language-10-S1-A-p1-s2",
+              "text": "“길이 젖었다."
+            },
+            {
+              "id": "PV2-G4-language-10-S1-A-p1-s3",
+              "text": "그리고 우산 끝에서 물이 떨어졌다.”에서 그리고는 내용을 덧붙인다."
+            },
+            {
+              "id": "PV2-G4-language-10-S1-A-p1-s4",
+              "text": "“우산을 천천히 접었다."
+            },
+            {
+              "id": "PV2-G4-language-10-S1-A-p1-s5",
+              "text": "그래도 물이 떨어졌다.”에서 그래도는 앞의 행동으로 예상한 것과 다른 결과를 이어 준다."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G4-language-10-S1-A-p2",
+          "text": "혼자 읽기. 그림판은 보기 쉽도록 전시대 높은 칸에 두었다. 그런데 키가 작은 손님은 가까이 와도 글을 읽기 어려웠다. 담당자는 그림판을 낮은 칸으로 옮겼다.",
+          "sentences": [
+            {
+              "id": "PV2-G4-language-10-S1-A-p2-s1",
+              "text": "혼자 읽기."
+            },
+            {
+              "id": "PV2-G4-language-10-S1-A-p2-s2",
+              "text": "그림판은 보기 쉽도록 전시대 높은 칸에 두었다."
+            },
+            {
+              "id": "PV2-G4-language-10-S1-A-p2-s3",
+              "text": "그런데 키가 작은 손님은 가까이 와도 글을 읽기 어려웠다."
+            },
+            {
+              "id": "PV2-G4-language-10-S1-A-p2-s4",
+              "text": "담당자는 그림판을 낮은 칸으로 옮겼다."
+            }
+          ]
+        }
+      ],
+      "charCount": 206,
+      "contentHash": "00402acce10d04036b44905d726770f2da9664d558a2964e08431a26f6728563",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "여러 문단·생략 관계·조건과 예외. 자료 대응과 범위 차이를 근거로 설명하고 수정.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "이어 주는 말과 문장 관계 알기",
+        "evidenceDistance": "가까움",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G4-language-10-S1-A-Q1",
+          "kind": "explanation",
+          "prompt": "처음에 바란 점과 실제 결과를 쓰고, 어떤 관계를 나타내려고 “그런데”를 썼는지 설명하세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G4-language-10-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S1-A-p2",
+              "sentenceId": "PV2-G4-language-10-S1-A-p2-s2",
+              "quote": "보기 쉽도록 전시대 높은 칸에",
+              "start": 5
+            },
+            {
+              "materialId": "PV2-G4-language-10-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S1-A-p2",
+              "sentenceId": "PV2-G4-language-10-S1-A-p2-s3",
+              "quote": "그런데 키가 작은 손님은",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "보기 쉽게 두었지만 키가 작은 손님은 글을 읽기 어려웠다. 그런데는 원래 바라던 결과와 실제로 확인한 결과가 다름을 이어 준다.",
+          "rubric": [
+            {
+              "criterion": "기대와 실제 결과",
+              "levels": {
+                "0": "어느 손님이나 모두 읽기 쉬웠다고 쓴다.",
+                "1": "목적 또는 결과 중 한 가지가 빠진다.",
+                "2": "보기 쉬움이라는 목적과 일부 손님의 읽기 어려움을 정확히 대조한다."
+              }
+            },
+            {
+              "criterion": "연결의 뜻",
+              "levels": {
+                "0": "보기 쉽도록 놓았기 때문에 모든 손님이 못 읽었다고 단정한다.",
+                "1": "두 말이 다르다고만 한다.",
+                "2": "그런데가 기대와 실제 결과의 차이를 드러낸다고 설명한다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "component_candidate",
+            "linkIds": [
+              "PV2-G4-language-10-S1-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G4-language-10-S1-A-Q2",
+          "kind": "explanation",
+          "prompt": "“그림판을 낮은 칸으로 옮겼다. 그리고 작은 책도 곁에 두었다.”에서 그리고는 무엇을 하나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G4-language-10-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S1-A-p2",
+              "sentenceId": "PV2-G4-language-10-S1-A-p2-s4",
+              "quote": "그림판을 낮은 칸으로 옮겼다.",
+              "start": 5
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "그림판을 옮긴 일에 작은 책을 둔 일을 더한다.",
+          "rubric": [
+            {
+              "criterion": "“그림판을 낮은 칸으로 옮겼다. 그리고 작은 책도 곁에 두었다.”에서 그리고는 무엇을 하나요?",
+              "levels": {
+                "0": "앞 행동이 뒤 행동을 반드시 일으켰다고 함",
+                "1": "그림판이나 작은 책만 언급함",
+                "2": "그림판을 옮긴 일에 작은 책을 둔 일을 더한다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G4-language-10-S1-A-Q3",
+          "kind": "explanation",
+          "prompt": "“낮은 칸에 두었으니 글을 쉽게 읽었다.”라고 바꾸려면 더 확인할 점은 무엇인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G4-language-10-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S1-A-p2",
+              "sentenceId": "PV2-G4-language-10-S1-A-p2-s4",
+              "quote": "담당자는 그림판을 낮은 칸으로 옮겼다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "낮은 칸에 옮긴 후 실제로 글을 읽기 쉬워졌는지 확인한다.",
+          "rubric": [
+            {
+              "criterion": "“낮은 칸에 두었으니 글을 쉽게 읽었다.”라고 바꾸려면 더 확인할 점은 무엇인가요?",
+              "levels": {
+                "0": "낮은 곳이면 누구나 쉽게 읽었다고 확정함",
+                "1": "읽어 보라고만 함",
+                "2": "낮은 칸에 옮긴 후 실제로 글을 읽기 쉬워졌는지 확인한다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [
+          {
+            "id": "PV2-G4-language-10-S1-A-C1",
+            "code": "4국04-04",
+            "subject": "국어",
+            "statement": "글과 담화에 쓰인 높임 표현과 지시⋅접속 표현을 이해하고 상황에 맞게 표현한다.",
+            "gradeBand": [
+              3,
+              4
+            ],
+            "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+            "sourceLine": 631,
+            "noticeVersion": "2022-33",
+            "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+            "alignmentState": "source_text_checked_candidate",
+            "role": "direct_component",
+            "roleLabel": "언어 성취요소 일부 후보",
+            "includedComponent": "글과 대화의 접속 표현을 이해하고 의도한 관계에 맞게 사용하는 일부 수행",
+            "notAssessed": [
+              "실제 발음·억양·말하기 상호작용은 별도 관찰",
+              "학년 난도와 전체 성취기준 달성은 별도 검토",
+              "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+            ],
+            "questionIds": [
+              "PV2-G4-language-10-S1-A-Q1"
+            ]
+          }
+        ],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "direct_component_candidate",
+          "scope": "글과 대화의 접속 표현을 이해하고 의도한 관계에 맞게 사용하는 일부 수행",
+          "remainingGap": "",
+          "links": [
+            {
+              "id": "PV2-G4-language-10-S1-A-C1",
+              "code": "4국04-04",
+              "subject": "국어",
+              "statement": "글과 담화에 쓰인 높임 표현과 지시⋅접속 표현을 이해하고 상황에 맞게 표현한다.",
+              "gradeBand": [
+                3,
+                4
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 631,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "direct_component",
+              "roleLabel": "언어 성취요소 일부 후보",
+              "includedComponent": "글과 대화의 접속 표현을 이해하고 의도한 관계에 맞게 사용하는 일부 수행",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G4-language-10-S1-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "ea30c071b961f948341b223fb435555afc228a822fd3fd8d6575857563533a97"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_teacher_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "이어 주는 말과 문장 관계 알기",
+      "presentationOrder": [
+        "PV2-G4-language-10-S1-A-Q1",
+        "PV2-G4-language-10-S1-A-Q2",
+        "PV2-G4-language-10-S1-A-Q3"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G4-language-10-S1-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      }
+    },
+    {
+      "id": "PV2-G4-language-10-S6-A",
+      "version": 1,
+      "microSkillId": "plan-G4-language-10",
+      "skillName": "접속어와 관계",
+      "grade": 4,
+      "track": "language",
+      "stage": "S6",
+      "stageLabel": "새롭게 엮기",
+      "variant": "A",
+      "title": "일어난 차례와 까닭을 함께 적기",
+      "purpose": "transfer_check",
+      "familyId": "PV2-G4-language-10-S6-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G4-language-10-S6-A-p1",
+          "text": "운영 기록 가. 천막을 펼친 뒤 상자를 문 옆으로 옮겼다. 기록에는 두 일의 차례만 적혀 있고 상자를 옮긴 까닭은 적혀 있지 않다.",
+          "sentences": [
+            {
+              "id": "PV2-G4-language-10-S6-A-p1-s1",
+              "text": "운영 기록 가."
+            },
+            {
+              "id": "PV2-G4-language-10-S6-A-p1-s2",
+              "text": "천막을 펼친 뒤 상자를 문 옆으로 옮겼다."
+            },
+            {
+              "id": "PV2-G4-language-10-S6-A-p1-s3",
+              "text": "기록에는 두 일의 차례만 적혀 있고 상자를 옮긴 까닭은 적혀 있지 않다."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G4-language-10-S6-A-p2",
+          "text": "확인 메모 나. 담당자는 문 앞을 비워야 사람들이 지나갈 수 있다고 설명했다. 상자는 문을 가리지 않는 벽 쪽으로 다시 옮겼다. 소식글 초고에는 “천막을 펼쳤다. 그래서 상자를 문 옆으로 옮겼다. 문을 막았다. 그리고 벽 쪽으로 옮겼다.”라고 쓰여 있다.",
+          "sentences": [
+            {
+              "id": "PV2-G4-language-10-S6-A-p2-s1",
+              "text": "확인 메모 나."
+            },
+            {
+              "id": "PV2-G4-language-10-S6-A-p2-s2",
+              "text": "담당자는 문 앞을 비워야 사람들이 지나갈 수 있다고 설명했다."
+            },
+            {
+              "id": "PV2-G4-language-10-S6-A-p2-s3",
+              "text": "상자는 문을 가리지 않는 벽 쪽으로 다시 옮겼다."
+            },
+            {
+              "id": "PV2-G4-language-10-S6-A-p2-s4",
+              "text": "소식글 초고에는 “천막을 펼쳤다."
+            },
+            {
+              "id": "PV2-G4-language-10-S6-A-p2-s5",
+              "text": "그래서 상자를 문 옆으로 옮겼다."
+            },
+            {
+              "id": "PV2-G4-language-10-S6-A-p2-s6",
+              "text": "문을 막았다."
+            },
+            {
+              "id": "PV2-G4-language-10-S6-A-p2-s7",
+              "text": "그리고 벽 쪽으로 옮겼다.”라고 쓰여 있다."
+            }
+          ]
+        }
+      ],
+      "charCount": 216,
+      "contentHash": "558815cdd231ff21fd7dff2f46055ce00aca28de8742375cfa35db22d7ae1d69",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "여러 문단·생략 관계·조건과 예외. 자료 대응과 범위 차이를 근거로 설명하고 수정.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "차례와 까닭을 구별해 기사 고치기",
+        "evidenceDistance": "복수 자료",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G4-language-10-S6-A-Q1",
+          "kind": "revision",
+          "prompt": "기록과 메모에 맞게 소식글을 고쳐 쓰세요. 차례만 아는 일과 옮긴 까닭을 아는 일을 다르게 이어 주세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G4-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S6-A-p1",
+              "sentenceId": "PV2-G4-language-10-S6-A-p1-s2",
+              "quote": "천막을 펼친 뒤 상자를 문 옆으로 옮겼다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G4-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S6-A-p1",
+              "sentenceId": "PV2-G4-language-10-S6-A-p1-s3",
+              "quote": "두 일의 차례만 적혀 있고",
+              "start": 5
+            },
+            {
+              "materialId": "PV2-G4-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S6-A-p2",
+              "sentenceId": "PV2-G4-language-10-S6-A-p2-s2",
+              "quote": "문 앞을 비워야 사람들이 지나갈 수",
+              "start": 5
+            },
+            {
+              "materialId": "PV2-G4-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S6-A-p2",
+              "sentenceId": "PV2-G4-language-10-S6-A-p2-s3",
+              "quote": "문을 가리지 않는 벽 쪽으로 다시",
+              "start": 4
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "천막을 펼쳤다. 그다음 상자를 문 옆으로 옮겼다. 문 앞을 비워야 사람들이 지나갈 수 있어서, 상자를 문을 가리지 않는 벽 쪽으로 다시 옮겼다.",
+          "rubric": [
+            {
+              "criterion": "차례와 추론의 범위",
+              "levels": {
+                "0": "천막 때문에 문 옆으로 옮겼다고 단정한다.",
+                "1": "시간 순서는 맞지만 어디까지 확인했는지가 흐리다.",
+                "2": "첫 두 행동을 시간 순서로 잇고 첫 이동의 까닭을 덧붙이지 않는다."
+              }
+            },
+            {
+              "criterion": "뜻에 맞는 연결",
+              "levels": {
+                "0": "천막을 옮겼거나 상자로 문을 계속 막았다고 쓴다.",
+                "1": "다시 옮긴 일이나 이유 중 하나만 쓴다.",
+                "2": "통행을 위해 문을 가리지 않는 쪽으로 다시 옮겼다는 취지를 전달한다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "component_candidate",
+            "linkIds": [
+              "PV2-G4-language-10-S6-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G4-language-10-S6-A-Q2",
+          "kind": "explanation",
+          "prompt": "운영 기록 가에서 “천막을 펼친 뒤”는 무엇을 알려 주나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G4-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S6-A-p1",
+              "sentenceId": "PV2-G4-language-10-S6-A-p1-s2",
+              "quote": "천막을 펼친 뒤 상자를 문 옆으로 옮겼다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "상자를 옮기기 전에 천막을 펼쳤다는 순서를 알려 준다.",
+          "rubric": [
+            {
+              "criterion": "운영 기록 가에서 “천막을 펼친 뒤”는 무엇을 알려 주나요?",
+              "levels": {
+                "0": "천막이 상자를 옮겼다고 함",
+                "1": "천막을 펼쳤다고만 함",
+                "2": "상자를 옮기기 전에 천막을 펼쳤다는 순서를 알려 준다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G4-language-10-S6-A-Q3",
+          "kind": "explanation",
+          "prompt": "초고 첫 “그래서”가 독자에게 어떤 뜻으로 읽힐 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G4-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S6-A-p2",
+              "sentenceId": "PV2-G4-language-10-S6-A-p2-s5",
+              "quote": "그래서 상자를 문 옆으로 옮겼다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "천막을 펼친 것이 상자를 문 옆으로 옮긴 까닭이라고 읽힐 수 있다.",
+          "rubric": [
+            {
+              "criterion": "초고 첫 “그래서”가 독자에게 어떤 뜻으로 읽힐 수 있나요?",
+              "levels": {
+                "0": "두 행동의 순서조차 알 수 없다고 함",
+                "1": "이유라는 말만 씀",
+                "2": "천막을 펼친 것이 상자를 문 옆으로 옮긴 까닭이라고 읽힐 수 있다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G4-language-10-S6-A-Q4",
+          "kind": "explanation",
+          "prompt": "문 앞을 비운 뒤 사람들이 실제로 몇 명 지나갔는지 알 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G4-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S6-A-p2",
+              "sentenceId": "PV2-G4-language-10-S6-A-p2-s2",
+              "quote": "문 앞을 비워야 사람들이 지나갈 수",
+              "start": 5
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "알 수 없다. 지나갈 수 있도록 옮긴 뜻만 있고 인원 기록은 없다.",
+          "rubric": [
+            {
+              "criterion": "문 앞을 비운 뒤 사람들이 실제로 몇 명 지나갔는지 알 수 있나요?",
+              "levels": {
+                "0": "모든 사람이 지나갔다고 지어냄",
+                "1": "모른다고만 함",
+                "2": "알 수 없다. 지나갈 수 있도록 옮긴 뜻만 있고 인원 기록은 없다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G4-language-10-S6-A-Q5",
+          "kind": "explanation",
+          "prompt": "“상자를 벽 쪽으로 옮겼지만 문을 가리지 않았다.”가 바로 전하려는 뜻과 어떻게 다를 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G4-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S6-A-p2",
+              "sentenceId": "PV2-G4-language-10-S6-A-p2-s3",
+              "quote": "문을 가리지 않는 벽 쪽으로 다시",
+              "start": 4
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "옮긴 일과 문을 가리지 않은 일이 서로 어긋난 듯 들릴 수 있다. 여기서는 문을 가리지 않으려고 옮긴 것이다.",
+          "rubric": [
+            {
+              "criterion": "“상자를 벽 쪽으로 옮겼지만 문을 가리지 않았다.”가 바로 전하려는 뜻과 어떻게 다를 수 있나요?",
+              "levels": {
+                "0": "벽 쪽은 반드시 문을 막는 곳이라고 함",
+                "1": "하지만이 다르다고만 함",
+                "2": "옮긴 일과 문을 가리지 않은 일이 서로 어긋난 듯 들릴 수 있다. 여기서는 문을 가리지 않으려고 옮긴 것이다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G4-language-10-S6-A-Q6",
+          "kind": "revision",
+          "prompt": "접속어 한 낱말을 따로 쓰지 않고 벽 쪽으로 옮긴 목적을 드러내는 문장을 만드세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G4-language-10-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G4-language-10-S6-A-p2",
+              "sentenceId": "PV2-G4-language-10-S6-A-p2-s2",
+              "quote": "문 앞을 비워야 사람들이 지나갈 수",
+              "start": 5
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "사람들이 문으로 지날 수 있게 상자를 벽 쪽으로 옮겼다.",
+          "rubric": [
+            {
+              "criterion": "접속어 한 낱말을 따로 쓰지 않고 벽 쪽으로 옮긴 목적을 드러내는 문장을 만드세요.",
+              "levels": {
+                "0": "무엇을 위해 옮겼는지 반대로 씀",
+                "1": "행동만 옮겨 씀",
+                "2": "사람들이 문으로 지날 수 있게 상자를 벽 쪽으로 옮겼다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [
+          {
+            "id": "PV2-G4-language-10-S6-A-C1",
+            "code": "4국04-04",
+            "subject": "국어",
+            "statement": "글과 담화에 쓰인 높임 표현과 지시⋅접속 표현을 이해하고 상황에 맞게 표현한다.",
+            "gradeBand": [
+              3,
+              4
+            ],
+            "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+            "sourceLine": 631,
+            "noticeVersion": "2022-33",
+            "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+            "alignmentState": "source_text_checked_candidate",
+            "role": "direct_component",
+            "roleLabel": "언어 성취요소 일부 후보",
+            "includedComponent": "글과 대화의 접속 표현을 이해하고 의도한 관계에 맞게 사용하는 일부 수행",
+            "notAssessed": [
+              "실제 발음·억양·말하기 상호작용은 별도 관찰",
+              "학년 난도와 전체 성취기준 달성은 별도 검토",
+              "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+            ],
+            "questionIds": [
+              "PV2-G4-language-10-S6-A-Q1"
+            ]
+          }
+        ],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "direct_component_candidate",
+          "scope": "글과 대화의 접속 표현을 이해하고 의도한 관계에 맞게 사용하는 일부 수행",
+          "remainingGap": "",
+          "links": [
+            {
+              "id": "PV2-G4-language-10-S6-A-C1",
+              "code": "4국04-04",
+              "subject": "국어",
+              "statement": "글과 담화에 쓰인 높임 표현과 지시⋅접속 표현을 이해하고 상황에 맞게 표현한다.",
+              "gradeBand": [
+                3,
+                4
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 631,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "direct_component",
+              "roleLabel": "언어 성취요소 일부 후보",
+              "includedComponent": "글과 대화의 접속 표현을 이해하고 의도한 관계에 맞게 사용하는 일부 수행",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G4-language-10-S6-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "52039e1e9d8c91674128f3534b21ce5ac520b1487a94d3c89cef87e095bbc7f0"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_teacher_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "차례와 까닭을 구별해 기사 고치기",
+      "presentationOrder": [
+        "PV2-G4-language-10-S6-A-Q1",
+        "PV2-G4-language-10-S6-A-Q2",
+        "PV2-G4-language-10-S6-A-Q3",
+        "PV2-G4-language-10-S6-A-Q4",
+        "PV2-G4-language-10-S6-A-Q5",
+        "PV2-G4-language-10-S6-A-Q6"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G4-language-10-S6-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      },
+      "readingExercise": {
+        "sourceParagraphIds": [
+          "PV2-G4-language-10-S6-A-p1",
+          "PV2-G4-language-10-S6-A-p2"
+        ]
+      }
+    },
+    {
+      "id": "PV2-G5-language-08-S1-A",
+      "version": 1,
+      "microSkillId": "plan-G5-language-08",
+      "skillName": "수식 범위와 중의성",
+      "grade": 5,
+      "track": "language",
+      "stage": "S1",
+      "stageLabel": "뜻 익히기",
+      "variant": "A",
+      "title": "어느 말까지 꾸미는지 보기",
+      "purpose": "practice",
+      "familyId": "PV2-G5-language-08-S1-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G5-language-08-S1-A-p1",
+          "text": "함께 보기. “새 가방과 우산을 가져와요.”를 읽으면 가방만 새 것이라고 볼 수도 있고, 가방과 우산이 모두 새 것이라고 볼 수도 있다. 둘 다 새 것이라면 “새 가방과 새 우산을 가져와요.”처럼 범위를 밝힐 수 있다.",
+          "sentences": [
+            {
+              "id": "PV2-G5-language-08-S1-A-p1-s1",
+              "text": "함께 보기."
+            },
+            {
+              "id": "PV2-G5-language-08-S1-A-p1-s2",
+              "text": "“새 가방과 우산을 가져와요.”를 읽으면 가방만 새 것이라고 볼 수도 있고, 가방과 우산이 모두 새 것이라고 볼 수도 있다."
+            },
+            {
+              "id": "PV2-G5-language-08-S1-A-p1-s3",
+              "text": "둘 다 새 것이라면 “새 가방과 새 우산을 가져와요.”처럼 범위를 밝힐 수 있다."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G5-language-08-S1-A-p2",
+          "text": "혼자 읽기. 윤호는 선반에 올려 둔 붉은 끈과 단추를 가져오려 한다. 끈은 붉고 단추는 파랗다. 윤호의 쪽지에는 “붉은 끈과 단추를 주세요.”라고만 적혀 있다.",
+          "sentences": [
+            {
+              "id": "PV2-G5-language-08-S1-A-p2-s1",
+              "text": "혼자 읽기."
+            },
+            {
+              "id": "PV2-G5-language-08-S1-A-p2-s2",
+              "text": "윤호는 선반에 올려 둔 붉은 끈과 단추를 가져오려 한다."
+            },
+            {
+              "id": "PV2-G5-language-08-S1-A-p2-s3",
+              "text": "끈은 붉고 단추는 파랗다."
+            },
+            {
+              "id": "PV2-G5-language-08-S1-A-p2-s4",
+              "text": "윤호의 쪽지에는 “붉은 끈과 단추를 주세요.”라고만 적혀 있다."
+            }
+          ]
+        }
+      ],
+      "charCount": 212,
+      "contentHash": "f371800ba40be4b8168e087e18f245cc1d00698117ecd8d6375360c1a36e9272",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "정의·원리·경쟁 근거·복수 조건. 자료의 관점과 한계를 비교하고 조건부로 표현.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "꾸미는 말이 닿는 범위 알아보기",
+        "evidenceDistance": "가까움",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G5-language-08-S1-A-Q1",
+          "kind": "revision",
+          "prompt": "“붉은”이 어디까지 꾸미는지 두 가지로 짚고, 윤호가 원하는 물건을 분명히 적어 보세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G5-language-08-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S1-A-p2",
+              "sentenceId": "PV2-G5-language-08-S1-A-p2-s3",
+              "quote": "끈은 붉고 단추는 파랗다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G5-language-08-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S1-A-p2",
+              "sentenceId": "PV2-G5-language-08-S1-A-p2-s4",
+              "quote": "윤호의 쪽지에는 “붉은 끈과 단추를",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "붉은 끈과 색을 밝히지 않은 단추로 볼 수도 있고, 끈과 단추가 둘 다 붉다고 볼 수도 있다. 윤호가 원한 물건은 “붉은 끈과 파란 단추를 주세요.”라고 적으면 분명하다.",
+          "rubric": [
+            {
+              "criterion": "꾸미는 범위",
+              "levels": {
+                "0": "두 가지 해석이 같은 뜻이라고 한다.",
+                "1": "가능한 한 가지 읽기만 밝힌다.",
+                "2": "붉은이 끈만 또는 끈과 단추 모두를 꾸민다는 두 읽기를 구별한다."
+              }
+            },
+            {
+              "criterion": "실제 뜻을 드러내기",
+              "levels": {
+                "0": "파란 끈이나 붉은 단추를 달라고 한다.",
+                "1": "한 물건의 색이 빠진다.",
+                "2": "붉은 끈과 파란 단추가 각각 드러나게 쓴다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G5-language-08-S1-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G5-language-08-S1-A-Q2",
+          "kind": "explanation",
+          "prompt": "“새 가방과 오래 쓴 우산”이라고 쓰면 어떤 해석이 사라지나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G5-language-08-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S1-A-p1",
+              "sentenceId": "PV2-G5-language-08-S1-A-p1-s2",
+              "quote": "가방과 우산이 모두 새 것",
+              "start": 43
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "우산도 새 것이라는 해석이 사라진다.",
+          "rubric": [
+            {
+              "criterion": "“새 가방과 오래 쓴 우산”이라고 쓰면 어떤 해석이 사라지나요?",
+              "levels": {
+                "0": "가방도 오래 쓴 것이라는 뜻이라고 함",
+                "1": "뜻이 뚜렷하다고만 함",
+                "2": "우산도 새 것이라는 해석이 사라진다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G5-language-08-S1-A-Q3",
+          "kind": "explanation",
+          "prompt": "붉은 끈과 단추를 주세요라는 말만 읽고 단추가 꼭 붉다고 정할 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G5-language-08-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S1-A-p2",
+              "sentenceId": "PV2-G5-language-08-S1-A-p2-s4",
+              "quote": "윤호의 쪽지에는 “붉은 끈과 단추를",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "아니다. 붉은이 끈만 꾸민다면 단추의 색은 이 말만으로 알 수 없다.",
+          "rubric": [
+            {
+              "criterion": "붉은 끈과 단추를 주세요라는 말만 읽고 단추가 꼭 붉다고 정할 수 있나요?",
+              "levels": {
+                "0": "먼저 나온 색은 반드시 두 물건 모두에 붙는다고 함",
+                "1": "모른다고만 함",
+                "2": "아니다. 붉은이 끈만 꾸민다면 단추의 색은 이 말만으로 알 수 없다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "여러 해석이 가능한 문장을 독자와 목적에 맞게 명확히 쓰는 보조 활동",
+          "remainingGap": "생략·중의성은 그 자체로 문법 오류가 아님. 준비·명료화 활동을 해당 성취기준의 직접 측정이라고 주장하지 않음.",
+          "links": [
+            {
+              "id": "PV2-G5-language-08-S1-A-C1",
+              "code": "6국04-06",
+              "subject": "국어",
+              "statement": "글과 담화에 쓰인 단어 및 문장, 띄어쓰기를 민감하게 살펴 바르게 고치는 태도를 지닌다.",
+              "gradeBand": [
+                5,
+                6
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 735,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "문장 이해·명료한 표현의 보조",
+              "includedComponent": "여러 해석이 가능한 문장을 독자와 목적에 맞게 명확히 쓰는 보조 활동",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G5-language-08-S1-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "137c6f51080a5c6ab061d5a4d5d90fa747f9e4c2c27785f1c6ac503dce863ed7"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "꾸미는 말이 닿는 범위 알아보기",
+      "presentationOrder": [
+        "PV2-G5-language-08-S1-A-Q1",
+        "PV2-G5-language-08-S1-A-Q2",
+        "PV2-G5-language-08-S1-A-Q3"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G5-language-08-S1-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      }
+    },
+    {
+      "id": "PV2-G5-language-08-S6-A",
+      "version": 1,
+      "microSkillId": "plan-G5-language-08",
+      "skillName": "수식 범위와 중의성",
+      "grade": 5,
+      "track": "language",
+      "stage": "S6",
+      "stageLabel": "새롭게 엮기",
+      "variant": "A",
+      "title": "작은 전시의 상자 표시",
+      "purpose": "transfer_check",
+      "familyId": "PV2-G5-language-08-S6-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G5-language-08-S6-A-p1",
+          "text": "준비 메모 가. 전시에 쓸 카드와 나무 열쇠를 두 상자에 나누어 둔다. 큰 것은 상자이며, 카드와 열쇠는 작다. 카드에는 파란 표를 붙였다. 열쇠에는 색 표를 붙이지 않았다. 카드와 열쇠는 한 상자에 함께 들어 있지 않다.",
+          "sentences": [
+            {
+              "id": "PV2-G5-language-08-S6-A-p1-s1",
+              "text": "준비 메모 가."
+            },
+            {
+              "id": "PV2-G5-language-08-S6-A-p1-s2",
+              "text": "전시에 쓸 카드와 나무 열쇠를 두 상자에 나누어 둔다."
+            },
+            {
+              "id": "PV2-G5-language-08-S6-A-p1-s3",
+              "text": "큰 것은 상자이며, 카드와 열쇠는 작다."
+            },
+            {
+              "id": "PV2-G5-language-08-S6-A-p1-s4",
+              "text": "카드에는 파란 표를 붙였다."
+            },
+            {
+              "id": "PV2-G5-language-08-S6-A-p1-s5",
+              "text": "열쇠에는 색 표를 붙이지 않았다."
+            },
+            {
+              "id": "PV2-G5-language-08-S6-A-p1-s6",
+              "text": "카드와 열쇠는 한 상자에 함께 들어 있지 않다."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G5-language-08-S6-A-p2",
+          "text": "표시 초고 나. 큰 상자에 넣은 파란 표가 붙은 카드와 나무 열쇠를 가져오세요. 처음 온 친구는 파란 표가 붙은 열쇠도 찾아야 하는지, 두 물건을 한 상자에서 찾으면 되는지 물었다.",
+          "sentences": [
+            {
+              "id": "PV2-G5-language-08-S6-A-p2-s1",
+              "text": "표시 초고 나."
+            },
+            {
+              "id": "PV2-G5-language-08-S6-A-p2-s2",
+              "text": "큰 상자에 넣은 파란 표가 붙은 카드와 나무 열쇠를 가져오세요."
+            },
+            {
+              "id": "PV2-G5-language-08-S6-A-p2-s3",
+              "text": "처음 온 친구는 파란 표가 붙은 열쇠도 찾아야 하는지, 두 물건을 한 상자에서 찾으면 되는지 물었다."
+            }
+          ]
+        }
+      ],
+      "charCount": 226,
+      "contentHash": "d8173df25cb7aa3cd713fcbbe498bdd33a311c7988f31ff18495a43772b46e78",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "정의·원리·경쟁 근거·복수 조건. 자료의 관점과 한계를 비교하고 조건부로 표현.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "다르게 읽힐 수 있는 표시 고치기",
+        "evidenceDistance": "복수 자료",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G5-language-08-S6-A-Q1",
+          "kind": "revision",
+          "prompt": "친구가 두 물건을 찾아올 수 있도록 표시 초고를 고쳐 쓰세요. 무엇이 큰지, 어느 물건에 표가 있는지, 상자가 몇 개인지 분명하게 전달하세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p1",
+              "sentenceId": "PV2-G5-language-08-S6-A-p1-s3",
+              "quote": "큰 것은 상자이며",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p1",
+              "sentenceId": "PV2-G5-language-08-S6-A-p1-s4",
+              "quote": "카드에는 파란 표를 붙였다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p1",
+              "sentenceId": "PV2-G5-language-08-S6-A-p1-s5",
+              "quote": "열쇠에는 색 표를 붙이지 않았다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p1",
+              "sentenceId": "PV2-G5-language-08-S6-A-p1-s6",
+              "quote": "한 상자에 함께 들어 있지 않다.",
+              "start": 8
+            },
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p2",
+              "sentenceId": "PV2-G5-language-08-S6-A-p2-s3",
+              "quote": "한 상자에서 찾으면 되는지 물었다.",
+              "start": 37
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "큰 상자 두 개를 보세요. 한 상자에는 파란 표가 붙은 카드가 있어요. 다른 상자에는 색 표가 없는 나무 열쇠가 있어요. 두 상자에서 각각 카드와 열쇠를 가져오세요.",
+          "rubric": [
+            {
+              "criterion": "크기·표의 범위",
+              "levels": {
+                "0": "파란 표가 붙은 열쇠나 큰 카드를 찾게 한다.",
+                "1": "크기 또는 표시 범위 한 가지가 흐리다.",
+                "2": "큰 것은 상자이며 파란 표는 카드에만 붙었음을 전한다."
+              }
+            },
+            {
+              "criterion": "보관 장소와 요청",
+              "levels": {
+                "0": "한 상자에서 두 물건을 모두 가져오게 한다.",
+                "1": "두 물건만 쓰고 서로 다른 상자임이 흐리다.",
+                "2": "서로 다른 상자에서 카드와 열쇠를 각각 가져오게 한다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G5-language-08-S6-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G5-language-08-S6-A-Q2",
+          "kind": "evidence_selection",
+          "prompt": "물건의 크기가 아니라 보관함 크기를 말한다는 근거를 짚으세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p1",
+              "sentenceId": "PV2-G5-language-08-S6-A-p1-s3",
+              "quote": "큰 것은 상자이며, 카드와 열쇠는 작다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "“큰 것은 상자이며, 카드와 열쇠는 작다.”에서 확인할 수 있다.",
+          "rubric": [
+            {
+              "criterion": "물건의 크기가 아니라 보관함 크기를 말한다는 근거를 짚으세요.",
+              "levels": {
+                "0": "열쇠가 크다고 답함",
+                "1": "크다고만 답함",
+                "2": "“큰 것은 상자이며, 카드와 열쇠는 작다.”에서 확인할 수 있다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G5-language-08-S6-A-Q3",
+          "kind": "explanation",
+          "prompt": "초고만 보고 파란 표가 열쇠에도 붙었다고 읽은 이유는 무엇일까요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p2",
+              "sentenceId": "PV2-G5-language-08-S6-A-p2-s2",
+              "quote": "파란 표가 붙은 카드와 나무 열쇠를",
+              "start": 9
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "“파란 표가 붙은”이 카드와 열쇠 두 이름 모두에 이어진다고 읽을 수 있기 때문이다.",
+          "rubric": [
+            {
+              "criterion": "초고만 보고 파란 표가 열쇠에도 붙었다고 읽은 이유는 무엇일까요?",
+              "levels": {
+                "0": "열쇠에 표가 붙었다고 메모에서 확인했다고 함",
+                "1": "파랗다고만 씀",
+                "2": "“파란 표가 붙은”이 카드와 열쇠 두 이름 모두에 이어진다고 읽을 수 있기 때문이다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G5-language-08-S6-A-Q4",
+          "kind": "revision",
+          "prompt": "열쇠의 상태만 알리는 별도 문장으로 풀어 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p1",
+              "sentenceId": "PV2-G5-language-08-S6-A-p1-s5",
+              "quote": "열쇠에는 색 표를 붙이지 않았다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "나무 열쇠에는 색 표가 붙어 있지 않아요.",
+          "rubric": [
+            {
+              "criterion": "열쇠의 상태만 알리는 별도 문장으로 풀어 쓰세요.",
+              "levels": {
+                "0": "파란 표를 반드시 찾으라고 함",
+                "1": "나무 열쇠라고만 함",
+                "2": "나무 열쇠에는 색 표가 붙어 있지 않아요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G5-language-08-S6-A-Q5",
+          "kind": "explanation",
+          "prompt": "초고에서 “두 상자에서 각각”을 넣으면 어떤 혼동을 줄일 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p1",
+              "sentenceId": "PV2-G5-language-08-S6-A-p1-s6",
+              "quote": "카드와 열쇠는 한 상자에",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "카드와 열쇠가 모두 한 상자에 든 것으로 읽는 혼동을 줄일 수 있다.",
+          "rubric": [
+            {
+              "criterion": "초고에서 “두 상자에서 각각”을 넣으면 어떤 혼동을 줄일 수 있나요?",
+              "levels": {
+                "0": "두 상자에 파란 표가 있어야 한다는 뜻이라고 함",
+                "1": "상자가 두 개라고만 답함",
+                "2": "카드와 열쇠가 모두 한 상자에 든 것으로 읽는 혼동을 줄일 수 있다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G5-language-08-S6-A-Q6",
+          "kind": "explanation",
+          "prompt": "오른쪽 상자에 열쇠가 있다고 알려 줄 수 있나요? 까닭을 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p1",
+              "sentenceId": "PV2-G5-language-08-S6-A-p1-s5",
+              "quote": "열쇠에는 색 표를 붙이지 않았다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G5-language-08-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G5-language-08-S6-A-p1",
+              "sentenceId": "PV2-G5-language-08-S6-A-p1-s2",
+              "quote": "두 상자에 나누어 둔다.",
+              "start": 17
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "어느 쪽 상자인지는 메모에 없다. 색 표가 없는 나무 열쇠를 찾으라고는 할 수 있다.",
+          "rubric": [
+            {
+              "criterion": "오른쪽 상자에 열쇠가 있다고 알려 줄 수 있나요? 까닭을 쓰세요.",
+              "levels": {
+                "0": "파란 표가 없으니 반드시 오른쪽이라고 함",
+                "1": "모른다고만 답함",
+                "2": "어느 쪽 상자인지는 메모에 없다. 색 표가 없는 나무 열쇠를 찾으라고는 할 수 있다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "여러 해석이 가능한 문장을 독자와 목적에 맞게 명확히 쓰는 보조 활동",
+          "remainingGap": "생략·중의성은 그 자체로 문법 오류가 아님. 준비·명료화 활동을 해당 성취기준의 직접 측정이라고 주장하지 않음.",
+          "links": [
+            {
+              "id": "PV2-G5-language-08-S6-A-C1",
+              "code": "6국04-06",
+              "subject": "국어",
+              "statement": "글과 담화에 쓰인 단어 및 문장, 띄어쓰기를 민감하게 살펴 바르게 고치는 태도를 지닌다.",
+              "gradeBand": [
+                5,
+                6
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 735,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "문장 이해·명료한 표현의 보조",
+              "includedComponent": "여러 해석이 가능한 문장을 독자와 목적에 맞게 명확히 쓰는 보조 활동",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G5-language-08-S6-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "1a2c4bd2ff46cb00877695aea6a17e72a0efee657ee80749fdb8ccaef6aaaba7"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "다르게 읽힐 수 있는 표시 고치기",
+      "presentationOrder": [
+        "PV2-G5-language-08-S6-A-Q1",
+        "PV2-G5-language-08-S6-A-Q2",
+        "PV2-G5-language-08-S6-A-Q3",
+        "PV2-G5-language-08-S6-A-Q4",
+        "PV2-G5-language-08-S6-A-Q5",
+        "PV2-G5-language-08-S6-A-Q6"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G5-language-08-S6-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      },
+      "readingExercise": {
+        "sourceParagraphIds": [
+          "PV2-G5-language-08-S6-A-p1",
+          "PV2-G5-language-08-S6-A-p2"
+        ]
+      }
+    },
+    {
+      "id": "PV2-G6-language-11-S1-A",
+      "version": 1,
+      "microSkillId": "plan-G6-language-11",
+      "skillName": "조건·부정의 범위",
+      "grade": 6,
+      "track": "language",
+      "stage": "S1",
+      "stageLabel": "뜻 익히기",
+      "variant": "A",
+      "title": "금지하는 일과 허용하는 일",
+      "purpose": "practice",
+      "familyId": "PV2-G6-language-11-S1-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G6-language-11-S1-A-p1",
+          "text": "함께 보기. “이름표가 없는 상자는 창고에 두지 않는다.”는 이름표가 없는 상자를 두는 일을 막는다. 이름표가 있다고 해서 다른 이용 조건도 모두 맞는 것은 아니다.",
+          "sentences": [
+            {
+              "id": "PV2-G6-language-11-S1-A-p1-s1",
+              "text": "함께 보기."
+            },
+            {
+              "id": "PV2-G6-language-11-S1-A-p1-s2",
+              "text": "“이름표가 없는 상자는 창고에 두지 않는다.”는 이름표가 없는 상자를 두는 일을 막는다."
+            },
+            {
+              "id": "PV2-G6-language-11-S1-A-p1-s3",
+              "text": "이름표가 있다고 해서 다른 이용 조건도 모두 맞는 것은 아니다."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G6-language-11-S1-A-p2",
+          "text": "혼자 읽기. 다락 작업실에서는 오전에만 공구를 빌릴 수 있다. 명단에 없는 사람은 공구를 빌리지 못한다. 다만 공구를 돌려주는 일은 오후에도 할 수 있다.",
+          "sentences": [
+            {
+              "id": "PV2-G6-language-11-S1-A-p2-s1",
+              "text": "혼자 읽기."
+            },
+            {
+              "id": "PV2-G6-language-11-S1-A-p2-s2",
+              "text": "다락 작업실에서는 오전에만 공구를 빌릴 수 있다."
+            },
+            {
+              "id": "PV2-G6-language-11-S1-A-p2-s3",
+              "text": "명단에 없는 사람은 공구를 빌리지 못한다."
+            },
+            {
+              "id": "PV2-G6-language-11-S1-A-p2-s4",
+              "text": "다만 공구를 돌려주는 일은 오후에도 할 수 있다."
+            }
+          ]
+        }
+      ],
+      "charCount": 179,
+      "contentHash": "63b605691939b1ea7a6854745d6315e59262a81ee394a9d528c59c2bc9f25e12",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "복합 구조·다중 자료·반례와 불확실성. 새 독자·매체·목적에 맞게 종합하고 수정.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "조건이 걸린 행동과 금지의 범위 알기",
+        "evidenceDistance": "가까움",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G6-language-11-S1-A-Q1",
+          "kind": "explanation",
+          "prompt": "공구를 빌리는 조건 두 가지와 오후에도 할 수 있는 일을 구별해 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G6-language-11-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S1-A-p2",
+              "sentenceId": "PV2-G6-language-11-S1-A-p2-s2",
+              "quote": "오전에만 공구를 빌릴 수 있다.",
+              "start": 10
+            },
+            {
+              "materialId": "PV2-G6-language-11-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S1-A-p2",
+              "sentenceId": "PV2-G6-language-11-S1-A-p2-s3",
+              "quote": "명단에 없는 사람은 공구를 빌리지 못한다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G6-language-11-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S1-A-p2",
+              "sentenceId": "PV2-G6-language-11-S1-A-p2-s4",
+              "quote": "돌려주는 일은 오후에도",
+              "start": 7
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "공구를 빌리려면 오전이고 명단에 이름이 있어야 한다. 오후에는 공구를 새로 빌릴 수 없지만 공구를 돌려줄 수 있다.",
+          "rubric": [
+            {
+              "criterion": "빌리는 범위",
+              "levels": {
+                "0": "오후라도 명단에 있으면 빌릴 수 있다고 한다.",
+                "1": "시각이나 명단 중 하나만 설명한다.",
+                "2": "오전·명단이라는 두 조건을 빌리는 행위에 적용한다."
+              }
+            },
+            {
+              "criterion": "돌려주는 범위",
+              "levels": {
+                "0": "오후에는 반납도 안 된다고 한다.",
+                "1": "반납을 가리키는지 흐리다.",
+                "2": "오후에도 반납은 가능하다고 설명한다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G6-language-11-S1-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G6-language-11-S1-A-Q2",
+          "kind": "explanation",
+          "prompt": "명단에 있는 사람이 오후에 새 공구를 빌리겠다고 합니다. 왜 어렵나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G6-language-11-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S1-A-p2",
+              "sentenceId": "PV2-G6-language-11-S1-A-p2-s3",
+              "quote": "명단에 없는 사람은",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G6-language-11-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S1-A-p2",
+              "sentenceId": "PV2-G6-language-11-S1-A-p2-s2",
+              "quote": "오전에만 공구를",
+              "start": 10
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "명단 조건은 맞지만 새로 빌릴 수 있는 시각은 오전뿐이다.",
+          "rubric": [
+            {
+              "criterion": "명단에 있는 사람이 오후에 새 공구를 빌리겠다고 합니다. 왜 어렵나요?",
+              "levels": {
+                "0": "명단에 있으면 언제든 이용할 수 있다고 함",
+                "1": "오후라고만 답함",
+                "2": "명단 조건은 맞지만 새로 빌릴 수 있는 시각은 오전뿐이다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G6-language-11-S1-A-Q3",
+          "kind": "explanation",
+          "prompt": "“오후에는 공구를 사용하지 못한다.”가 원래 안내의 범위를 넓히는 이유를 쓰세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G6-language-11-S1-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S1-A-p2",
+              "sentenceId": "PV2-G6-language-11-S1-A-p2-s2",
+              "quote": "오전에만 공구를 빌릴 수 있다.",
+              "start": 10
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "원문은 오후에 새로 빌리는 일을 제한한다. 빌린 공구의 사용을 금지하는 규칙은 제시되지 않았다.",
+          "rubric": [
+            {
+              "criterion": "“오후에는 공구를 사용하지 못한다.”가 원래 안내의 범위를 넓히는 이유를 쓰세요.",
+              "levels": {
+                "0": "빌리기와 사용이 항상 같은 행위라고 함",
+                "1": "일이 다르다고만 함",
+                "2": "원문은 오후에 새로 빌리는 일을 제한한다. 빌린 공구의 사용을 금지하는 규칙은 제시되지 않았다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "조건·부정의 범위를 문맥과 대조하고 분명하게 쓰는 보조 활동",
+          "remainingGap": "생략·중의성은 그 자체로 문법 오류가 아님. 준비·명료화 활동을 해당 성취기준의 직접 측정이라고 주장하지 않음.",
+          "links": [
+            {
+              "id": "PV2-G6-language-11-S1-A-C1",
+              "code": "6국04-06",
+              "subject": "국어",
+              "statement": "글과 담화에 쓰인 단어 및 문장, 띄어쓰기를 민감하게 살펴 바르게 고치는 태도를 지닌다.",
+              "gradeBand": [
+                5,
+                6
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 735,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "문장 이해·명료한 표현의 보조",
+              "includedComponent": "조건·부정의 범위를 문맥과 대조하고 분명하게 쓰는 보조 활동",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G6-language-11-S1-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "e466a5b561d573017d6b1a7f0d2454f9cc257cb733366db55ede7568a484eb3b"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "조건이 걸린 행동과 금지의 범위 알기",
+      "presentationOrder": [
+        "PV2-G6-language-11-S1-A-Q1",
+        "PV2-G6-language-11-S1-A-Q2",
+        "PV2-G6-language-11-S1-A-Q3"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G6-language-11-S1-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      }
+    },
+    {
+      "id": "PV2-G6-language-11-S6-A",
+      "version": 1,
+      "microSkillId": "plan-G6-language-11",
+      "skillName": "조건·부정의 범위",
+      "grade": 6,
+      "track": "language",
+      "stage": "S6",
+      "stageLabel": "새롭게 엮기",
+      "variant": "A",
+      "title": "누가 언제 제출할 수 있을까",
+      "purpose": "transfer_check",
+      "familyId": "PV2-G6-language-11-S6-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G6-language-11-S6-A-p1",
+          "text": "전시 접수 규칙 가. 신청 확인을 받은 팀은 수요일 오후 세 시까지 작품을 안내대에 낸다. 신청 확인을 받지 않은 팀은 작품을 낼 수 없다. 받는 작품은 팀당 한 점이다.",
+          "sentences": [
+            {
+              "id": "PV2-G6-language-11-S6-A-p1-s1",
+              "text": "전시 접수 규칙 가."
+            },
+            {
+              "id": "PV2-G6-language-11-S6-A-p1-s2",
+              "text": "신청 확인을 받은 팀은 수요일 오후 세 시까지 작품을 안내대에 낸다."
+            },
+            {
+              "id": "PV2-G6-language-11-S6-A-p1-s3",
+              "text": "신청 확인을 받지 않은 팀은 작품을 낼 수 없다."
+            },
+            {
+              "id": "PV2-G6-language-11-S6-A-p1-s4",
+              "text": "받는 작품은 팀당 한 점이다."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G6-language-11-S6-A-p2",
+          "text": "변경 알림 나. 전시대 설치가 늦어져 수요일에 안내대를 쓰지 못하는 제2전시실 팀은 목요일 오전 열 시까지 옆방에 작품을 낼 수 있다. 제1전시실 팀의 날짜와 장소는 그대로다. 어느 전시실이든 신청 확인과 한 점 제한은 그대로다.",
+          "sentences": [
+            {
+              "id": "PV2-G6-language-11-S6-A-p2-s1",
+              "text": "변경 알림 나."
+            },
+            {
+              "id": "PV2-G6-language-11-S6-A-p2-s2",
+              "text": "전시대 설치가 늦어져 수요일에 안내대를 쓰지 못하는 제2전시실 팀은 목요일 오전 열 시까지 옆방에 작품을 낼 수 있다."
+            },
+            {
+              "id": "PV2-G6-language-11-S6-A-p2-s3",
+              "text": "제1전시실 팀의 날짜와 장소는 그대로다."
+            },
+            {
+              "id": "PV2-G6-language-11-S6-A-p2-s4",
+              "text": "어느 전시실이든 신청 확인과 한 점 제한은 그대로다."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G6-language-11-S6-A-p3",
+          "text": "초고. 두 전시실 팀은 수요일에 접수하지 않는다. 목요일까지는 신청을 확인하지 않아도 된다.",
+          "sentences": [
+            {
+              "id": "PV2-G6-language-11-S6-A-p3-s1",
+              "text": "초고."
+            },
+            {
+              "id": "PV2-G6-language-11-S6-A-p3-s2",
+              "text": "두 전시실 팀은 수요일에 접수하지 않는다."
+            },
+            {
+              "id": "PV2-G6-language-11-S6-A-p3-s3",
+              "text": "목요일까지는 신청을 확인하지 않아도 된다."
+            }
+          ]
+        }
+      ],
+      "charCount": 276,
+      "contentHash": "d154ec5603c6631742d1324fb354f53b61c1934babd3bda1279bedd5ad6de849",
+      "textDemand": {
+        "format": "자체 집필한 가상 상황·메모·대화·문장",
+        "gradeCondition": "복합 구조·다중 자료·반례와 불확실성. 새 독자·매체·목적에 맞게 종합하고 수정.",
+        "lengthReview": "별도 장르·기능 분량, 장문 코스 기준 충족을 주장하지 않음"
+      },
+      "taskDemand": {
+        "operation": "일정 예외와 공통 조건을 함께 전하기",
+        "evidenceDistance": "복수 자료",
+        "support": "짧은 예제 또는 상황 자료를 먼저 제공한다. 지원과 사전 노출을 기록한다."
+      },
+      "teacherGuide": "문장에 쓰인 말과 상황이 알려 주는 뜻을 함께 확인한다. 주 과제를 먼저 받고 어떤 자료와 도움을 제공했는지 기록한다.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G6-language-11-S6-A-Q1",
+          "kind": "revision",
+          "prompt": "두 전시실 팀이 읽을 접수 안내를 새로 쓰세요. 각 팀의 때·곳, 함께 지켜야 할 조건을 밝히고 초고의 잘못된 부분을 고치세요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p1",
+              "sentenceId": "PV2-G6-language-11-S6-A-p1-s2",
+              "quote": "수요일 오후 세 시까지 작품을 안내대에",
+              "start": 13
+            },
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p1",
+              "sentenceId": "PV2-G6-language-11-S6-A-p1-s3",
+              "quote": "확인을 받지 않은 팀은 작품을 낼 수 없다.",
+              "start": 3
+            },
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p2",
+              "sentenceId": "PV2-G6-language-11-S6-A-p2-s2",
+              "quote": "목요일 오전 열 시까지 옆방에",
+              "start": 38
+            },
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p2",
+              "sentenceId": "PV2-G6-language-11-S6-A-p2-s3",
+              "quote": "제1전시실 팀의 날짜와 장소는 그대로다.",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p2",
+              "sentenceId": "PV2-G6-language-11-S6-A-p2-s4",
+              "quote": "신청 확인과 한 점 제한은 그대로다.",
+              "start": 9
+            },
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p3",
+              "sentenceId": "PV2-G6-language-11-S6-A-p3-s2",
+              "quote": "두 전시실 팀은 수요일에 접수하지 않는다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "신청 확인을 받은 팀만 한 점씩 낼 수 있습니다. 제1전시실 팀은 수요일 오후 세 시까지 안내대에 내세요. 수요일에 안내대를 쓰지 못하는 제2전시실 팀은 목요일 오전 열 시까지 옆방에 낼 수 있습니다.",
+          "rubric": [
+            {
+              "criterion": "전시실별 적용",
+              "levels": {
+                "0": "제1전시실의 수요일 접수도 취소되었다고 쓴다.",
+                "1": "장소·시각·대상 중 한 가지가 빠지거나 흐리다.",
+                "2": "제1의 수요일 3시 안내대와 제2의 목요일 10시 옆방을 정확히 구별한다."
+              }
+            },
+            {
+              "criterion": "공통 조건",
+              "levels": {
+                "0": "목요일에는 확인 없이 낼 수 있다고 쓴다.",
+                "1": "확인과 수량 중 하나만 분명하다.",
+                "2": "신청 확인을 받은 팀만 제출하고 팀당 한 점임을 전한다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G6-language-11-S6-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G6-language-11-S6-A-Q2",
+          "kind": "explanation",
+          "prompt": "“두 전시실 팀은 수요일에 접수하지 않는다.”가 무엇을 잘못 넓혔나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p2",
+              "sentenceId": "PV2-G6-language-11-S6-A-p2-s3",
+              "quote": "제1전시실 팀의 날짜와 장소는 그대로다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "제2전시실 팀에 해당하는 안내대 사용 제한을 제1전시실까지 넓혔다.",
+          "rubric": [
+            {
+              "criterion": "“두 전시실 팀은 수요일에 접수하지 않는다.”가 무엇을 잘못 넓혔나요?",
+              "levels": {
+                "0": "두 팀 모두 수요일에 낼 수 없다고 함",
+                "1": "전시실 중 하나를 말함",
+                "2": "제2전시실 팀에 해당하는 안내대 사용 제한을 제1전시실까지 넓혔다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G6-language-11-S6-A-Q3",
+          "kind": "explanation",
+          "prompt": "제2전시실의 신청 확인이 없는 팀이 목요일에 오면 제출할 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p2",
+              "sentenceId": "PV2-G6-language-11-S6-A-p2-s2",
+              "quote": "목요일 오전 열 시까지 옆방에",
+              "start": 38
+            },
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p2",
+              "sentenceId": "PV2-G6-language-11-S6-A-p2-s4",
+              "quote": "신청 확인과 한 점 제한은 그대로다.",
+              "start": 9
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "낼 수 없다. 목요일은 일정·장소의 예외지만 신청 확인 조건은 그대로다.",
+          "rubric": [
+            {
+              "criterion": "제2전시실의 신청 확인이 없는 팀이 목요일에 오면 제출할 수 있나요?",
+              "levels": {
+                "0": "목요일만 확인 없이 받는다고 함",
+                "1": "낼 수 없다고만 함",
+                "2": "낼 수 없다. 목요일은 일정·장소의 예외지만 신청 확인 조건은 그대로다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G6-language-11-S6-A-Q4",
+          "kind": "explanation",
+          "prompt": "목요일 오전에 작품 두 점을 가져온 확인 팀에게 무엇을 안내하나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p1",
+              "sentenceId": "PV2-G6-language-11-S6-A-p1-s4",
+              "quote": "받는 작품은 팀당 한 점이다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "신청 확인을 받았더라도 팀당 한 점만 낼 수 있다고 안내한다.",
+          "rubric": [
+            {
+              "criterion": "목요일 오전에 작품 두 점을 가져온 확인 팀에게 무엇을 안내하나요?",
+              "levels": {
+                "0": "확인했으므로 두 점 모두 가능하다고 함",
+                "1": "한 점이라고만 함",
+                "2": "신청 확인을 받았더라도 팀당 한 점만 낼 수 있다고 안내한다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G6-language-11-S6-A-Q5",
+          "kind": "explanation",
+          "prompt": "“제1전시실은 목요일 옆방에 내지 않는다.” 한 문장만으로 제1전시실 팀이 어디에 갈지 분명할까요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p1",
+              "sentenceId": "PV2-G6-language-11-S6-A-p1-s2",
+              "quote": "수요일 오후 세 시까지 작품을 안내대에",
+              "start": 13
+            },
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p2",
+              "sentenceId": "PV2-G6-language-11-S6-A-p2-s3",
+              "quote": "제1전시실 팀의 날짜와 장소는 그대로다.",
+              "start": 0
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "그 문장은 목요일 옆방이 아니라는 점만 알린다. 수요일 오후 세 시까지 안내대에 낸다는 안내를 넣어야 장소와 때가 분명하다.",
+          "rubric": [
+            {
+              "criterion": "“제1전시실은 목요일 옆방에 내지 않는다.” 한 문장만으로 제1전시실 팀이 어디에 갈지 분명할까요?",
+              "levels": {
+                "0": "제1전시실은 어디에도 제출하지 않는다고 함",
+                "1": "원래 안내가 필요하다고만 함",
+                "2": "그 문장은 목요일 옆방이 아니라는 점만 알린다. 수요일 오후 세 시까지 안내대에 낸다는 안내를 넣어야 장소와 때가 분명하다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        },
+        {
+          "id": "PV2-G6-language-11-S6-A-Q6",
+          "kind": "revision",
+          "prompt": "안내를 게시한 뒤 제2전시실의 접수 마감이 바뀐다면 공통 조건을 유지하며 어떤 부분을 다시 써야 할까요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p2",
+              "sentenceId": "PV2-G6-language-11-S6-A-p2-s2",
+              "quote": "목요일 오전 열 시까지 옆방에",
+              "start": 38
+            },
+            {
+              "materialId": "PV2-G6-language-11-S6-A",
+              "version": 1,
+              "paragraphId": "PV2-G6-language-11-S6-A-p2",
+              "sentenceId": "PV2-G6-language-11-S6-A-p2-s4",
+              "quote": "신청 확인과 한 점 제한은 그대로다.",
+              "start": 9
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "제2전시실 팀의 제출 시각을 확인한 뒤 그 줄만 고치고, 신청 확인과 팀당 한 점은 공통 안내에 남긴다.",
+          "rubric": [
+            {
+              "criterion": "안내를 게시한 뒤 제2전시실의 접수 마감이 바뀐다면 공통 조건을 유지하며 어떤 부분을 다시 써야 할까요?",
+              "levels": {
+                "0": "두 팀 모두 접수 마감이 바뀌었다고 함",
+                "1": "시각만 바꾼다고 쓰지만 어느 팀인지 흐리다.",
+                "2": "제2전시실 팀의 제출 시각을 확인한 뒤 그 줄만 고치고, 신청 확인과 팀당 한 점은 공통 안내에 남긴다."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          }
+        }
+      ],
+      "source": {
+        "authorship": "자체 집필한 가상 장면과 문장, 교사용 예시",
+        "factualBasis": "문장의 의미 판단에 필요한 상황과 약속을 본문에 제시.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-19",
+          "basis": "로컬 국어2022-33 원문 대조. 최신 통합 고시 전량 비교·독립 교사 승인 별도 대기.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "조건·부정의 범위를 문맥과 대조하고 분명하게 쓰는 보조 활동",
+          "remainingGap": "생략·중의성은 그 자체로 문법 오류가 아님. 준비·명료화 활동을 해당 성취기준의 직접 측정이라고 주장하지 않음.",
+          "links": [
+            {
+              "id": "PV2-G6-language-11-S6-A-C1",
+              "code": "6국04-06",
+              "subject": "국어",
+              "statement": "글과 담화에 쓰인 단어 및 문장, 띄어쓰기를 민감하게 살펴 바르게 고치는 태도를 지닌다.",
+              "gradeBand": [
+                5,
+                6
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 735,
+              "noticeVersion": "2022-33",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "문장 이해·명료한 표현의 보조",
+              "includedComponent": "조건·부정의 범위를 문맥과 대조하고 분명하게 쓰는 보조 활동",
+              "notAssessed": [
+                "실제 발음·억양·말하기 상호작용은 별도 관찰",
+                "학년 난도와 전체 성취기준 달성은 별도 검토",
+                "전체 성취기준 달성과 언어에 대한 태도·호기심은 별도 확인"
+              ],
+              "questionIds": [
+                "PV2-G6-language-11-S6-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "b386173ee152f629272a34678aaec563363b3765be39adcb0a9966699a2974da"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-14",
+      "learnerStageLabel": "일정 예외와 공통 조건을 함께 전하기",
+      "presentationOrder": [
+        "PV2-G6-language-11-S6-A-Q1",
+        "PV2-G6-language-11-S6-A-Q2",
+        "PV2-G6-language-11-S6-A-Q3",
+        "PV2-G6-language-11-S6-A-Q4",
+        "PV2-G6-language-11-S6-A-Q5",
+        "PV2-G6-language-11-S6-A-Q6"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G6-language-11-S6-A-Q1",
+        "responseMode": "문장을 읽은 뒤 남긴 서면 설명 또는 고친 문장",
+        "interpretationPolicy": "학생이 문맥에 맞는 의미와 관계를 보존하면 다른 어휘나 문장 구성도 인정한다.",
+        "notAssessed": [
+          "실제 발음·억양·말하기 상호작용은 별도 관찰",
+          "학년 난도와 전체 성취기준 달성은 별도 검토"
+        ],
+        "teacherApproval": "pending"
+      },
+      "readingExercise": {
+        "sourceParagraphIds": [
+          "PV2-G6-language-11-S6-A-p1",
+          "PV2-G6-language-11-S6-A-p2",
+          "PV2-G6-language-11-S6-A-p3"
+        ]
+      }
+    }
+  ]
+}

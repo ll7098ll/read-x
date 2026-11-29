@@ -1,0 +1,61 @@
+{
+  "asOf": "2026-11-19",
+  "contentSnapshotHash": "268ac9e3b8d9c92c31be08f014136c3e3084baec76e9e33ee1389d7c33e6d879",
+  "mediaAssetsHash": "bc92dd946b6b6ba8d551eab2ddafcd8594db84950d3bd39dcea67111218b9f82",
+  "reviewType": "AI 정지 이미지 편집 검토. 실제 교사 승인·브라우저 실행·학생 시각 반응과 구별.",
+  "reviewer": "AI_editorial_review",
+  "status": "reviewed_with_bounded_scope",
+  "images": 30,
+  "inspectedArtifacts": [
+    {
+      "path": "output/expansion-v2-11/media-preview-1.png",
+      "sha256": "7474afaf05e41d48ee4e42869dfdf4513f271ae9095f2c4691b4ace24d76e38d"
+    },
+    {
+      "path": "output/expansion-v2-11/media-preview-2.png",
+      "sha256": "de10a7503b99c2d89d521534d57ee41ee9b5d3d2affaf555804808cc17833273"
+    },
+    {
+      "path": "output/expansion-v2-11/media-preview-3.png",
+      "sha256": "379d2b509ff631ab99de69041c1115e813bcfe3d5faa5bdfea17a319ab14de85"
+    },
+    {
+      "path": "output/expansion-v2-11/media-preview-4.png",
+      "sha256": "36d22ae9412f58b9f6b9896dc8074a891afa623ca47a95d033dccc91946a1f95"
+    },
+    {
+      "path": "output/expansion-v2-11/media/PV2-G3-media-03-S3-A-MP1.png",
+      "sha256": "59edc3b4ee878bb6527953112477757b0e273548fe733152ca4cc5223070066a"
+    },
+    {
+      "path": "output/expansion-v2-11/media/PV2-G5-media-04-S3-A-MP1.png",
+      "sha256": "6f183211d3e86e87def6ade046ba168ada9bbef85081b18710a2ea23cd71e1d3"
+    }
+  ],
+  "findings": [
+    {
+      "scope": "전체30이미지 미리보기",
+      "result": "한글 표시·버튼 모양·카드의 크기 대비·표의 칸·줄바꿈을 정적으로 확인."
+    },
+    {
+      "scope": "지도6개",
+      "result": "입구·목적지·연결선·경유점·그림의 위 방향·막힘의 빗금과 글자 표시가 보임. 실제 거리·시간의 축척 지도로 주장하지 않음."
+    },
+    {
+      "scope": "초3 S3 지도 원본",
+      "result": "마당과 작은극장 사이의 막힌 다와 아래쪽 열린 라·마·바 연결을 원본 크기로 확인."
+    },
+    {
+      "scope": "초5 S3 표 원본",
+      "result": "6열을1600px 폭에 배치해 학년군·대상·응답·긍정·아쉬움·미응답의 제목과 숫자를 읽을 수 있게 구성."
+    },
+    {
+      "scope": "문자 대체",
+      "result": "지도 위치·연결과 열린 상태, 화면 버튼 모양을 같은 의미의 텍스트로 제공. 해설·학생 실제 응답을 넣지 않음."
+    }
+  ],
+  "limits": [
+    "정지 이미지의 배치·문자·연결 확인이며 실제 앱 조작·이동·현장 응답을 관찰한 것은 아님.",
+    "모든 기기·실제 브라우저 인쇄·학생 판독 난도는 미검증."
+  ]
+}

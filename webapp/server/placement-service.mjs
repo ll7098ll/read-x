@@ -8,9 +8,9 @@ export function createPlacementService({db, lessons, delegate, calibration}) {
   const get=u=>{const row=db.prepare('SELECT body FROM learning_placements WHERE id=? AND tenant_id=?').get(`${u.tenantId}:${u.id}`,u.tenantId);return row?JSON.parse(row.body):null;};
   const put=(u,r)=>db.prepare('INSERT INTO learning_placements VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body').run(`${u.tenantId}:${u.id}`,u.tenantId,JSON.stringify(r));
   const form=r=>r.formSnapshot||placementFormAtVersion(r.grade,r.branch,r.version);
-  const view=(r,teacher=false)=>{if(!r)return r;const {formSnapshot,branchForms,calibrationContext,applicationComparison,...record}=r;
+  const view=(r,teacher=false)=>{if(!r)return r;const {formSnapshot,branchForms,calibrationContext,applicationComparison,calibrationHold,decisionHistory,initialDecision,...record}=r;
     const recommendation=!teacher&&record.recommendation?{...record.recommendation,profile:record.recommendation.profile.map(({skill,label,correct,total})=>({skill,label,correct,total}))}:record.recommendation;
-    return {...record,...(recommendation?{recommendation}:{}),...(teacher?{calibrationContext,applicationComparison}:{}),form:teacher?form(r):publicForm(form(r)),candidates:r.recommendation?Object.entries(courseLessons[r.grade]).map(([course,id])=>{const l=lessons.find(l=>l.id===id);return l&&{id:l.id,course,title:l.title,goalIds:l.goalIds};}).filter(Boolean):[]};};
+    return {...record,...(recommendation?{recommendation}:{}),...(teacher?{calibrationContext,applicationComparison,calibrationHold,decisionHistory,initialDecision}:{}),form:teacher?form(r):publicForm(form(r)),candidates:r.recommendation?Object.entries(courseLessons[r.grade]).map(([course,id])=>{const l=lessons.find(l=>l.id===id);return l&&{id:l.id,course,title:l.title,goalIds:l.goalIds};}).filter(Boolean):[]};};
   return ({user:u,state,path,method,body,at})=>{
     const audit=(action,id)=>state.audit.push({at,actor:u.id,action,id});
     if(path==='/learning/placement' && method==='GET') {

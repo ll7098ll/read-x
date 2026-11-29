@@ -1,0 +1,21 @@
+[
+  {
+    "id": "PV2-G1-literature-07-S2-A", "version": 1, "grade": 1,
+    "title": "빗방울의 인사", "genre": "동시", "goal": "여러 행에 되풀이되는 말을 찾아요.",
+    "image": "rain-poem.webp", "alt": "종이 창틀 너머 잎 끝에 빗방울이 맺혀 있어요.",
+    "source": "data/content_authoring/expansion_v2_04/sets.json",
+    "workbook": "expansion-v2-04/학생용_문제집.html"
+  },
+  {
+    "id": "corpus-v2:P22-G3-S1-02", "version": 2, "grade": 3,
+    "title": "찾을 수 있게 쓰는 분실물 안내", "genre": "생활문", "goal": "같은 색 우산을 구별할 단서를 찾아요.",
+    "image": "lost-and-found.webp", "alt": "학교 복도 보관대에 필통, 물병, 모자가 놓여 있어요.",
+    "source": "data/curriculum_2022/revisions/grade-3.json"
+  },
+  {
+    "id": "corpus-v2:P22-G5-S2-01", "version": 2, "grade": 5,
+    "title": "평균이 같은 두 모둠의 다른 모습", "genre": "정보문", "goal": "두 모둠의 독서 기록을 비교하고 그 차이를 설명해요.",
+    "image": "reading-records.webp", "alt": "학교 도서관 책상에 닫힌 독서 기록장과 연필이 놓여 있어요.",
+    "source": "data/curriculum_2022/revisions/grade-5.json"
+  }
+]

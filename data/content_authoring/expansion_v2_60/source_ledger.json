@@ -1,0 +1,72 @@
+{
+  "checkedOn": "2026-11-26",
+  "scope": "초6 설명의 개념 정의만 공공기관 및 학회 자료로 확인했다. 모형, 인물, 관찰, 지명과 수치는 연습용 가상 사례다.",
+  "sources": [
+    {
+      "id": "epa-pavement",
+      "publisher": "미국 환경보호청",
+      "title": "Types of Green Infrastructure",
+      "url": "https://www.epa.gov/green-infrastructure/types-green-infrastructure#permeablepavements",
+      "locator": "Permeable Pavements",
+      "exposureFamilyIds": ["permeable-pavement-surface-infiltration"],
+      "facts": {"infiltration": "투수 포장은 빗물이 표면을 통과해 아래 자갈이나 흙 층으로 스며들 수 있도록 설계한다."}
+    },
+    {
+      "id": "usgs-watershed",
+      "publisher": "미국 지질조사국",
+      "title": "Watersheds and Drainage Basins",
+      "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
+      "locator": "Watershed 정의와 drainage divide 설명",
+      "exposureFamilyIds": ["watershed-common-outlet-and-ridge-divide"],
+      "facts": {
+        "outlet": "유역은 공통 출구로 물이 흘러드는 땅의 범위이며, 어느 지점을 출구로 삼는지에 따라 달라진다.",
+        "divide": "언덕과 능선은 이웃 유역을 나누는 분수계가 될 수 있다."
+      }
+    },
+    {
+      "id": "nasa-eclipse",
+      "publisher": "미국 항공우주국",
+      "title": "Eclipses and the Moon",
+      "url": "https://science.nasa.gov/moon/eclipses/",
+      "locator": "Solar Eclipses와 Lunar Eclipses",
+      "exposureFamilyIds": ["solar-and-lunar-eclipse-interposition"],
+      "facts": {
+        "solar": "달이 태양과 지구 사이에 오면서 지구의 일부에서 태양이 부분적으로 혹은 완전히 가려지는 일식이 일어난다.",
+        "lunar": "월식은 지구가 태양과 달 사이에서 햇빛을 가리고 달이 지구의 그림자를 지날 때 일어난다."
+      }
+    },
+    {
+      "id": "fhwa-crossing",
+      "publisher": "미국 연방도로청",
+      "title": "Wildlife Crossing Structures Handbook, Chapter 4",
+      "url": "https://www.fhwa.dot.gov/clas/ctip/wildlife_crossing_structures/ch_4.aspx",
+      "locator": "Function of Wildlife Crossings and Associated Measures와 Structures 표",
+      "exposureFamilyIds": ["wildlife-road-crossing-overpass-underpass"],
+      "facts": {
+        "connection": "야생 동물 이동 통로의 주요 목적 가운데 하나는 도로로 나뉜 서식지와 야생 동물 개체군을 이어 주는 일이다.",
+        "designs": "목적과 동물의 특징에 따라 도로 위 다리형과 도로 아래 통과형 등 여러 설계가 쓰인다."
+      }
+    },
+    {
+      "id": "aip-echo",
+      "publisher": "미국 물리학협회",
+      "title": "American Institute of Physics Handbook, Architectural Acoustics",
+      "url": "https://web.mit.edu/8.13/8.13c/references-fall/aip/aip-handbook-section3a.pdf",
+      "locator": "Acoustical Terminology의 Echo 항목(MIT의 물리 실험 참고 자료)",
+      "exposureFamilyIds": ["sound-echo-reflection-and-delay"],
+      "facts": {"return": "메아리는 처음 전해진 파동과 구별할 만큼 세기와 시간 차이가 있는 되돌아온 소리다."}
+    },
+    {
+      "id": "noaa-weather-climate",
+      "publisher": "미국 국립기상청",
+      "title": "Climate versus Weather",
+      "url": "https://www.weather.gov/climateservices/CvW",
+      "locator": "날씨와 기후의 정의 및 Climate Normals 설명",
+      "exposureFamilyIds": ["weather-observation-versus-climate-pattern"],
+      "facts": {
+        "weather": "날씨는 주어진 시각과 장소에서 기온, 습도, 바람 등으로 나타나는 대기의 상태다.",
+        "climate": "기후 설명에는 기온과 강수의 장기적인 특징이 포함되며, 특정 날에 관찰한 값과 장기간 관찰치로 계산한 평년값은 구별한다."
+      }
+    }
+  ]
+}

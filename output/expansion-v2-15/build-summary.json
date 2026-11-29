@@ -1,0 +1,23 @@
+{
+  "asOf": "2026-11-19",
+  "passed": true,
+  "contentSnapshotHash": "19e21e82d8b962fb748f30bfaed98c6c0a50ee03a38cf31ca5ccfff878a2a2bb",
+  "sets": 18,
+  "questions": 78,
+  "narrativeWorks": 15,
+  "poems": 3,
+  "poetryLines": 19,
+  "primaryAnalyticCriteria": 36,
+  "revisedUnits": 6,
+  "filledCourses": [
+    "plan-G1-literature-02",
+    "plan-G2-literature-09",
+    "plan-G3-literature-05",
+    "plan-G4-literature-08",
+    "plan-G5-literature-07",
+    "plan-G6-literature-09"
+  ],
+  "browserRuntime": "not_tested",
+  "teacherApproval": "pending",
+  "studentCalibration": "pending"
+}

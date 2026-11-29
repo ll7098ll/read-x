@@ -1,0 +1,143 @@
+{
+  "scope": "6수행의 선언한 단계·자료 공급",
+  "expectedStageCounts": {
+    "plan-G1-information-09": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G2-information-03": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G3-information-04": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G4-information-09": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G5-information-14": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G6-information-03": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    }
+  },
+  "targetSets": 36,
+  "targetQuestions": 156,
+  "authoredSets": 36,
+  "authoredQuestions": 156,
+  "approvedSets": 0,
+  "remainingSets": 0,
+  "remainingQuestions": 0,
+  "skills": [
+    {
+      "skillId": "plan-G1-information-09",
+      "grade": 1,
+      "track": "information",
+      "name": "까닭과 결과 연결",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G2-information-03",
+      "grade": 2,
+      "track": "information",
+      "name": "대상과 특징 연결",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G3-information-04",
+      "grade": 3,
+      "track": "information",
+      "name": "핵심어로 간추리기",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G4-information-09",
+      "grade": 4,
+      "track": "information",
+      "name": "인과 관계 연결",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G5-information-14",
+      "grade": 5,
+      "track": "information",
+      "name": "문제 해결에 정보 활용",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G6-information-03",
+      "grade": 6,
+      "track": "information",
+      "name": "개념 정의와 적용",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    }
+  ],
+  "audioDraftSetsTechnicallyVerified": 0,
+  "listeningAudioDraftSets": 0,
+  "readingModelAudioDraftSets": 0
+}

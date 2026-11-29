@@ -3,6 +3,7 @@ import { enterExam } from "../../services/examNavigation";
 import { ParentDemoDashboard } from "./ParentDemoDashboard";
 import { LearningIllustration } from "../brand/LearningIllustration";
 import React, { useState } from "react";
+import { readDemoOption } from '../../services/demoView';
 import {
   ArrowRight,
   BookOpen,
@@ -28,7 +29,7 @@ function ParentPracticeHub({
   subskillMeta: SubskillMeta[];
 }) {
   const { responseDrafts, assignments } = useCoursewareStore();
-  const [tab, setTab] = useState("summary");
+  const [tab, setTab] = useState(() => readDemoOption('view',['summary','notes','conversation'],'summary'));
   const journeyAttempts = useLearningJourney((s) => s.attempts);
   const drafts = [
     ...Object.entries(responseDrafts),

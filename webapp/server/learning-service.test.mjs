@@ -2,6 +2,7 @@ import { createHttpExamClient } from '../shared/http-exam-client.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
+import {createHash,randomUUID} from 'node:crypto';
 import { createExamService } from './exam-service.mjs';
 
 const password = 'Learning-Integration-2026';
@@ -35,18 +36,156 @@ async function fixture(t, { dbPath = ':memory:' } = {}) {
   const catalog = await teacher('/learning/catalog');
   const preview = await teacher(`/learning/catalog/${catalog.lessons[0].id}`);
   const create = () => teacher('/learning/assignments', { lessonId:preview.lesson.id, studentIds:[enrolled.student.id], level:'standard', dueAt:Date.now()+86400000 });
-  return { teacher, student, parent, other, enrolled, preview, create, stop, setTime: at => { time=at; } };
+  return {teacher,student,parent,other,client,enrolled,preview,create,stop,setTime:at=>{time=at;}};
 }
 const approve = f => f.teacher('/learning/approvals', { lessonId:f.preview.lesson.id, contentHash:f.preview.contentHash, note:'지문과 문항의 학년 적합성 및 정답 근거를 검토했습니다.', pilot:true });
+
+test('an academy owner pauses new work without rewriting started work and requires a fresh approval after reopening',async t=>{
+  const f=await fixture(t);
+  await approve(f);
+  const active=(await f.create()).assignment,waiting=(await f.create()).assignment;
+  const run=await f.student('/learning/assignments/'+active.id+'/start',{});
+  const assignments=()=>f.student('/learning/dashboard');
+  const lessonId=f.preview.lesson.id,contentHash=f.preview.contentHash;
+  assert.deepEqual(await f.teacher('/learning/availability'),{lessons:[]});
+  assert.equal((await f.teacher('/learning/catalog/'+lessonId)).waitingStarts,1);
+  const assignment={lessonId,studentIds:[f.enrolled.student.id],level:'standard',dueAt:Date.now()+86400000};
+  const pause={lessonId,contentHash,holdRevision:0,paused:true,reason:'accuracy',reference:'CONTENT-REVIEW-01',confirmed:true,currentPassword:password};
+  const ownerDash=await f.teacher('/org/dashboard');
+  await f.teacher('/org/teachers',{name:'담당 교사',username:'reading_teacher',password,classIds:[ownerDash.classes[0].id]});
+  const teacher=f.client();
+  await teacher('/login',{username:'reading_teacher',password});
+  for(const client of [f.student,f.parent,teacher]){
+    await client('/learning/availability',pause,403);
+    await client('/learning/availability',undefined,403);
+  }
+  await f.teacher('/learning/availability',{...pause,currentPassword:'wrong'},400);
+  assert.deepEqual(await f.teacher('/learning/availability',pause),{approved:false,paused:true,holdRevision:1});
+  await f.teacher('/learning/availability',pause,409);
+  const teacherPreview=await teacher('/learning/catalog/'+lessonId);
+  assert.equal(teacherPreview.hold,undefined);
+  assert.equal(teacherPreview.waitingStarts,undefined);
+  assert.equal((await f.teacher('/learning/catalog/'+lessonId)).hold.reference,pause.reference);
+  const queue=async()=>(await f.teacher('/learning/availability')).lessons;
+  const [status]=await queue();
+  assert.equal(status.id,lessonId);
+  assert.equal(status.status,'paused');
+  assert.equal(status.waiting,1);
+  assert.deepEqual(status.assignments,[{id:waiting.id,title:waiting.title,className:ownerDash.classes[0].name,
+    dueAt:waiting.dueAt,waiting:1,started:0}]);
+  assert.ok(!JSON.stringify(status).includes(f.enrolled.student.id));
+  await teacher('/learning/approvals',{lessonId,contentHash,note:'가상 검토',pilot:true},409);
+  await f.teacher('/learning/assignments',assignment,409);
+  assert.equal((await assignments()).assignments.find(a=>a.id===waiting.id).newStartsPaused,true);
+  await f.student('/learning/assignments/'+waiting.id+'/start',{},409);
+  assert.equal((await f.student('/learning/assignments/'+active.id+'/start',{})).id,run.id);
+  assert.equal((await f.student('/notifications')).items.filter(item=>item.kind==='reading_assignment').length,1);
+  const signed=(await f.teacher('/audit/query',{})).entries.find(e=>e.review?.operation==='learning.content.pause');
+  assert.deepEqual(signed?.review,{operation:'learning.content.pause',lessonId,reference:pause.reference});
+  await f.teacher('/learning/availability',{...pause,holdRevision:1,paused:false,reference:'CONTENT-REVIEW-02'});
+  assert.equal((await queue())[0].status,'review_required');
+  await f.teacher('/learning/approvals',{lessonId,contentHash,holdRevision:0,note:'이전 검토',pilot:true},409);
+  await f.student('/learning/assignments/'+waiting.id+'/start',{},409);
+  await f.teacher('/learning/approvals',{lessonId,contentHash,holdRevision:2,note:'현재 자료 다시 검토',pilot:true});
+  assert.deepEqual(await queue(),[]);
+  assert.equal((await assignments()).assignments.find(a=>a.id===waiting.id).newStartsPaused,false);
+  assert.equal((await f.student('/learning/assignments/'+waiting.id+'/start',{})).assignment.id,waiting.id);
+  await f.create();
+});
+
+test('old-version replacement moves only eligible unstarted students and safely retries',async t=>{
+  const {DatabaseSync}=await import('node:sqlite');
+  const {mkdtemp,rm}=await import('node:fs/promises');
+  const {join}=await import('node:path'),{tmpdir}=await import('node:os');
+  const dir=await mkdtemp(join(tmpdir(),'readx-availability-'));
+  const dbPath=join(dir,'learning.sqlite'),f=await fixture(t,{dbPath});
+  t.after(async()=>{await f.stop();await rm(dir,{recursive:true,force:true});});
+  await approve(f);
+  const lessonId=f.preview.lesson.id,contentHash=f.preview.contentHash,tenant=f.enrolled.student.tenantId;
+  const otherStudent=(await f.other('/session')).user;
+  const {assignment}=await f.teacher('/learning/assignments',{lessonId,studentIds:[f.enrolled.student.id,otherStudent.id],
+    level:'standard',dueAt:Date.now()+86400000});
+  const originalNotice=(await f.student('/notifications')).items[0];
+  assert.equal(originalNotice.target,'#/student/classes?assignment='+assignment.id);
+  await f.student('/notifications/read',{ids:[originalNotice.id]});
+  const started=await f.other('/learning/assignments/'+assignment.id+'/start',{});
+  const hold={lessonId,contentHash,holdRevision:0,paused:true,reason:'accuracy',reference:'VERSION-REVIEW-01',confirmed:true,currentPassword:password};
+  await f.teacher('/learning/availability',hold);
+  await f.teacher('/learning/availability',{...hold,holdRevision:1,paused:false,reference:'VERSION-REVIEW-02'});
+  await f.teacher('/learning/approvals',{lessonId,contentHash,holdRevision:2,note:'현재 판본 승인',pilot:true});
+  const db=new DatabaseSync(dbPath);
+  try{
+    const key=tenant+':'+assignment.id;
+    const previous=JSON.parse(db.prepare('SELECT body FROM learning_assignments WHERE id=?').get(key).body);
+    previous.contentHash='f'.repeat(64);
+    db.prepare('UPDATE learning_assignments SET body=? WHERE id=?').run(JSON.stringify(previous),key);
+  }finally{db.close();}
+  const [review]=(await f.teacher('/learning/availability')).lessons;
+  assert.equal(review.status,'previous_version');
+  assert.equal(review.waiting,1);
+  assert.equal(review.assignments[0].id,assignment.id);
+  assert.equal(review.assignments[0].started,1);
+  f.setTime(assignment.dueAt+1);
+  await f.teacher('/login',{username:'teacher',password});
+  await f.student('/login',{username:'student',password});
+  await f.other('/login',{username:'other',password});
+  await f.parent('/login',{username:'parent',password});
+  assert.deepEqual(await f.teacher('/learning/availability'),{lessons:[]});
+  const {assignments}=await f.teacher('/learning/dashboard');
+  assert.deepEqual(assignments.find(a=>a.id===assignment.id).replacement,{contentHash,count:1});
+  const path='/learning/assignments/'+assignment.id+'/replace';
+  const request={requestId:randomUUID(),contentHash,dueAt:assignment.dueAt+86400000,confirmed:true};
+  await f.student(path,request,403);
+  await f.teacher(path,{...request,confirmed:false},400);
+  await f.teacher(path,{...request,contentHash:'e'.repeat(64)},409);
+  await f.teacher(path,{...request,dueAt:assignment.dueAt},400);
+  const moved=await f.teacher(path,request);
+  assert.equal(moved.moved,1);
+  assert.deepEqual(await f.teacher(path,request),moved);
+  await f.teacher(path,{...request,dueAt:request.dueAt+1000},409);
+  await f.teacher(path,{...request,requestId:randomUUID()},409);
+  await f.student('/learning/assignments/'+assignment.id+'/start',{},404);
+  const focused=await f.student('/learning/dashboard?assignment='+assignment.id);
+  assert.equal(focused.focusedAssignmentId,moved.assignmentId);
+  assert.equal(focused.runs.length,0);
+  assert.equal((await f.other('/learning/dashboard?assignment='+assignment.id)).focusedAssignmentId,assignment.id);
+  assert.equal((await f.other('/learning/dashboard?assignment='+moved.assignmentId)).focusedAssignmentId,null);
+  assert.equal((await f.parent('/learning/dashboard?assignment='+moved.assignmentId)).focusedAssignmentId,undefined);
+  const [replacedNotice]=(await f.student('/notifications')).items;
+  const legacyId=createHash('sha256').update(JSON.stringify([f.enrolled.student.id,'reading_assignment',moved.assignmentId,
+    f.enrolled.student.id,replacedNotice.at,0])).digest('hex');
+  assert.equal(replacedNotice.id,legacyId);
+  assert.equal(replacedNotice.kind,'reading_replaced');
+  assert.equal(replacedNotice.readAt,null);
+  assert.equal(replacedNotice.target,'#/student/classes?assignment='+moved.assignmentId);
+  await f.student('/notifications/read',{ids:[originalNotice.id]},404);
+  await f.student('/notifications/read',{ids:[replacedNotice.id]});
+  assert.equal((await f.student('/notifications')).unread,0);
+  assert.ok(!(await f.other('/notifications')).items.some(item=>item.kind==='reading_replaced'));
+  const newRun=await f.student('/learning/assignments/'+moved.assignmentId+'/start',{});
+  assert.equal(newRun.assignment.contentHash,contentHash);
+  assert.equal(newRun.assignment.dueAt,request.dueAt);
+  assert.equal((await f.other('/learning/runs/'+started.id)).assignment.id,assignment.id);
+  await f.other('/learning/assignments/'+moved.assignmentId+'/start',{},404);
+  assert.equal((await f.student('/learning/dashboard')).assignments.length,1);
+});
 
 test('teacher approval, immutable first answers, server grading, submission and frozen parent release', async t => {
   const f = await fixture(t);
   await f.teacher('/learning/assignments', { lessonId:f.preview.lesson.id, studentIds:[f.enrolled.student.id], level:'standard', dueAt:Date.now()+86400000 },409);
   await approve(f); const { assignment } = await f.create();
+  const notices=await f.student('/notifications');
+  assert.equal(notices.items[0].kind,'reading_assignment');
+  assert.equal(notices.items[0].title,assignment.title);
+  assert.deepEqual((await f.other('/notifications')).items,[]);
+  await f.other('/notifications/read',{ids:[notices.items[0].id]},404);
+  await f.teacher('/notifications',undefined,403);
   const first = await f.student(`/learning/assignments/${assignment.id}/start`,{});
   assert.equal((await f.student(`/learning/assignments/${assignment.id}/start`,{})).id,first.id);
   await f.other(`/learning/runs/${first.id}`,undefined,404);
   await f.parent(`/learning/runs/${first.id}`,undefined,404);
+  const publication=`/learning/runs/${first.id}/publication`;
+  await f.parent(publication,undefined,404);
   const run = structuredClone(first.run), qs = first.lesson.questions;
   for (const q of qs) run.responses[q.id] = { choice:q.responseKind==='explanation'?null:q.answer, evidence:q.evidence, reason:'본문의 조건을 연결해 설명했습니다.', hintLevel:1, revealed:false, submissions:[{ id:'sub-'+q.id, choice:q.responseKind==='explanation'?null:q.answer, evidence:q.evidence, reason:'본문의 조건을 연결해 설명했습니다.', hintLevel:1, choiceMatch:false, evidenceMatch:false, support:'independent' }] };
   const body = { revision:0, mutationId:'save-one', run, writing:'오늘 배운 조건과 관계를 내 말로 설명한 글입니다.' };
@@ -60,16 +199,48 @@ test('teacher approval, immutable first answers, server grading, submission and 
   await f.student(`/learning/runs/${first.id}/save`,{revision:1,mutationId:'tamper',run:tampered,writing:saved.writing},409);
   const submitted = await f.student(`/learning/runs/${first.id}/submit`,{revision:1});
   assert.equal(submitted.status,'submitted'); assert.equal(submitted.report.reviewed,0);
+  const reviewQueue=()=>f.teacher('/review-queue',{kind:'reading'});
+  assert.equal((await reviewQueue()).items[0].stage,'reading_review');
+  assert.deepEqual((await f.student('/notifications')).items,[]);
+  assert.deepEqual((await f.parent('/notifications')).items,[]);
   await f.student(`/learning/runs/${first.id}/save`,{...body,revision:2,mutationId:'late'},409);
   const reviews = Object.fromEntries(qs.map(q=>[q.id,{outcome:'success',note:'근거와 설명이 적절합니다.'}]));
-  const published = await f.teacher(`/learning/runs/${first.id}/review`,{revision:2,reviews,note:'공개된 의견',publish:true});
+  const draft = await f.teacher(`/learning/runs/${first.id}/review`,{revision:2,reviews,note:'공개된 의견'});
+  assert.equal((await reviewQueue()).items[0].stage,'reading_release');
+  const published = await f.teacher(`/learning/runs/${first.id}/review`,{revision:draft.revision,reviews,note:'공개된 의견',publish:true});
   assert.equal((await f.parent(`/learning/runs/${first.id}`)).report.reviewed,5);
+  assert.deepEqual(await f.parent(publication),{revision:published.revision});
+  await f.other(publication,undefined,404);
+  await f.parent(publication,{},404);
   assert.equal((await f.parent('/learning/dashboard')).runs.length,1);
-  await f.teacher(`/learning/runs/${first.id}/review`,{revision:published.revision,reviews,note:'아직 공개하지 않은 수정 의견'});
+  assert.deepEqual((await reviewQueue()).items,[]);
+  const result=(await f.parent('/notifications')).items[0];
+  assert.equal(result.kind,'reading_result');
+  assert.equal(result.target,`#/parent/classes/${first.id}`);
+  assert.equal(result.readAt,null);
+  await f.parent('/notifications/read',{ids:[result.id,result.id]});
+  await f.parent('/notifications/read',{ids:[result.id]});
+  assert.equal((await f.parent('/notifications')).unread,0);
+  assert.equal((await f.student('/notifications')).unread,1);
+  assert.ok(!JSON.stringify(result).includes('공개된 의견'));
+  const changedDraft=await f.teacher(`/learning/runs/${first.id}/review`,{revision:published.revision,reviews,note:'아직 공개하지 않은 수정 의견'});
+  const [changed]=(await reviewQueue()).items;
+  assert.equal(changed.stage,'reading_republish');
+  assert.equal(changed.target,`#/teacher/classes/${first.id}`);
   assert.equal((await f.parent(`/learning/runs/${first.id}`)).note,'공개된 의견');
-  await f.teacher(`/learning/runs/${first.id}/revoke`,{});
+  assert.deepEqual(await f.parent(publication),{revision:published.revision});
+  const revoke=`/learning/runs/${first.id}/revoke`;
+  await f.teacher(revoke,{revision:published.revision},409);
+  await f.teacher(revoke,{revision:changedDraft.revision});
+  const revoked=await f.teacher(`/learning/runs/${first.id}`);
+  assert.equal(revoked.revision,changedDraft.revision+1);
+  await f.teacher(`/learning/runs/${first.id}/review`,{revision:changedDraft.revision,reviews,note:'회수 전에 열었던 화면',publish:true},409);
   await f.parent(`/learning/runs/${first.id}`,undefined,404);
+  await f.parent(publication,undefined,404);
   assert.equal((await f.parent('/learning/dashboard')).runs.length,0);
+  assert.deepEqual((await f.parent('/notifications')).items,[]);
+  assert.equal((await reviewQueue()).items[0].stage,'reading_release');
+  await f.parent('/notifications/read',{ids:[result.id]},404);
 });
 
 test('unassigned, malformed, incomplete and unauthorized learning writes never become completed work', async t => {
@@ -84,6 +255,46 @@ test('unassigned, malformed, incomplete and unauthorized learning writes never b
   await f.student(`/learning/runs/${r.id}/save`,{revision:0,mutationId:'invalid-evidence',run:malformed,writing:''},400);
   await f.teacher(`/learning/runs/${r.id}/review`,{revision:0,note:'학습 중 공개',publish:true},409);
   assert.equal((await f.student(`/learning/runs/${r.id}`)).revision,0);
+});
+
+test('reading guidance is visible to the learner and stays out of guardian release and other learner views',async t=>{
+  const f=await fixture(t);await approve(f);
+  const {assignment}=await f.create();
+  const run=await f.student(`/learning/assignments/${assignment.id}/start`,{});
+  const activity={kind:'reading',recordId:run.id};
+  const {request}=await f.student('/assistance/request',{...activity,topic:'evidence',requestId:randomUUID()});
+  assert.equal((await f.teacher('/review-queue',{kind:'reading'})).items[0].stage,'help_reading');
+  await f.other('/assistance/activity',activity,404);
+  await f.parent('/assistance/activity',activity,403);
+  const body={id:request.id,revision:0,reply:'guidance'};
+  await f.teacher('/assistance/reply',{...body,note:'가'.repeat(401)},400);
+  await f.teacher('/assistance/reply',{...body,note:'질문 속 조건을 먼저 찾고 표시해 보세요.'});
+  assert.equal((await f.student('/assistance/activity',activity)).requests[0].note,'질문 속 조건을 먼저 찾고 표시해 보세요.');
+  const notice=(await f.student('/notifications')).items.find(item=>item.kind==='reading_help');
+  assert.equal(notice.target,`#/student/classes/${run.id}?help=1`);
+  assert.equal(JSON.stringify(notice).includes('질문 속 조건'),false);
+  assert.deepEqual((await f.parent('/notifications')).items,[]);
+});
+
+test('notification pagination reports the full unread count and no longer includes expired notices',async t=>{
+  const f=await fixture(t);
+  const now=(await f.student('/session')).serverNow;
+  for(let i=0;i<41;i++){
+    await f.teacher('/assignments',{studentIds:[f.enrolled.student.id],title:'검증 회차 '+i,
+      opensAt:now-1000,closesAt:now+35*86400000});
+  }
+  const first=await f.student('/notifications');
+  assert.equal(first.unread,41);
+  assert.equal(first.items.length,40);
+  const next=await f.student('/notifications?before='+first.next);
+  assert.equal(next.items.length,1);
+  assert.equal(next.next,null);
+  assert.ok(!first.items.some(item=>item.id===next.items[0].id));
+  await f.student('/notifications/read',{ids:first.items.map(item=>item.id)});
+  assert.equal((await f.student('/notifications')).unread,1);
+  f.setTime(now+30*86400000);
+  await f.student('/login',{username:'student',password});
+  assert.deepEqual(await f.student('/notifications'),{items:[],unread:0,next:null});
 });
 
 test('queued later hints do not rewrite the hint level of the first response',async t=>{

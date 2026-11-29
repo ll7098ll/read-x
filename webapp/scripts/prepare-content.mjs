@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { compileCorpus } from "./compile-corpus.mjs";
+import { prepareWorkbooks } from './prepare-workbooks.mjs';
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const root = existsSync(path.join(app, "content-sources"))
   ? path.join(app, "content-sources")
@@ -56,3 +57,4 @@ await writeFile(path.join(destination, "curriculum-library.html"), library);
 console.log(
   `ReadX content: ${corpus.passages.length} passages; ${corpus.revisionCoverage.revised} revised, ${corpus.revisionCoverage.practiceQuestions} practice questions.`,
 );
+await prepareWorkbooks(root,app);

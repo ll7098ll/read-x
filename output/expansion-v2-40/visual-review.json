@@ -1,0 +1,29 @@
+{
+  "asOf": "2026-11-26",
+  "passed": true,
+  "contentSnapshotHash": "a30e7edfef7cfcb6acc662ecdae21c20cda0879aa712cffc548f55ec061ad420",
+  "mediaAssetsHash": "921b48b73ee5c06959d86769739e52b772192ad0de1bb645bfaddb27b789e68f",
+  "reviewedPanels": 12,
+  "allPanelsBoundsAndTextWidthChecked": 67,
+  "method": "대표 이미지 12장을 미리보기 두 장으로 대조하고, 전체 그림 67장의 해시·크기·영역·글 폭을 검사함.",
+  "previews": [
+    {
+      "path": "output/expansion-v2-40/media-preview-1.png",
+      "sha256": "2802ae19c3278ed03ae33b67b205ffd9ceb53c0a86916ab9560d859d5924cc36"
+    },
+    {
+      "path": "output/expansion-v2-40/media-preview-2.png",
+      "sha256": "689517b4498e7aa9af6b138773da9e32bae9b128422240b754a34b1bbc266216"
+    }
+  ],
+  "checks": [
+    "물병·신발·바구니·종 그림과 그 아래 글",
+    "입력 칸의 토토와 별도의 저장 전 상태",
+    "파란 테두리 안의 여우 그림과 별도의 모음에 넣기 버튼",
+    "게시일과 적용일의 분리",
+    "두 포스터의 같은 문구와 바뀐 시각적 강조",
+    "가격표의 단위와 행",
+    "오른쪽 화살표와 실제 가는 방향"
+  ],
+  "limits": "실제 독자의 읽는 순서, 과제 난도, 수업에서의 읽기 결과는 별도 관찰."
+}

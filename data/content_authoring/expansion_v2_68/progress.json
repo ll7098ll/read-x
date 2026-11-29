@@ -1,0 +1,143 @@
+{
+  "scope": "6수행의 선언한 단계·자료 공급",
+  "expectedStageCounts": {
+    "plan-G1-language-05": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G2-language-02": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G3-language-10": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G4-language-06": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G5-language-09": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    },
+    "plan-G6-language-07": {
+      "S1": 1,
+      "S2": 1,
+      "S3": 1,
+      "S4": 1,
+      "S5": 1,
+      "S6": 1
+    }
+  },
+  "targetSets": 36,
+  "targetQuestions": 156,
+  "authoredSets": 36,
+  "authoredQuestions": 156,
+  "approvedSets": 0,
+  "remainingSets": 0,
+  "remainingQuestions": 0,
+  "skills": [
+    {
+      "skillId": "plan-G1-language-05",
+      "grade": 1,
+      "track": "language",
+      "name": "낱말의 같은 부분",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G2-language-02",
+      "grade": 2,
+      "track": "language",
+      "name": "낱말 끊어 읽기",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G3-language-10",
+      "grade": 3,
+      "track": "language",
+      "name": "접속어와 관계",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G4-language-06",
+      "grade": 4,
+      "track": "language",
+      "name": "문장 성분의 역할",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G5-language-09",
+      "grade": 5,
+      "track": "language",
+      "name": "담화의 지시 관계",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    },
+    {
+      "skillId": "plan-G6-language-07",
+      "grade": 6,
+      "track": "language",
+      "name": "복잡한 문장 호응",
+      "targetSets": 6,
+      "authoredSets": 6,
+      "authoredQuestions": 26,
+      "approvedSets": 0,
+      "audioDraftAssets": 0,
+      "assetRequirement": "텍스트 또는 실제 도표 자산",
+      "status": "draft_under_review"
+    }
+  ],
+  "audioDraftSetsTechnicallyVerified": 0,
+  "listeningAudioDraftSets": 0,
+  "readingModelAudioDraftSets": 0
+}

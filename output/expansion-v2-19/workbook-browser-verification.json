@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "browser": "Microsoft Edge 157.0.4341.60",
+  "checkedStudentWidth": 412,
+  "poems": 5,
+  "poemLines": 39,
+  "testedSkillStageFilter": true,
+  "studentExcludedTeacherAnswer": true,
+  "teacherAnalyticCriteria": 2,
+  "studentWorkbookHash": "46bc334461c20cd7bebfa5ba2888bb391a92163c0d4b9285604755dec9b377f1",
+  "teacherWorkbookHash": "0fc484ba708f84037df68e658f20868785e6b7a215c336d1b76af3b4a8047ce0"
+}

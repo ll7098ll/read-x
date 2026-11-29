@@ -1,0 +1,79 @@
+{
+  "asOf": "2026-11-29",
+  "passed": true,
+  "contentSnapshotHash": "be93a3dd7fd5a5d8e6e7043d838cbbff5457835e83c458fd087915ca49121f4a",
+  "sets": 36,
+  "questions": 156,
+  "mediaPanels": 76,
+  "firstResponse": {
+    "path": "학생용_매체_첫응답.html",
+    "sha256": "d0cf7a450a74b7cf073aaa961a71cc0ea0562833199b7b302703d6909151101b",
+    "questionIds": [
+      "PV2-G1-media-07-S1-A-Q1",
+      "PV2-G1-media-07-S2-A-Q1",
+      "PV2-G1-media-07-S3-A-Q1",
+      "PV2-G1-media-07-S4-A-Q1",
+      "PV2-G1-media-07-S5-A-Q1",
+      "PV2-G1-media-07-S6-A-Q1",
+      "PV2-G2-media-04-S1-A-Q1",
+      "PV2-G2-media-04-S2-A-Q1",
+      "PV2-G2-media-04-S3-A-Q1",
+      "PV2-G2-media-04-S4-A-Q1",
+      "PV2-G2-media-04-S5-A-Q1",
+      "PV2-G2-media-04-S6-A-Q1",
+      "PV2-G3-media-08-S1-A-Q1",
+      "PV2-G3-media-08-S2-A-Q1",
+      "PV2-G3-media-08-S3-A-Q1",
+      "PV2-G3-media-08-S4-A-Q1",
+      "PV2-G3-media-08-S5-A-Q1",
+      "PV2-G3-media-08-S6-A-Q1",
+      "PV2-G4-media-05-S1-A-Q1",
+      "PV2-G4-media-05-S2-A-Q1",
+      "PV2-G4-media-05-S3-A-Q1",
+      "PV2-G4-media-05-S4-A-Q1",
+      "PV2-G4-media-05-S5-A-Q1",
+      "PV2-G4-media-05-S6-A-Q1",
+      "PV2-G5-media-08-S1-A-Q1",
+      "PV2-G5-media-08-S2-A-Q1",
+      "PV2-G5-media-08-S3-A-Q1",
+      "PV2-G5-media-08-S4-A-Q1",
+      "PV2-G5-media-08-S5-A-Q1",
+      "PV2-G5-media-08-S6-A-Q1",
+      "PV2-G6-media-01-S1-A-Q1",
+      "PV2-G6-media-01-S2-A-Q1",
+      "PV2-G6-media-01-S3-A-Q1",
+      "PV2-G6-media-01-S4-A-Q1",
+      "PV2-G6-media-01-S5-A-Q1",
+      "PV2-G6-media-01-S6-A-Q1"
+    ],
+    "images": 76
+  },
+  "revisedUnits": 36,
+  "completedFirstStageCoverage": [
+    "plan-G1-media-07",
+    "plan-G2-media-04",
+    "plan-G3-media-08",
+    "plan-G4-media-05",
+    "plan-G5-media-08",
+    "plan-G6-media-01"
+  ],
+  "visualChecks": {
+    "barChartVisualChecks": {
+      "panels": 3,
+      "barMarksCheckedAgainstRenderedPixels": 6
+    },
+    "pictogramVisualChecks": {
+      "panels": 8,
+      "dataMarksCheckedAgainstRenderedPixels": 38
+    }
+  },
+  "panelKinds": {
+    "card": 39,
+    "pictogram": 8,
+    "table": 20,
+    "screen": 6,
+    "bar_chart": 3
+  },
+  "teacherApproval": "pending",
+  "studentCalibration": "pending"
+}

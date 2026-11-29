@@ -1,0 +1,48 @@
+{
+  "asOf": "2026-11-19",
+  "contentSnapshotHash": "2dd7049809fecb95f984947fdf39e87060520b498b9bdcfe4f4c58f051bb1373",
+  "mediaAssetsHash": "24cfdbff67af6fbcce7cc37833d6394166084afae87bd95c8be4ea34adfaf0d2",
+  "reviewType": "AI 정지 이미지 편집 검토",
+  "images": 31,
+  "inspectedArtifacts": [
+    {
+      "path": "output/expansion-v2-16/media-preview-1.png",
+      "sha256": "1143d9d02922f83d499270c23b21fa499ec2f6792d6ca417ca0a4b17dbe4f04c"
+    },
+    {
+      "path": "output/expansion-v2-16/media-preview-2.png",
+      "sha256": "1f8f3c0ba7fcfc8b5e435a00d258a6284368789bb198d7f936d9b74d9d90e76b"
+    },
+    {
+      "path": "output/expansion-v2-16/media-preview-3.png",
+      "sha256": "160a661b3ef90c4b95cf62ca0a0cb190018e34f3be4f414b96e1efd9531b1118"
+    },
+    {
+      "path": "output/expansion-v2-16/media-preview-4.png",
+      "sha256": "5b4d5ec98defb98ac5f6becd2fb8c6b6c2cdbba2bd6527b096c9929737e4cfa4"
+    },
+    {
+      "path": "output/expansion-v2-16/media/PV2-G3-media-03-S4-A-MP2.png",
+      "sha256": "86a7259cdc5ec6c2362960fe3884c0116d5885978198184b6664e98f269be304"
+    },
+    {
+      "path": "output/expansion-v2-16/media/PV2-G5-media-04-S1-A-MP1.png",
+      "sha256": "725c83366b96234d74d88008ecca87c808725d1e8d410c5cf73f261bab6630c5"
+    },
+    {
+      "path": "output/expansion-v2-16/media/PV2-G6-media-06-S6-A-MP1.png",
+      "sha256": "04ea7645b8d07d52739c0c0dfcf883d2c90b564774b19cfc65f21ef1f5c3a848"
+    },
+    {
+      "path": "output/expansion-v2-16/media/PV2-G6-media-06-S6-A-MP2.png",
+      "sha256": "c2a5dcfb88a75e7e884f0871f928f60bb978c057f1fd97550f4f7e28adb02ca9"
+    }
+  ],
+  "findings": [
+    "전체 미리보기에서 화면 글씨, 지도 연결, 막힌 길 표시, 표 셀의 줄바꿈을 살폈다.",
+    "공연 장소 표의 머리글, 설문 인원 표의 열 제목, 방문 기록의 단위·관찰 시간과 운영 메모를 수정 뒤 원본 크기로 다시 확인했다."
+  ],
+  "teacherApproval": "pending",
+  "studentCalibration": "pending",
+  "browserRuntime": "not_tested"
+}

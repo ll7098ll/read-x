@@ -1,0 +1,166 @@
+{
+  "passed": true,
+  "errors": [],
+  "stageFitWarnings": [],
+  "optionLengthCandidates": [],
+  "nearDuplicateCandidates": [],
+  "numericChecks": {},
+  "readingChecks": {},
+  "contentSnapshotHash": "8b3177a52578e5c1b5738d1723e4b20ba5a85352686586f58751f7edd64101c4",
+  "curriculumSourceCheckedSets": 6,
+  "factualSourceCheckedDraftSets": 0,
+  "factualAnchors": 0,
+  "curriculumSourceScopeAuditedSets": 18,
+  "curriculumSourceLinkedSets": 18,
+  "curriculumRelatedOnlySets": 12,
+  "graphCount": 0,
+  "graphEvidenceReferences": 0,
+  "poemCount": 0,
+  "poetryLineCount": 0,
+  "listeningSets": 0,
+  "spokenResponseTasks": 0,
+  "audioEvidenceReferences": 0,
+  "audioDraftSetsTechnicallyVerified": 0,
+  "oralReadingSets": 0,
+  "oralReadingTasks": 0,
+  "readingWordReferences": 0,
+  "writingProductionProtocolSets": 0,
+  "literaryInterpretationProtocolSets": 0,
+  "mediaReadingProtocolSets": 0,
+  "mediaPanelCount": 0,
+  "questionKinds": {
+    "explanation": 63,
+    "evidence_selection": 4,
+    "ordering": 2,
+    "classification": 3
+  },
+  "progress": {
+    "scope": "6수행의 선언한 단계·자료 공급",
+    "expectedStageCounts": {
+      "plan-G1-information-06": {
+        "S2": 1,
+        "S3": 1,
+        "S4": 1
+      },
+      "plan-G2-information-08": {
+        "S2": 1,
+        "S3": 1,
+        "S4": 1
+      },
+      "plan-G3-information-06": {
+        "S2": 1,
+        "S3": 1,
+        "S4": 1
+      },
+      "plan-G4-information-11": {
+        "S2": 1,
+        "S3": 1,
+        "S4": 1
+      },
+      "plan-G5-information-08": {
+        "S2": 1,
+        "S3": 1,
+        "S4": 1
+      },
+      "plan-G6-information-11": {
+        "S2": 1,
+        "S3": 1,
+        "S4": 1
+      }
+    },
+    "targetSets": 18,
+    "targetQuestions": 72,
+    "authoredSets": 18,
+    "authoredQuestions": 72,
+    "approvedSets": 0,
+    "remainingSets": 0,
+    "remainingQuestions": 0,
+    "skills": [
+      {
+        "skillId": "plan-G1-information-06",
+        "grade": 1,
+        "track": "information",
+        "name": "중심과 자세한 내용",
+        "targetSets": 3,
+        "authoredSets": 3,
+        "authoredQuestions": 12,
+        "approvedSets": 0,
+        "audioDraftAssets": 0,
+        "assetRequirement": "텍스트 또는 실제 도표 자산",
+        "status": "draft_under_review"
+      },
+      {
+        "skillId": "plan-G2-information-08",
+        "grade": 2,
+        "track": "information",
+        "name": "두 대상 비교",
+        "targetSets": 3,
+        "authoredSets": 3,
+        "authoredQuestions": 12,
+        "approvedSets": 0,
+        "audioDraftAssets": 0,
+        "assetRequirement": "텍스트 또는 실제 도표 자산",
+        "status": "draft_under_review"
+      },
+      {
+        "skillId": "plan-G3-information-06",
+        "grade": 3,
+        "track": "information",
+        "name": "문단 순서와 기능",
+        "targetSets": 3,
+        "authoredSets": 3,
+        "authoredQuestions": 12,
+        "approvedSets": 0,
+        "audioDraftAssets": 0,
+        "assetRequirement": "텍스트 또는 실제 도표 자산",
+        "status": "draft_under_review"
+      },
+      {
+        "skillId": "plan-G4-information-11",
+        "grade": 4,
+        "track": "information",
+        "name": "조건과 예외 적용",
+        "targetSets": 3,
+        "authoredSets": 3,
+        "authoredQuestions": 12,
+        "approvedSets": 0,
+        "audioDraftAssets": 0,
+        "assetRequirement": "텍스트 또는 실제 도표 자산",
+        "status": "draft_under_review"
+      },
+      {
+        "skillId": "plan-G5-information-08",
+        "grade": 5,
+        "track": "information",
+        "name": "복수 기준 비교",
+        "targetSets": 3,
+        "authoredSets": 3,
+        "authoredQuestions": 12,
+        "approvedSets": 0,
+        "audioDraftAssets": 0,
+        "assetRequirement": "텍스트 또는 실제 도표 자산",
+        "status": "draft_under_review"
+      },
+      {
+        "skillId": "plan-G6-information-11",
+        "grade": 6,
+        "track": "information",
+        "name": "근거의 충분성",
+        "targetSets": 3,
+        "authoredSets": 3,
+        "authoredQuestions": 12,
+        "approvedSets": 0,
+        "audioDraftAssets": 0,
+        "assetRequirement": "텍스트 또는 실제 도표 자산",
+        "status": "draft_under_review"
+      }
+    ],
+    "audioDraftSetsTechnicallyVerified": 0,
+    "listeningAudioDraftSets": 0,
+    "readingModelAudioDraftSets": 0
+  },
+  "limits": [
+    "자동 검사는 문항 정답 유일성이나 실제 난도를 증명하지 않는다.",
+    "독립 교사 검토·학생 수행 검증·음성 자산은 별도 완료 조건이다."
+  ]
+}

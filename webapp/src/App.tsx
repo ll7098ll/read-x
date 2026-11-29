@@ -1,6 +1,7 @@
 import { DirectorDemoHub } from "./components/admin/DirectorDemoHub";
 import { CurriculumLibrary } from "./components/common/CurriculumLibrary";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect } from "react";
+import { flushSync } from "react-dom";
 import { Palette, ArrowUpRight } from "lucide-react";
 import { masterData, findLesson } from "./data/lessonCatalog";
 import { DemoNotice } from "./components/common/DemoNotice";
@@ -30,15 +31,24 @@ import { ItemBankAdminStudio } from "./components/admin/ItemBankAdminStudio";
 import type { RoleType, StudentModeType } from "./types/courseware";
 import { ExamPortal } from "./components/exam/ExamPortal";
 import { readExamRoute } from "./services/examNavigation";
+import { FeatureExplorer } from './components/common/FeatureExplorer';
+import { readDemoOption } from './services/demoView';
+import { useStudentAssessment } from './store/useStudentAssessment';
+import { examDemo } from './services/examApi';
+import { PublicPrivacyNotice } from './components/admin/PrivacyPanel';
+
+const atLegalNotice=()=>!examDemo&&window.location.hash==='#/legal';
 
 /** Public demo navigation only. This does not authorize access to production data. */
 function useDemoNavigation() {
   useEffect(() => {
     let restoring = false;
     const restore = () => {
-      if (readExamRoute(window.location.hash).active) return;
-      const [role, mode, encodedId] = window.location.hash
+      const hash = window.location.hash;
+      if (readExamRoute(hash).active) return;
+      const [role, mode, encodedId] = (hash || "#/landing")
         .replace(/^#\//, "")
+        .split('?')[0]
         .split("/");
       if (!["landing", "student", "parent", "teacher", "director", "admin"].includes(role))
         return;
@@ -64,7 +74,10 @@ function useDemoNavigation() {
         ].includes(mode)
           ? (mode as StudentModeType)
           : "portal";
-        if (["progressive", "journey", "assessment"].includes(validMode)) s.setStudentMode(validMode);
+        if (["progressive", "journey", "assessment"].includes(validMode)) {
+          if(validMode==='assessment')useStudentAssessment.getState().setView(readDemoOption('view',['overview','exams','report','goals','history'] as const,'overview'));
+          s.setStudentMode(validMode);
+        }
         else if (lesson) s.selectGradeAndSlot(lesson.grade_num, id, validMode);
         else s.setStudentMode("portal");
       }
@@ -74,7 +87,7 @@ function useDemoNavigation() {
     restore();
     const unsubscribe = useCoursewareStore.subscribe((s, prev) => {
       if (
-        restoring || readExamRoute(window.location.hash).active ||
+        restoring || atLegalNotice() || readExamRoute(window.location.hash).active ||
         (s.activeRole === prev.activeRole &&
           s.studentMode === prev.studentMode &&
           s.activeSlotId === prev.activeSlotId)
@@ -111,11 +124,38 @@ export const App: React.FC = () => {
   } = useCoursewareStore();
   const [showGuide, setShowGuide] = useState(false);
   const [brandRoute, setBrandRoute] = useState(() => window.location.hash.startsWith('#/brand'));
+  const [featureRoute, setFeatureRoute] = useState(() => window.location.hash.startsWith('#/features'));
   const [examRoute, setExamRoute] = useState(() => readExamRoute(window.location.hash));
+  const [legalRoute,setLegalRoute]=useState(atLegalNotice);
+  const [accountPageSuspended, setAccountPageSuspended] = useState(false);
+  useLayoutEffect(() => {
+    if (examDemo || !examRoute.active) return;
+    let suspended = false;
+    const suspend = () => {
+      if (suspended) return;
+      suspended = true;
+      // Remove private screens and open dialogs before the browser can retain this document.
+      flushSync(() => setAccountPageSuspended(true));
+    };
+    const resume = (event: PageTransitionEvent) => {
+      if (!suspended && !event.persisted) return;
+      suspend();
+      // A new document checks the current session and permissions before rendering any account data.
+      window.location.reload();
+    };
+    window.addEventListener('pagehide', suspend);
+    window.addEventListener('pageshow', resume);
+    return () => {
+      window.removeEventListener('pagehide', suspend);
+      window.removeEventListener('pageshow', resume);
+    };
+  }, [examRoute.active]);
   useEffect(() => {
     const update = () => {
       setExamRoute(readExamRoute(window.location.hash));
       setBrandRoute(window.location.hash.startsWith('#/brand'));
+      setFeatureRoute(window.location.hash.startsWith('#/features'));
+      setLegalRoute(atLegalNotice());
     };
     window.addEventListener('hashchange', update);
     window.addEventListener('popstate', update);
@@ -135,6 +175,17 @@ export const App: React.FC = () => {
     (masterData.common_slots_36?.length || 0);
   const reading = activeRole === "student" && !["portal", "assessment"].includes(studentMode);
   const revisedLesson = !customSlotsById[activeGradeData.slot_id] ? revisedLessonForSlot(activeGradeData.slot_id) : undefined;
+  if (accountPageSuspended) return <main id="main-content" className="rx-workspace ex-app">
+    <p role="status">계정 화면을 다시 열고 있습니다.</p>
+  </main>;
+  if(legalRoute)return <div className="rx-app" data-brand="read-x-v3">
+    <main className="rx-workspace ex-app" id="main-content">
+      <a className="ex-back" href="#/landing">홈으로 돌아가기</a>
+      <h1>개인정보 처리방침과 이용조건</h1>
+      <PublicPrivacyNotice standalone/>
+    </main>
+  </div>;
+  if (featureRoute) return <div className="rx-app" data-brand="read-x-v3"><FeatureExplorer/></div>;
   if (brandRoute) return <div className="rx-app" data-brand="read-x-v3"><a className="rx-skip-link" href="#main-content" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus();}}>본문으로 건너뛰기</a><BrandKit/></div>;
   return (
     <div
@@ -161,13 +212,14 @@ export const App: React.FC = () => {
               <>
                 {studentMode === "portal" && (
                   <StudentJourneyHub
+                    key={window.location.hash}
                     gradeData={activeGradeData}
                     gradeSlots16={gradeSlots16}
                   />
                 )}
                 {studentMode === "progressive" && <ProgressiveReadingStudio />}
                 {studentMode === "journey" && <LearningJourneyStudio />}
-                {studentMode === "assessment" && <StudentAssessmentHub />}
+                {studentMode === "assessment" && <StudentAssessmentHub key={window.location.hash}/>}
                 {["clinic", "studio", "common"].includes(studentMode) &&
                   (resolutionError ? (
                     <section className="rx-surface rx-records" role="alert">
@@ -228,14 +280,15 @@ export const App: React.FC = () => {
             )}
             {activeRole === "parent" && (
               <ParentJourneyHub
+                key={window.location.hash}
                 gradeData={activeGradeData}
                 subskillMeta={masterData.subskill_16_meta}
               />
             )}
             {activeRole === "teacher" && (
-              <TeacherJourneyHub data={masterData} />
+              <TeacherJourneyHub key={window.location.hash} data={masterData} />
             )}
-            {activeRole === "director" && <DirectorDemoHub />}
+            {activeRole === "director" && <DirectorDemoHub key={window.location.hash}/>}
             {activeRole === "admin" && (
               <div className="rx-admin-workspace">
                 <JourneyContentStatus />
@@ -243,7 +296,7 @@ export const App: React.FC = () => {
                   <summary>교과 지문·교육과정 통합 자료실 열기</summary>
                   <CurriculumLibrary />
                 </details>
-                <ItemBankAdminStudio data={masterData} />
+                <ItemBankAdminStudio key={window.location.hash} data={masterData} />
               </div>
             )}
           </main>
@@ -259,6 +312,7 @@ export const App: React.FC = () => {
             <Palette size={16} />
             Read X 디자인 가이드 <ArrowUpRight size={15} />
           </button>
+          {!examDemo&&<a className="rx-text-link" href="#/legal">개인정보 처리방침·이용조건</a>}
         </div>
       </footer>}
       {showGuide && <BrandGuide onClose={() => setShowGuide(false)} />}

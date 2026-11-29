@@ -1,5 +1,6 @@
 import { upgradePrivacy, refreshPrivacy, currentPolicy } from './privacy.mjs';
 import {restrictionIds} from './processing-restrictions.mjs';
+import {issueActivationCode,usesActivation} from './account-activation.mjs';
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
 const text = (v, max = 100) => typeof v === 'string' && v.trim().length <= max ? v.trim() : '';
 export const activeAccount = (u, at) => !!u && u.active !== false && !(u.role === 'student' && (u.studentStatus && u.studentStatus !== 'enrolled' || u.validUntil && u.validUntil <= at || u.consentStatus && !['granted','synthetic'].includes(u.consentStatus)));
@@ -37,7 +38,7 @@ export function upgradeOrganization(s, uuid, at, privacyMode = 'enforced') {
   upgradePrivacy(s, uuid, at, privacyMode);
 }
 
-export function organizationRoute({ s, u, path, method, body, at, uuid, makeUser, safeUser, passwordHash, passwordOK, issueSession, hash, token, res }) {
+export function organizationRoute({ s, u, path, method, body, at, uuid, makeUser, safeUser, passwordHash, passwordOK, issueSession, hash, token, res, requireLearnerActivation = false }) {
   const owner = () => { if (!u?.isOwner || u.role !== 'teacher') fail(403, '학원 운영 권한이 필요합니다.'); };
   const teacher = () => { if (u.role !== 'teacher') fail(403, '교사 권한이 필요합니다.'); };
   const audit = (action, id, reason) => s.audit.push({ at, actor: u.id, action, id, reason });
@@ -89,9 +90,11 @@ export function organizationRoute({ s, u, path, method, body, at, uuid, makeUser
   if (path === '/org/parents' && method === 'POST') {
     owner();
     if (s.organizations.find(o=>o.id===u.tenantId).privacyMode !== 'synthetic' && (!currentPolicy(s,u.tenantId) || !text(body.registrationReference,300))) fail(409,'게시된 안내문과 보호자 계정 등록 근거의 문서 참조가 필요합니다.');
-    const v = makeUser(s, body, 'parent', u.tenantId, '', []);
-    v.mustChangePassword = true; v.registrationReference=text(body.registrationReference,300); v.registrationAt=at;
-    audit('parent.create',v.id); return {user:safeUser(v)};
+    const invited=usesActivation(body,requireLearnerActivation);
+    const v = makeUser(s, body, 'parent', u.tenantId, '', [], invited);
+    v.mustChangePassword = !invited; v.registrationReference=text(body.registrationReference,300); v.registrationAt=at;
+    audit('parent.create',v.id);
+    return {user:safeUser(v),...(invited?{invite:issueActivationCode({state:s,user:v,actor:u,at,token,hash})}:{})};
   }
   const accountMatch = /^\/org\/accounts\/([^/]+)(?:\/(reset))?$/.exec(path);
   if (accountMatch && method === 'POST') {
@@ -99,6 +102,7 @@ export function organizationRoute({ s, u, path, method, body, at, uuid, makeUser
     if (!text(body.reason, 1000)) fail(400, '변경 사유를 입력해 주세요.');
     if (accountMatch[2] === 'reset') {
       if(v.restoreCredentialHold&&(body.restoreReviewed!==true||typeof body.restoreReference!=='string'||!/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{2,99}$/.test(body.restoreReference)))fail(400,'복원 계정의 본인·재직·담당 범위와 보호자 관계를 실제 확인한 문서가 필요합니다.');
+      if(v.onboardingPending&&!v.restoreCredentialHold)return issueActivationCode({state:s,user:v,actor:u,at,token,hash,reason:body.reason.trim()});
       const code = token(); s.recoveryCodes = s.recoveryCodes.filter(r => r.userId !== v.id);
       s.recoveryCodes.push({ userId: v.id, hash: hash(code), expiresAt: at + 15 * 60000, issuedBy: u.id,...(v.restoreCredentialHold?{restoreVerified:true,restoreReference:body.restoreReference}:{}) });
       audit('account.recovery.issue', v.id, body.reason.trim()); return { code, expiresAt: at + 15 * 60000, username: v.username };
@@ -123,6 +127,7 @@ export function organizationRoute({ s, u, path, method, body, at, uuid, makeUser
       v.classIds = [...new Set(body.classIds)]; v.isOwner = !!ownerAfter;
     }
     v.name = body.name.trim(); v.active = body.active; v.revision++; revokeSessions(v.id);
+    if(v.onboardingPending)s.recoveryCodes=s.recoveryCodes.filter(r=>r.userId!==v.id||r.purpose!=='activation');
     if(!v.active||v.role==='student'&&v.studentStatus==='withdrawn'){delete v.deviceDraftKey;delete v.pendingMfa;}
     if (v.role === 'student' && v.studentStatus === 'withdrawn') for (const verification of s.privacy.verifications.filter(r=>r.tenantId===u.tenantId&&r.studentId===v.id&&!r.revokedAt)) { verification.revokedAt=at; verification.revokedBy=u.id; verification.revokeReason='퇴원 처리'; }
     refreshPrivacy(s,at);

@@ -22,6 +22,7 @@ test('account changes, cross-tab logout and late key replies cannot expose or re
     identity='user-a';activateDraftUser('user-a');const late=draftStore('user-a');let started;const waiting=new Promise<void>(r=>{started=r;});gate=new Promise<void>(r=>{release=r;});began=()=>started();const task=late.set('late',{writing:'늦은 응답은 저장 금지'});await waiting;clearPrivateDrafts();release();await assert.rejects(task,e=>(e as any).code==='CLEARED');assert.equal([...map.keys()].some(k=>k.startsWith(privateDraftPrefix('user-a'))),false);
     assert.equal(requested.every(r=>r.url==='/api/exam/account/device-key'&&Object.keys(r.body).length===0),true);
     gate=null;began=()=>{};
+    globalThis.fetch=async()=>new Response(JSON.stringify({user:{id:'user-a'}}),{status:200});await examApi('/session',undefined,'student');
     let complete:()=>void=()=>{},requestStarted:()=>void=()=>{};const replyReady=new Promise<void>(r=>{complete=r;}),requestReady=new Promise<void>(r=>{requestStarted=r;});
     globalThis.fetch=async()=>{requestStarted();await replyReady;return new Response(JSON.stringify({user:{id:'user-a'}}),{status:200});};
     const oldReply=examApi('/dashboard',undefined,'student');await requestReady;clearPrivateDrafts();complete();await assert.rejects(oldReply,e=>(e as any).stale===true);

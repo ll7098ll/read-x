@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
+import {randomUUID} from 'node:crypto';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createExamService, scoreAttempt } from './exam-service.mjs';
 import { exam, allItems, publicForm, transfers, validateContent } from './content/g5-01.mjs';
+import {examConditions} from '../shared/exam-support.mjs';
+import {createLocalExamClient} from '../shared/local-exam-client.mjs';
 
 const password = 'Integration-Test-2026';
 async function fixture(t, options = {}) {
@@ -46,6 +49,54 @@ test('content has 24 original items, 12/8/4 coverage, valid evidence and complet
   for (const name of ['"answer":', '"reasons":', '"evidence":', '"explanation":']) assert.ok(!serialized.includes(name), name);
   const result = scoreAttempt({ answers: { 'g5-01-q1': 2 }, startedAt: 0, submittedAt: 1000 }, exam);
   assert.equal(result.percent, 4.2); assert.equal(result.unanswered, 23); assert.equal(result.wrong, 0);
+});
+
+test('pre-start exam changes are revision-checked, notify current students and preserve cancelled and started records',async t=>{
+ const f=await fixture(t),base='/assignments/'+f.assignment.id;
+ const original=(await f.student1('/notifications')).items.find(n=>n.kind==='exam_assignment');
+ const mutation={revision:0,requestId:randomUUID(),confirmed:true};
+ const edit={...mutation,classId:f.one.student.classId,studentIds:[f.one.student.id],
+  title:'일정 수정 검증',opensAt:f.now()-2000,closesAt:f.now()+7200000};
+ await f.student1(base+'/reschedule',edit,403);
+ await f.parent1(base+'/cancel',mutation,403);
+ await f.teacher(base+'/reschedule',{...edit,closesAt:f.now()-1},400);
+ await f.teacher(base+'/reschedule',{...edit,studentIds:[f.one.student.id,{}]},400);
+ const changed=(await f.teacher(base+'/reschedule',edit)).assignment;
+ assert.deepEqual([changed.title,changed.scheduleRevision,changed.closesAt],[edit.title,1,edit.closesAt]);
+ assert.equal((await f.teacher(base+'/reschedule',edit)).assignment.scheduleRevision,1);
+ await f.teacher(base+'/reschedule',{...edit,title:'같은 번호로 변경'},409);
+ await f.teacher(base+'/cancel',{...mutation,requestId:randomUUID()},409);
+ assert.ok(!(await f.student2('/dashboard')).assignments.some(a=>a.id===changed.id));
+ assert.ok(!(await f.student2('/notifications')).items.some(n=>n.title===edit.title));
+ assert.ok(!(await f.parent1('/notifications')).items.some(n=>n.kind==='exam_rescheduled'));
+ const notice=(await f.student1('/notifications')).items.find(n=>n.kind==='exam_rescheduled');
+ assert.equal(notice.title,edit.title);assert.notEqual(notice.id,original.id);
+ await f.student1('/notifications/read',{ids:[original.id]},404);
+ await f.student1(base+'/start',{},409);
+ const {attempt}=await f.student1(base+'/start',{scheduleRevision:1});
+ assert.equal((await f.student1(base+'/start',{})).attempt.id,attempt.id);
+ assert.equal((await f.teacher('/dashboard')).assignments.find(a=>a.id===changed.id).canChangeSchedule,false);
+ await f.teacher(base+'/reschedule',{...edit,revision:1,requestId:randomUUID(),title:'응시 중 변경'},409);
+ await f.teacher(base+'/cancel',{...mutation,revision:1,requestId:randomUUID()},409);
+ assert.equal((await f.student1('/attempts/'+attempt.id)).attempt.deadlineAt,attempt.deadlineAt);
+ await f.student1('/attempts/'+attempt.id+'/submit',{});
+ await f.teacher(base+'/release',{},409);
+ assert.ok((await f.teacher(base+'/release',{scheduleRevision:1})).assignment.studentPublishedAt);
+
+ const upcoming=(await f.teacher('/assignments',{title:'취소 검증 회차',studentIds:[f.one.student.id],
+  opensAt:f.now()-1000,closesAt:f.now()+3600000})).assignment;
+ const cancel={...mutation,requestId:randomUUID()},root='/assignments/'+upcoming.id;
+ assert.ok((await f.teacher(root+'/cancel',cancel)).assignment.cancelledAt);
+ assert.equal((await f.teacher(root+'/cancel',cancel)).assignment.scheduleRevision,1);
+ await f.student1(root+'/start',{scheduleRevision:1},409);
+ await f.teacher(root+'/release',{},409);
+ assert.ok(!(await f.student1('/dashboard')).assignments.some(a=>a.id===upcoming.id));
+ assert.ok(!(await f.parent1('/overview')).records.some(a=>a.assignmentId===upcoming.id));
+ const cancelled=(await f.student1('/notifications')).items.filter(n=>n.title===upcoming.title);
+ assert.deepEqual(cancelled.map(n=>n.kind),['exam_cancelled']);
+ const reviews=(await f.teacher('/audit/query',{})).entries.filter(e=>e.review?.operation?.startsWith('assignment.'));
+ assert.equal(reviews.filter(e=>e.review.operation==='assignment.reschedule').length,1);
+ assert.equal(reviews.filter(e=>e.review.operation==='assignment.cancel').length,1);
 });
 
 test('teacher assignment → two students → item statistics → parent release → remediation', async t => {
@@ -105,6 +156,267 @@ test('teacher assignment → two students → item statistics → parent release
   await f.parent1(`/attempts/${a1.id}`, undefined, 404);
 });
 
+test('teacher review queue binds exam release to current submissions and tracks guardian publication separately',async t=>{
+  const f=await fixture(t),path=`/assignments/${f.assignment.id}`;
+  assert.deepEqual((await f.teacher('/review-queue',{})).items,[]);
+  await f.student1('/review-queue',{},403);
+  await f.parent1('/review-queue',{},403);
+  await f.teacher('/review-queue',{classId:'different-class'},404);
+  const first=(await f.student1(path+'/start',{})).attempt;
+  await f.student1(`/attempts/${first.id}/submit`,{});
+  const load=()=>f.teacher('/review-queue',{kind:'exam'});
+  const [entry]=(await load()).items;
+  assert.equal(entry.stage,'exam_release');
+  assert.equal(entry.target,`#/teacher/exams/${first.id}`);
+  assert.deepEqual([entry.release.submitted,entry.release.inProgress,entry.release.unstarted],[1,0,1]);
+  assert.deepEqual((await f.teacher('/review-queue',{kind:'reading'})).items,[]);
+  const second=(await f.student2(path+'/start',{})).attempt;
+  await f.teacher(path+'/release',{reviewQueueHash:entry.release.hash},409);
+  const [running]=(await load()).items;
+  assert.equal(running.release.inProgress,1);
+  await f.teacher(path+'/release',{reviewQueueHash:running.release.hash},409);
+  await f.student2(`/attempts/${second.id}/submit`,{});
+  const [ready]=(await load()).items;
+  await f.teacher(path+'/release',{reviewQueueHash:ready.release.hash});
+  assert.ok((await load()).items.every(item=>item.stage==='exam_guardian'));
+  await f.parent1(`/attempts/${first.id}`,undefined,404);
+  await f.teacher(`/attempts/${first.id}/review`,{note:'첫 지도 의견',publish:true});
+  assert.equal((await load()).items.length,1);
+  await f.teacher(`/attempts/${first.id}/review`,{note:'수정한 지도 의견'});
+  const revised=(await load()).items.find(item=>item.recordId===first.id);
+  assert.equal(revised.stage,'exam_republish');
+  assert.ok(!JSON.stringify(revised).includes('수정한 지도 의견'));
+  assert.equal((await f.parent1(`/attempts/${first.id}`)).attempt.note,'첫 지도 의견');
+  await f.teacher(`/attempts/${first.id}/review`,{note:'수정한 지도 의견',publish:true});
+  assert.equal((await load()).items.length,1);
+});
+
+const expectedAnswers=(choices={})=>Object.fromEntries(allItems().map(q=>[q.id,choices[q.id]??null]));
+
+test('students request exam operations help and only coded staff replies can reach the requesting student',async t=>{
+ const f=await fixture(t);
+ const {attempt}=await f.student1(`/assignments/${f.assignment.id}/start`,{});
+ const activity={kind:'exam',recordId:attempt.id};
+ const body={...activity,topic:'operation',requestId:randomUUID()};
+ assert.equal((await f.student1('/assistance/activity',activity)).canRequest,true);
+ await f.student2('/assistance/request',body,404);
+ await f.parent1('/assistance/activity',activity,403);
+ await f.teacher('/assistance/request',body,403);
+ const first=(await f.student1('/assistance/request',body)).request;
+ assert.deepEqual((await f.student1('/assistance/request',body)).request,first);
+ assert.deepEqual((await f.student1('/assistance/request',{...body,requestId:randomUUID()})).request,first);
+ assert.equal(first.nonce,undefined);
+ const [waiting]=(await f.teacher('/review-queue',{})).items;
+ assert.equal(waiting.stage,'help_exam');
+ assert.equal(waiting.help.id,first.id);
+ await f.teacher('/assistance/reply',{id:first.id,revision:0,reply:'guidance',note:'금지된 안내'},400);
+ await f.teacher('/assistance/reply',{id:first.id,revision:0,reply:'continue',note:'금지된 자유 입력'},400);
+ await f.teacher('/assistance/reply',{id:first.id,revision:1,reply:'continue'},409);
+ const reply={id:first.id,revision:0,reply:'continue'};
+ assert.equal((await f.teacher('/assistance/reply',reply)).request.status,'answered');
+ assert.equal((await f.teacher('/assistance/reply',reply)).request.revision,1);
+ await f.student1('/assistance/cancel',{id:first.id,revision:0},409);
+ assert.deepEqual((await f.teacher('/review-queue',{})).items,[]);
+ assert.equal((await f.student1('/notifications')).items.find(item=>item.kind==='exam_help').target,`#/student/exams/${attempt.id}?help=1`);
+ assert.ok(!(await f.parent1('/notifications')).items.some(item=>item.kind==='exam_help'));
+ assert.equal((await f.student1('/assistance/activity',activity)).requests[0].reply,'continue');
+ assert.equal((await f.student1(`/attempts/${attempt.id}`)).attempt.deadlineAt,attempt.deadlineAt);
+ const second=(await f.student1('/assistance/request',{...body,requestId:randomUUID()})).request;
+ assert.notEqual(second.id,first.id);
+ await f.student1('/assistance/cancel',{id:second.id,revision:0});
+ await f.student1('/assistance/cancel',{id:second.id,revision:0});
+ await f.student1(`/attempts/${attempt.id}/submit`,{});
+ await f.student1('/assistance/request',{...body,requestId:randomUUID()},409);
+ assert.equal((await f.student1('/assistance/activity',activity)).requests.length,2);
+});
+
+test('final submission saves pending choices and flags atomically and repeated receipts preserve the original outcome',async t=>{
+  const f=await fixture(t),a=(await f.student1(`/assignments/${f.assignment.id}/start`,{})).attempt;
+  const path='/attempts/'+a.id,id='g5-01-q1';
+  const body={changes:[{id,choice:2,seq:1}],expectedAnswers:expectedAnswers({[id]:2}),flags:[id]};
+  await f.student2(path+'/submit',body,404);
+  await f.student1(path+'/submit',{...body,flags:['invalid']},400);
+  assert.deepEqual((await f.student1(path)).attempt.answers,{});
+  const first=await f.student1(path+'/submit',body);
+  assert.equal(first.answersAccepted,true);
+  assert.equal(first.attempt.status,'submitted');
+  f.setTime(f.now()+1000);
+  assert.deepEqual(await f.student1(path+'/submit',body),first);
+  const different=await f.student1(path+'/submit',{changes:[{id,choice:1,seq:2}],expectedAnswers:expectedAnswers({[id]:1})});
+  assert.equal(different.answersAccepted,false);
+  assert.equal(different.attempt.submittedAt,first.attempt.submittedAt);
+  const detail=await f.student1(path);
+  assert.deepEqual(detail.attempt.answers,{[id]:2});
+  assert.deepEqual(detail.attempt.flags,[id]);
+});
+
+test('conflicting answers roll back the final request and the authoritative deadline rejects unreceived edits',async t=>{
+  const f=await fixture(t),a=(await f.student1(`/assignments/${f.assignment.id}/start`,{})).attempt;
+  const path='/attempts/'+a.id,id='g5-01-q1',other='g5-01-q2';
+  await f.student1(path+'/answers',{changes:[{id,choice:2,seq:1}]});
+  const stale={changes:[{id,choice:1,seq:1},{id:other,choice:0,seq:1}],expectedAnswers:expectedAnswers({[id]:1,[other]:0})};
+  assert.equal((await f.student1(path+'/submit',stale,409)).code,'ANSWER_STATE_CHANGED');
+  const current=(await f.student1(path)).attempt;
+  assert.equal(current.status,'in_progress');
+  assert.deepEqual(current.answers,{[id]:2});
+  assert.deepEqual(current.itemSeq,{[id]:1});
+  f.setTime(a.deadlineAt);
+  const closed=await f.student1(path+'/submit',{changes:[{id:other,choice:0,seq:1}],expectedAnswers:expectedAnswers({[id]:2,[other]:0})});
+  assert.equal(closed.answersAccepted,false);
+  assert.equal(closed.attempt.status,'auto_submitted');
+  assert.equal(closed.attempt.submittedAt,a.deadlineAt);
+  assert.deepEqual((await f.student1(path)).attempt.answers,{[id]:2});
+  assert.equal((await f.student1(path+'/submit',{changes:[],expectedAnswers:expectedAnswers({[id]:2})})).answersAccepted,true);
+});
+
+test('browser-local demo uses atomic final submission and replay receipts',async()=>{
+  const entries=new Map(),client=createLocalExamClient({storage:{getItem:key=>entries.get(key),setItem:(key,value)=>entries.set(key,value)},now:()=>Date.UTC(2026,10,19)});
+  const dashboard=await client('/dashboard');
+  const {attempt}=await client(`/assignments/${dashboard.assignments[0].id}/start`,{});
+  const id='g5-01-q1',path='/attempts/'+attempt.id+'/submit';
+  const request={changes:[{id,choice:2,seq:1}],expectedAnswers:expectedAnswers({[id]:2})};
+  const receipt=await client(path,request);
+  assert.equal(receipt.answersAccepted,true);
+  assert.deepEqual(await client(path,request),receipt);
+});
+
+test('approved grading revisions synchronize learner, guardian, print, item counts and overview without changing answers',async t=>{
+  const f=await fixture(t), base='/assignments/'+f.assignment.id;
+  const review='/grading-preview', apply='/grading';
+  const {attempt:a}=await f.student1(base+'/start',{});
+  const detail='/attempts/'+a.id;
+  await f.student1(detail+'/answers',{changes:[{id:'g5-01-q1',choice:1,seq:1}]});
+  await f.student1(detail+'/submit',{});
+  const changes=[
+    {questionId:'g5-01-q1',kind:'answers',answers:[2,1],explanation:'두 보기의 표현 모두 본문의 순서를 정확하게 나타냅니다.'},
+    {questionId:'g5-01-q2',kind:'void',explanation:'제시 조건을 다시 확인해야 하므로 이 문항을 제외합니다.'}
+  ];
+  const proposal={version:1,notice:'1번의 복수 정답을 인정하고 2번을 채점에서 제외합니다.',reference:'EXAM-REVIEW-01',changes};
+  await f.teacher(base+review,proposal,409);
+  await f.teacher(base+'/release',{});
+  const before=await f.student1(detail);
+  assert.equal(before.report.percent,0);
+  await f.teacher(detail+'/review',{note:'시험 지도 의견',publish:true});
+  for(const recipient of [f.student1,f.parent1]){
+    const original=(await recipient('/notifications')).items.find(n=>n.kind==='exam_result');
+    await recipient('/notifications/read',{ids:[original.id]});
+    assert.equal((await recipient('/notifications')).unread,0);
+  }
+  await f.student1(base+apply,undefined,403);
+  await f.parent1(base+review,proposal,403);
+  const colleague=f.client();
+  await f.teacher('/org/teachers',{name:'담당 교사',username:'colleague',password,classIds:[f.one.student.classId]});
+  await colleague('/login',{username:'colleague',password});
+  await colleague(base+apply,undefined,403);
+
+  const p=await f.teacher(base+review,proposal);
+  assert.deepEqual(p.impact,{submitted:1,percentChanged:1,previouslyScored:24,nextScored:23});
+  await f.teacher(base+apply,{...proposal,notice:'미리보기와 다른 안내',previewHash:p.previewHash,confirmed:true,currentPassword:password},409);
+  await f.teacher(base+apply,{...proposal,previewHash:p.previewHash,confirmed:true,currentPassword:'wrong'},400);
+  assert.equal((await f.student1(detail)).report.version,1);
+  await f.teacher(base+apply,{...proposal,previewHash:p.previewHash,confirmed:true,currentPassword:password});
+  await f.teacher(base+apply,{...proposal,previewHash:p.previewHash,confirmed:true,currentPassword:password},409);
+
+  const report=(await f.student1(detail)).report;
+  assert.deepEqual([report.version,report.percent,report.total,report.excluded,report.unanswered],[2,4.3,23,1,22]);
+  assert.equal(report.rows[0].choice,1);
+  assert.deepEqual(report.rows[0].acceptedAnswers,[1,2]);
+  assert.deepEqual(report.rows[0].reasons,[]);
+  assert.equal(report.rows[1].outcome,'excluded');
+  assert.equal(report.rows[1].answer,null);
+  assert.deepEqual((await f.parent1(detail)).report,report);
+  assert.deepEqual((await f.parent1(detail+'/print',{})).report,report);
+  await f.parent2(detail,undefined,404);
+  let guardianNotice;
+  for(const [recipient,role] of [[f.student1,'student'],[f.parent1,'parent']]){
+    const inbox=await recipient('/notifications');
+    const correction=inbox.items.find(n=>n.kind==='exam_correction');
+    assert.equal(inbox.unread,1);
+    assert.equal(correction.target,`#/${role}/exams/${a.id}`);
+    assert.equal(correction.readAt,null);
+    assert.ok(!JSON.stringify(correction).includes(proposal.notice));
+    if(role==='parent')guardianNotice=correction;
+    else await recipient('/notifications/read',{ids:[correction.id]});
+  }
+  assert.equal((await f.parent1('/notifications')).unread,1);
+  for(const outsider of [f.student2,f.parent2]){
+    assert.ok(!(await outsider('/notifications')).items.some(n=>n.kind==='exam_correction'));
+    await outsider('/notifications/read',{ids:[guardianNotice.id]},404);
+  }
+  await f.teacher(detail+'/review',{note:'시험 지도 의견',revoke:true});
+  assert.ok(!(await f.parent1('/notifications')).items.some(n=>n.kind==='exam_correction'));
+  await f.parent1('/notifications/read',{ids:[guardianNotice.id]},404);
+  await f.teacher(detail+'/review',{note:'시험 지도 의견',publish:true});
+  assert.ok(!(await f.parent1('/notifications')).items.some(n=>n.kind==='exam_correction'));
+  const stats=await f.teacher(base+'/statistics');
+  assert.equal(stats.version,2);
+  assert.equal(stats.rows[0].correct,1);
+  assert.equal(stats.rows[1].correct,null);
+  assert.equal(stats.rows[1].unanswered.length,1);
+  const overview=await f.parent1('/overview');
+  assert.deepEqual(overview.totals.examAccuracy,{numerator:1,denominator:23,percent:4.3});
+  assert.equal(overview.records.find(r=>r.kind==='exam').gradingVersion,2);
+  await f.teacher(detail+'/followups',{questionId:'g5-01-q2'},409);
+  const history=await f.teacher(base+apply);
+  assert.deepEqual(history.history[0].changes.map(c=>c.kind),['answers','void']);
+  const logs=await f.teacher('/audit/query',{});
+  assert.ok(logs.entries.some(e=>e.route==='/assignments/:id/grading'&&e.review?.gradingVersion===2));
+});
+
+test('all void rules yield no score; restore uses a new revision and withdrawal requires explicit guardian republication',async t=>{
+  const f=await fixture(t), base='/assignments/'+f.assignment.id;
+  const {attempt:a}=await f.student1(base+'/start',{});
+  const detail='/attempts/'+a.id;
+  await f.student1(detail+'/answers',{changes:[{id:'g5-01-q1',choice:2,seq:1}]});
+  await f.student1(detail+'/submit',{});
+  const {assignment}=await f.teacher(base+'/release',{});
+  const {followup}=await f.teacher(detail+'/followups',{questionId:'g5-01-q1'});
+  await f.teacher(detail+'/review',{note:'확인한 지도 의견',publish:true});
+  const revise=async proposal=>{
+    const preview=await f.teacher(base+'/grading-preview',proposal);
+    return f.teacher(base+'/grading',{...proposal,previewHash:preview.previewHash,confirmed:true,currentPassword:password});
+  };
+  await revise({version:1,reference:'EXAM-WITHHOLD-01',notice:'전 문항을 다시 검토합니다.',
+    changes:allItems().map(q=>({questionId:q.id,kind:'void',explanation:'이번 채점에서 제외합니다.'}))});
+  const previous=(await f.student1('/notifications')).items.find(n=>n.kind==='exam_correction');
+  await f.student1('/notifications/read',{ids:[previous.id]});
+  const withheld=(await f.parent1(detail)).report;
+  assert.equal(withheld.percent,null);
+  assert.equal(withheld.total,0);
+  assert.equal(withheld.excluded,24);
+  assert.equal((await f.parent1('/overview')).totals.examAccuracy.percent,null);
+  assert.equal((await f.parent1('/overview')).followups.assigned,0);
+  await revise({version:2,reference:'EXAM-RETURN-01',notice:'검토 후 1번을 최초 기준으로 복원합니다.',
+    changes:[{questionId:'g5-01-q1',kind:'original'}]});
+  assert.equal((await f.student1(detail)).report.percent,100);
+  assert.equal((await f.parent1(detail)).report.version,3);
+  const corrections=(await f.student1('/notifications')).items.filter(n=>n.kind==='exam_correction');
+  assert.equal(corrections.length,1);
+  assert.notEqual(corrections[0].id,previous.id);
+  assert.equal(corrections[0].readAt,null);
+  await f.student1('/notifications/read',{ids:[previous.id]},404);
+  const withdraw={publishedAt:assignment.studentPublishedAt,publicationVersion:assignment.publicationVersion,reference:'EXAM-REMOVE-01',confirmed:true,currentPassword:password};
+  await f.teacher(base+'/withdraw-results',{...withdraw,publishedAt:assignment.studentPublishedAt-1},409);
+  await f.teacher(base+'/withdraw-results',withdraw);
+  assert.equal((await f.student1(detail)).report,null);
+  assert.equal((await f.student1('/notifications')).items.length,0);
+  assert.equal((await f.parent1('/notifications')).items.length,0);
+  await f.student1('/notifications/read',{ids:[corrections[0].id]},404);
+  assert.deepEqual((await f.student1('/dashboard')).followups,[]);
+  await f.student1('/followups/'+followup.id+'/review',{reflection:'공개 회수 중'},404);
+  await f.parent1(detail+'/print',{},404);
+  assert.equal((await f.parent1('/overview')).totals.examAccuracy.percent,null);
+  await f.student2(base+'/start',{},409);
+  await f.teacher(base+'/release',{});
+  assert.equal((await f.student1(detail)).report.version,3);
+  assert.deepEqual((await f.student1('/notifications')).items.map(n=>n.kind),['exam_result']);
+  await f.parent1(detail,undefined,404);
+  await f.teacher(detail+'/review',{note:'정정 결과 확인',publish:true});
+  assert.deepEqual((await f.parent1('/notifications')).items.map(n=>n.kind),['exam_result']);
+  await f.teacher(base+'/withdraw-results',withdraw,409);
+  assert.equal((await f.parent1(detail)).report.percent,100);
+});
+
 test('server deadline, login revocation, invalid writes, origin and permission boundaries', async t => {
   const f = await fixture(t);
   const a = (await f.student1(`/assignments/${f.assignment.id}/start`, {})).attempt;
@@ -124,6 +436,91 @@ test('server deadline, login revocation, invalid writes, origin and permission b
   assert.equal(expired.attempt.answered, 1);
   assert.equal((await f.teacher(`/attempts/${a.id}`)).report.percent, 4.2);
   const anonymous = f.client(); await anonymous('/dashboard', undefined, 401); await anonymous('/setup', {}, 409);
+});
+
+test('existing attempts without saved exam support keep unrecorded timing and reading conditions',()=>{
+  const conditions=examConditions({startedAt:10,deadlineAt:210});
+  assert.equal(conditions.timeLimitSec,null);
+  assert.equal(conditions.readingStatus,'unrecorded');
+});
+
+test('approved exam support controls the time limit and produces separate reviewed condition groups', async t=>{
+  const f=await fixture(t),base='/assignments/'+f.assignment.id,approval=base+'/exam-support';
+  const settings={studentId:f.one.student.id,extraMinutes:10,readAloud:true,revision:0,
+    currentPassword:password,reference:'SYNTHETIC-EXAM-PLAN-001',confirmed:true};
+  await f.student1(approval,settings,403);
+  const colleague=f.client();
+  await f.teacher('/org/teachers',{name:'가상 담당 교사',username:'exam_colleague',password,classIds:[f.one.student.classId]});
+  await colleague('/login',{username:'exam_colleague',password});
+  await colleague(approval,settings,403);
+  await f.teacher(approval,{...settings,extraMinutes:121},400);
+  await f.teacher(approval,{...settings,currentPassword:'invalid'},400);
+  assert.equal((await f.teacher(approval,settings)).revision,1);
+  await f.teacher(approval,settings,409);
+  assert.deepEqual((await f.student1('/dashboard')).assignments[0].support,{extraMinutes:10,readAloud:true});
+  const other=(await f.student2('/dashboard')).assignments[0];
+  assert.deepEqual(other.support,{extraMinutes:0,readAloud:false});
+  assert.equal(other.supportPlans,undefined);
+  assert.equal((await f.parent1('/dashboard')).assignments[0].support,undefined);
+  assert.equal((await colleague('/dashboard')).assignments[0].supportPlans[0].reference,undefined);
+
+  const supported=(await f.student1(base+'/start',{})).attempt;
+  const usual=(await f.student2(base+'/start',{})).attempt;
+  const detail='/attempts/'+supported.id;
+  assert.equal(supported.deadlineAt-usual.deadlineAt,600_000);
+  assert.equal(supported.conditions.timeLimitSec,3300);
+  assert.equal(usual.conditions.timeLimitSec,2700);
+  assert.equal(supported.conditions.readingStatus,'pending');
+  await f.teacher(approval,{...settings,revision:1},409);
+  await f.teacher(detail+'/exam-support',{readingDelivered:true,revision:0},409);
+  const supervised=await colleague(detail);
+  assert.equal(supervised.report,null);
+  assert.equal(supervised.form.passages.length,6);
+  assert.equal(supervised.form.passages[0].questions[0].answer,undefined);
+
+  f.setTime(usual.deadlineAt);
+  assert.equal((await f.student2('/attempts/'+usual.id)).attempt.status,'auto_submitted');
+  assert.equal((await f.student1(detail)).attempt.status,'in_progress');
+  await f.student1(detail+'/answers',{changes:[{id:'g5-01-q1',choice:2,seq:1}]});
+  await f.teacher(base+'/release',{},409);
+  f.setTime(supported.deadlineAt);
+  assert.equal((await f.student1(detail)).attempt.status,'auto_submitted');
+  const stats=await colleague(base+'/statistics');
+  assert.equal(stats.totalSubmitted,2);
+  assert.equal(stats.groups.length,2);
+  const pending=stats.groups.find(g=>g.conditions.readingStatus==='pending');
+  const standard=stats.groups.find(g=>g.conditions.readingStatus==='standard');
+  assert.equal((await f.teacher(base+'/statistics?condition='+standard.key)).rows[0].correct,0);
+  assert.equal((await f.teacher(base+'/statistics?condition='+pending.key)).rows[0].correct,1);
+  await f.student1(detail+'/exam-support',{readingDelivered:true,revision:0},403);
+  await colleague(detail+'/exam-support',{readingDelivered:true,revision:0});
+  await colleague(detail+'/exam-support',{readingDelivered:false,revision:0},409);
+  await f.teacher(base+'/statistics?condition='+pending.key,undefined,409);
+  assert.equal((await f.teacher(base+'/statistics')).groups.find(g=>g.conditions.readAloud).conditions.readingStatus,'provided');
+  const overview=await f.teacher('/overview');
+  assert.equal(overview.totals.examAccuracy.percent,null);
+  assert.equal(overview.totals.examGroups.length,2);
+  assert.equal((await f.parent1('/overview')).totals.examGroups.length,0);
+  await f.teacher(base+'/release',{});
+  await f.teacher(detail+'/review',{note:'가상 지원 기록 확인',publish:true});
+  const printed=await f.parent1(detail+'/print',{});
+  assert.equal(printed.attempt.conditions.readingStatus,'provided');
+  assert.equal(printed.assignment.supportPlans,undefined);
+  assert.equal((await f.parent1('/overview')).totals.examGroups.length,1);
+  await f.parent2(detail+'/print',{},404);
+  const signed=(await f.teacher('/audit/query',{})).entries;
+  assert.ok(signed.some(e=>e.route==='/assignments/:id/exam-support'&&e.review?.reference===settings.reference));
+});
+
+test('a support approval gives the time available before the shared close',async t=>{
+  const f=await fixture(t),base='/assignments/'+f.assignment.id;
+  await f.teacher(base+'/exam-support',{studentId:f.one.student.id,extraMinutes:60,readAloud:false,revision:0,
+    reference:'SYNTHETIC-LATE-START',confirmed:true,currentPassword:password});
+  f.setTime(f.assignment.closesAt-130_000);
+  const {attempt}=await f.student1(base+'/start',{});
+  assert.equal(attempt.conditions.extraMinutes,60);
+  assert.equal(attempt.conditions.timeLimitSec,130);
+  assert.equal(attempt.deadlineAt,f.assignment.closesAt);
 });
 
 test('SQLite keeps account and submitted answers across server restart', async t => {

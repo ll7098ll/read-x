@@ -1,0 +1,37 @@
+{
+  "asOf": "2026-11-19",
+  "passed": true,
+  "contentSnapshotHash": "0b96f9858617dbd2ba09c87dc0c0722082db00a279507220fef65c64e2c83d4f",
+  "sets": 18,
+  "questions": 78,
+  "setsByStage": {
+    "S1": 6,
+    "S4": 6,
+    "S6": 6
+  },
+  "firstCompleteSkillStageCoverage": [
+    "plan-G1-information-06",
+    "plan-G2-information-08",
+    "plan-G3-information-06",
+    "plan-G4-information-11",
+    "plan-G5-information-08",
+    "plan-G6-information-11"
+  ],
+  "revisedUnits": 5,
+  "firstResponseFile": {
+    "contentSnapshotHash": "0b96f9858617dbd2ba09c87dc0c0722082db00a279507220fef65c64e2c83d4f",
+    "path": "학생용_새자료_첫응답.txt",
+    "sha256": "ad80edfe6e3d14f43c0cc0a47473d9e238abacb363da6d05a16a21eb2dea435b",
+    "questionIds": [
+      "PV2-G1-information-06-S6-A-Q1",
+      "PV2-G2-information-08-S6-A-Q1",
+      "PV2-G3-information-06-S6-A-Q1",
+      "PV2-G4-information-11-S6-A-Q1",
+      "PV2-G5-information-08-S6-A-Q1",
+      "PV2-G6-information-11-S6-A-Q1"
+    ]
+  },
+  "browserRuntime": "not_tested",
+  "teacherApproval": "pending",
+  "studentCalibration": "pending"
+}

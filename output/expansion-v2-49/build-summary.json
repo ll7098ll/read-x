@@ -1,0 +1,144 @@
+{
+  "asOf": "2026-11-26",
+  "passed": true,
+  "contentSnapshotHash": "ee650e9da1bfe27465799dd256748bafe889c12dc3a8d52abee423678e1e71fe",
+  "sets": 36,
+  "questions": 156,
+  "setsByGrade": {
+    "1": 6,
+    "2": 6,
+    "3": 6,
+    "4": 6,
+    "5": 6,
+    "6": 6
+  },
+  "completedSkills": [
+    "plan-G1-information-04",
+    "plan-G2-information-11",
+    "plan-G3-information-13",
+    "plan-G4-information-08",
+    "plan-G5-information-07",
+    "plan-G6-information-13"
+  ],
+  "revisedUnits": 36,
+  "factCheckedTexts": 7,
+  "factualAnchors": 19,
+  "firstResponseWorkbook": {
+    "path": "학생용_정보읽기_첫응답.html",
+    "sha256": "2e84f63e12ff9fc662db116f085b8a7cb4ecb04d224ad11a5971e361c1ee80ec",
+    "questionIds": [
+      "PV2-G1-information-04-S1-A-Q1",
+      "PV2-G1-information-04-S2-A-Q1",
+      "PV2-G1-information-04-S3-A-Q1",
+      "PV2-G1-information-04-S4-A-Q1",
+      "PV2-G1-information-04-S5-A-Q1",
+      "PV2-G1-information-04-S6-A-Q1",
+      "PV2-G2-information-11-S1-A-Q1",
+      "PV2-G2-information-11-S2-A-Q1",
+      "PV2-G2-information-11-S3-A-Q1",
+      "PV2-G2-information-11-S4-A-Q1",
+      "PV2-G2-information-11-S5-A-Q1",
+      "PV2-G2-information-11-S6-A-Q1",
+      "PV2-G3-information-13-S1-A-Q1",
+      "PV2-G3-information-13-S2-A-Q1",
+      "PV2-G3-information-13-S3-A-Q1",
+      "PV2-G3-information-13-S4-A-Q1",
+      "PV2-G3-information-13-S5-A-Q1",
+      "PV2-G3-information-13-S6-A-Q1",
+      "PV2-G4-information-08-S1-A-Q1",
+      "PV2-G4-information-08-S2-A-Q1",
+      "PV2-G4-information-08-S3-A-Q1",
+      "PV2-G4-information-08-S4-A-Q1",
+      "PV2-G4-information-08-S5-A-Q1",
+      "PV2-G4-information-08-S6-A-Q1",
+      "PV2-G5-information-07-S1-A-Q1",
+      "PV2-G5-information-07-S2-A-Q1",
+      "PV2-G5-information-07-S3-A-Q1",
+      "PV2-G5-information-07-S4-A-Q1",
+      "PV2-G5-information-07-S5-A-Q1",
+      "PV2-G5-information-07-S6-A-Q1",
+      "PV2-G6-information-13-S1-A-Q1",
+      "PV2-G6-information-13-S2-A-Q1",
+      "PV2-G6-information-13-S3-A-Q1",
+      "PV2-G6-information-13-S4-A-Q1",
+      "PV2-G6-information-13-S5-A-Q1",
+      "PV2-G6-information-13-S6-A-Q1"
+    ]
+  },
+  "firstResponseWorksheets": [
+    {
+      "path": "초1_첫응답.txt",
+      "sha256": "dce7134cf188f4aa6c7958dca2f8e658491c60e77dff98744289e20c8db17d31",
+      "questionIds": [
+        "PV2-G1-information-04-S1-A-Q1",
+        "PV2-G1-information-04-S2-A-Q1",
+        "PV2-G1-information-04-S3-A-Q1",
+        "PV2-G1-information-04-S4-A-Q1",
+        "PV2-G1-information-04-S5-A-Q1",
+        "PV2-G1-information-04-S6-A-Q1"
+      ]
+    },
+    {
+      "path": "초2_첫응답.txt",
+      "sha256": "17e72ff472eba4a0c00ae69910e6d559f7e8c6f7d230a290fa6179ac71e211f1",
+      "questionIds": [
+        "PV2-G2-information-11-S1-A-Q1",
+        "PV2-G2-information-11-S2-A-Q1",
+        "PV2-G2-information-11-S3-A-Q1",
+        "PV2-G2-information-11-S4-A-Q1",
+        "PV2-G2-information-11-S5-A-Q1",
+        "PV2-G2-information-11-S6-A-Q1"
+      ]
+    },
+    {
+      "path": "초3_첫응답.txt",
+      "sha256": "899d4dd2a813b403ca37d6a4fdf944f11ce6e16e7c676ddb44253eff2980fe8a",
+      "questionIds": [
+        "PV2-G3-information-13-S1-A-Q1",
+        "PV2-G3-information-13-S2-A-Q1",
+        "PV2-G3-information-13-S3-A-Q1",
+        "PV2-G3-information-13-S4-A-Q1",
+        "PV2-G3-information-13-S5-A-Q1",
+        "PV2-G3-information-13-S6-A-Q1"
+      ]
+    },
+    {
+      "path": "초4_첫응답.txt",
+      "sha256": "a723441c2c4ee0345b79ec4826cfab01a98d9dc2f06df7a5f5040ac35890cbc2",
+      "questionIds": [
+        "PV2-G4-information-08-S1-A-Q1",
+        "PV2-G4-information-08-S2-A-Q1",
+        "PV2-G4-information-08-S3-A-Q1",
+        "PV2-G4-information-08-S4-A-Q1",
+        "PV2-G4-information-08-S5-A-Q1",
+        "PV2-G4-information-08-S6-A-Q1"
+      ]
+    },
+    {
+      "path": "초5_첫응답.txt",
+      "sha256": "0296fb024555bff9546a30666b8e2bb689f90e7563e46de318c1fe61739b8dfa",
+      "questionIds": [
+        "PV2-G5-information-07-S1-A-Q1",
+        "PV2-G5-information-07-S2-A-Q1",
+        "PV2-G5-information-07-S3-A-Q1",
+        "PV2-G5-information-07-S4-A-Q1",
+        "PV2-G5-information-07-S5-A-Q1",
+        "PV2-G5-information-07-S6-A-Q1"
+      ]
+    },
+    {
+      "path": "초6_첫응답.txt",
+      "sha256": "b955451577091c7a140e3c1a3106c4598563917fc7f9328994cfa94c4597a21e",
+      "questionIds": [
+        "PV2-G6-information-13-S1-A-Q1",
+        "PV2-G6-information-13-S2-A-Q1",
+        "PV2-G6-information-13-S3-A-Q1",
+        "PV2-G6-information-13-S4-A-Q1",
+        "PV2-G6-information-13-S5-A-Q1",
+        "PV2-G6-information-13-S6-A-Q1"
+      ]
+    }
+  ],
+  "teacherApproval": "pending",
+  "studentCalibration": "pending"
+}

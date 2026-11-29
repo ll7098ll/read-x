@@ -1,0 +1,98 @@
+{
+  "checkedOn": "2026-11-19",
+  "sources": [
+    {
+      "id": "jpl-rotor",
+      "publisher": "NASA 제트추진연구소",
+      "title": "Make a Paper Mars Helicopter",
+      "url": "https://www.jpl.nasa.gov/edu/resources/lesson-plan/make-a-paper-mars-helicopter/",
+      "locator": "Procedures, 종이 날개 모형의 자르기·접기·떨어뜨리기",
+      "exposureFamilyIds": ["nasa-jpl-paper-rotor"],
+      "facts": {
+        "cut_fold": "모형의 점선은 자르는 선, 실선은 접는 선으로 쓰인다.",
+        "opposite": "날개 A와 B는 서로 반대 방향으로 접는다.",
+        "observe": "만든 모형을 손에서 놓아 내려가는 동안 회전하는 모습을 살핀다."
+      }
+    },
+    {
+      "id": "usgs-igneous",
+      "publisher": "미국 지질조사국",
+      "title": "What are igneous rocks?",
+      "url": "https://www.usgs.gov/faqs/what-are-igneous-rocks",
+      "locator": "첫 정의 문단",
+      "exposureFamilyIds": ["usgs-rock-origin-classification"],
+      "facts": {
+        "formed": "화성암은 녹아 있던 물질이 식어 굳어서 만들어진다."
+      }
+    },
+    {
+      "id": "usgs-sedimentary",
+      "publisher": "미국 지질조사국",
+      "title": "What are sedimentary rocks?",
+      "url": "https://www.usgs.gov/faqs/what-are-sedimentary-rocks",
+      "locator": "첫 정의 문단과 쇄설성 퇴적암 설명",
+      "exposureFamilyIds": ["usgs-rock-origin-classification"],
+      "facts": {
+        "formed": "퇴적암 중에는 쌓인 알갱이가 압축되고 결합해 생기는 것이 있다."
+      }
+    },
+    {
+      "id": "usgs-metamorphic",
+      "publisher": "미국 지질조사국",
+      "title": "What are metamorphic rocks?",
+      "url": "https://www.usgs.gov/faqs/what-are-metamorphic-rocks",
+      "locator": "변성 조건과 녹지 않는 상태에 관한 설명",
+      "exposureFamilyIds": ["usgs-rock-origin-classification"],
+      "facts": {
+        "formed": "이미 있는 암석은 녹지 않은 상태에서 열이나 압력 등이 작용해 변성암으로 달라질 수 있다."
+      }
+    },
+    {
+      "id": "usgs-map-scale",
+      "publisher": "미국 지질조사국",
+      "title": "Finding Your Way with Map and Compass",
+      "url": "https://www.usgs.gov/educational-resources/finding-your-way-map-and-compass",
+      "locator": "Map Scale",
+      "exposureFamilyIds": ["usgs-reading-map-scale"],
+      "facts": {
+        "distance": "지도 축척은 지도에서 두 지점 사이의 거리와 땅 위에서 그 두 지점 사이 거리의 비이다.",
+        "unit": "숫자로 나타낸 축척은 지도상의 단위 하나와 땅 위에서 같은 단위로 잰 해당 거리를 견준다."
+      }
+    },
+    {
+      "id": "epa-heat-islands",
+      "publisher": "미국 환경보호청",
+      "title": "What Are Heat Islands?",
+      "url": "https://www.epa.gov/heatislands/what-are-heat-islands",
+      "locator": "Heat Island Effect와 Causes of Heat Islands",
+      "exposureFamilyIds": ["epa-urban-heat-island-explanation"],
+      "facts": {
+        "definition": "열섬은 도시 지역에서 주변 지역보다 더 높은 온도가 나타나는 현상이다.",
+        "vegetation": "식생은 그늘을 만들고 잎과 땅에서 나온 물이 증발하는 방식으로 주변을 식히는 데 도움을 준다.",
+        "surfaces": "포장면과 건물을 비롯한 도시의 인공 표면은 햇빛 에너지를 흡수하고 저장했다가 열을 방출할 수 있다."
+      }
+    },
+    {
+      "id": "kma-normals",
+      "publisher": "기상청 기상자료개방포털",
+      "title": "기후평년값(1991~2020)",
+      "url": "https://data.kma.go.kr/climate/average30Years/selectAverage30YearsKoreaFileset.do?pgmNo=716",
+      "locator": "우리나라 기후평년값(1991~2020) 자료 목록",
+      "exposureFamilyIds": ["kma-climate-normals-1991-2020"],
+      "facts": {
+        "period": "기상청은 1991~2020년 자료를 바탕으로 계산한 기온·강수 등 기후평년값을 제공한다."
+      }
+    },
+    {
+      "id": "kma-forecast",
+      "publisher": "기상청 날씨누리",
+      "title": "예보 발표 안내",
+      "url": "https://www.weather.go.kr/w/forecast/guide/fct-ann-guide.do",
+      "locator": "단기예보의 구역과 예보 요소",
+      "exposureFamilyIds": ["kma-short-term-weather-forecast"],
+      "facts": {
+        "short_term": "단기예보에는 구역과 시간에 따른 하늘 상태, 강수 형태·확률·강수량 등 예상 요소가 포함된다."
+      }
+    }
+  ]
+}

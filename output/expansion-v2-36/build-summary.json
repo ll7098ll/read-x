@@ -1,0 +1,143 @@
+{
+  "asOf": "2026-11-26",
+  "passed": true,
+  "contentSnapshotHash": "4e8454bca64107a538454863f687aee9f4b31074d14acdef91cbc31b61a3b7b4",
+  "sets": 36,
+  "questions": 156,
+  "setsByGrade": {
+    "1": 6,
+    "2": 6,
+    "3": 6,
+    "4": 6,
+    "5": 6,
+    "6": 6
+  },
+  "revisedUnits": 32,
+  "firstResponse": {
+    "path": "학생용_어휘문장_첫응답.html",
+    "sha256": "646e325bcf48e67510c4e8001d41d0d297f1382592d4c5a988fe4ee333ccd4de",
+    "questionIds": [
+      "PV2-G1-language-07-S1-A-Q1",
+      "PV2-G1-language-07-S2-A-Q1",
+      "PV2-G1-language-07-S3-A-Q1",
+      "PV2-G1-language-07-S4-A-Q1",
+      "PV2-G1-language-07-S5-A-Q1",
+      "PV2-G1-language-07-S6-A-Q1",
+      "PV2-G2-language-11-S1-A-Q1",
+      "PV2-G2-language-11-S2-A-Q1",
+      "PV2-G2-language-11-S3-A-Q1",
+      "PV2-G2-language-11-S4-A-Q1",
+      "PV2-G2-language-11-S5-A-Q1",
+      "PV2-G2-language-11-S6-A-Q1",
+      "PV2-G3-language-08-S1-A-Q1",
+      "PV2-G3-language-08-S2-A-Q1",
+      "PV2-G3-language-08-S3-A-Q1",
+      "PV2-G3-language-08-S4-A-Q1",
+      "PV2-G3-language-08-S5-A-Q1",
+      "PV2-G3-language-08-S6-A-Q1",
+      "PV2-G4-language-11-S1-A-Q1",
+      "PV2-G4-language-11-S2-A-Q1",
+      "PV2-G4-language-11-S3-A-Q1",
+      "PV2-G4-language-11-S4-A-Q1",
+      "PV2-G4-language-11-S5-A-Q1",
+      "PV2-G4-language-11-S6-A-Q1",
+      "PV2-G5-language-03-S1-A-Q1",
+      "PV2-G5-language-03-S2-A-Q1",
+      "PV2-G5-language-03-S3-A-Q1",
+      "PV2-G5-language-03-S4-A-Q1",
+      "PV2-G5-language-03-S5-A-Q1",
+      "PV2-G5-language-03-S6-A-Q1",
+      "PV2-G6-language-10-S1-A-Q1",
+      "PV2-G6-language-10-S2-A-Q1",
+      "PV2-G6-language-10-S3-A-Q1",
+      "PV2-G6-language-10-S4-A-Q1",
+      "PV2-G6-language-10-S5-A-Q1",
+      "PV2-G6-language-10-S6-A-Q1"
+    ]
+  },
+  "firstResponseWorksheets": [
+    {
+      "path": "초1_첫응답.txt",
+      "sha256": "155dd3a539bff9b24b68e7d934f27d94946b78a78c88325c84fd5afa792e28b1",
+      "questionIds": [
+        "PV2-G1-language-07-S1-A-Q1",
+        "PV2-G1-language-07-S2-A-Q1",
+        "PV2-G1-language-07-S3-A-Q1",
+        "PV2-G1-language-07-S4-A-Q1",
+        "PV2-G1-language-07-S5-A-Q1",
+        "PV2-G1-language-07-S6-A-Q1"
+      ]
+    },
+    {
+      "path": "초2_첫응답.txt",
+      "sha256": "107364fdff7f28acd1acf8f3cce9cd3b8ab31c7e8af46884c19f4b03c939be45",
+      "questionIds": [
+        "PV2-G2-language-11-S1-A-Q1",
+        "PV2-G2-language-11-S2-A-Q1",
+        "PV2-G2-language-11-S3-A-Q1",
+        "PV2-G2-language-11-S4-A-Q1",
+        "PV2-G2-language-11-S5-A-Q1",
+        "PV2-G2-language-11-S6-A-Q1"
+      ]
+    },
+    {
+      "path": "초3_첫응답.txt",
+      "sha256": "df892714a5771eae93882fe27b46c776fa7fc33e44b2b838068705e17d7299a3",
+      "questionIds": [
+        "PV2-G3-language-08-S1-A-Q1",
+        "PV2-G3-language-08-S2-A-Q1",
+        "PV2-G3-language-08-S3-A-Q1",
+        "PV2-G3-language-08-S4-A-Q1",
+        "PV2-G3-language-08-S5-A-Q1",
+        "PV2-G3-language-08-S6-A-Q1"
+      ]
+    },
+    {
+      "path": "초4_첫응답.txt",
+      "sha256": "b7bd804d9ad843f0df7ab75acf041d5c61e514f1c254213f21b27db9da68494d",
+      "questionIds": [
+        "PV2-G4-language-11-S1-A-Q1",
+        "PV2-G4-language-11-S2-A-Q1",
+        "PV2-G4-language-11-S3-A-Q1",
+        "PV2-G4-language-11-S4-A-Q1",
+        "PV2-G4-language-11-S5-A-Q1",
+        "PV2-G4-language-11-S6-A-Q1"
+      ]
+    },
+    {
+      "path": "초5_첫응답.txt",
+      "sha256": "9966eb73d1de7284bf7880482c60b2123a834825ef63adc92e5e23895e1271a6",
+      "questionIds": [
+        "PV2-G5-language-03-S1-A-Q1",
+        "PV2-G5-language-03-S2-A-Q1",
+        "PV2-G5-language-03-S3-A-Q1",
+        "PV2-G5-language-03-S4-A-Q1",
+        "PV2-G5-language-03-S5-A-Q1",
+        "PV2-G5-language-03-S6-A-Q1"
+      ]
+    },
+    {
+      "path": "초6_첫응답.txt",
+      "sha256": "14ea4f3da5ceb8e4dd16a2c991c55bbe991582d6ec64bcb828effbcc09018162",
+      "questionIds": [
+        "PV2-G6-language-10-S1-A-Q1",
+        "PV2-G6-language-10-S2-A-Q1",
+        "PV2-G6-language-10-S3-A-Q1",
+        "PV2-G6-language-10-S4-A-Q1",
+        "PV2-G6-language-10-S5-A-Q1",
+        "PV2-G6-language-10-S6-A-Q1"
+      ]
+    }
+  ],
+  "observationSheet": "교사용_문장_관찰표.txt",
+  "completedSkills": [
+    "plan-G1-language-07",
+    "plan-G2-language-11",
+    "plan-G3-language-08",
+    "plan-G4-language-11",
+    "plan-G5-language-03",
+    "plan-G6-language-10"
+  ],
+  "teacherApproval": "pending",
+  "studentCalibration": "pending"
+}

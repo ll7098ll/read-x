@@ -1,0 +1,3730 @@
+{
+  "contentSnapshotHash": "268ac9e3b8d9c92c31be08f014136c3e3084baec76e9e33ee1389d7c33e6d879",
+  "assets": [
+    {
+      "id": "PV2-G1-media-06-S2-A-MP1",
+      "materialId": "PV2-G1-media-06-S2-A",
+      "png": "output/expansion-v2-11/media/PV2-G1-media-06-S2-A-MP1.png",
+      "pngHash": "b93b1aecf3d773c0833b4be34aa5ae7098913298867e5f036c6d3f465be7ab2d",
+      "panelDataHash": "c8c5d567817b5c2cc5621386cd1759f20d7cf47c37646efc4fab30e32c8f1769",
+      "width": 1280,
+      "height": 736,
+      "renderedElements": [
+        {
+          "id": "status",
+          "text": "지금 상태: 소리 없음",
+          "style": "header",
+          "box": [
+            90,
+            170,
+            1100,
+            100
+          ],
+          "fontPx": 38,
+          "lines": [
+            [
+              "지금 상태: 소리 없음"
+            ]
+          ],
+          "cells": [
+            "지금 상태: 소리 없음"
+          ],
+          "icon": null
+        },
+        {
+          "id": "start",
+          "text": "시작 — 이야기 소리를 처음부터 들려줘요.",
+          "style": "body",
+          "box": [
+            90,
+            298,
+            1100,
+            98
+          ],
+          "fontPx": 36,
+          "lines": [
+            [
+              "시작 — 이야기 소리를 처음부터 들려줘요."
+            ]
+          ],
+          "cells": [
+            "시작 — 이야기 소리를 처음부터 들려줘요."
+          ],
+          "icon": null
+        },
+        {
+          "id": "stop",
+          "text": "멈춤 — 나오는 소리를 잠시 멈춰요.",
+          "style": "body",
+          "box": [
+            90,
+            424,
+            1100,
+            98
+          ],
+          "fontPx": 36,
+          "lines": [
+            [
+              "멈춤 — 나오는 소리를 잠시 멈춰요."
+            ]
+          ],
+          "cells": [
+            "멈춤 — 나오는 소리를 잠시 멈춰요."
+          ],
+          "icon": null
+        },
+        {
+          "id": "list",
+          "text": "목록 — 다른 이야기 이름을 보여 줘요.",
+          "style": "body",
+          "box": [
+            90,
+            550,
+            1100,
+            98
+          ],
+          "fontPx": 36,
+          "lines": [
+            [
+              "목록 — 다른 이야기 이름을 보여 줘요."
+            ]
+          ],
+          "cells": [
+            "목록 — 다른 이야기 이름을 보여 줘요."
+          ],
+          "icon": null
+        }
+      ],
+      "renderingKind": "static_screen"
+    },
+    {
+      "id": "PV2-G1-media-06-S3-A-MP1",
+      "materialId": "PV2-G1-media-06-S3-A",
+      "png": "output/expansion-v2-11/media/PV2-G1-media-06-S3-A-MP1.png",
+      "pngHash": "7df807e1e481ecedfc16908914b2a734d667064c7e361209c20e0ef1ee3cf875",
+      "panelDataHash": "0767104f3820a0f3b6a11222cd9402db1a8864cb7e9b71bd4e4c4fb6a5e0ca73",
+      "width": 1280,
+      "height": 736,
+      "renderedElements": [
+        {
+          "id": "status",
+          "text": "지금 상태: 아직 저장하지 않은 그림",
+          "style": "header",
+          "box": [
+            90,
+            170,
+            1100,
+            100
+          ],
+          "fontPx": 38,
+          "lines": [
+            [
+              "지금 상태: 아직 저장하지 않은 그림"
+            ]
+          ],
+          "cells": [
+            "지금 상태: 아직 저장하지 않은 그림"
+          ],
+          "icon": null
+        },
+        {
+          "id": "save",
+          "text": "저장 — 그림을 남겨요. 이 화면에 그대로 있어요.",
+          "style": "body",
+          "box": [
+            90,
+            298,
+            1100,
+            98
+          ],
+          "fontPx": 36,
+          "lines": [
+            [
+              "저장 — 그림을 남겨요. 이 화면에 그대로 있어요."
+            ]
+          ],
+          "cells": [
+            "저장 — 그림을 남겨요. 이 화면에 그대로 있어요."
+          ],
+          "icon": null
+        },
+        {
+          "id": "exit",
+          "text": "목록으로 — 목록에 가요. 저장하지 않은 그림은 남지 않아요.",
+          "style": "body",
+          "box": [
+            90,
+            424,
+            1100,
+            98
+          ],
+          "fontPx": 36,
+          "lines": [
+            [
+              "목록으로 — 목록에 가요. 저장하지 않은 그림은 남지 않아요."
+            ]
+          ],
+          "cells": [
+            "목록으로 — 목록에 가요. 저장하지 않은 그림은 남지 않아요."
+          ],
+          "icon": null
+        },
+        {
+          "id": "continue",
+          "text": "계속 그리기 — 이 그림을 더 그려요.",
+          "style": "body",
+          "box": [
+            90,
+            550,
+            1100,
+            98
+          ],
+          "fontPx": 36,
+          "lines": [
+            [
+              "계속 그리기 — 이 그림을 더 그려요."
+            ]
+          ],
+          "cells": [
+            "계속 그리기 — 이 그림을 더 그려요."
+          ],
+          "icon": null
+        }
+      ],
+      "renderingKind": "static_screen"
+    },
+    {
+      "id": "PV2-G1-media-06-S5-A-MP1",
+      "materialId": "PV2-G1-media-06-S5-A",
+      "png": "output/expansion-v2-11/media/PV2-G1-media-06-S5-A-MP1.png",
+      "pngHash": "dfe10a1b25157bbc544ef2abfb51b47dea86291b244dc0dd16ae6916957a43c0",
+      "panelDataHash": "4c44c47470344e3cbd8c1b7807e48e769cd37fc2a6d20250115582d0e110a460",
+      "width": 1280,
+      "height": 736,
+      "renderedElements": [
+        {
+          "id": "status",
+          "text": "고른 색: 빨강 / 그림에는 아직 칠하지 않았어요.",
+          "style": "header",
+          "box": [
+            90,
+            170,
+            1100,
+            100
+          ],
+          "fontPx": 38,
+          "lines": [
+            [
+              "고른 색: 빨강 / 그림에는 아직 칠하지 않았어요."
+            ]
+          ],
+          "cells": [
+            "고른 색: 빨강 / 그림에는 아직 칠하지 않았어요."
+          ],
+          "icon": null
+        },
+        {
+          "id": "color",
+          "text": "색 바꾸기 — 다른 색을 골라요.",
+          "style": "body",
+          "box": [
+            90,
+            298,
+            1100,
+            98
+          ],
+          "fontPx": 36,
+          "lines": [
+            [
+              "색 바꾸기 — 다른 색을 골라요."
+            ]
+          ],
+          "cells": [
+            "색 바꾸기 — 다른 색을 골라요."
+          ],
+          "icon": null
+        },
+        {
+          "id": "paint",
+          "text": "칠하기 — 고른 색을 그림에 넣어요.",
+          "style": "body",
+          "box": [
+            90,
+            424,
+            1100,
+            98
+          ],
+          "fontPx": 36,
+          "lines": [
+            [
+              "칠하기 — 고른 색을 그림에 넣어요."
+            ]
+          ],
+          "cells": [
+            "칠하기 — 고른 색을 그림에 넣어요."
+          ],
+          "icon": null
+        },
+        {
+          "id": "reset",
+          "text": "처음으로 — 고른 색을 지우고 다시 시작해요.",
+          "style": "body",
+          "box": [
+            90,
+            550,
+            1100,
+            98
+          ],
+          "fontPx": 36,
+          "lines": [
+            [
+              "처음으로 — 고른 색을 지우고 다시 시작해요."
+            ]
+          ],
+          "cells": [
+            "처음으로 — 고른 색을 지우고 다시 시작해요."
+          ],
+          "icon": null
+        }
+      ],
+      "renderingKind": "static_screen"
+    },
+    {
+      "id": "PV2-G2-media-05-S2-A-MP1",
+      "materialId": "PV2-G2-media-05-S2-A",
+      "png": "output/expansion-v2-11/media/PV2-G2-media-05-S2-A-MP1.png",
+      "pngHash": "ac5391832763cb9a97f1a478122b21157aa34b2289fcd81e993ea47707addcec",
+      "panelDataHash": "e17ed146c4bfddc0165cfcf6ca545ce7af32a8d9e7e87fbe93d49e620fe37765",
+      "width": 1280,
+      "height": 1022,
+      "renderedElements": [
+        {
+          "id": "direction",
+          "text": "그림의 위 ↑",
+          "style": "small",
+          "box": [
+            800,
+            90,
+            410,
+            60
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "그림의 위 ↑"
+            ]
+          ],
+          "cells": [
+            "그림의 위 ↑"
+          ],
+          "icon": null
+        },
+        {
+          "id": "tree",
+          "text": "큰나무",
+          "style": "header",
+          "box": [
+            115.0,
+            223.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "큰나무"
+            ]
+          ],
+          "cells": [
+            "큰나무"
+          ],
+          "icon": null
+        },
+        {
+          "id": "book",
+          "text": "책집",
+          "style": "header",
+          "box": [
+            955.0,
+            223.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "책집"
+            ]
+          ],
+          "cells": [
+            "책집"
+          ],
+          "icon": null
+        },
+        {
+          "id": "gate",
+          "text": "입구",
+          "style": "header",
+          "box": [
+            115.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "입구"
+            ]
+          ],
+          "cells": [
+            "입구"
+          ],
+          "icon": null
+        },
+        {
+          "id": "exit",
+          "text": "작은문",
+          "style": "header",
+          "box": [
+            955.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "작은문"
+            ]
+          ],
+          "cells": [
+            "작은문"
+          ],
+          "icon": null
+        },
+        {
+          "id": "a",
+          "text": "길 가",
+          "style": "body",
+          "box": [
+            574.0,
+            195.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 가"
+            ]
+          ],
+          "cells": [
+            "길 가"
+          ],
+          "icon": null
+        },
+        {
+          "id": "b",
+          "text": "길 나",
+          "style": "body",
+          "box": [
+            1062.0,
+            474.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 나"
+            ]
+          ],
+          "cells": [
+            "길 나"
+          ],
+          "icon": null
+        },
+        {
+          "id": "c",
+          "text": "길 다",
+          "style": "body",
+          "box": [
+            222.0,
+            474.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 다"
+            ]
+          ],
+          "cells": [
+            "길 다"
+          ],
+          "icon": null
+        },
+        {
+          "id": "note",
+          "text": "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요.",
+          "style": "small",
+          "box": [
+            54,
+            900,
+            1172,
+            76
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+            ]
+          ],
+          "cells": [
+            "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          ],
+          "icon": null
+        }
+      ],
+      "renderedPaths": [
+        {
+          "elementId": "a",
+          "start": "tree",
+          "end": "book",
+          "open": true,
+          "startPx": [
+            200,
+            260
+          ],
+          "endPx": [
+            1040,
+            260
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "b",
+          "start": "book",
+          "end": "exit",
+          "open": true,
+          "startPx": [
+            1040,
+            260
+          ],
+          "endPx": [
+            1040,
+            740
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "c",
+          "start": "gate",
+          "end": "tree",
+          "open": true,
+          "startPx": [
+            200,
+            740
+          ],
+          "endPx": [
+            200,
+            260
+          ],
+          "closedCross": false
+        }
+      ],
+      "renderingKind": "schematic_route_map"
+    },
+    {
+      "id": "PV2-G2-media-05-S3-A-MP1",
+      "materialId": "PV2-G2-media-05-S3-A",
+      "png": "output/expansion-v2-11/media/PV2-G2-media-05-S3-A-MP1.png",
+      "pngHash": "af7434c3f02c7a3250f8cd7fc02e26f7e8b1f9df8e68a3ecdee86b7dd11bac89",
+      "panelDataHash": "f6ed2d3cc2fa124476a23e27e14dea4fb6799b723b4c4aef17d9541c057804ee",
+      "width": 1280,
+      "height": 1022,
+      "renderedElements": [
+        {
+          "id": "direction",
+          "text": "그림의 위 ↑",
+          "style": "small",
+          "box": [
+            800,
+            90,
+            410,
+            60
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "그림의 위 ↑"
+            ]
+          ],
+          "cells": [
+            "그림의 위 ↑"
+          ],
+          "icon": null
+        },
+        {
+          "id": "entry",
+          "text": "입구",
+          "style": "header",
+          "box": [
+            535.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "입구"
+            ]
+          ],
+          "cells": [
+            "입구"
+          ],
+          "icon": null
+        },
+        {
+          "id": "hall",
+          "text": "안내마당",
+          "style": "header",
+          "box": [
+            532.0,
+            463.0,
+            176,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "안내마당"
+            ]
+          ],
+          "cells": [
+            "안내마당"
+          ],
+          "icon": null
+        },
+        {
+          "id": "art",
+          "text": "그림방",
+          "style": "header",
+          "box": [
+            115.0,
+            463.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "그림방"
+            ]
+          ],
+          "cells": [
+            "그림방"
+          ],
+          "icon": null
+        },
+        {
+          "id": "garden",
+          "text": "정원",
+          "style": "header",
+          "box": [
+            955.0,
+            463.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "정원"
+            ]
+          ],
+          "cells": [
+            "정원"
+          ],
+          "icon": null
+        },
+        {
+          "id": "quiet",
+          "text": "조용방",
+          "style": "header",
+          "box": [
+            535.0,
+            223.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "조용방"
+            ]
+          ],
+          "cells": [
+            "조용방"
+          ],
+          "icon": null
+        },
+        {
+          "id": "a",
+          "text": "길 가",
+          "style": "body",
+          "box": [
+            642.0,
+            594.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 가"
+            ]
+          ],
+          "cells": [
+            "길 가"
+          ],
+          "icon": null
+        },
+        {
+          "id": "b",
+          "text": "길 나",
+          "style": "body",
+          "box": [
+            364.0,
+            435.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 나"
+            ]
+          ],
+          "cells": [
+            "길 나"
+          ],
+          "icon": null
+        },
+        {
+          "id": "c",
+          "text": "길 다",
+          "style": "body",
+          "box": [
+            784.0,
+            435.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 다"
+            ]
+          ],
+          "cells": [
+            "길 다"
+          ],
+          "icon": null
+        },
+        {
+          "id": "d",
+          "text": "길 라",
+          "style": "body",
+          "box": [
+            642.0,
+            354.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 라"
+            ]
+          ],
+          "cells": [
+            "길 라"
+          ],
+          "icon": null
+        },
+        {
+          "id": "note",
+          "text": "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요.",
+          "style": "small",
+          "box": [
+            54,
+            900,
+            1172,
+            76
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+            ]
+          ],
+          "cells": [
+            "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          ],
+          "icon": null
+        }
+      ],
+      "renderedPaths": [
+        {
+          "elementId": "a",
+          "start": "entry",
+          "end": "hall",
+          "open": true,
+          "startPx": [
+            620,
+            740
+          ],
+          "endPx": [
+            620,
+            500
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "b",
+          "start": "hall",
+          "end": "art",
+          "open": true,
+          "startPx": [
+            620,
+            500
+          ],
+          "endPx": [
+            200,
+            500
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "c",
+          "start": "hall",
+          "end": "garden",
+          "open": true,
+          "startPx": [
+            620,
+            500
+          ],
+          "endPx": [
+            1040,
+            500
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "d",
+          "start": "hall",
+          "end": "quiet",
+          "open": true,
+          "startPx": [
+            620,
+            500
+          ],
+          "endPx": [
+            620,
+            260
+          ],
+          "closedCross": false
+        }
+      ],
+      "renderingKind": "schematic_route_map"
+    },
+    {
+      "id": "PV2-G2-media-05-S5-A-MP1",
+      "materialId": "PV2-G2-media-05-S5-A",
+      "png": "output/expansion-v2-11/media/PV2-G2-media-05-S5-A-MP1.png",
+      "pngHash": "198929df51698b7e9aacdf75b8a5b9df7ebf6a4a3115c97539a8b9c3ae543cb1",
+      "panelDataHash": "eccac710027562678a63ce7d65f942c60657fb21cafb5e8307629c27f5767be7",
+      "width": 1280,
+      "height": 1022,
+      "renderedElements": [
+        {
+          "id": "direction",
+          "text": "그림의 위 ↑",
+          "style": "small",
+          "box": [
+            800,
+            90,
+            410,
+            60
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "그림의 위 ↑"
+            ]
+          ],
+          "cells": [
+            "그림의 위 ↑"
+          ],
+          "icon": null
+        },
+        {
+          "id": "gate",
+          "text": "입구",
+          "style": "header",
+          "box": [
+            115.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "입구"
+            ]
+          ],
+          "cells": [
+            "입구"
+          ],
+          "icon": null
+        },
+        {
+          "id": "flower",
+          "text": "꽃문",
+          "style": "header",
+          "box": [
+            115.0,
+            223.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "꽃문"
+            ]
+          ],
+          "cells": [
+            "꽃문"
+          ],
+          "icon": null
+        },
+        {
+          "id": "pond",
+          "text": "연못",
+          "style": "header",
+          "box": [
+            955.0,
+            223.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "연못"
+            ]
+          ],
+          "cells": [
+            "연못"
+          ],
+          "icon": null
+        },
+        {
+          "id": "exit",
+          "text": "작은문",
+          "style": "header",
+          "box": [
+            955.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "작은문"
+            ]
+          ],
+          "cells": [
+            "작은문"
+          ],
+          "icon": null
+        },
+        {
+          "id": "a",
+          "text": "길 가",
+          "style": "body",
+          "box": [
+            222.0,
+            474.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 가"
+            ]
+          ],
+          "cells": [
+            "길 가"
+          ],
+          "icon": null
+        },
+        {
+          "id": "b",
+          "text": "길 나",
+          "style": "body",
+          "box": [
+            574.0,
+            195.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 나"
+            ]
+          ],
+          "cells": [
+            "길 나"
+          ],
+          "icon": null
+        },
+        {
+          "id": "c",
+          "text": "길 다",
+          "style": "body",
+          "box": [
+            1062.0,
+            474.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 다"
+            ]
+          ],
+          "cells": [
+            "길 다"
+          ],
+          "icon": null
+        },
+        {
+          "id": "d",
+          "text": "길 라 · 막힘",
+          "style": "body",
+          "box": [
+            533.5,
+            675.0,
+            173,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 라 · 막힘"
+            ]
+          ],
+          "cells": [
+            "길 라 · 막힘"
+          ],
+          "icon": null
+        },
+        {
+          "id": "note",
+          "text": "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요.",
+          "style": "small",
+          "box": [
+            54,
+            900,
+            1172,
+            76
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+            ]
+          ],
+          "cells": [
+            "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          ],
+          "icon": null
+        }
+      ],
+      "renderedPaths": [
+        {
+          "elementId": "a",
+          "start": "gate",
+          "end": "flower",
+          "open": true,
+          "startPx": [
+            200,
+            740
+          ],
+          "endPx": [
+            200,
+            260
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "b",
+          "start": "flower",
+          "end": "pond",
+          "open": true,
+          "startPx": [
+            200,
+            260
+          ],
+          "endPx": [
+            1040,
+            260
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "c",
+          "start": "pond",
+          "end": "exit",
+          "open": true,
+          "startPx": [
+            1040,
+            260
+          ],
+          "endPx": [
+            1040,
+            740
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "d",
+          "start": "gate",
+          "end": "exit",
+          "open": false,
+          "startPx": [
+            200,
+            740
+          ],
+          "endPx": [
+            1040,
+            740
+          ],
+          "closedCross": true
+        }
+      ],
+      "renderingKind": "schematic_route_map"
+    },
+    {
+      "id": "PV2-G3-media-03-S2-A-MP1",
+      "materialId": "PV2-G3-media-03-S2-A",
+      "png": "output/expansion-v2-11/media/PV2-G3-media-03-S2-A-MP1.png",
+      "pngHash": "78b1297a28f2038a167d3bcbc334691b706644e5a4cca1cd411fba9ac90ea90a",
+      "panelDataHash": "73d7fe748495a5b7a0b1fb1da236320e00e7b807e973e5817e6f499196db7e10",
+      "width": 1280,
+      "height": 1022,
+      "renderedElements": [
+        {
+          "id": "direction",
+          "text": "그림의 위 ↑",
+          "style": "small",
+          "box": [
+            800,
+            90,
+            410,
+            60
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "그림의 위 ↑"
+            ]
+          ],
+          "cells": [
+            "그림의 위 ↑"
+          ],
+          "icon": null
+        },
+        {
+          "id": "gate",
+          "text": "입구",
+          "style": "header",
+          "box": [
+            535.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "입구"
+            ]
+          ],
+          "cells": [
+            "입구"
+          ],
+          "icon": null
+        },
+        {
+          "id": "hall",
+          "text": "안내",
+          "style": "header",
+          "box": [
+            535.0,
+            463.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "안내"
+            ]
+          ],
+          "cells": [
+            "안내"
+          ],
+          "icon": null
+        },
+        {
+          "id": "a_room",
+          "text": "방 가",
+          "style": "header",
+          "box": [
+            535.0,
+            223.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "방 가"
+            ]
+          ],
+          "cells": [
+            "방 가"
+          ],
+          "icon": null
+        },
+        {
+          "id": "b_room",
+          "text": "방 나",
+          "style": "header",
+          "box": [
+            955.0,
+            463.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "방 나"
+            ]
+          ],
+          "cells": [
+            "방 나"
+          ],
+          "icon": null
+        },
+        {
+          "id": "c_room",
+          "text": "방 다",
+          "style": "header",
+          "box": [
+            115.0,
+            463.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "방 다"
+            ]
+          ],
+          "cells": [
+            "방 다"
+          ],
+          "icon": null
+        },
+        {
+          "id": "a",
+          "text": "길 가",
+          "style": "body",
+          "box": [
+            642.0,
+            594.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 가"
+            ]
+          ],
+          "cells": [
+            "길 가"
+          ],
+          "icon": null
+        },
+        {
+          "id": "b",
+          "text": "길 나",
+          "style": "body",
+          "box": [
+            642.0,
+            354.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 나"
+            ]
+          ],
+          "cells": [
+            "길 나"
+          ],
+          "icon": null
+        },
+        {
+          "id": "c",
+          "text": "길 다",
+          "style": "body",
+          "box": [
+            364.0,
+            435.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 다"
+            ]
+          ],
+          "cells": [
+            "길 다"
+          ],
+          "icon": null
+        },
+        {
+          "id": "d",
+          "text": "길 라",
+          "style": "body",
+          "box": [
+            784.0,
+            435.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 라"
+            ]
+          ],
+          "cells": [
+            "길 라"
+          ],
+          "icon": null
+        },
+        {
+          "id": "note",
+          "text": "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요.",
+          "style": "small",
+          "box": [
+            54,
+            900,
+            1172,
+            76
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+            ]
+          ],
+          "cells": [
+            "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          ],
+          "icon": null
+        }
+      ],
+      "renderedPaths": [
+        {
+          "elementId": "a",
+          "start": "gate",
+          "end": "hall",
+          "open": true,
+          "startPx": [
+            620,
+            740
+          ],
+          "endPx": [
+            620,
+            500
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "b",
+          "start": "hall",
+          "end": "a_room",
+          "open": true,
+          "startPx": [
+            620,
+            500
+          ],
+          "endPx": [
+            620,
+            260
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "c",
+          "start": "hall",
+          "end": "c_room",
+          "open": true,
+          "startPx": [
+            620,
+            500
+          ],
+          "endPx": [
+            200,
+            500
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "d",
+          "start": "hall",
+          "end": "b_room",
+          "open": true,
+          "startPx": [
+            620,
+            500
+          ],
+          "endPx": [
+            1040,
+            500
+          ],
+          "closedCross": false
+        }
+      ],
+      "renderingKind": "schematic_route_map"
+    },
+    {
+      "id": "PV2-G3-media-03-S2-A-MP2",
+      "materialId": "PV2-G3-media-03-S2-A",
+      "png": "output/expansion-v2-11/media/PV2-G3-media-03-S2-A-MP2.png",
+      "pngHash": "5b90acd5c76ca5aa8c4422f7c3c5f4b801032651a94e1d5a93b9844d865b8320",
+      "panelDataHash": "025f744a857ef1da1ccc4354f0e0e44d742157e284087dd32befb63ae54029f8",
+      "width": 1280,
+      "height": 586,
+      "renderedElements": [
+        {
+          "id": "head",
+          "text": "활동 | 방",
+          "box": [
+            54,
+            150,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "활동"
+            ],
+            [
+              "방"
+            ]
+          ],
+          "cells": [
+            "활동",
+            "방"
+          ],
+          "icon": null
+        },
+        {
+          "id": "sound",
+          "text": "소리 놀이 | 방 가",
+          "box": [
+            54,
+            252,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "소리 놀이"
+            ],
+            [
+              "방 가"
+            ]
+          ],
+          "cells": [
+            "소리 놀이",
+            "방 가"
+          ],
+          "icon": null
+        },
+        {
+          "id": "clay",
+          "text": "찰흙 모형 | 방 나",
+          "box": [
+            54,
+            350,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "찰흙 모형"
+            ],
+            [
+              "방 나"
+            ]
+          ],
+          "cells": [
+            "찰흙 모형",
+            "방 나"
+          ],
+          "icon": null
+        },
+        {
+          "id": "theater",
+          "text": "종이극장 | 방 다",
+          "box": [
+            54,
+            448,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "종이극장"
+            ],
+            [
+              "방 다"
+            ]
+          ],
+          "cells": [
+            "종이극장",
+            "방 다"
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G3-media-03-S3-A-MP1",
+      "materialId": "PV2-G3-media-03-S3-A",
+      "png": "output/expansion-v2-11/media/PV2-G3-media-03-S3-A-MP1.png",
+      "pngHash": "59edc3b4ee878bb6527953112477757b0e273548fe733152ca4cc5223070066a",
+      "panelDataHash": "fb3764f0c00a23c2d328b61c97aafe9414b35ec9537ce5d520c2f73b85942c5d",
+      "width": 1280,
+      "height": 1022,
+      "renderedElements": [
+        {
+          "id": "direction",
+          "text": "그림의 위 ↑",
+          "style": "small",
+          "box": [
+            800,
+            90,
+            410,
+            60
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "그림의 위 ↑"
+            ]
+          ],
+          "cells": [
+            "그림의 위 ↑"
+          ],
+          "icon": null
+        },
+        {
+          "id": "gate",
+          "text": "입구",
+          "style": "header",
+          "box": [
+            115.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "입구"
+            ]
+          ],
+          "cells": [
+            "입구"
+          ],
+          "icon": null
+        },
+        {
+          "id": "hall",
+          "text": "큰홀",
+          "style": "header",
+          "box": [
+            115.0,
+            223.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "큰홀"
+            ]
+          ],
+          "cells": [
+            "큰홀"
+          ],
+          "icon": null
+        },
+        {
+          "id": "yard",
+          "text": "마당",
+          "style": "header",
+          "box": [
+            535.0,
+            223.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "마당"
+            ]
+          ],
+          "cells": [
+            "마당"
+          ],
+          "icon": null
+        },
+        {
+          "id": "stage",
+          "text": "작은극장",
+          "style": "header",
+          "box": [
+            952.0,
+            223.0,
+            176,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "작은극장"
+            ]
+          ],
+          "cells": [
+            "작은극장"
+          ],
+          "icon": null
+        },
+        {
+          "id": "long",
+          "text": "긴복도",
+          "style": "header",
+          "box": [
+            535.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "긴복도"
+            ]
+          ],
+          "cells": [
+            "긴복도"
+          ],
+          "icon": null
+        },
+        {
+          "id": "side",
+          "text": "옆문",
+          "style": "header",
+          "box": [
+            955.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "옆문"
+            ]
+          ],
+          "cells": [
+            "옆문"
+          ],
+          "icon": null
+        },
+        {
+          "id": "a",
+          "text": "길 가",
+          "style": "body",
+          "box": [
+            222.0,
+            474.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 가"
+            ]
+          ],
+          "cells": [
+            "길 가"
+          ],
+          "icon": null
+        },
+        {
+          "id": "b",
+          "text": "길 나",
+          "style": "body",
+          "box": [
+            364.0,
+            195.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 나"
+            ]
+          ],
+          "cells": [
+            "길 나"
+          ],
+          "icon": null
+        },
+        {
+          "id": "c",
+          "text": "길 다 · 막힘",
+          "style": "body",
+          "box": [
+            743.5,
+            195.0,
+            173,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 다 · 막힘"
+            ]
+          ],
+          "cells": [
+            "길 다 · 막힘"
+          ],
+          "icon": null
+        },
+        {
+          "id": "d",
+          "text": "길 라",
+          "style": "body",
+          "box": [
+            364.0,
+            675.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 라"
+            ]
+          ],
+          "cells": [
+            "길 라"
+          ],
+          "icon": null
+        },
+        {
+          "id": "e",
+          "text": "길 마",
+          "style": "body",
+          "box": [
+            784.0,
+            675.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 마"
+            ]
+          ],
+          "cells": [
+            "길 마"
+          ],
+          "icon": null
+        },
+        {
+          "id": "f",
+          "text": "길 바",
+          "style": "body",
+          "box": [
+            1062.0,
+            474.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 바"
+            ]
+          ],
+          "cells": [
+            "길 바"
+          ],
+          "icon": null
+        },
+        {
+          "id": "note",
+          "text": "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요.",
+          "style": "small",
+          "box": [
+            54,
+            900,
+            1172,
+            76
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+            ]
+          ],
+          "cells": [
+            "위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          ],
+          "icon": null
+        }
+      ],
+      "renderedPaths": [
+        {
+          "elementId": "a",
+          "start": "gate",
+          "end": "hall",
+          "open": true,
+          "startPx": [
+            200,
+            740
+          ],
+          "endPx": [
+            200,
+            260
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "b",
+          "start": "hall",
+          "end": "yard",
+          "open": true,
+          "startPx": [
+            200,
+            260
+          ],
+          "endPx": [
+            620,
+            260
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "c",
+          "start": "yard",
+          "end": "stage",
+          "open": false,
+          "startPx": [
+            620,
+            260
+          ],
+          "endPx": [
+            1040,
+            260
+          ],
+          "closedCross": true
+        },
+        {
+          "elementId": "d",
+          "start": "gate",
+          "end": "long",
+          "open": true,
+          "startPx": [
+            200,
+            740
+          ],
+          "endPx": [
+            620,
+            740
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "e",
+          "start": "long",
+          "end": "side",
+          "open": true,
+          "startPx": [
+            620,
+            740
+          ],
+          "endPx": [
+            1040,
+            740
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "f",
+          "start": "side",
+          "end": "stage",
+          "open": true,
+          "startPx": [
+            1040,
+            740
+          ],
+          "endPx": [
+            1040,
+            260
+          ],
+          "closedCross": false
+        }
+      ],
+      "renderingKind": "schematic_route_map"
+    },
+    {
+      "id": "PV2-G3-media-03-S3-A-MP2",
+      "materialId": "PV2-G3-media-03-S3-A",
+      "png": "output/expansion-v2-11/media/PV2-G3-media-03-S3-A-MP2.png",
+      "pngHash": "5f14e13fc24c8d31d06fbc2d79247b114c317149bcd04c97d575b9bad6d11c2a",
+      "panelDataHash": "a76634e3bbf789dedddb87d57e4944318b0b33c3929f0b7b4fd7c3cbd5fcb5a7",
+      "width": 1280,
+      "height": 626,
+      "renderedElements": [
+        {
+          "id": "old",
+          "text": "예전 안내: 그림자극은 마당에서 엽니다.",
+          "box": [
+            54,
+            150,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "예전 안내: 그림자극은 마당에서 엽니다."
+            ]
+          ],
+          "cells": [
+            "예전 안내: 그림자극은 마당에서 엽니다."
+          ],
+          "icon": null
+        },
+        {
+          "id": "now",
+          "text": "오늘 안내: 그림자극은 작은극장으로 장소를 바꿉니다.",
+          "box": [
+            54,
+            260,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "오늘 안내: 그림자극은 작은극장으로 장소를 바꿉니다."
+            ]
+          ],
+          "cells": [
+            "오늘 안내: 그림자극은 작은극장으로 장소를 바꿉니다."
+          ],
+          "icon": null
+        },
+        {
+          "id": "keep",
+          "text": "시작 시각은 오후 두 시로 같습니다.",
+          "box": [
+            54,
+            374,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "시작 시각은 오후 두 시로 같습니다."
+            ]
+          ],
+          "cells": [
+            "시작 시각은 오후 두 시로 같습니다."
+          ],
+          "icon": null
+        },
+        {
+          "id": "work",
+          "text": "길 다는 공사 중이므로 다른 열린 통로를 이용하세요.",
+          "box": [
+            54,
+            484,
+            1172,
+            82
+          ],
+          "fontPx": 28,
+          "style": "small",
+          "lines": [
+            [
+              "길 다는 공사 중이므로 다른 열린 통로를 이용하세요."
+            ]
+          ],
+          "cells": [
+            "길 다는 공사 중이므로 다른 열린 통로를 이용하세요."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G3-media-03-S5-A-MP1",
+      "materialId": "PV2-G3-media-03-S5-A",
+      "png": "output/expansion-v2-11/media/PV2-G3-media-03-S5-A-MP1.png",
+      "pngHash": "98ee743db43d4f5def52ef8fa49953d73f15da2c976d4162abaf9c3e9b8874a9",
+      "panelDataHash": "372524ff6ad1e9378ad9cf34fd25995eb736b0cc1806ef08dec304c53149bcd6",
+      "width": 1280,
+      "height": 1022,
+      "renderedElements": [
+        {
+          "id": "direction",
+          "text": "그림의 위 ↑",
+          "style": "small",
+          "box": [
+            800,
+            90,
+            410,
+            60
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "그림의 위 ↑"
+            ]
+          ],
+          "cells": [
+            "그림의 위 ↑"
+          ],
+          "icon": null
+        },
+        {
+          "id": "gate",
+          "text": "입구",
+          "style": "header",
+          "box": [
+            115.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "입구"
+            ]
+          ],
+          "cells": [
+            "입구"
+          ],
+          "icon": null
+        },
+        {
+          "id": "pottery",
+          "text": "도자기방",
+          "style": "header",
+          "box": [
+            532.0,
+            703.0,
+            176,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "도자기방"
+            ]
+          ],
+          "cells": [
+            "도자기방"
+          ],
+          "icon": null
+        },
+        {
+          "id": "photo",
+          "text": "사진방",
+          "style": "header",
+          "box": [
+            115.0,
+            223.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "사진방"
+            ]
+          ],
+          "cells": [
+            "사진방"
+          ],
+          "icon": null
+        },
+        {
+          "id": "rest",
+          "text": "쉼터",
+          "style": "header",
+          "box": [
+            955.0,
+            703.0,
+            170,
+            74
+          ],
+          "fontPx": 34,
+          "lines": [
+            [
+              "쉼터"
+            ]
+          ],
+          "cells": [
+            "쉼터"
+          ],
+          "icon": null
+        },
+        {
+          "id": "a",
+          "text": "길 가",
+          "style": "body",
+          "box": [
+            364.0,
+            675.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 가"
+            ]
+          ],
+          "cells": [
+            "길 가"
+          ],
+          "icon": null
+        },
+        {
+          "id": "b",
+          "text": "길 나",
+          "style": "body",
+          "box": [
+            222.0,
+            474.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 나"
+            ]
+          ],
+          "cells": [
+            "길 나"
+          ],
+          "icon": null
+        },
+        {
+          "id": "c",
+          "text": "길 다",
+          "style": "body",
+          "box": [
+            784.0,
+            675.0,
+            92,
+            52
+          ],
+          "fontPx": 27,
+          "lines": [
+            [
+              "길 다"
+            ]
+          ],
+          "cells": [
+            "길 다"
+          ],
+          "icon": null
+        },
+        {
+          "id": "note",
+          "text": "도식 지도: 선은 연결만 뜻합니다. 실제 거리·걸리는 시간을 나타내지 않습니다.",
+          "style": "small",
+          "box": [
+            54,
+            900,
+            1172,
+            76
+          ],
+          "fontPx": 28,
+          "lines": [
+            [
+              "도식 지도: 선은 연결만 뜻합니다. 실제 거리·걸리는 시간을 나타내지 않습니다."
+            ]
+          ],
+          "cells": [
+            "도식 지도: 선은 연결만 뜻합니다. 실제 거리·걸리는 시간을 나타내지 않습니다."
+          ],
+          "icon": null
+        }
+      ],
+      "renderedPaths": [
+        {
+          "elementId": "a",
+          "start": "gate",
+          "end": "pottery",
+          "open": true,
+          "startPx": [
+            200,
+            740
+          ],
+          "endPx": [
+            620,
+            740
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "b",
+          "start": "gate",
+          "end": "photo",
+          "open": true,
+          "startPx": [
+            200,
+            740
+          ],
+          "endPx": [
+            200,
+            260
+          ],
+          "closedCross": false
+        },
+        {
+          "elementId": "c",
+          "start": "pottery",
+          "end": "rest",
+          "open": true,
+          "startPx": [
+            620,
+            740
+          ],
+          "endPx": [
+            1040,
+            740
+          ],
+          "closedCross": false
+        }
+      ],
+      "renderingKind": "schematic_route_map"
+    },
+    {
+      "id": "PV2-G3-media-03-S5-A-MP2",
+      "materialId": "PV2-G3-media-03-S5-A",
+      "png": "output/expansion-v2-11/media/PV2-G3-media-03-S5-A-MP2.png",
+      "pngHash": "1c9a1d15393f0d67b0e7e7c769fdfd45b3d671aaa031c6b8ef0194573dd1eb64",
+      "panelDataHash": "c1e5db7f2f4c21acd13962910b0674e89bed86e6ab99657c4a4187020ef9ef04",
+      "width": 1280,
+      "height": 578,
+      "renderedElements": [
+        {
+          "id": "head",
+          "text": "목적지 | 걷는 예상 시간",
+          "box": [
+            54,
+            150,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "목적지"
+            ],
+            [
+              "걷는 예상 시간"
+            ]
+          ],
+          "cells": [
+            "목적지",
+            "걷는 예상 시간"
+          ],
+          "icon": null
+        },
+        {
+          "id": "pottery",
+          "text": "도자기방 | 8분",
+          "box": [
+            54,
+            252,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "도자기방"
+            ],
+            [
+              "8분"
+            ]
+          ],
+          "cells": [
+            "도자기방",
+            "8분"
+          ],
+          "icon": null
+        },
+        {
+          "id": "photo",
+          "text": "사진방 | 3분",
+          "box": [
+            54,
+            350,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "사진방"
+            ],
+            [
+              "3분"
+            ]
+          ],
+          "cells": [
+            "사진방",
+            "3분"
+          ],
+          "icon": null
+        },
+        {
+          "id": "scope",
+          "text": "이 학습 상황에서 주어진 예상값입니다.",
+          "box": [
+            54,
+            448,
+            1172,
+            82
+          ],
+          "fontPx": 28,
+          "style": "small",
+          "lines": [
+            [
+              "이 학습 상황에서 주어진 예상값입니다."
+            ]
+          ],
+          "cells": [
+            "이 학습 상황에서 주어진 예상값입니다."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G4-media-07-S2-A-MP1",
+      "materialId": "PV2-G4-media-07-S2-A",
+      "png": "output/expansion-v2-11/media/PV2-G4-media-07-S2-A-MP1.png",
+      "pngHash": "fe70382ff16260896601536de0352d94ab4648a706b65b290ec58279a789e02d",
+      "panelDataHash": "b4a473d8ad8ea9b1ca845b575723aaf7f8ea79081c1514b0a2e551bb60cf2cbd",
+      "width": 1280,
+      "height": 560,
+      "renderedElements": [
+        {
+          "id": "headline",
+          "text": "파란 목도리를 보관하고 있어요.",
+          "box": [
+            54,
+            150,
+            1172,
+            130
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "파란 목도리를 보관하고 있어요."
+            ]
+          ],
+          "cells": [
+            "파란 목도리를 보관하고 있어요."
+          ],
+          "icon": null
+        },
+        {
+          "id": "reader",
+          "text": "파란 목도리를 잃어버린 분께",
+          "box": [
+            54,
+            300,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "파란 목도리를 잃어버린 분께"
+            ]
+          ],
+          "cells": [
+            "파란 목도리를 잃어버린 분께"
+          ],
+          "icon": null
+        },
+        {
+          "id": "act",
+          "text": "보관함 담당자에게 자기 물건인지 확인해 주세요.",
+          "box": [
+            54,
+            410,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "보관함 담당자에게 자기 물건인지 확인해 주세요."
+            ]
+          ],
+          "cells": [
+            "보관함 담당자에게 자기 물건인지 확인해 주세요."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G4-media-07-S2-A-MP2",
+      "materialId": "PV2-G4-media-07-S2-A",
+      "png": "output/expansion-v2-11/media/PV2-G4-media-07-S2-A-MP2.png",
+      "pngHash": "19f99198c1613125534133075ad871e0493128a78f2256118ca1bcf5405c835a",
+      "panelDataHash": "f3b8156c1a3be7f95ef2ea56d58adcd866d159852e2b5d3289db371eff75571e",
+      "width": 1280,
+      "height": 560,
+      "renderedElements": [
+        {
+          "id": "headline",
+          "text": "가면 만들기 함께해요.",
+          "box": [
+            54,
+            150,
+            1172,
+            130
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "가면 만들기 함께해요."
+            ]
+          ],
+          "cells": [
+            "가면 만들기 함께해요."
+          ],
+          "icon": null
+        },
+        {
+          "id": "reader",
+          "text": "가면 만들기를 원하는 초3~4 학생에게",
+          "box": [
+            54,
+            300,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "가면 만들기를 원하는 초3~4 학생에게"
+            ]
+          ],
+          "cells": [
+            "가면 만들기를 원하는 초3~4 학생에게"
+          ],
+          "icon": null
+        },
+        {
+          "id": "act",
+          "text": "금요일까지 활동 담당자에게 신청해 주세요.",
+          "box": [
+            54,
+            410,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "금요일까지 활동 담당자에게 신청해 주세요."
+            ]
+          ],
+          "cells": [
+            "금요일까지 활동 담당자에게 신청해 주세요."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G4-media-07-S3-A-MP1",
+      "materialId": "PV2-G4-media-07-S3-A",
+      "png": "output/expansion-v2-11/media/PV2-G4-media-07-S3-A-MP1.png",
+      "pngHash": "35a6fc0ef8526a8f89b783c38c9d6d43c2a32697e1a0102e42dc3c3ce5f13816",
+      "panelDataHash": "68957aa5c39160dfc935ca97f3445f3a30ea7bfa6957df8f8e1871185c8ed12b",
+      "width": 1280,
+      "height": 784,
+      "renderedElements": [
+        {
+          "id": "event",
+          "text": "골목 낭독회",
+          "box": [
+            54,
+            150,
+            1172,
+            130
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "골목 낭독회"
+            ]
+          ],
+          "cells": [
+            "골목 낭독회"
+          ],
+          "icon": null
+        },
+        {
+          "id": "reader",
+          "text": "초4~6 낭독 참가자 모집",
+          "box": [
+            54,
+            300,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "초4~6 낭독 참가자 모집"
+            ]
+          ],
+          "cells": [
+            "초4~6 낭독 참가자 모집"
+          ],
+          "icon": null
+        },
+        {
+          "id": "task",
+          "text": "짧은 글을 골라 다른 사람에게 읽어 줍니다.",
+          "box": [
+            54,
+            414,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "짧은 글을 골라 다른 사람에게 읽어 줍니다."
+            ]
+          ],
+          "cells": [
+            "짧은 글을 골라 다른 사람에게 읽어 줍니다."
+          ],
+          "icon": null
+        },
+        {
+          "id": "time",
+          "text": "낭독 참여: 오후 3시부터",
+          "box": [
+            54,
+            524,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "낭독 참여: 오후 3시부터"
+            ]
+          ],
+          "cells": [
+            "낭독 참여: 오후 3시부터"
+          ],
+          "icon": null
+        },
+        {
+          "id": "apply",
+          "text": "참가 신청서를 제출하세요.",
+          "box": [
+            54,
+            634,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "참가 신청서를 제출하세요."
+            ]
+          ],
+          "cells": [
+            "참가 신청서를 제출하세요."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G4-media-07-S3-A-MP2",
+      "materialId": "PV2-G4-media-07-S3-A",
+      "png": "output/expansion-v2-11/media/PV2-G4-media-07-S3-A-MP2.png",
+      "pngHash": "228536f3d19f533db6f57bf78531c80494e3d9d9f7a96bdde3284f16b16a987c",
+      "panelDataHash": "26336dca64b92cbeb164f2dcec9cd61f1029be4f0a8609446c9677fa2e1abedd",
+      "width": 1280,
+      "height": 784,
+      "renderedElements": [
+        {
+          "id": "event",
+          "text": "골목 낭독회",
+          "box": [
+            54,
+            150,
+            1172,
+            130
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "골목 낭독회"
+            ]
+          ],
+          "cells": [
+            "골목 낭독회"
+          ],
+          "icon": null
+        },
+        {
+          "id": "reader",
+          "text": "진행을 도울 어른 모집",
+          "box": [
+            54,
+            300,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "진행을 도울 어른 모집"
+            ]
+          ],
+          "cells": [
+            "진행을 도울 어른 모집"
+          ],
+          "icon": null
+        },
+        {
+          "id": "task",
+          "text": "의자를 배치하고 안내대를 준비합니다.",
+          "box": [
+            54,
+            414,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "의자를 배치하고 안내대를 준비합니다."
+            ]
+          ],
+          "cells": [
+            "의자를 배치하고 안내대를 준비합니다."
+          ],
+          "icon": null
+        },
+        {
+          "id": "time",
+          "text": "준비 모임: 오후 2시",
+          "box": [
+            54,
+            524,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "준비 모임: 오후 2시"
+            ]
+          ],
+          "cells": [
+            "준비 모임: 오후 2시"
+          ],
+          "icon": null
+        },
+        {
+          "id": "apply",
+          "text": "진행 도움 담당자에게 지원하세요.",
+          "box": [
+            54,
+            634,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "진행 도움 담당자에게 지원하세요."
+            ]
+          ],
+          "cells": [
+            "진행 도움 담당자에게 지원하세요."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G4-media-07-S5-A-MP1",
+      "materialId": "PV2-G4-media-07-S5-A",
+      "png": "output/expansion-v2-11/media/PV2-G4-media-07-S5-A-MP1.png",
+      "pngHash": "3209f7c288271f8304c83aebadebd8400cb377bf80164fa75eebfa1903ce5739",
+      "panelDataHash": "289c9ceab846615a6eb56dc0a21ca0ac045438c03859cc263c298f5488405c81",
+      "width": 1280,
+      "height": 584,
+      "renderedElements": [
+        {
+          "id": "reader",
+          "text": "작품 운반을 도울 어른 보호자께",
+          "box": [
+            54,
+            150,
+            1172,
+            130
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "작품 운반을 도울 어른 보호자께"
+            ]
+          ],
+          "cells": [
+            "작품 운반을 도울 어른 보호자께"
+          ],
+          "icon": null
+        },
+        {
+          "id": "act",
+          "text": "토요일 준비 모임에 참여해 주세요.",
+          "box": [
+            54,
+            300,
+            1172,
+            224
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "토요일 준비 모임에 참여해",
+              "주세요."
+            ]
+          ],
+          "cells": [
+            "토요일 준비 모임에 참여해 주세요."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G4-media-07-S5-A-MP2",
+      "materialId": "PV2-G4-media-07-S5-A",
+      "png": "output/expansion-v2-11/media/PV2-G4-media-07-S5-A-MP2.png",
+      "pngHash": "2c18078c9a59a9db3c615f04d7bd8aa270d3d56c36b543dfe4fcbd0e592dee29",
+      "panelDataHash": "4536aa45a7f272e24c5e449bcc07a5a724b21b9854e207ba4fa80a9cf39f323c",
+      "width": 1280,
+      "height": 394,
+      "renderedElements": [
+        {
+          "id": "reader",
+          "text": "전시를 보고 싶은 초3~4 어린이에게",
+          "box": [
+            54,
+            150,
+            1172,
+            82
+          ],
+          "fontPx": 28,
+          "style": "small",
+          "lines": [
+            [
+              "전시를 보고 싶은 초3~4 어린이에게"
+            ]
+          ],
+          "cells": [
+            "전시를 보고 싶은 초3~4 어린이에게"
+          ],
+          "icon": null
+        },
+        {
+          "id": "act",
+          "text": "전시 감상 활동을 신청해 주세요.",
+          "box": [
+            54,
+            252,
+            1172,
+            82
+          ],
+          "fontPx": 28,
+          "style": "small",
+          "lines": [
+            [
+              "전시 감상 활동을 신청해 주세요."
+            ]
+          ],
+          "cells": [
+            "전시 감상 활동을 신청해 주세요."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G5-media-04-S2-A-MP1",
+      "materialId": "PV2-G5-media-04-S2-A",
+      "png": "output/expansion-v2-11/media/PV2-G5-media-04-S2-A-MP1.png",
+      "pngHash": "f3db3a722aeb83a04693c6d180974dfe3e694d30df17c656a3a30d5d5a1ea49c",
+      "panelDataHash": "48e90c553f92c1ec5588acf60f2f49271e80c627d4ecd8f7f85688983cf2c489",
+      "width": 1280,
+      "height": 586,
+      "renderedElements": [
+        {
+          "id": "total",
+          "text": "전체 이용 학생: 40명",
+          "box": [
+            54,
+            150,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "전체 이용 학생: 40명"
+            ]
+          ],
+          "cells": [
+            "전체 이용 학생: 40명"
+          ],
+          "icon": null
+        },
+        {
+          "id": "yes",
+          "text": "응답10명 중 편리함: 9명",
+          "box": [
+            54,
+            252,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "응답10명 중 편리함: 9명"
+            ]
+          ],
+          "cells": [
+            "응답10명 중 편리함: 9명"
+          ],
+          "icon": null
+        },
+        {
+          "id": "no",
+          "text": "응답10명 중 불편함: 1명",
+          "box": [
+            54,
+            350,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "응답10명 중 불편함: 1명"
+            ]
+          ],
+          "cells": [
+            "응답10명 중 불편함: 1명"
+          ],
+          "icon": null
+        },
+        {
+          "id": "missing",
+          "text": "미응답: 30명 / 생각·미응답 이유 미확인",
+          "box": [
+            54,
+            448,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "미응답: 30명 / 생각·미응답 이유 미확인"
+            ]
+          ],
+          "cells": [
+            "미응답: 30명 / 생각·미응답 이유 미확인"
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G5-media-04-S2-A-MP2",
+      "materialId": "PV2-G5-media-04-S2-A",
+      "png": "output/expansion-v2-11/media/PV2-G5-media-04-S2-A-MP2.png",
+      "pngHash": "c3aec2399a270134adf83c92de186bfd68d029d54e605bc765e365969eabe9ef",
+      "panelDataHash": "2167fa5228045df0e23b16ae6983a3aa1d97181ad551dd2d5a255335148f86d1",
+      "width": 1280,
+      "height": 434,
+      "renderedElements": [
+        {
+          "id": "claim",
+          "text": "이용 학생 거의 모두가 편리하다고 합니다.",
+          "box": [
+            54,
+            150,
+            1172,
+            224
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "이용 학생 거의 모두가",
+              "편리하다고 합니다."
+            ]
+          ],
+          "cells": [
+            "이용 학생 거의 모두가 편리하다고 합니다."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G5-media-04-S3-A-MP1",
+      "materialId": "PV2-G5-media-04-S3-A",
+      "png": "output/expansion-v2-11/media/PV2-G5-media-04-S3-A-MP1.png",
+      "pngHash": "6f183211d3e86e87def6ade046ba168ada9bbef85081b18710a2ea23cd71e1d3",
+      "panelDataHash": "c65fb2e5d725e6e54a167e78eccb6f4eec14392fec767c92a8855ac6c955eac0",
+      "width": 1600,
+      "height": 468,
+      "renderedElements": [
+        {
+          "id": "head",
+          "text": "학년군 | 대상 | 응답 | 재미있음 | 아쉬움 | 미응답",
+          "box": [
+            54,
+            150,
+            1492,
+            86
+          ],
+          "fontPx": 34,
+          "style": "header",
+          "lines": [
+            [
+              "학년군"
+            ],
+            [
+              "대상"
+            ],
+            [
+              "응답"
+            ],
+            [
+              "재미있음"
+            ],
+            [
+              "아쉬움"
+            ],
+            [
+              "미응답"
+            ]
+          ],
+          "cells": [
+            "학년군",
+            "대상",
+            "응답",
+            "재미있음",
+            "아쉬움",
+            "미응답"
+          ],
+          "icon": null
+        },
+        {
+          "id": "lower",
+          "text": "초3~4 | 30명 | 18명 | 16명 | 2명 | 12명",
+          "box": [
+            54,
+            244,
+            1492,
+            84
+          ],
+          "fontPx": 32,
+          "style": "body",
+          "lines": [
+            [
+              "초3~4"
+            ],
+            [
+              "30명"
+            ],
+            [
+              "18명"
+            ],
+            [
+              "16명"
+            ],
+            [
+              "2명"
+            ],
+            [
+              "12명"
+            ]
+          ],
+          "cells": [
+            "초3~4",
+            "30명",
+            "18명",
+            "16명",
+            "2명",
+            "12명"
+          ],
+          "icon": null
+        },
+        {
+          "id": "upper",
+          "text": "초5~6 | 50명 | 2명 | 2명 | 0명 | 48명",
+          "box": [
+            54,
+            336,
+            1492,
+            84
+          ],
+          "fontPx": 32,
+          "style": "body",
+          "lines": [
+            [
+              "초5~6"
+            ],
+            [
+              "50명"
+            ],
+            [
+              "2명"
+            ],
+            [
+              "2명"
+            ],
+            [
+              "0명"
+            ],
+            [
+              "48명"
+            ]
+          ],
+          "cells": [
+            "초5~6",
+            "50명",
+            "2명",
+            "2명",
+            "0명",
+            "48명"
+          ],
+          "icon": null
+        }
+      ],
+      "renderingKind": "wide_table"
+    },
+    {
+      "id": "PV2-G5-media-04-S3-A-MP2",
+      "materialId": "PV2-G5-media-04-S3-A",
+      "png": "output/expansion-v2-11/media/PV2-G5-media-04-S3-A-MP2.png",
+      "pngHash": "1c211ee91a57e9c8efda1b43c7daa16c201a9e01c0c0407d2d3c1ad5e4033a8f",
+      "panelDataHash": "97311966c4c33db25fd38eaa3569dd67cf0d65c07f25c2525320da612a1ae382",
+      "width": 1280,
+      "height": 414,
+      "renderedElements": [
+        {
+          "id": "result",
+          "text": "응답20명 중18명이 재미있음에 표시했습니다.",
+          "box": [
+            54,
+            150,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "응답20명 중18명이 재미있음에 표시했습니다."
+            ]
+          ],
+          "cells": [
+            "응답20명 중18명이 재미있음에 표시했습니다."
+          ],
+          "icon": null
+        },
+        {
+          "id": "claim",
+          "text": "그러니 두 학년군 전체가 똑같이 만족했습니다.",
+          "box": [
+            54,
+            264,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "그러니 두 학년군 전체가 똑같이 만족했습니다."
+            ]
+          ],
+          "cells": [
+            "그러니 두 학년군 전체가 똑같이 만족했습니다."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G5-media-04-S5-A-MP1",
+      "materialId": "PV2-G5-media-04-S5-A",
+      "png": "output/expansion-v2-11/media/PV2-G5-media-04-S5-A-MP1.png",
+      "pngHash": "2641e418d84e83aab9eea9de97f8c593f14dc3c9ec59e609364c80cc5ce0ddb8",
+      "panelDataHash": "0c6a255851b2af75898a332ba3bbcdaef4cbbfdcf831b32311c73b02685c31ce",
+      "width": 1280,
+      "height": 488,
+      "renderedElements": [
+        {
+          "id": "question",
+          "text": "질문: 사용해 보니 편리했나요?",
+          "box": [
+            54,
+            150,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "질문: 사용해 보니 편리했나요?"
+            ]
+          ],
+          "cells": [
+            "질문: 사용해 보니 편리했나요?"
+          ],
+          "icon": null
+        },
+        {
+          "id": "users",
+          "text": "사용자12명에게 질문 / 편리함9명·불편함3명",
+          "box": [
+            54,
+            252,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "사용자12명에게 질문 / 편리함9명·불편함3명"
+            ]
+          ],
+          "cells": [
+            "사용자12명에게 질문 / 편리함9명·불편함3명"
+          ],
+          "icon": null
+        },
+        {
+          "id": "others",
+          "text": "전체30명 중 미사용18명은 질문 대상에서 제외 / 미사용 이유 미확인",
+          "box": [
+            54,
+            350,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "전체30명 중 미사용18명은 질문 대상에서 제외 / 미사용 이유 미확인"
+            ]
+          ],
+          "cells": [
+            "전체30명 중 미사용18명은 질문 대상에서 제외 / 미사용 이유 미확인"
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G5-media-04-S5-A-MP2",
+      "materialId": "PV2-G5-media-04-S5-A",
+      "png": "output/expansion-v2-11/media/PV2-G5-media-04-S5-A-MP2.png",
+      "pngHash": "7057342b5ccc23db55e852c18a7f74218e133938b562a4cde9c7fda6fa1f3a1f",
+      "panelDataHash": "61bda18642ea5e9b53d0144793b4fc40859db17c49ed6a0f9b5805c4ae2c6551",
+      "width": 1280,
+      "height": 434,
+      "renderedElements": [
+        {
+          "id": "claim",
+          "text": "사용자가 편리하다니 모든 학생에게 꼭 필요합니다.",
+          "box": [
+            54,
+            150,
+            1172,
+            224
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "사용자가 편리하다니 모든",
+              "학생에게 꼭 필요합니다."
+            ]
+          ],
+          "cells": [
+            "사용자가 편리하다니 모든 학생에게 꼭 필요합니다."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G6-media-06-S2-A-MP1",
+      "materialId": "PV2-G6-media-06-S2-A",
+      "png": "output/expansion-v2-11/media/PV2-G6-media-06-S2-A-MP1.png",
+      "pngHash": "fcd83d47ed5a9849d88145ddc039dcd571082390bd0b7a564b09b347873956ec",
+      "panelDataHash": "fbcdf2516dd253c0a74285868db63197eb587c316b48f0caa125ba5edb486a40",
+      "width": 1280,
+      "height": 586,
+      "renderedElements": [
+        {
+          "id": "scope",
+          "text": "측정: 반납 접수 시작~종료 / 같은 종류5묶음씩",
+          "box": [
+            54,
+            150,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "측정: 반납 접수 시작~종료 / 같은 종류5묶음씩"
+            ]
+          ],
+          "cells": [
+            "측정: 반납 접수 시작~종료 / 같은 종류5묶음씩"
+          ],
+          "icon": null
+        },
+        {
+          "id": "before",
+          "text": "이전 작업: 20분",
+          "box": [
+            54,
+            252,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "이전 작업: 20분"
+            ]
+          ],
+          "cells": [
+            "이전 작업: 20분"
+          ],
+          "icon": null
+        },
+        {
+          "id": "after",
+          "text": "다음 작업: 12분",
+          "box": [
+            54,
+            350,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "다음 작업: 12분"
+            ]
+          ],
+          "cells": [
+            "다음 작업: 12분"
+          ],
+          "icon": null
+        },
+        {
+          "id": "missing",
+          "text": "미조사: 이용 만족도·이후 재이용",
+          "box": [
+            54,
+            448,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "미조사: 이용 만족도·이후 재이용"
+            ]
+          ],
+          "cells": [
+            "미조사: 이용 만족도·이후 재이용"
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G6-media-06-S2-A-MP2",
+      "materialId": "PV2-G6-media-06-S2-A",
+      "png": "output/expansion-v2-11/media/PV2-G6-media-06-S2-A-MP2.png",
+      "pngHash": "f7243cf305ef0ec49e98a7ed96a3026f02ee76a0b28059701fa1850c827539e1",
+      "panelDataHash": "34b73cb2dae961634910ac6abab3862976f45e06e67ed9a34ca7cb08e7610605",
+      "width": 1280,
+      "height": 434,
+      "renderedElements": [
+        {
+          "id": "claim",
+          "text": "접수가 빨라졌으니 만족도와 재이용도 높아졌습니다.",
+          "box": [
+            54,
+            150,
+            1172,
+            224
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "접수가 빨라졌으니 만족도와",
+              "재이용도 높아졌습니다."
+            ]
+          ],
+          "cells": [
+            "접수가 빨라졌으니 만족도와 재이용도 높아졌습니다."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G6-media-06-S3-A-MP1",
+      "materialId": "PV2-G6-media-06-S3-A",
+      "png": "output/expansion-v2-11/media/PV2-G6-media-06-S3-A-MP1.png",
+      "pngHash": "79daa7c08a44a898e20f7a099ac78ec6862b26097bfd67b86ccbf8280510f84d",
+      "panelDataHash": "64289eff93341b376c90390eb6ef945e60cacb547c1eb6beaf754649d221f970",
+      "width": 1280,
+      "height": 676,
+      "renderedElements": [
+        {
+          "id": "clicked",
+          "text": "제출 버튼 누름: 20명",
+          "box": [
+            54,
+            150,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "제출 버튼 누름: 20명"
+            ]
+          ],
+          "cells": [
+            "제출 버튼 누름: 20명"
+          ],
+          "icon": null
+        },
+        {
+          "id": "done",
+          "text": "완료 메시지 확인: 14명",
+          "box": [
+            54,
+            252,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "완료 메시지 확인: 14명"
+            ]
+          ],
+          "cells": [
+            "완료 메시지 확인: 14명"
+          ],
+          "icon": null
+        },
+        {
+          "id": "error",
+          "text": "오류 메시지 확인: 4명",
+          "box": [
+            54,
+            350,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "오류 메시지 확인: 4명"
+            ]
+          ],
+          "cells": [
+            "오류 메시지 확인: 4명"
+          ],
+          "icon": null
+        },
+        {
+          "id": "unknown",
+          "text": "이후 화면 상태 미확인: 2명",
+          "box": [
+            54,
+            448,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "이후 화면 상태 미확인: 2명"
+            ]
+          ],
+          "cells": [
+            "이후 화면 상태 미확인: 2명"
+          ],
+          "icon": null
+        },
+        {
+          "id": "scope",
+          "text": "이 기록은 화면 표시를 확인한 것이며 서버 처리 원장 확인은 아님.",
+          "box": [
+            54,
+            546,
+            1172,
+            82
+          ],
+          "fontPx": 28,
+          "style": "small",
+          "lines": [
+            [
+              "이 기록은 화면 표시를 확인한 것이며 서버 처리 원장 확인은 아님."
+            ]
+          ],
+          "cells": [
+            "이 기록은 화면 표시를 확인한 것이며 서버 처리 원장 확인은 아님."
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G6-media-06-S3-A-MP2",
+      "materialId": "PV2-G6-media-06-S3-A",
+      "png": "output/expansion-v2-11/media/PV2-G6-media-06-S3-A-MP2.png",
+      "pngHash": "109c1fe97b5f07982e80baf61c6d4218880757f66eb277b711517ca86cf49bd7",
+      "panelDataHash": "b9fff89c41d86be756e313476e28bad761994a5cf9acf2a06ed223b38f9b72fc",
+      "width": 1280,
+      "height": 340,
+      "renderedElements": [
+        {
+          "id": "headline",
+          "text": "제출한20명 전원 신청 완료!",
+          "box": [
+            54,
+            150,
+            1172,
+            130
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "제출한20명 전원 신청 완료!"
+            ]
+          ],
+          "cells": [
+            "제출한20명 전원 신청 완료!"
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G6-media-06-S5-A-MP1",
+      "materialId": "PV2-G6-media-06-S5-A",
+      "png": "output/expansion-v2-11/media/PV2-G6-media-06-S5-A-MP1.png",
+      "pngHash": "7dfbcd3d8a5e645f2f170f61dea0a60668fc4473ef34a6c9878eaf9904ea7802",
+      "panelDataHash": "677ac7802580e6b52ea5bc72b87097b8f893180b69f805192cd84e9d4d7355c8",
+      "width": 1280,
+      "height": 676,
+      "renderedElements": [
+        {
+          "id": "scope",
+          "text": "참여: 같은12명 / 완료 활동은 같은 기준으로 기록",
+          "box": [
+            54,
+            150,
+            1172,
+            94
+          ],
+          "fontPx": 40,
+          "style": "header",
+          "lines": [
+            [
+              "참여: 같은12명 / 완료 활동은 같은 기준으로 기록"
+            ]
+          ],
+          "cells": [
+            "참여: 같은12명 / 완료 활동은 같은 기준으로 기록"
+          ],
+          "icon": null
+        },
+        {
+          "id": "first",
+          "text": "첫 주 완료 활동 합계: 24개",
+          "box": [
+            54,
+            252,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "첫 주 완료 활동 합계: 24개"
+            ]
+          ],
+          "cells": [
+            "첫 주 완료 활동 합계: 24개"
+          ],
+          "icon": null
+        },
+        {
+          "id": "next",
+          "text": "다음 주 완료 활동 합계: 48개",
+          "box": [
+            54,
+            350,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "다음 주 완료 활동 합계: 48개"
+            ]
+          ],
+          "cells": [
+            "다음 주 완료 활동 합계: 48개"
+          ],
+          "icon": null
+        },
+        {
+          "id": "change",
+          "text": "함께 바뀐 것: 새 안내 방식·더 많아진 활동 선택지",
+          "box": [
+            54,
+            448,
+            1172,
+            90
+          ],
+          "fontPx": 36,
+          "style": "body",
+          "lines": [
+            [
+              "함께 바뀐 것: 새 안내 방식·더 많아진 활동 선택지"
+            ]
+          ],
+          "cells": [
+            "함께 바뀐 것: 새 안내 방식·더 많아진 활동 선택지"
+          ],
+          "icon": null
+        },
+        {
+          "id": "missing",
+          "text": "미검사: 이해 정확성·새 글 적용·지연 기억",
+          "box": [
+            54,
+            546,
+            1172,
+            82
+          ],
+          "fontPx": 28,
+          "style": "small",
+          "lines": [
+            [
+              "미검사: 이해 정확성·새 글 적용·지연 기억"
+            ]
+          ],
+          "cells": [
+            "미검사: 이해 정확성·새 글 적용·지연 기억"
+          ],
+          "icon": null
+        }
+      ]
+    },
+    {
+      "id": "PV2-G6-media-06-S5-A-MP2",
+      "materialId": "PV2-G6-media-06-S5-A",
+      "png": "output/expansion-v2-11/media/PV2-G6-media-06-S5-A-MP2.png",
+      "pngHash": "d32a4c0ed28fcfeacc9f3fa56044dec08e20347e44113132a2b0dda0b6cf1ff4",
+      "panelDataHash": "1d48b3f98e8b8ddd3f78285bc4c186df28cb018608c11278ec10f27dc35e41a1",
+      "width": 1280,
+      "height": 434,
+      "renderedElements": [
+        {
+          "id": "claim",
+          "text": "새 안내 하나로 이해력과 기억력도 두 배!",
+          "box": [
+            54,
+            150,
+            1172,
+            224
+          ],
+          "fontPx": 76,
+          "style": "large",
+          "lines": [
+            [
+              "새 안내 하나로 이해력과",
+              "기억력도 두 배!"
+            ]
+          ],
+          "cells": [
+            "새 안내 하나로 이해력과 기억력도 두 배!"
+          ],
+          "icon": null
+        }
+      ]
+    }
+  ],
+  "rendering": "Pillow with local Malgun Gothic. Native static screens, connected schematic maps and legacy card/table renderer. Not browser or actual user observation."
+}

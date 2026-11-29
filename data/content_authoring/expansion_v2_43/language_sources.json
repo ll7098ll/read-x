@@ -1,0 +1,205 @@
+{
+  "checkedOn": "2026-11-26",
+  "scope": "국립국어원 집필 참고. 문항의 장면과 대사는 자체 창작.",
+  "sources": [
+    {
+      "id": "nikl-particle",
+      "publisher": "국립국어원",
+      "title": "바른 국어 생활 교재 2016",
+      "url": "https://www.korean.go.kr/common/download.do?c_file_name=c0cbf5a7-cb03-4e25-9a43-f2f44b4e382a_0.pdf&file_path=etcData&o_file_name=%5B%EA%B5%AD%EB%A6%BD%EA%B5%AD%EC%96%B4%EC%9B%90%5D+%EB%B0%94%EB%A5%B8+%EA%B5%AD%EC%96%B4+%EC%83%9D%ED%99%9C+%EA%B5%90%EC%9E%AC_2016.pdf",
+      "locator": "품사, 조사",
+      "application": "이/가, 을/를, 에/에서, 에게와 같이 조사에 따라 역할이 달라지는 문장을 집필할 때 참고했다.",
+      "sets": [
+        "PV2-G1-language-09-S1-A",
+        "PV2-G1-language-09-S2-A",
+        "PV2-G1-language-09-S3-A",
+        "PV2-G1-language-09-S4-A",
+        "PV2-G1-language-09-S5-A",
+        "PV2-G1-language-09-S6-A"
+      ]
+    },
+    {
+      "id": "krdict-geuraeseo",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "그래서¹",
+      "url": "https://krdict.korean.go.kr/eng/dicMarinerSearch/search?mainSearchWord=%EA%B7%B8%EB%9E%98%EC%84%9C&nation=eng",
+      "locator": "그래서¹ 부사 풀이",
+      "application": "앞의 일이 뒤의 일의 이유가 되는 경우를 설명하는 데 참고했다.",
+      "sets": [
+        "PV2-G2-language-12-S1-A",
+        "PV2-G2-language-12-S3-A",
+        "PV2-G2-language-12-S5-A",
+        "PV2-G2-language-12-S6-A"
+      ]
+    },
+    {
+      "id": "krdict-geureonde",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "그런데¹",
+      "url": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=70717",
+      "locator": "앞과 대립하거나 화제를 바꾸는 쓰임",
+      "application": "여러 쓰임 가운데 예상과 다른 내용을 잇는 사례에 적용했다.",
+      "sets": [
+        "PV2-G2-language-12-S4-A"
+      ]
+    },
+    {
+      "id": "krdict-geurigo",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "그리고",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=62240&blockCount=10&currentPage=1&exaType=&mainSearchWord=%EC%82%AC%EA%B3%BC&nation=eng&nationCode=6&proverbType=&searchType=E&sort=W&viewType=A&wordMatchFlag=N",
+      "locator": "부사의 첫 뜻풀이",
+      "application": "문장을 더해 이을 때 전하는 뜻과 인과를 구별했다.",
+      "sets": [
+        "PV2-G2-language-12-S3-A"
+      ]
+    },
+    {
+      "id": "nikl-predicate",
+      "publisher": "국립국어원",
+      "title": "공공언어 감수 전문가 양성을 위한 지침서",
+      "url": "https://www.korean.go.kr/common/download.do?c_file_name=68423516-d336-460f-925b-a2e7af90bb27.pdf&file_path=etcData&o_file_name=%EA%B3%B5%EA%B3%B5%EC%96%B8%EC%96%B4+%EA%B0%90%EC%88%98+%EC%A0%84%EB%AC%B8%EA%B0%80+%EC%96%91%EC%84%B1%EC%9D%84+%EC%9C%84%ED%95%9C+%EC%A7%80%EC%B9%A8%EC%84%9C%28%EC%A3%BC%EA%B5%90%EC%9E%AC%29_%EC%B5%9C%EC%A2%85.pdf",
+      "locator": "어법에 맞는 문장, 문장 성분 간의 호응",
+      "application": "문장에서 주어와 서술어를 맞추고 의도에 맞게 다시 쓰는 편집 기준을 확인했다.",
+      "sets": [
+        "PV2-G3-language-07-S1-A",
+        "PV2-G3-language-07-S2-A",
+        "PV2-G3-language-07-S3-A",
+        "PV2-G3-language-07-S4-A",
+        "PV2-G3-language-07-S5-A",
+        "PV2-G3-language-07-S6-A"
+      ]
+    },
+    {
+      "id": "krdict-matgida",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "맡기다",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=64685",
+      "locator": "물건을 받아 보관하도록 맡기는 쓰임",
+      "application": "맡긴 물건을 보관하는 장면과 물건을 잠시 쓰도록 주는 장면을 견줬다.",
+      "sets": [
+        "PV2-G4-language-04-S1-A"
+      ]
+    },
+    {
+      "id": "krdict-billida",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "빌리다",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=17824",
+      "locator": "일정 기간 물건을 빌려 쓰는 첫 번째 뜻",
+      "application": "물건을 건넬 때 누가 얼마 동안 쓰는지 확인했다.",
+      "sets": [
+        "PV2-G4-language-04-S1-A",
+        "PV2-G4-language-04-S6-A"
+      ]
+    },
+    {
+      "id": "krdict-onjeon",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "온전히",
+      "url": "https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=68634&blockCount=10&currentPage=1&exaType=&mainSearchWord=%EB%81%9D&nation=jpn&nationCode=7&proverbType=&searchType=E&sort=W&viewType=A&wordMatchFlag=N",
+      "locator": "첫 번째 뜻과 보존·보관 용례",
+      "application": "보존과 보관이 겹쳐 쓰이는 상황을 고려해 물건을 둔 목적이 더 드러나는 말을 고르게 했다.",
+      "sets": [
+        "PV2-G4-language-04-S2-A"
+      ]
+    },
+    {
+      "id": "krdict-seolmyeong",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "설명하다",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaNationCode=6&ParaWordNo=65117&captchaNumber=&commentTitle=&comment_user_name=&divSearch=defViewGlobal&myViewWord=85435&nation=eng&nationCode=6&viewTypes=on&wordComment=",
+      "locator": "표제어의 뜻풀이",
+      "application": "동작과 그 결과를 알기 쉽게 풀어쓴 글을 찾아가는 글과 견준다.",
+      "sets": [
+        "PV2-G4-language-04-S3-A"
+      ]
+    },
+    {
+      "id": "krdict-kwanchal",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "관찰",
+      "url": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24001",
+      "locator": "자세히 살피는 뜻과 용례",
+      "application": "빛깔을 자세히 살펴 기록하는 목적을 다룬다.",
+      "sets": [
+        "PV2-G4-language-04-S4-A"
+      ]
+    },
+    {
+      "id": "krdict-kamsang",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "감상하다",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaNationCode=6&ParaWordNo=59945&captchaNumber=&commentTitle=&comment_user_name=&divSearch=defViewGlobal&nation=eng&nationCode=6&viewTypes=on&wordComment=",
+      "locator": "작품이나 경치를 보고 느끼는 뜻",
+      "application": "그림을 보고 떠올린 경험과 느낌을 감상의 단서로 삼았다.",
+      "sets": [
+        "PV2-G4-language-04-S4-A"
+      ]
+    },
+    {
+      "id": "krdict-gochida",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "고치다",
+      "url": "https://krdict.korean.go.kr/m/eng/searchResultView?ParaSenseSeq=&ParaWordNo=18381&fileNo=&imgCount=&multiMediaSeq=&nation=eng&searchKind=&searchKindValue=&shortenUrl=&studySeq=",
+      "locator": "고장 난 물건을 다시 쓸 수 있게 하는 첫 번째 뜻",
+      "application": "다시 쓰게 한 수레 전체와 새로 바꾼 부품을 구별했다.",
+      "sets": [
+        "PV2-G4-language-04-S5-A"
+      ]
+    },
+    {
+      "id": "krdict-bannap",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "반납",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=56763&captchaNumber=&comment_user_name=&myViewWord=15897&nation=eng&nationCode=6&viewTypes=on&wordComment=",
+      "locator": "빌린 물건을 돌려주는 뜻",
+      "application": "빌린 물건을 돌려주는 행동에 적용했다.",
+      "sets": [
+        "PV2-G4-language-04-S6-A"
+      ]
+    },
+    {
+      "id": "krdict-gyohwan",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "교환하다",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=24078&nationCode=6&viewTypes=on",
+      "locator": "서로 주고받거나 바꾸는 첫 번째 뜻",
+      "application": "자기 물건을 내고 다른 것을 받는 행동에 적용했다.",
+      "sets": [
+        "PV2-G4-language-04-S6-A"
+      ]
+    },
+    {
+      "id": "nikl-quotation",
+      "publisher": "국립국어원 온라인가나다",
+      "title": "큰 따옴표, 작은 따옴표",
+      "url": "https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=261&pageIndex=1&qna_seq=332237",
+      "locator": "2026년 6월 12일 답변의 직접 인용과 간접 인용 설명",
+      "application": "그대로 옮긴 말과 요약해서 전한 말의 표기를 확인했다.",
+      "sets": [
+        "PV2-G5-language-12-S1-A",
+        "PV2-G5-language-12-S2-A",
+        "PV2-G5-language-12-S3-A",
+        "PV2-G5-language-12-S5-A",
+        "PV2-G5-language-12-S6-A"
+      ]
+    },
+    {
+      "id": "nikl-ambiguity",
+      "publisher": "국립국어원",
+      "title": "작문(쓰기) 능력 향상을 위한 문법 내용 개발",
+      "url": "https://www.korean.go.kr/common/download.do%3Bfront%3D773338166F4C503A991E6EE21F3DFF74?c_file_name=6d50cef7-4e96-4fe9-aaab-30959a6f7872_0.pdf&file_path=reportData&o_file_name=%5B2015-01-17%5D+%EC%9E%91%EB%AC%B8%28%EC%93%B0%EA%B8%B0%29+%EB%8A%A5%EB%A0%A5+%ED%96%A5%EC%83%81%EC%9D%84+%EC%9C%84%ED%95%9C+%EB%AC%B8%EB%B2%95+%EB%82%B4%EC%9A%A9+%EA%B0%9C%EB%B0%9C+%EC%B5%9C%EC%A2%85+%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf",
+      "locator": "중의적 표현, 구조적 중의성",
+      "application": "꾸미는 말이 연결되는 위치와 묶어 읽은 대상에 따라 뜻이 달라질 수 있음을 확인했다.",
+      "sets": [
+        "PV2-G6-language-08-S1-A",
+        "PV2-G6-language-08-S2-A",
+        "PV2-G6-language-08-S3-A",
+        "PV2-G6-language-08-S4-A",
+        "PV2-G6-language-08-S5-A",
+        "PV2-G6-language-08-S6-A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "asOf": "2026-11-19",
+  "contentSnapshotHash": "268ac9e3b8d9c92c31be08f014136c3e3084baec76e9e33ee1389d7c33e6d879",
+  "sets": 18,
+  "questions": 78,
+  "newSkills": 6,
+  "newSkillStageCells": 18,
+  "mediaPanels": 30,
+  "schematicMaps": 6,
+  "staticScreens": 3,
+  "visibleElements": 139,
+  "primaryAnalyticCriteria": 37,
+  "mediaEvidenceReferences": 163,
+  "mediaConsistencyChecks": 65,
+  "primaryResponseFiles": 6,
+  "primaryResponseTasks": 18,
+  "passed": true,
+  "staticVisualReview": "AI_static_review_recorded_not_teacher_approval",
+  "teacherApproval": "pending",
+  "studentCalibration": "pending",
+  "browserRuntime": "not_tested"
+}

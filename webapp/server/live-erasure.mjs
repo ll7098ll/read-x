@@ -1,13 +1,16 @@
 import {eraseOwned} from './erase-owned.mjs';
+import {credentialThrottleTables} from './credential-throttle.mjs';
+import {readGuardianSmsEnrollment} from './guardian-sms.mjs';
+import {tuitionReceiptView} from './tuition-receipts.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {directRestriction,parentDependencies} from '../shared/processing-restrictions.mjs';
 const fail=(status,message)=>{throw Object.assign(Error(message),{status});};
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const ref=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{2,99}$/.test(v);
 const text=v=>typeof v==='string'&&v.trim().length>=3&&v.trim().length<=1000;
-export const erasureGroups=['profile','learning','pilot','exams','attendance','consultations','privacy','enrollment','rights'];
+export const erasureGroups=['profile','learning','pilot','exams','attendance','consultations','privacy','enrollment','rights','tuition'];
 export const residualGroups=['access_log','rights_receipt','authored_records'];
-export const knownTables=new Set(['exam_state','access_log_identity','access_log','access_log_subjects','learning_assignments','learning_runs','learning_releases','learning_approvals','learning_placements','learning_courses','pilot_sessions','pilot_runs','pilot_item_reviews','pilot_calibrations','privacy_requests','privacy_request_bundles','retained_personal_records','retained_personal_bodies','recovery_events','recovery_state']);
+export const knownTables=new Set(['exam_state','access_log_identity','access_log','access_log_subjects','learning_assignments','learning_runs','learning_releases','learning_approvals','learning_placements','learning_courses','pilot_sessions','pilot_runs','pilot_item_reviews','pilot_calibrations','privacy_requests','privacy_request_bundles','retained_personal_records','retained_personal_bodies','recovery_events','recovery_state',...credentialThrottleTables]);
 const tableGroups={learning:['learning_runs','learning_releases','learning_placements','learning_courses'],pilot:['pilot_runs']};
 const profileFields=['id','tenantId','role','name','username','classId','classIds','className','childIds','isOwner','active','studentStatus','validUntil','revision','registrationReference','registrationAt','consentStatus'];
 
@@ -25,8 +28,22 @@ export function createLiveErasure({db,vault,processing}){
  const snapshot=(s,subject,request)=>{
   const id=subject.id,tenant=subject.tenantId,buckets=Object.fromEntries(erasureGroups.map(g=>[g,[]]));
   buckets.profile=[{source:'users',key:id,value:Object.fromEntries(profileFields.filter(k=>Object.hasOwn(subject,k)).map(k=>[k,subject[k]]))}];
+  if(subject.smsEnrollment)buckets.privacy.push({source:'users.smsEnrollment',key:id,value:readGuardianSmsEnrollment(subject,vault)});
+  for(const value of s.smsOutbox??[])if(value.tenantId===tenant&&(value.parentId===id||value.studentId===id))
+   buckets.privacy.push({source:'smsOutbox',key:value.id,value});
   for(const [group,tables]of Object.entries(tableGroups))for(const table of tables)for(const row of rows(table,tenant).filter(r=>r.value.studentId===id))buckets[group].push({source:table,key:row.id,value:row.value});
+  for(const {nonce,tenantId,studentId,...request} of s.helpRequests??[]){
+   if(tenantId===tenant&&studentId===id)buckets[request.kind==='exam'?'exams':'learning'].push({source:'helpRequests',key:request.id,value:request});
+  }
+  for(const {requestId,fingerprint,lastExtension,guardianRelease,checkout,refund,lastRefund,...invoice} of s.tuitionInvoices??[]){
+   if(invoice.studentId===id&&invoice.tenantId===tenant)buckets.tuition.push({source:'tuitionInvoices',key:invoice.id,value:{
+    ...invoice,...(invoice.receipts?.length?{receipts:invoice.receipts.map(record=>tuitionReceiptView(invoice,record,vault,{owner:true}))}:{})
+   }});
+  }
   for(const key of ['attempts','followups','attendance','consultations','enrollments'])for(const value of s[key].filter(v=>(!v.tenantId||v.tenantId===tenant)&&v.studentId===id))buckets[key==='attempts'||key==='followups'?'exams':key==='enrollments'?'enrollment':key].push({source:key,key:value.id||hash(value),value});
+  for(const a of s.assignments.filter(a=>a.tenantId===tenant&&a.examSupports?.[id])){
+   buckets.exams.push({source:'assignments.examSupports',key:a.id,value:a.examSupports[id]});
+  }
   for(const key of ['candidates','verifications','consents'])for(const value of s.privacy[key].filter(v=>v.tenantId===tenant&&(v.studentId===id||v.parentId===id)))buckets.privacy.push({source:'privacy.'+key,key:value.id,value});
   for(const row of db.prepare('SELECT * FROM privacy_requests WHERE tenant_id=? AND subject_id=? AND id<>? ORDER BY seq').all(tenant,id,request.id)){
    const r=vault.open(JSON.parse(row.payload),{tenantId:tenant,id:row.id});if(r.id!==row.id||r.tenantId!==tenant||r.subjectId!==id||r.revision!==row.revision||r.status!==row.status||r.requesterId!==row.requester_id||r.clientKey!==row.client_key||r.receivedAt!==row.received_at)throw Error('삭제 검토 요청 색인이 일치하지 않습니다.');
@@ -46,6 +63,9 @@ export function createLiveErasure({db,vault,processing}){
  const plan=({state:s,subject,request,body,at,actor})=>{
   if(subject.role==='parent'&&parentDependencies(s,subject,at).length)fail(409,'연결 자녀와 기존 정지 영향이 있습니다. 정당한 보호자 인계·확인·동의와 정지 범위 검토를 먼저 진행해 주세요.');
   if(subject.deletedAt)fail(409,'이미 운영 자료를 삭제한 계정입니다. 처리 결과와 별도 보존 자료를 확인해 주세요.');
+  if(s.tuitionInvoices?.some(invoice=>invoice.tenantId===subject.tenantId&&invoice.studentId===subject.id&&(invoice.checkout||invoice.refund))){
+   fail(409,'결제사의 온라인 주문과 환불 결과를 확인한 뒤 수강료 자료 삭제를 진행해 주세요.');
+  }
   if(subject.role==='teacher'&&subject.isOwner&&!s.users.some(u=>u.id!==subject.id&&u.tenantId===subject.tenantId&&u.role==='teacher'&&u.isOwner&&u.active!==false&&!directRestriction(u)))fail(409,'마지막 운영자는 권한을 인계한 뒤 삭제할 수 있습니다.');
   validatePolicy(body.policy,body.residuals,at);
   if(db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all().some(r=>!knownTables.has(r.name)))fail(409,'새 저장 영역의 개인정보 삭제 기준을 먼저 검토해야 합니다.');

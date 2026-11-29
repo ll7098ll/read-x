@@ -1,0 +1,29 @@
+{
+  "asOf":"2026-11-19",
+  "contentSnapshotHash":"268ac9e3b8d9c92c31be08f014136c3e3084baec76e9e33ee1389d7c33e6d879",
+  "reviewType":"AI 자체 집필·지도 연결·가상 수치·매체 해석·정지 이미지 편집 검토. 실제 교사·학생·브라우저 검증과 구별.",
+  "teacherApproval":"pending",
+  "studentCalibration":"pending",
+  "publication":"unpublished",
+  "records":[
+    {"id":"M01","scope":"실제 공급","action":"새 매체6수행 S2·S3·S5에18자료78문항 집필. 주 응답18·주 준거37개. 실제 이미지30개는 정지 화면3·지도6·표8·안내/카드13이며 이미지 수와 자료·문항 수를 구별.","state":"authored_draft"},
+    {"id":"M02","scope":"초1 버튼·상태","action":"시작·멈춤·목록의 뜻, 저장 뒤 목록으로의 순서, 빨강 선택과 색칠 완료를 구별. 그림에서 답한 것을 실제 소리 듣기·저장 성공·클릭으로 인정하지 않음.","state":"screen_state_reviewed"},
+    {"id":"M03","scope":"초2 지도의 기준","action":"북쪽·몸 방향 대신 종이의 위·아래·좌우로 읽도록 명시. 안내마당 재방문 가능, 실제 선으로 연결된 통로, 막힌 길의 빗금·글자를 대조. 실제 거리·가장 빠른 시간은 지도만으로 정하지 않음.","state":"map_frame_and_connections_reviewed"},
+    {"id":"M04","scope":"초2 문항 종류","action":"S2 위·아래 범주 나누기를 짝짓기에서 분류로 고쳐 자료·문항·근거v2. 초기 원고를 보존하며 신규 자료로 더하지 않음.","state":"question_kind_revised"},
+    {"id":"M05","scope":"초3 자료 통합","action":"활동→방→지도 경로, 오늘 공연 장소→열린 통로, 도식 연결→별도 예상 시간표라는 서로 다른 통합 과제로 구성. 안내 변경을 지도 전체의 무가치로 처리하지 않음.","state":"cross_media_integration_reviewed"},
+    {"id":"M06","scope":"초3 지도와 상황의 불일치","action":"S5의 처음 지도에서는 도자기방과 사진방이 입구에서 같은 간격이었으나 상황은 도자기방이 가깝다고 했음. 도자기방은 한 칸·사진방은 두 칸 떨어지게 수정해 시각 배치와 상황을 맞춤. 실제 시간은3분·8분 표에서 확인한다는 요구는 유지. 원고v2.","state":"map_layout_revised"},
+    {"id":"M07","scope":"초4 목적·독자","action":"분실자와 참가자, 낭독 학생과 준비 어른, 큰 글씨와 실제 어른 대상·작은 글씨와 어린이 대상을 구별. 글씨 크기를 독자 나이의 고정 규칙으로 쓰지 않고 읽기 편함의 개선 제안과 실제 대상 판단을 나눔.","state":"audience_purpose_reviewed"},
+    {"id":"M08","scope":"초5 응답·미응답","action":"전체40·응답10·긍정9·부정1·미응답30, 학년군별30/50대상과18/2응답·12/48미응답을 대조. 미응답을 긍정·부정으로 채우거나 낮은 응답만으로 실제 만족 차이를 확정하지 않음.","state":"population_scope_reviewed"},
+    {"id":"M09","scope":"초5 질문의 범위","action":"사용자12명 중9명의 편리함을 전체30명의 필요 여부로 바꾸지 않음. 미사용18명에게 경험을 가정한 질문 대신 이유·필요 조건을 열린 질문으로 추가 확인.","state":"question_and_population_distinguished"},
+    {"id":"M10","scope":"초6 지표·주장","action":"5묶음20→12분 처리 시간과 만족·재이용, 제출20과 완료표시14·오류4·미확인2, 같은12명의24→48활동 수와 이해·기억을 각각 구별. 관찰된 변화는 인정하되 미측정 능력·단독 원인은 확정하지 않음.","state":"indicator_claim_scope_reviewed"},
+    {"id":"M11","scope":"실제 이미지 제작","action":"Pillow·맑은 고딕으로 버튼 모양 화면·노드와 실제 연결선 지도·칸을 갖춘 표·안내 카드30개 생성. 기존 이미지를 AI 편집하거나 외부 매체를 복제하지 않음.6열표는 넓은 배치로 제작.","state":"native_media_assets_rendered"},
+    {"id":"M12","scope":"지도 연결 검사","action":"예시 경로가 실제 열린 선으로 이어지는지, 경유점·재방문·막힘 상태를 보존하는지 확인. 선 중간 다른 지점의 누락·중복 위치·끝점 불일치를 검사. 원본 그림의 빗금·글자와 복잡한 경로도 정적으로 확인.","state":"bounded_route_checks_passed"},
+    {"id":"M13","scope":"접근 형태·첫 응답","action":"139요소의 같은 의미 문자 대체와163개 위치 근거를 제공. 학년별 주 응답 전용 문자 대체6파일은 보조 문항ID·교사용 예시·지도문 없이 전달하며 제공 형태를 기록. 문자 대체 답을 시각 지도·실제 조작으로 환산하지 않음.","state":"alternative_and_primary_delivery_verified"},
+    {"id":"M14","scope":"사전 노출과 저장 한계","action":"전체 HTML의 뒤 문항 스크롤 가능성을 명시하고 주 응답·뒤 문항 뒤 수정·대독·도움을 구별. 첫 응답 잠금·불변 저장·교사 승인·텍스트 인쇄 배치가 구현·검증되었다고 주장하지 않음.","state":"exposure_limit_declared"},
+    {"id":"M15","scope":"교육과정 범위","action":"로컬2022-33 원문에 연결하되 초5·6의6자료는 일부 신뢰성 성취요소 후보, 초1~4의12자료는 준비·보조 관계. 정지 자료 이해를 실제 탐색·선택·이동·흥미 전체 수행으로 처리하지 않음. 최신 통합 고시 전량 대조·독립 교사 승인 대기.","state":"bounded_curriculum_mapping"},
+    {"id":"M16","scope":"기술·정적 검토와 남은 일","action":"65개 제한된 구조·경로·일부 수치·수정 이력 검사, 이미지·원장 해시, 내장 PNG 바이트·문자 대체·HTML 분리·JavaScript 문법·주 응답 전용 파일 검사 통과.30이미지 정적 검토 기록을 원고·자산 원장에 연결. 교사·학생·브라우저·앱 검증은 대기.","state":"technical_checks_not_final_approval"}
+  ],
+  "executedChecks":[
+    {"command":"python -X utf8 scripts/build_media_depth_v2.py","result":"passed;18 sets78 questions30 PNG panels6 maps3 screens139 elements163 media references37 primary criteria65 bounded checks;static AI visual review linked;6 primary-response text alternatives18 tasks"}
+  ]
+}

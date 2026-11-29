@@ -109,6 +109,7 @@ validateContent();
 
 export function publicForm(form = exam) {
   return { id: form.id, version: form.version, grade: form.grade, title: form.title, durationSec: form.durationSec, editorialNotice: form.editorialNotice,
-    passages: form.passages.map(p => ({ id: p.id, title: p.title, domain: p.domain, paragraphs: p.paragraphs, table: p.table,
+    passages: form.passages.map(p => ({ id: p.id, title: p.title, domain: p.domain, table: p.table, illustration: p.illustration,
+      paragraphs: p.paragraphs.map(({id,text,label})=>({id,text,...(label ? {label} : {})})),
       questions: p.questions.map(({ id, number, prompt, options, scenario }) => ({ id, number, prompt, options, scenario })) })) };
 }

@@ -1,0 +1,72 @@
+{
+  "asOf": "2026-11-26",
+  "passed": true,
+  "contentSnapshotHash": "c99928916ec642a23453a266ae8f51509d5512163abcf30b829ba1022809d15b",
+  "sets": 36,
+  "questions": 156,
+  "mediaPanels": 76,
+  "firstResponse": {
+    "path": "학생용_매체_첫응답.html",
+    "sha256": "7fdde48af4f9d9d42c0726635fb0d050774acd329cbeed7bb891eb23883a9afc",
+    "questionIds": [
+      "PV2-G1-media-03-S1-A-Q1",
+      "PV2-G1-media-03-S2-A-Q1",
+      "PV2-G1-media-03-S3-A-Q1",
+      "PV2-G1-media-03-S4-A-Q1",
+      "PV2-G1-media-03-S5-A-Q1",
+      "PV2-G1-media-03-S6-A-Q1",
+      "PV2-G2-media-07-S1-A-Q1",
+      "PV2-G2-media-07-S2-A-Q1",
+      "PV2-G2-media-07-S3-A-Q1",
+      "PV2-G2-media-07-S4-A-Q1",
+      "PV2-G2-media-07-S5-A-Q1",
+      "PV2-G2-media-07-S6-A-Q1",
+      "PV2-G3-media-04-S1-A-Q1",
+      "PV2-G3-media-04-S2-A-Q1",
+      "PV2-G3-media-04-S3-A-Q1",
+      "PV2-G3-media-04-S4-A-Q1",
+      "PV2-G3-media-04-S5-A-Q1",
+      "PV2-G3-media-04-S6-A-Q1",
+      "PV2-G4-media-03-S1-A-Q1",
+      "PV2-G4-media-03-S2-A-Q1",
+      "PV2-G4-media-03-S3-A-Q1",
+      "PV2-G4-media-03-S4-A-Q1",
+      "PV2-G4-media-03-S5-A-Q1",
+      "PV2-G4-media-03-S6-A-Q1",
+      "PV2-G5-media-06-S1-A-Q1",
+      "PV2-G5-media-06-S2-A-Q1",
+      "PV2-G5-media-06-S3-A-Q1",
+      "PV2-G5-media-06-S4-A-Q1",
+      "PV2-G5-media-06-S5-A-Q1",
+      "PV2-G5-media-06-S6-A-Q1",
+      "PV2-G6-media-04-S1-A-Q1",
+      "PV2-G6-media-04-S2-A-Q1",
+      "PV2-G6-media-04-S3-A-Q1",
+      "PV2-G6-media-04-S4-A-Q1",
+      "PV2-G6-media-04-S5-A-Q1",
+      "PV2-G6-media-04-S6-A-Q1"
+    ],
+    "images": 76
+  },
+  "revisedUnits": 25,
+  "completedFirstStageCoverage": [
+    "plan-G1-media-03",
+    "plan-G2-media-07",
+    "plan-G3-media-04",
+    "plan-G4-media-03",
+    "plan-G5-media-06",
+    "plan-G6-media-04"
+  ],
+  "panelKinds": {
+    "table": 23,
+    "card": 41,
+    "route_map": 6,
+    "bar_chart": 6
+  },
+  "barChartVisualChecks": {
+    "panels": 6,
+    "barMarksCheckedAgainstRenderedPixels": 12
+  },
+  "teacherApproval": "pending",
+  "studentCalibration": "pending"
+}

@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "contentSnapshotHash": "268ac9e3b8d9c92c31be08f014136c3e3084baec76e9e33ee1389d7c33e6d879",
+  "editions": {
+    "학생용_문제집.html": {
+      "sets": 18,
+      "questions": 78,
+      "graphs": 0,
+      "tables": 0,
+      "poems": 0,
+      "poetryLines": 0,
+      "listeningClips": 0,
+      "readingModelClips": 0,
+      "readingLines": 0,
+      "readingObservationForms": 0,
+      "readingWordReferences": 0,
+      "transcripts": 0,
+      "partnerCards": 0,
+      "observationForms": 0,
+      "curriculumScopePanels": 0,
+      "questionScopeNotes": 0,
+      "draftRevisionNotes": 0,
+      "sha256": "2eb53d80bc8f7751e84cab251f77c605176899005d4d07547cd985158bb79dcd",
+      "writingSituationBlocks": 0,
+      "writingObservationForms": 0,
+      "mediaPanels": 30,
+      "mediaElementAlternatives": 139
+    },
+    "교사용_해설집.html": {
+      "sets": 18,
+      "questions": 78,
+      "graphs": 0,
+      "tables": 78,
+      "poems": 0,
+      "poetryLines": 0,
+      "listeningClips": 0,
+      "readingModelClips": 0,
+      "readingLines": 0,
+      "readingObservationForms": 0,
+      "readingWordReferences": 0,
+      "transcripts": 0,
+      "partnerCards": 0,
+      "observationForms": 0,
+      "curriculumScopePanels": 18,
+      "questionScopeNotes": 78,
+      "draftRevisionNotes": 0,
+      "sha256": "94cb206b5a16bbf834df1ace16986a69252cd9d188f73c8648da07d96ced8de6",
+      "writingSituationBlocks": 0,
+      "writingObservationForms": 0,
+      "mediaPanels": 30,
+      "mediaElementAlternatives": 139
+    }
+  },
+  "renderedGraphRowChecks": 0,
+  "javascriptSyntax": "passed",
+  "browserRuntime": "not_tested",
+  "limits": [
+    "내용·단계·학년 적합성은 독립 교사 검토와 학생 관찰 대기"
+  ]
+}

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Search, ExternalLink } from "lucide-react";
 import { LearningIllustration } from "../brand/LearningIllustration";
 import { ReadingLevelReview } from "./ReadingLevelReview";
 import { CorpusReadingStudio } from "../student/CorpusReadingStudio";
+import { EditorialLessonCover } from "../student/EditorialLessonCover";
 import { corpusLessonByPassage } from "../../data/corpusReading";
 import { assessPassage, readingLevelLabels, type ReadingLevel } from "../../data/readingPolicy";
 import {
@@ -441,7 +442,7 @@ export function CurriculumLibrary() {
             onClick={() => setSelected(p.id)}
           >
             <div className="rx-catalog-card-top">
-              <LearningIllustration
+              <EditorialLessonCover lessonId={p.revisedLessonId} variant="shelf" fallback={<LearningIllustration
                 kind={
                   p.subject.includes("과학")
                     ? "search"
@@ -451,7 +452,7 @@ export function CurriculumLibrary() {
                         ? "transfer"
                         : "book"
                 }
-              />
+              />}/>
               <span>
                 {p.grade}학년 ·{" "}
                 {subjectLabels(p.subject).join(" · ") || p.subject}

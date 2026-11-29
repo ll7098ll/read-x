@@ -1,0 +1,102 @@
+{
+  "checkedOn": "2026-11-26",
+  "sources": [
+    {
+      "id": "smithsonian-penguin",
+      "publisher": "스미스소니언 해양 포털",
+      "title": "Penguins",
+      "url": "https://ocean.si.edu/ocean-life/seabirds/penguins",
+      "locator": "Anatomy, Diversity & Evolution의 Extreme Swimmers and Divers",
+      "exposureFamilyIds": ["penguin-flight-and-swimming"],
+      "facts": {
+        "bird": "펭귄은 새다.",
+        "flight": "펭귄은 공중을 나는 대신 물속 이동에 적응했다.",
+        "swimming": "펭귄은 헤엄을 칠 때 지느러미처럼 생긴 날개를 움직인다."
+      }
+    },
+    {
+      "id": "nmok-sundial",
+      "publisher": "국립중앙박물관 어린이박물관",
+      "title": "온라인 전시의 앙부일구",
+      "url": "https://www.museum.go.kr/CHILD/contents/C0203000000.do?exT=&schExiId=23&schM=view",
+      "locator": "앙부일구의 오목한 면, 막대 그림자와 시간·계절 설명",
+      "exposureFamilyIds": ["korean-sundial-shadow-time-season"],
+      "facts": {
+        "form": "앙부일구의 오목한 면 안에 뾰족한 막대가 있다.",
+        "shadow": "그림자가 닿는 곳을 살펴 시간과 계절을 알 수 있었다."
+      }
+    },
+    {
+      "id": "nws-wind-instruments",
+      "publisher": "미국 국립기상청",
+      "title": "Weather Basics Virtual Visit",
+      "url": "https://www.weather.gov/media/mhx/Weather%20Basics%20Virtual%20Visit%20-%20Interactive%20Updated%20Spring%202020.pdf",
+      "locator": "Wind Vane 및 Anemometer 설명",
+      "exposureFamilyIds": ["wind-speed-direction-instruments"],
+      "facts": {
+        "direction": "풍향계는 바람이 불어오는 방향을 알려 준다.",
+        "speed": "풍속계는 바람의 빠르기를 잰다."
+      }
+    },
+    {
+      "id": "gugak-janggu",
+      "publisher": "국립국악원 국악아카이브",
+      "title": "장구",
+      "url": "https://archive.gugak.go.kr/portal/vr/selectVrDetail?seq=72",
+      "locator": "장구의 통과 가죽, 타악기 설명",
+      "exposureFamilyIds": ["gugak-janggu-construction"],
+      "facts": {
+        "shape": "장구는 모래시계처럼 가운데가 잘록한 통을 쓴다.",
+        "skin": "장구는 통의 양쪽에 가죽을 댄 타악기다."
+      }
+    },
+    {
+      "id": "gugak-jwago",
+      "publisher": "국립국악원",
+      "title": "소장품 좌고",
+      "url": "https://www.gugak.go.kr/site/program/searchrelic/view?category=%EC%95%85%EA%B8%B0&menuid=001013003002003&seq=2737",
+      "locator": "좌고의 통, 가죽 면과 연주 자세 설명",
+      "exposureFamilyIds": ["gugak-jwago-construction"],
+      "facts": {
+        "shape": "좌고는 납작한 원통 모양이다.",
+        "skin": "좌고는 통 양쪽에 가죽을 댄다.",
+        "play": "좌고는 틀에 걸고 앉아서 친다."
+      }
+    },
+    {
+      "id": "usgs-evaporation",
+      "publisher": "미국 지질조사국",
+      "title": "Water Cycle Processes",
+      "url": "https://pubs.usgs.gov/gip/235/gip235_print.pdf",
+      "locator": "Evaporation 설명",
+      "exposureFamilyIds": ["water-surface-evaporation"],
+      "facts": {
+        "change": "증발할 때 액체 상태의 물이 수증기로 바뀐다.",
+        "surface": "끓지 않는 물의 표면에서도 증발이 일어날 수 있다."
+      }
+    },
+    {
+      "id": "nasa-mirror",
+      "publisher": "미국 항공우주국",
+      "title": "Powered and Pumped Up",
+      "url": "https://www.nasa.gov/wp-content/uploads/2024/01/edc-03-powered-and-pumped-up-faciliation-guide-glenn-dc-508.pdf",
+      "locator": "Reflection 탐구의 Background와 Part 1",
+      "exposureFamilyIds": ["plane-mirror-beam-direction"],
+      "facts": {
+        "reflect": "평평한 거울은 빛을 반사한다. 빛이 닿는 각도가 바뀌면 반사된 빛이 나아가는 방향도 바뀔 수 있다."
+      }
+    },
+    {
+      "id": "loc-light",
+      "publisher": "미국 의회도서관",
+      "title": "Limiting Light Damage",
+      "url": "https://www.loc.gov/preservation/care/light.html",
+      "locator": "Why should you care about light damage? 및 Display Guidelines의 노출 관리",
+      "exposureFamilyIds": ["paper-archive-light-exposure"],
+      "facts": {
+        "limit": "종이 등 빛에 민감한 소장품은 빛의 세기와 노출 시간을 관리한다.",
+        "cumulative": "빛에 의한 손상은 쌓이며 빛의 세기와 노출 시간 모두 관련된다."
+      }
+    }
+  ]
+}

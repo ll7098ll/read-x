@@ -1,0 +1,98 @@
+{
+  "asOf": "2026-11-26",
+  "passed": true,
+  "contentSnapshotHash": "e3d7343f49f690e661027c224be4b56817b369772a53979d44f1f9dea9974185",
+  "sets": 36,
+  "questions": 156,
+  "worksByGenre": {
+    "이야기": 29,
+    "시": 1,
+    "극본": 6
+  },
+  "revisedUnits": 36,
+  "poetryLines": 7,
+  "completedFirstStageCoverage": [
+    "plan-G1-literature-03",
+    "plan-G2-literature-01",
+    "plan-G3-literature-04",
+    "plan-G4-literature-05",
+    "plan-G5-literature-04",
+    "plan-G6-literature-10"
+  ],
+  "firstResponseWorkbook": {
+    "path": "학생용_문학_첫해석.html",
+    "sha256": "01a86cfde20eeb42e79cdf13274aa436926b53fa2dc605b25990afbfd292d3be",
+    "questionIds": [
+      "PV2-G1-literature-03-S1-A-Q1",
+      "PV2-G1-literature-03-S2-A-Q1",
+      "PV2-G1-literature-03-S3-A-Q1",
+      "PV2-G1-literature-03-S4-A-Q1",
+      "PV2-G1-literature-03-S5-A-Q1",
+      "PV2-G1-literature-03-S6-A-Q1",
+      "PV2-G2-literature-01-S1-A-Q1",
+      "PV2-G2-literature-01-S2-A-Q1",
+      "PV2-G2-literature-01-S3-A-Q1",
+      "PV2-G2-literature-01-S4-A-Q1",
+      "PV2-G2-literature-01-S5-A-Q1",
+      "PV2-G2-literature-01-S6-A-Q1",
+      "PV2-G3-literature-04-S1-A-Q1",
+      "PV2-G3-literature-04-S2-A-Q1",
+      "PV2-G3-literature-04-S3-A-Q1",
+      "PV2-G3-literature-04-S4-A-Q1",
+      "PV2-G3-literature-04-S5-A-Q1",
+      "PV2-G3-literature-04-S6-A-Q1",
+      "PV2-G4-literature-05-S1-A-Q1",
+      "PV2-G4-literature-05-S2-A-Q1",
+      "PV2-G4-literature-05-S3-A-Q1",
+      "PV2-G4-literature-05-S4-A-Q1",
+      "PV2-G4-literature-05-S5-A-Q1",
+      "PV2-G4-literature-05-S6-A-Q1",
+      "PV2-G5-literature-04-S1-A-Q1",
+      "PV2-G5-literature-04-S2-A-Q1",
+      "PV2-G5-literature-04-S3-A-Q1",
+      "PV2-G5-literature-04-S4-A-Q1",
+      "PV2-G5-literature-04-S5-A-Q1",
+      "PV2-G5-literature-04-S6-A-Q1",
+      "PV2-G6-literature-10-S1-A-Q1",
+      "PV2-G6-literature-10-S2-A-Q1",
+      "PV2-G6-literature-10-S3-A-Q1",
+      "PV2-G6-literature-10-S4-A-Q1",
+      "PV2-G6-literature-10-S5-A-Q1",
+      "PV2-G6-literature-10-S6-A-Q1"
+    ]
+  },
+  "teacherApproval": "pending",
+  "studentCalibration": "pending",
+  "worksWithFourOrMoreParagraphsByGrade": {
+    "3": 2,
+    "4": 4,
+    "5": 5,
+    "6": 4
+  },
+  "longerWorksByGrade": {
+    "5": [
+      {
+        "title": "소리 상자의 흰 줄",
+        "stage": "S5",
+        "workChars": 1072
+      },
+      {
+        "title": "우체국 뒤의 빈 엽서",
+        "stage": "S6",
+        "workChars": 1033
+      }
+    ],
+    "6": [
+      {
+        "title": "게시판이 바라보는 방향",
+        "stage": "S5",
+        "workChars": 1163
+      },
+      {
+        "title": "골목 모퉁이의 두 이름",
+        "stage": "S6",
+        "workChars": 1379
+      }
+    ]
+  }
+}

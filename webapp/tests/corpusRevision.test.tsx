@@ -6,10 +6,26 @@ import { corpusLessons, revisedLessonForSlot } from "../src/data/corpusReading";
 import { masterData } from "../src/data/lessonCatalog";
 import { progressiveLessonAtLevel, progressivePassage, thinkingLadder } from "../src/data/progressiveReading";
 import { readingLevels, assessPassage } from "../src/data/readingPolicy";
-import { createProgressiveRun, editProgressiveResponse, submitProgressiveResponse, canAdvanceProgressive, advanceProgressive, restartProgressive } from "../src/services/progressiveReading";
-import { ProgressiveLessonPlayer, ProgressiveReadingStudio } from "../src/components/student/ProgressiveReadingStudio";
+import { createProgressiveRun, editProgressiveResponse, submitProgressiveResponse, canAdvanceProgressive, advanceProgressive, restartProgressive, type ProgressiveRun } from "../src/services/progressiveReading";
+import { ProgressiveLessonPlayer, ProgressiveLessonView, ProgressiveReadingStudio } from "../src/components/student/ProgressiveReadingStudio";
 import { CorpusReadingStudio } from "../src/components/student/CorpusReadingStudio";
 import { useReadingWorkspace } from "../src/store/useReadingWorkspace";
+
+test("분실물 안내 표지는 해당 판본의 첫 시범에만 표시한다", () => {
+  const target = corpusLessons.find(lesson => lesson.sourcePassageId === "P22-G3-S1-02")!;
+  const other = revisedLessonForSlot("G3-EXP-V1-3")!;
+  assert.ok(other && other.id !== target.id);
+  const initial = createProgressiveRun();
+  const render = (lesson: typeof target, run: ProgressiveRun) => renderToStaticMarkup(
+    <ProgressiveLessonView sourceLesson={lesson} level="standard" run={run} setRun={() => {}}/>
+  );
+  const cover = /brand\/editorial\/lost-and-found\.webp/;
+  assert.match(render(target, initial), cover);
+  assert.doesNotMatch(render(target, { ...initial, modelStep: 1 }), cover);
+  assert.doesNotMatch(render(target, { ...initial, phase: "questions" }), cover);
+  assert.doesNotMatch(render(target, { ...initial, phase: "complete" }), cover);
+  assert.doesNotMatch(render(other, initial), cover);
+});
 
 test("144편·432수준의 분량, 근거, 720기본문항과 80도전 교체 문항을 검증한다",()=>{
   assert.equal(corpusLessons.length,144);

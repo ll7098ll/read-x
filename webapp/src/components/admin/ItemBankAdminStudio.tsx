@@ -1,4 +1,5 @@
 import { buildContentLibrary } from '../../data/contentLibrary';
+import { readDemoOption } from '../../services/demoView';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useCoursewareStore } from '../../store/useCoursewareStore';
 import {
@@ -30,7 +31,7 @@ export const ItemBankAdminStudio: React.FC<ItemBankAdminStudioProps> = ({ data }
   } = useCoursewareStore();
 
   const library = useMemo(() => buildContentLibrary(data), [data]);
-  const [adminSubTab, setAdminSubTab] = useState<'item_bank' | 'seat_billing'>('item_bank');
+  const [adminSubTab, setAdminSubTab] = useState<'item_bank' | 'seat_billing'>(() => readDemoOption('view',['item_bank','seat_billing'] as const,'item_bank'));
   const [showReportModal, setShowReportModal] = useState<boolean>(false);
   const [collectionTab, setCollectionTab] = useState<'expository' | 'common'>('expository');
   const [gradeFilter, setGradeFilter] = useState<number | 'ALL'>('ALL');

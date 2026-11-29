@@ -8,12 +8,15 @@
     "test": "node scripts/test.mjs",
     "dev": "npm run prepare:content && vite",
     "build": "npm run prepare:content && tsc -b && npm test && npm run test:exam && vite build && node scripts/verify-built-exam.mjs && node scripts/verify-local-resources.mjs && node scripts/verify-private-artifacts.mjs",
-    "test:exam": "node --test server/calibration-application.test.mjs server/access-archive.test.mjs server/pilot-service.test.mjs server/assessment-review.test.mjs server/rights-service.test.mjs server/live-erasure.test.mjs server/recovery.test.mjs server/private-artifacts.test.mjs server/processing-service.test.mjs server/access-log.test.mjs server/course-service.test.mjs server/placement-service.test.mjs server/exam-service.test.mjs server/http-exam-client.test.mjs server/learning-service.test.mjs server/organization.test.mjs server/overview-service.test.mjs server/production-readiness.test.mjs server/privacy.test.mjs server/encrypted-drafts.test.mjs server/mfa-security.test.mjs",
+    "test:exam": "node --test server/commissioning.test.mjs server/exam-catalog.test.mjs server/placement-fit.test.mjs server/operations.test.mjs server/health-monitor.test.mjs server/calibration-application.test.mjs server/access-archive.test.mjs server/pilot-service.test.mjs server/assessment-review.test.mjs server/rights-service.test.mjs server/live-erasure.test.mjs server/recovery.test.mjs server/private-artifacts.test.mjs server/processing-service.test.mjs server/access-log.test.mjs server/course-service.test.mjs server/placement-service.test.mjs server/exam-service.test.mjs server/http-exam-client.test.mjs server/learning-service.test.mjs server/organization.test.mjs server/toss-checkout.test.mjs server/overview-service.test.mjs server/production-readiness.test.mjs server/privacy.test.mjs server/encrypted-drafts.test.mjs server/mfa-security.test.mjs",
     "serve:exam": "node server/start.mjs",
     "preview": "vite preview",
     "prepare:content": "node scripts/prepare-content.mjs",
     "check:readiness": "node scripts/check-production-readiness.mjs",
+    "check:health": "node server/check-health.mjs",
+    "monitor:health": "node server/health-monitor.mjs",
     "start:production": "node server/production-start.mjs",
+    "prepare:production": "node server/commissioning-start.mjs",
     "review:assessments": "node scripts/review-assessments.mjs"
   },
   "dependencies": {

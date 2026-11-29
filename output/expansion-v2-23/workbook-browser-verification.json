@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "browser": "Microsoft Edge 157.0.4341.60",
+  "checkedStudentWidth": 412,
+  "decodedClips": 18,
+  "playedSkillStages": [
+    "plan-G1-oral-02/S5",
+    "plan-G6-oral-02/S5"
+  ],
+  "firstResponseQuestions": 18,
+  "firstResponsePartnerCards": 0,
+  "teacherPartnerCards": 18,
+  "teacherAlternativeReplyVisible": true,
+  "studentWorkbookHash": "017361821c351556d793479680a73cc7530106443a44f5c1142f2e7f4dc784ac",
+  "teacherWorkbookHash": "10a5d36258893d05a65aaee3c8a0c840ec18060e0f39c8a905a8a028c99cc08a",
+  "firstResponseWorkbookHash": "46d0449e1e87f400efec94bd9fca95855f466d52d435531afcdc9cfe441cfb41"
+}

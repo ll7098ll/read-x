@@ -1,0 +1,165 @@
+{
+  "checkedOn": "2026-11-26",
+  "scope": "집필자가 확인한 문장 부호·동사의 쓰임·부정 범위·낱말 관계·접속·지시의 참고 자료. 실제 인물이나 기록을 옮겨 오지 않음.",
+  "sources": [
+    {
+      "id": "korean-punctuation",
+      "publisher": "국립국어원",
+      "title": "한국어 어문 규범의 문장 부호",
+      "url": "https://www.korean.go.kr/kornorms/regltn/regltnView.do",
+      "locator": "마침표, 물음표, 느낌표",
+      "application": "부호와 문장 끝말을 살피고 물음의 모양과 실제 말하는 목적을 상황에서 함께 읽도록 구성했다.",
+      "sets": [
+        "PV2-G1-language-10-S1-A",
+        "PV2-G1-language-10-S2-A",
+        "PV2-G1-language-10-S3-A",
+        "PV2-G1-language-10-S4-A",
+        "PV2-G1-language-10-S5-A",
+        "PV2-G1-language-10-S6-A"
+      ]
+    },
+    {
+      "id": "krdict-kkakda",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "깎다",
+      "url": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=57278",
+      "locator": "뜻풀이 1, 4",
+      "application": "연필의 끝을 다듬는 일과 값을 내리는 일을 함께 읽는 예를 만드는 데 참고했다.",
+      "sets": [
+        "PV2-G2-language-06-S1-A"
+      ]
+    },
+    {
+      "id": "krdict-sseuda",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "쓰다¹과 쓰다²",
+      "url": "https://krdict.korean.go.kr/eng/dicMarinerSearch/search?mainSearchWord=%EC%93%B0%EB%8B%A4",
+      "locator": "쓰다¹ 쓰기와 쓰다² 머리에 쓰기",
+      "application": "같은 형태가 글을 짓는 뜻과 모자로 머리를 덮는 뜻으로 쓰이는 것을 비교했다.",
+      "sets": [
+        "PV2-G2-language-06-S2-A"
+      ]
+    },
+    {
+      "id": "krdict-pulda",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "풀다",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=29761",
+      "locator": "매듭을 풀다와 문제를 해결하다",
+      "application": "끈을 느슨하게 하는 일과 수수께끼를 맞히는 일을 앞뒤 행동으로 구별하게 했다.",
+      "sets": [
+        "PV2-G2-language-06-S3-A"
+      ]
+    },
+    {
+      "id": "krdict-tada",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "타다¹과 타다²",
+      "url": "https://krdict.korean.go.kr/eng/dicMarinerSearch/search?mainSearchWord=%ED%83%80%EB%8B%A4",
+      "locator": "타다¹의 지나친 가열과 타다²의 탑승",
+      "application": "빵의 색이 달라진 일과 놀이차에 오른 일을 서로 다른 뜻으로 풀이했다.",
+      "sets": [
+        "PV2-G2-language-06-S4-A"
+      ]
+    },
+    {
+      "id": "krdict-geolda",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "걸다¹",
+      "url": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=65528",
+      "locator": "뜻풀이 1, 14",
+      "application": "액자를 매다는 뜻과 전화하는 뜻이 각각 어느 주변 낱말로 분명해지는지 과제로 만들었다.",
+      "sets": [
+        "PV2-G2-language-06-S5-A"
+      ]
+    },
+    {
+      "id": "krdict-damda",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "담다",
+      "url": "https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=73283",
+      "locator": "뜻풀이 1, 2",
+      "application": "물건을 안에 넣는 뜻과 장면을 사진 등으로 나타내는 뜻을 상황별로 풀어 쓰게 했다.",
+      "sets": [
+        "PV2-G2-language-06-S1-A",
+        "PV2-G2-language-06-S6-A"
+      ]
+    },
+    {
+      "id": "nikl-negation",
+      "publisher": "국립국어원",
+      "title": "국어능력 교재의 부정 표현",
+      "url": "https://www.korean.go.kr/common/download.do%3Bfront%3D5A03F07486B8C7E15C088BDE46C5A629?book_seq=162&c_file_name=556c8d1f-c239-408e-9199-94a4a42eedb1_0.pdf&downGubun=bookDataView&file_path=bookData&o_file_name=%EA%B5%AD%EC%96%B4%EB%8A%A5%EB%A0%A5-01-15.pdf",
+      "locator": "부정문의 뜻을 바꾸는 부정의 범위",
+      "application": "부정이 닿는 행동이나 때를 찾아 실제로 한 행동과 나누고, 말만으로 확인할 수 있는 수의 범위를 확인하게 했다.",
+      "sets": [
+        "PV2-G3-language-11-S1-A",
+        "PV2-G3-language-11-S2-A",
+        "PV2-G3-language-11-S3-A",
+        "PV2-G3-language-11-S4-A",
+        "PV2-G3-language-11-S5-A",
+        "PV2-G3-language-11-S6-A"
+      ]
+    },
+    {
+      "id": "nikl-relations",
+      "publisher": "국립국어원",
+      "title": "작문(쓰기) 능력 향상을 위한 문법 교육 자료 개발",
+      "url": "https://www.korean.go.kr/front/reportData/reportDataView.do?mn_id=45&pageIndex=11&report_seq=911&searchOrder=",
+      "locator": "어휘의 의미 관계 중 상하 관계, 문장과 문단의 접속 표현",
+      "application": "상위에 놓이는 낱말과 그 아래의 종류를 구별하고, 글에서는 이어 주는 말에 따라 시간·원인·대조·첨가의 관계가 다르게 읽힐 수 있음을 참고했다.",
+      "sets": [
+        "PV2-G4-language-02-S1-A",
+        "PV2-G4-language-02-S2-A",
+        "PV2-G4-language-02-S3-A",
+        "PV2-G4-language-02-S4-A",
+        "PV2-G4-language-02-S5-A",
+        "PV2-G4-language-02-S6-A",
+        "PV2-G5-language-10-S1-A",
+        "PV2-G5-language-10-S2-A",
+        "PV2-G5-language-10-S3-A",
+        "PV2-G5-language-10-S4-A",
+        "PV2-G5-language-10-S5-A",
+        "PV2-G5-language-10-S6-A"
+      ]
+    },
+    {
+      "id": "nikl-daman",
+      "publisher": "국립국어원",
+      "title": "다만, 아울러의 접속 부사 여부",
+      "url": "https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=303222",
+      "locator": "다만의 예외·조건 용법",
+      "application": "원래 허용한 일에 예외로 적용되는 때나 조건을 덧붙이는 장면의 표현을 확인했다.",
+      "sets": [
+        "PV2-G5-language-10-S4-A",
+        "PV2-G5-language-10-S6-A"
+      ]
+    },
+    {
+      "id": "krdict-geugot",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "그곳",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=17207",
+      "locator": "앞에 나온 장소를 다시 가리키는 뜻",
+      "application": "처음 문장의 장소 하나를 다시 가리키는 경우와 후보지가 두 곳이라 추가 근거가 있어야 하는 경우를 구별했다.",
+      "sets": [
+        "PV2-G6-language-09-S1-A",
+        "PV2-G6-language-09-S5-A"
+      ]
+    },
+    {
+      "id": "krdict-geugeot",
+      "publisher": "국립국어원 한국어기초사전",
+      "title": "그것",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=31953",
+      "locator": "앞서 말하거나 상황에서 떠올린 대상과 일의 지시",
+      "application": "그 일, 이런 경우, 그중과 같은 표현도 앞에서 가리킬 대상을 확인해 구체적인 이름과 조건으로 다시 쓸 수 있게 상황을 구성했다.",
+      "sets": [
+        "PV2-G6-language-09-S2-A",
+        "PV2-G6-language-09-S3-A",
+        "PV2-G6-language-09-S4-A",
+        "PV2-G6-language-09-S6-A"
+      ]
+    }
+  ]
+}

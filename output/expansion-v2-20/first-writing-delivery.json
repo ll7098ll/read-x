@@ -1,0 +1,55 @@
+{
+  "asOf": "2026-11-19",
+  "contentSnapshotHash": "dc2f5431ce70cddbd33709d88badace6adf2898e0ffb6421693dfd143edf66a3",
+  "passed": true,
+  "files": [
+    {
+      "path": "output/expansion-v2-20/학생용_초1_첫쓰기_과제지.txt",
+      "grade": 1,
+      "sets": 3,
+      "primaryTasks": 3,
+      "sha256": "5b1e60a71c64617b121f8f4a1db566cc3ef0f601a23b85804d7220a900eef49d"
+    },
+    {
+      "path": "output/expansion-v2-20/학생용_초2_첫쓰기_과제지.txt",
+      "grade": 2,
+      "sets": 3,
+      "primaryTasks": 3,
+      "sha256": "05e24a83e110e0da9df933ddad3c2c65d21544dc781e30be7fc9a710b6478dd5"
+    },
+    {
+      "path": "output/expansion-v2-20/학생용_초3_첫쓰기_과제지.txt",
+      "grade": 3,
+      "sets": 3,
+      "primaryTasks": 3,
+      "sha256": "9dfeefee51a912a3a9c78e3f876efebbbdfb7e77f8bd8e52db4c3bd17c2b3e4f"
+    },
+    {
+      "path": "output/expansion-v2-20/학생용_초4_첫쓰기_과제지.txt",
+      "grade": 4,
+      "sets": 3,
+      "primaryTasks": 3,
+      "sha256": "077c0914d64c17160690b381537d803a295a0c26767b250971da8782afff50b1"
+    },
+    {
+      "path": "output/expansion-v2-20/학생용_초5_첫쓰기_과제지.txt",
+      "grade": 5,
+      "sets": 3,
+      "primaryTasks": 3,
+      "sha256": "9caff4a15a49b7d7d6fca8a66674fe75a98918cf8797fab97975d6612d959ce0"
+    },
+    {
+      "path": "output/expansion-v2-20/학생용_초6_첫쓰기_과제지.txt",
+      "grade": 6,
+      "sets": 3,
+      "primaryTasks": 3,
+      "sha256": "edda1421848d80e171aca2ae146fdfc1b8767a50199e7a7d11eb7efd1cdba63e"
+    }
+  ],
+  "uniquePrimaryTasks": 18,
+  "scope": "학년별 첫 쓰기 전용 텍스트 과제지. 원문·독자·목적·계획·주 쓰기만 포함. 보조 문항 ID·교사용 예시 답·지도문 미포함을 파일에서 확인.",
+  "limits": [
+    "실제 첫 응답 보관·수정 이력 확인은 교사가 별도로 실시해야 함. 불변 저장·시간 잠금 기능은 없음.",
+    "텍스트 과제지 생성 검증이며 실제 학생 필기·교사 승인·인쇄 페이지 배치 검증과 구별."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "readx-authored-batches-1",
-  "asOf": "2026-11-18",
+  "asOf": "2026-11-29",
   "batches": [
     {
       "id": "pilot-v2",
@@ -67,6 +67,360 @@
       "source": "data/content_authoring/expansion_v2_10/sets.json",
       "artifacts": "output/expansion-v2-10",
       "role": "original_literary_works_and_interpretation_expansion"
+    },
+    {
+      "id": "expansion-v2-11",
+      "source": "data/content_authoring/expansion_v2_11/sets.json",
+      "artifacts": "output/expansion-v2-11",
+      "role": "schematic_maps_screens_and_critical_media_expansion"
+    },
+    {
+      "id": "expansion-v2-12",
+      "source": "data/content_authoring/expansion_v2_12/sets.json",
+      "artifacts": "output/expansion-v2-12",
+      "role": "six_stage_informational_reading_course_completion"
+    },
+    {
+      "id": "expansion-v2-13",
+      "source": "data/content_authoring/expansion_v2_13/sets.json",
+      "artifacts": "output/expansion-v2-13",
+      "role": "six_stage_writing_course_expansion"
+    },
+    {
+      "id": "expansion-v2-14",
+      "source": "data/content_authoring/expansion_v2_14/sets.json",
+      "artifacts": "output/expansion-v2-14",
+      "role": "six_stage_sentence_course_expansion"
+    },
+    {
+      "id": "expansion-v2-15",
+      "source": "data/content_authoring/expansion_v2_15/sets.json",
+      "artifacts": "output/expansion-v2-15",
+      "role": "six_stage_literature_course_expansion"
+    },
+    {
+      "id": "expansion-v2-16",
+      "source": "data/content_authoring/expansion_v2_16/sets.json",
+      "artifacts": "output/expansion-v2-16",
+      "role": "six_stage_media_course_expansion"
+    },
+    {
+      "id": "expansion-v2-17",
+      "source": "data/content_authoring/expansion_v2_17/sets.json",
+      "artifacts": "output/expansion-v2-17",
+      "role": "six_stage_listening_and_speaking_course_expansion"
+    },
+    {
+      "id": "expansion-v2-18",
+      "source": "data/content_authoring/expansion_v2_18/sets.json",
+      "artifacts": "output/expansion-v2-18",
+      "role": "informational_reading_second_passages_for_s2_to_s4"
+    },
+    {
+      "id": "expansion-v2-19",
+      "source": "data/content_authoring/expansion_v2_19/sets.json",
+      "artifacts": "output/expansion-v2-19",
+      "role": "literary_reading_second_works_for_s2_to_s4"
+    },
+    {
+      "id": "expansion-v2-20",
+      "source": "data/content_authoring/expansion_v2_20/sets.json",
+      "artifacts": "output/expansion-v2-20",
+      "role": "writing_second_situations_for_s2_to_s4"
+    },
+    {
+      "id": "expansion-v2-21",
+      "source": "data/content_authoring/expansion_v2_21/sets.json",
+      "artifacts": "output/expansion-v2-21",
+      "role": "sentence_interpretation_second_situations_for_s3_to_s5"
+    },
+    {
+      "id": "expansion-v2-22",
+      "source": "data/content_authoring/expansion_v2_22/sets.json",
+      "artifacts": "output/expansion-v2-22",
+      "role": "media_reading_second_materials_for_s2_s3_s5"
+    },
+    {
+      "id": "expansion-v2-23",
+      "source": "data/content_authoring/expansion_v2_23/sets.json",
+      "artifacts": "output/expansion-v2-23",
+      "role": "listening_and_speaking_second_materials_for_s2_s3_s5"
+    },
+    {
+      "id": "expansion-v2-24",
+      "source": "data/content_authoring/expansion_v2_24/sets.json",
+      "artifacts": "output/expansion-v2-24",
+      "role": "informational_reading_first_materials_for_six_additional_skills"
+    },
+    {
+      "id": "expansion-v2-25",
+      "source": "data/content_authoring/expansion_v2_25/sets.json",
+      "artifacts": "output/expansion-v2-25",
+      "role": "informational_reading_remaining_three_stages_for_six_skills"
+    },
+    {
+      "id": "expansion-v2-26",
+      "source": "data/content_authoring/expansion_v2_26/sets.json",
+      "artifacts": "output/expansion-v2-26",
+      "role": "informational_reading_second_passages_for_all_six_stages_of_six_skills"
+    },
+    {
+      "id": "expansion-v2-27",
+      "source": "data/content_authoring/expansion_v2_27/sets.json",
+      "artifacts": "output/expansion-v2-27",
+      "role": "literary_reading_first_works_for_all_six_stages_of_six_additional_skills"
+    },
+    {
+      "id": "expansion-v2-28",
+      "source": "data/content_authoring/expansion_v2_28/sets.json",
+      "artifacts": "output/expansion-v2-28",
+      "role": "literary_reading_second_works_for_all_six_stages_of_six_skills"
+    },
+    {
+      "id": "expansion-v2-29",
+      "source": "data/content_authoring/expansion_v2_29/sets.json",
+      "artifacts": "output/expansion-v2-29",
+      "role": "writing_first_situations_for_all_six_stages_of_six_additional_skills"
+    },
+    {
+      "id": "expansion-v2-30",
+      "source": "data/content_authoring/expansion_v2_30/sets.json",
+      "artifacts": "output/expansion-v2-30",
+      "role": "writing_second_situations_for_all_six_stages_of_six_skills"
+    },
+    {
+      "id": "expansion-v2-31",
+      "source": "data/content_authoring/expansion_v2_31/sets.json",
+      "artifacts": "output/expansion-v2-31",
+      "role": "informational_reading_missing_stages_for_six_fact_based_skills"
+    },
+    {
+      "id": "expansion-v2-32",
+      "source": "data/content_authoring/expansion_v2_32/sets.json",
+      "artifacts": "output/expansion-v2-32",
+      "role": "literary_reading_missing_stages_for_six_existing_skills"
+    },
+    {
+      "id": "expansion-v2-33",
+      "source": "data/content_authoring/expansion_v2_33/sets.json",
+      "artifacts": "output/expansion-v2-33",
+      "role": "media_reading_missing_stages_for_six_existing_skills"
+    },
+    {
+      "id": "expansion-v2-34",
+      "source": "data/content_authoring/expansion_v2_34/sets.json",
+      "artifacts": "output/expansion-v2-34",
+      "role": "vocabulary_and_sentence_first_situations_for_six_additional_skills"
+    },
+    {
+      "id": "expansion-v2-35",
+      "source": "data/content_authoring/expansion_v2_35/sets.json",
+      "artifacts": "output/expansion-v2-35",
+      "role": "vocabulary_and_sentence_second_situations_for_six_skills"
+    },
+    {
+      "id": "expansion-v2-36",
+      "source": "data/content_authoring/expansion_v2_36/sets.json",
+      "artifacts": "output/expansion-v2-36",
+      "role": "word_meaning_and_sentence_scope_first_situations_for_six_skills"
+    },
+    {
+      "id": "expansion-v2-37",
+      "source": "data/content_authoring/expansion_v2_37/sets.json",
+      "artifacts": "output/expansion-v2-37",
+      "role": "information_use_first_situations_for_six_skills"
+    },
+    {
+      "id": "expansion-v2-38",
+      "source": "data/content_authoring/expansion_v2_38/sets.json",
+      "artifacts": "output/expansion-v2-38",
+      "role": "experience_notice_paragraph_and_argument_writing_first_situations_for_six_skills"
+    },
+    {
+      "id": "expansion-v2-39",
+      "source": "data/content_authoring/expansion_v2_39/sets.json",
+      "artifacts": "output/expansion-v2-39",
+      "role": "literary_scenes_causes_and_choices_first_works_for_six_skills"
+    },
+    {
+      "id": "expansion-v2-40",
+      "source": "data/content_authoring/expansion_v2_40/sets.json",
+      "artifacts": "output/expansion-v2-40",
+      "role": "illustrations_screen_states_and_media_purpose_first_materials_for_six_skills"
+    },
+    {
+      "id": "expansion-v2-41",
+      "source": "data/content_authoring/expansion_v2_41/sets.json",
+      "artifacts": "output/expansion-v2-41",
+      "role": "listening_and_dialogue_first_materials_for_six_oral_skills"
+    },
+    {
+      "id": "expansion-v2-42",
+      "source": "data/content_authoring/expansion_v2_42/sets.json",
+      "artifacts": "output/expansion-v2-42",
+      "role": "source_checked_and_fictional_reading_first_texts_for_six_skills"
+    },
+    {
+      "id": "expansion-v2-43",
+      "source": "data/content_authoring/expansion_v2_43/sets.json",
+      "artifacts": "output/expansion-v2-43",
+      "role": "particles_connectives_word_choice_quotation_and_scope_first_situations_for_six_skills"
+    },
+    {
+      "id": "expansion-v2-44",
+      "source": "data/content_authoring/expansion_v2_44/sets.json",
+      "artifacts": "output/expansion-v2-44",
+      "role": "literary_event_order_setting_and_time_shifts_with_longer_upper_grade_works"
+    },
+    {
+      "id": "expansion-v2-45",
+      "source": "data/content_authoring/expansion_v2_45/sets.json",
+      "artifacts": "output/expansion-v2-45",
+      "role": "tables_poster_purpose_partial_records_route_maps_measurements_and_representativeness"
+    },
+    {
+      "id": "expansion-v2-46",
+      "source": "data/content_authoring/expansion_v2_46/sets.json",
+      "artifacts": "output/expansion-v2-46",
+      "role": "oral_description_conversational_turns_clarifying_questions_and_evidence_based_presentations"
+    },
+    {
+      "id": "expansion-v2-47",
+      "source": "data/content_authoring/expansion_v2_47/sets.json",
+      "artifacts": "output/expansion-v2-47",
+      "role": "writing_revision_missing_information_organization_cohesion_and_quotation"
+    },
+    {
+      "id": "expansion-v2-48",
+      "source": "data/content_authoring/expansion_v2_48/sets.json",
+      "artifacts": "output/expansion-v2-48",
+      "role": "sentence_endings_contextual_verbs_negation_word_hierarchy_connectives_and_reference"
+    },
+    {
+      "id": "expansion-v2-49",
+      "source": "data/content_authoring/expansion_v2_49/sets.json",
+      "artifacts": "output/expansion-v2-49",
+      "role": "relevant_information_exceptions_claims_comparison_principles_and_perspectives"
+    },
+    {
+      "id": "expansion-v2-50",
+      "source": "data/content_authoring/expansion_v2_50/sets.json",
+      "artifacts": "output/expansion-v2-50",
+      "role": "literary_dialogue_and_action_repetition_atmosphere_causality_and_symbols"
+    },
+    {
+      "id": "expansion-v2-51",
+      "source": "data/content_authoring/expansion_v2_51/sets.json",
+      "artifacts": "output/expansion-v2-51",
+      "role": "pictogram_units_signs_table_links_conflicts_ratios_and_notice_versions"
+    },
+    {
+      "id": "expansion-v2-52",
+      "source": "data/content_authoring/expansion_v2_52/sets.json",
+      "artifacts": "output/expansion-v2-52",
+      "role": "event_order_relevant_details_fact_check_comparison_audience_and_source_use"
+    },
+    {
+      "id": "expansion-v2-53",
+      "source": "data/content_authoring/expansion_v2_53/sets.json",
+      "artifacts": "output/expansion-v2-53",
+      "role": "reasoned_replies_visible_features_listening_summaries_table_presentations_and_perspectives"
+    },
+    {
+      "id": "expansion-v2-54",
+      "source": "data/content_authoring/expansion_v2_54/sets.json",
+      "artifacts": "output/expansion-v2-54",
+      "role": "main_ideas_explanatory_purpose_implicit_relations_support_rule_priority_and_paragraph_roles"
+    },
+    {
+      "id": "expansion-v2-55",
+      "source": "data/content_authoring/expansion_v2_55/sets.json",
+      "artifacts": "output/expansion-v2-55",
+      "role": "emotional_change_sensory_scenes_character_actions_competing_interpretations_relationships_and_speaker_attitude"
+    },
+    {
+      "id": "expansion-v2-56",
+      "source": "data/content_authoring/expansion_v2_56/sets.json",
+      "artifacts": "output/expansion-v2-56",
+      "role": "map_directions_picture_text_graph_units_prose_tables_conflicting_notices_and_denominators"
+    },
+    {
+      "id": "expansion-v2-57",
+      "source": "data/content_authoring/expansion_v2_57/sets.json",
+      "artifacts": "output/expansion-v2-57",
+      "role": "observation_notes_descriptive_sentences_grouping_explanation_structure_multiple_sources_and_scope"
+    },
+    {
+      "id": "expansion-v2-58",
+      "source": "data/content_authoring/expansion_v2_58/sets.json",
+      "artifacts": "output/expansion-v2-58",
+      "role": "demonstratives_action_roles_contextual_polysemy_modifier_condition_scope_and_abstract_meaning"
+    },
+    {
+      "id": "expansion-v2-59",
+      "source": "data/content_authoring/expansion_v2_59/sets.json",
+      "artifacts": "output/expansion-v2-59",
+      "role": "additional_oral_practice_visual_description_reasoned_replies_sequenced_briefings_questions_objections_and_data_presentations"
+    },
+    {
+      "id": "expansion-v2-60",
+      "source": "data/content_authoring/expansion_v2_60/sets.json",
+      "artifacts": "output/expansion-v2-60",
+      "role": "cause_effect_traits_keyword_summary_causal_evidence_problem_solving_and_sourced_definitions"
+    },
+    {
+      "id": "expansion-v2-61",
+      "source": "data/content_authoring/expansion_v2_61/sets.json",
+      "artifacts": "output/expansion-v2-61",
+      "role": "personification_pivotal_events_central_meaning_emotional_change_community_and_literary_form"
+    },
+    {
+      "id": "expansion-v2-62",
+      "source": "data/content_authoring/expansion_v2_62/sets.json",
+      "artifacts": "output/expansion-v2-62",
+      "role": "message_purposes_pictogram_units_conflicting_notices_numeric_captions_reader_specific_layout_and_record_scope"
+    },
+    {
+      "id": "expansion-v2-63",
+      "source": "data/content_authoring/expansion_v2_63/sets.json",
+      "artifacts": "output/expansion-v2-63",
+      "role": "complete_first_media_coverage_with_notice_pairs_numeric_caption_and_scope_plus_fragment_and_sampling_practice"
+    },
+    {
+      "id": "expansion-v2-64",
+      "source": "data/content_authoring/expansion_v2_64/sets.json",
+      "artifacts": "output/expansion-v2-64",
+      "role": "first_literary_coverage_for_personal_connections_sensory_effects_and_competing_interpretations"
+    },
+    {
+      "id": "expansion-v2-65",
+      "source": "data/content_authoring/expansion_v2_65/sets.json",
+      "artifacts": "output/expansion-v2-65",
+      "role": "complete_first_literary_coverage_with_character_intent_and_companion_works_for_five_skills"
+    },
+    {
+      "id": "expansion-v2-66",
+      "source": "data/content_authoring/expansion_v2_66/sets.json",
+      "artifacts": "output/expansion-v2-66",
+      "role": "first_reading_coverage_for_comparison_referent_main_idea_inference_scope_and_principle_application"
+    },
+    {
+      "id": "expansion-v2-67",
+      "source": "data/content_authoring/expansion_v2_67/sets.json",
+      "artifacts": "output/expansion-v2-67",
+      "role": "first_writing_coverage_for_reader_purpose_explanatory_structure_information_grouping_paragraph_links_and_source_scope"
+    },
+    {
+      "id": "expansion-v2-68",
+      "source": "data/content_authoring/expansion_v2_68/sets.json",
+      "artifacts": "output/expansion-v2-68",
+      "role": "first_language_coverage_for_shared_word_parts_reading_units_connectors_sentence_components_reference_and_agreement"
+    },
+    {
+      "id": "expansion-v2-69",
+      "source": "data/content_authoring/expansion_v2_69/sets.json",
+      "artifacts": "output/expansion-v2-69",
+      "role": "first_reading_coverage_for_single_rules_exceptions_text_revision_paragraph_development_and_priority"
     }
   ],
   "countingRule": "각 자료·문항 ID와 기능·단계 칸을 대조하여 중복 없이 합산. 계획 칸·버전 이력·대본·힌트는 신규 자료로 더하지 않음. 기존 batch03은 V2 목표 재분류 전이므로 제외."

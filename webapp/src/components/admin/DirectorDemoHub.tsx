@@ -1,6 +1,7 @@
 import { DirectorQuantifiedReport } from "../common/QuantifiedReport";
 import { PracticeOverview } from "../common/ThinkingPortfolio";
 import React, { useState } from "react";
+import { readDemoOption } from '../../services/demoView';
 import { ArrowRight, CalendarDays, Check, Clock3 } from "lucide-react";
 import { PageHeading } from "../common/DesignSystem";
 import {
@@ -78,7 +79,7 @@ function ConsultationNote({ id }: { id: string }) {
   );
 }
 export function DirectorDemoHub() {
-  const [tab, setTab] = useState("overview"),
+  const [tab, setTab] = useState(() => readDemoOption('view',['overview','classes','reports','analytics','consult'],'overview')),
     [classId, setClassId] = useState("all"),
     [query, setQuery] = useState(""),
     [consult, setConsult] = useState(demoConsultations[0].id),

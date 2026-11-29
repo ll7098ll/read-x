@@ -1,0 +1,39 @@
+import React from "react";
+import type { JourneyPassage } from "../../data/learningJourney";
+import "./student-evidence-reflection.css";
+
+type EvidenceResponse = {
+  passageId?: string;
+  passageSnapshot?: JourneyPassage;
+  evidence: string[];
+  reason: string;
+};
+
+export function StudentEvidenceReflection({ submission, fallbackPassage, reader = "student" }: {
+  submission: EvidenceResponse;
+  fallbackPassage?: JourneyPassage;
+  reader?: "student" | "teacher" | "parent";
+}) {
+  const passage = submission.passageSnapshot ||
+    (!submission.passageId || submission.passageId === fallbackPassage?.id ? fallbackPassage : undefined);
+  const chosen = new Set(submission.evidence);
+  const paragraphs = (passage?.paragraphs || []).map((p, i) => ({
+    id: p.id, number: i + 1, text: p.sentences.map(sentence=>sentence.text).join(" "),
+  }));
+  const evidence = paragraphs.filter(p=>chosen.has(p.id));
+  const subject = reader === "parent" ? "아이가" : reader === "teacher" ? "학생이" : "내가";
+  return <div className="pr-reflection">
+    <div className="pr-reflection-pair">
+      <section aria-label="선택한 근거"><h4>{subject} 고른 근거</h4>
+        {evidence.map(p=><blockquote key={p.id}><small>{p.number}문단</small>{p.text}</blockquote>)}
+        {evidence.length < chosen.size && <p>당시 선택한 문단의 원문 일부를 확인할 수 없어요.</p>}
+        {!chosen.size && <p>선택한 문단이 없어요.</p>}
+      </section>
+      <section aria-label="작성한 설명"><h4>{subject} 쓴 설명</h4><p>{submission.reason || "아직 작성한 설명이 없어요."}</p></section>
+    </div>
+    {paragraphs.length > 0 && <details className="pr-reflection-source"><summary>원문 다시 보기</summary>
+      <h4>{passage.title}</h4>
+      {paragraphs.map(p=><p key={p.id} data-chosen={chosen.has(p.id)}><b>{p.number}문단{chosen.has(p.id) ? ` · ${subject} 고른 근거` : ""}</b>{p.text}</p>)}
+    </details>}
+  </div>;
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "browser": "Microsoft Edge 158.0.4370.33",
+  "checkedWidth": 412,
+  "sets": 36,
+  "questions": 156,
+  "firstResponseQuestions": 36,
+  "gradeStageCombinations": 36,
+  "situationsPerCombination": 1,
+  "studentTeacherSeparation": true,
+  "teacherExpand": true,
+  "expandedPlayInterpretation": true,
+  "poems": 10,
+  "poetryLines": 65,
+  "firstResponseDownload": true,
+  "firstResponseRestored": true,
+  "editionIsolation": true,
+  "studentWorkbookHash": "346a48e74b46e1d67c5c5b40f7fbaf785a89083aee6f803f7ec58b71d9a63c12",
+  "teacherWorkbookHash": "28d1a17eba06198a3f129bb4883117f757cd86d94645fc4e3ff83c580d8684ac",
+  "firstResponseWorkbookHash": "052efede5eccf32a97b3062568795aa7f03223c0797cfbbab56c82f618c16ef9"
+}

@@ -1,0 +1,38 @@
+{
+  "asOf": "2026-11-21",
+  "passed": true,
+  "contentSnapshotHash": "fcc1ad52aeca2c71ddbc710ab8aa67b32275721c579bd5747882bef05b451b98",
+  "mediaAssetsHash": "7990b5401e515c8a12a77074f7a0640c51c89007be177b9752fd48c24187561c",
+  "reviewedPanels": 45,
+  "method": "원고를 대조하며 새 이미지 45장을 5개 미리보기로 정적 검토. 기존 26장은 원본을 재사용하고 파일 해시를 비교함.",
+  "previews": [
+    {
+      "path": "output/expansion-v2-33/media-preview-1.png",
+      "sha256": "3f7fafaf9f949b04e2f4f56d00eb67e0b5927664c68a5f922b844648e9f99e71"
+    },
+    {
+      "path": "output/expansion-v2-33/media-preview-2.png",
+      "sha256": "7354e961a9cec528919b5e38c6482be3d33449fc99ea34a11464d20a172f6411"
+    },
+    {
+      "path": "output/expansion-v2-33/media-preview-3.png",
+      "sha256": "736685e1ca9c2093b4d0d536b2d6ae671a0da1a0577e3c9901b23326a7550f18"
+    },
+    {
+      "path": "output/expansion-v2-33/media-preview-4.png",
+      "sha256": "e8e7a2835eb59758086aa9c48e300b3d93df85c49a2d42662ebf480907426326"
+    },
+    {
+      "path": "output/expansion-v2-33/media-preview-5.png",
+      "sha256": "2bfed3590a978d3b7e7aac3e275f9a574f24cd5058f1fadeb6b0a7406daa9909"
+    }
+  ],
+  "checks": [
+    "붓·책·우산 그림과 함께 표시한 문구",
+    "표의 0개와 실제 빈칸, 바로 아래 빈칸 해설",
+    "수정 공지와 적용하는 날의 표기",
+    "두 포스터의 동일 문구와 다른 글씨 크기·위치",
+    "한글 줄바꿈과 행 잘림"
+  ],
+  "limits": "실제 학습자의 읽는 순서나 가독성·학년 적합성은 별도 관찰."
+}

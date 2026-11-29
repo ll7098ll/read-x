@@ -37,11 +37,13 @@ export function createCalibrationApplication({db,lessons}){
  const catalog=pilotCatalog(lessons),byKey=new Map(catalog.map(i=>[i.key,i]));
  const all=(table,tenant)=>db.prepare(`SELECT body FROM ${table} WHERE tenant_id=?`).all(tenant).map(r=>JSON.parse(r.body));
  const get=(table,id,tenant)=>{const row=db.prepare(`SELECT body FROM ${table} WHERE id=? AND tenant_id=?`).get(tenant+':'+id,tenant);return row?JSON.parse(row.body):null;};
- const resolve=(student,state,at,{forceTeacherId}={})=>{
+ const resolve=(student,state,at,{forceTeacherId,holdOverride}={})=>{
   const cls=state.classes.find(c=>c.id===student.classId&&c.tenantId===student.tenantId&&c.active),setting=cls?.calibrationApplication;
   const blocked=restrictionIds(state,at),teacherId=forceTeacherId||setting?.teacherId,teacher=state.users.find(u=>u.id===teacherId&&u.tenantId===student.tenantId&&u.role==='teacher');
   const enabled=!!forceTeacherId||setting?.enabled===true,authorized=teacher&&activeAccount(teacher,at)&&!blocked.has(teacher.id)&&canTeachClass(teacher,student.classId);
   const context={policy:applicationPolicy,grade:student.grade,classId:student.classId,sourceTeacherId:teacherId||null,settingRevision:setting?.revision||0,enabled,active:false,items:{},fallback:[],reason:!enabled?'not_enabled':!authorized?'source_unavailable':'no_qualified_items'};
+  const hold=holdOverride||get('learning_placements',student.id,student.tenantId)?.calibrationHold;
+  if(hold?.active){Object.assign(context,{suspended:true,holdRevision:hold.revision,reason:'student_hold'});return {...context,digest:pilotHash(context)};}
   if(enabled&&authorized){
    const eligibleStudent=s=>s?.tenantId===teacher.tenantId&&s.role==='student'&&activeAccount(s,at)&&!blocked.has(s.id)&&canTeachClass(teacher,s.classId);
    const runs=all('pilot_runs',teacher.tenantId).filter(r=>r.teacherId===teacher.id&&eligibleStudent(state.users.find(s=>s.id===r.studentId))),rows=pilotRows(runs);
@@ -74,7 +76,7 @@ export function createCalibrationApplication({db,lessons}){
   form.passages=form.passages.map(p=>({...p,questions:form.questions.filter(q=>q.passageId===p.id)}));return form;
  };
  const applyBundle=(base,context,level)=>{
-  if(!context.enabled)return base;
+  if(!context.enabled&&!context.suspended)return base;
   const checks=base.checks.map((q,index)=>{const i=byKey.get(`check:g${base.grade}:${base.course}:${index}`),c=i&&context.items[i.key];return c?{...q,pilotCalibration:structuredClone(c)}:q;});
   const selectionComparison={independent:checkSelectionComparison([0,1,2,3,4,7].map(i=>checks[i]),level,checks[7].id),transfer:checkSelectionComparison([5,7].map(i=>checks[i]),level,checks[7].id),maintenance:checkSelectionComparison([6,7].map(i=>checks[i]),level,checks[7].id)};
   return {...base,checks,calibrationContext:context,selectionComparison,hash:pilotHash({baseHash:base.hash,contextDigest:context.digest,selectionComparison})};

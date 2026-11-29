@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
       for (const output of Object.values(bundle)) {
         if (output.type !== 'chunk') continue;
         for (const id of Object.keys(output.modules)) {
-          if (/shared[\\/](g5-01|exam-engine|local-exam-client)\.mjs$/.test(id))
+          if (/shared[\\/](g5-01|exam-engine|exam-grading|local-exam-client)\.mjs$/.test(id))
             this.error('운영 번들에 비공개 시험 자료가 포함되었습니다: ' + id);
         }
       }

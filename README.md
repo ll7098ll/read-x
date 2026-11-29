@@ -73,6 +73,16 @@ python -X utf8 -m unittest discover -s tests -v
 
 `webapp`의 `npm run build`는 콘텐츠 준비, TypeScript, UI/도메인·서버 검사, 번들 빌드, 외부 자동 리소스·비공개 파일 경계 검사를 포함합니다. GitHub Actions에서도 핵심 검사를 실행합니다.
 
+### 공개 교재 설치
+새 체크아웃에서 앱을 빌드하려면 [교재 릴리스](https://github.com/ll7098ll/read-x/releases/tag/workbooks-2026-11-29)의 ZIP을 내려받으세요. ZIP의 SHA-256은 `1c1564f653edcf36de6af1aaec821df8012122ae8a8116825fbc8bb90d2a7078`입니다. 아래 명령은 저장소 루트에서 실행합니다.
+
+```bash
+python -m zipfile -e readx-workbooks-2026-11-29.zip webapp/public/workbooks
+python -c "from pathlib import Path; Path('webapp/.workbook-release').touch()"
+```
+
+교재는 [ReadX 자료실](https://readx-thinking-studio.gptpro2908176.chatgpt.site/#/features)에서도 열 수 있습니다. 집필 환경에서 원본 산출물로 다시 만들려면 `webapp/.workbook-release`를 제거한 뒤 `npm run prepare:content`를 실행하세요.
+
 ## 공개·운영 범위
 
 시험 정답·채점 코드·교사용 해설은 공개 개발 자료입니다. 비공개 고부담 평가에는 별도 신규 문항과 비공개 공급 경로가 필요합니다. 로컬 DB·실제 키·복구 원장·백업·환경 파일·작업 로그·다운로드 원본은 공개 대상에서 제외합니다.

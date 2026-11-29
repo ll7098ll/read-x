@@ -27,7 +27,11 @@ async function fixture(t){
 }
 
 test('restriction removes only the target from ordinary records, aggregates, exports and new processing while preserving rights access',async t=>{
- const f=await fixture(t),e=await f.exam(),l=await f.reading(),key=await f.student('/account/device-key',{}),r=await f.apply(await f.request());assert.equal(r.status,'restricted');assert.equal(f.state().users.find(u=>u.id===f.one.student.id).deviceDraftKey,undefined);
+ const f=await fixture(t),e=await f.exam(),l=await f.reading(),key=await f.student('/account/device-key',{});
+ await f.student(`/attempts/${e.attempt.id}/submit`,{});await f.other(`/attempts/${e.otherAttempt.id}/submit`,{});await f.owner(`/assignments/${e.a.id}/release`,{});
+ assert.equal((await f.owner('/review-queue',{})).total,2);
+ const r=await f.apply(await f.request());assert.equal(r.status,'restricted');assert.equal(f.state().users.find(u=>u.id===f.one.student.id).deviceDraftKey,undefined);
+ assert.deepEqual((await f.owner('/review-queue',{})).items.map(item=>item.studentId),[f.two.student.id]);
  await f.student('/dashboard',undefined,401);await f.student('/login',{username:'student1',password});assert.equal((await f.student('/session')).user.processingRestricted,true);for(const path of ['/dashboard','/learning/dashboard','/learning/catalog','/learning/placement','/learning/course'])assert.equal((await f.student(path,undefined,423)).code,'PROCESSING_RESTRICTED');await f.student('/account/device-key',{},423);await f.student(`/attempts/${e.attempt.id}/answers`,{changes:[]},423);await f.student(`/learning/runs/${l.run.id}/save`,{},423);await f.student('/rights/requests');
  await f.parent('/login',{username:'parent',password});assert.equal((await f.parent('/overview',{})).records.length,0);assert.equal((await f.parent('/learning/dashboard')).runs.length,0);await f.parent(`/rights/requests/${r.id}`);
  const dashboard=await f.owner('/dashboard'),overview=await f.owner('/overview',{});assert.equal(JSON.stringify(dashboard).includes(f.one.student.id),false);assert.ok(dashboard.users.some(u=>u.id===f.two.student.id));assert.ok(overview.records.every(v=>v.studentId===f.two.student.id));const csv=await f.owner('/overview/export',{purpose:'teaching'});assert.equal(csv.csv.includes(f.one.student.name),false);
@@ -38,6 +42,28 @@ test('restriction removes only the target from ordinary records, aggregates, exp
 test('in-progress exam and reading clocks pause across restart and restore only after authorized lift',async t=>{
  const f=await fixture(t),e=await f.exam(),l=await f.reading(),key=await f.student('/account/device-key',{});f.advance(120000);let r=await f.apply(await f.request());const paused=f.state().attempts.find(a=>a.id===e.attempt.id).processingPause.remainingMs;assert.ok(paused>0);f.advance(3*3600000);await f.restart();await f.owner('/form');assert.equal(f.state().attempts.find(a=>a.id===e.attempt.id).status,'in_progress');
  r=await f.lift(r);assert.equal(r.status,'restriction_lifted');await f.student('/login',{username:'student1',password});const detail=await f.student(`/attempts/${e.attempt.id}`);assert.equal(detail.attempt.deadlineAt,f.now()+paused);assert.equal(detail.attempt.status,'in_progress');assert.notEqual((await f.student('/account/device-key',{})).keyId,key.keyId);const reading=await f.student(`/learning/runs/${l.run.id}`);assert.ok(reading.assignment.dueAt>f.now());assert.equal(reading.processingPause,undefined);assert.equal((await f.student('/session')).user.processingRestricted,false);
+});
+
+test('an appeal of an applied restriction accepts a fresh result notice without repeating the restriction',async t=>{
+ const f=await fixture(t);
+ const applied=await f.apply(await f.request()),base='/rights/requests/'+applied.id;
+ await f.parent('/login',{username:'parent',password});
+ const appeal=(await f.parent(base+'/appeal',{revision:applied.revision,mutationId:randomUUID(),
+  message:'가상 정지 범위를 다시 설명해 주세요.',currentPassword:password})).request;
+ const reviewed=(await f.owner(base+'/verify',{revision:appeal.revision,mutationId:randomUUID(),
+  method:'in_person',reference:'REVIEW-APPEAL-01',confirmed:true,currentPassword:password})).request;
+ assert.equal(reviewed.status,'restricted');
+ assert.equal(reviewed.resultNoticeRequired,true);
+ assert.deepEqual((await f.owner('/rights/query',{queue:'pending'})).requests.map(r=>r.id),[applied.id]);
+ const resolution={revision:reviewed.revision,mutationId:randomUUID(),outcome:'record_result',
+  response:'기존의 처리정지 범위를 재검토해 안내했습니다.',reviewReference:'RESPONSE-APPEAL-01',reviewed:true,currentPassword:password};
+ await f.owner(base+'/resolve',{...resolution,outcome:'apply_restriction'},400);
+ const notified=(await f.owner(base+'/resolve',resolution)).request;
+ assert.equal(notified.response,resolution.response);
+ assert.equal(notified.resultNoticeRequired,false);
+ assert.deepEqual(notified.execution,applied.execution);
+ assert.deepEqual((await f.owner('/rights/query',{queue:'pending'})).requests,[]);
+ assert.equal((await f.parent(base)).request.response,resolution.response);
 });
 
 test('guardian restriction affects linked children, cannot be bypassed by unlinking, and overlapping restrictions lift independently',async t=>{

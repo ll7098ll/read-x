@@ -1,0 +1,11 @@
+.pr-reflection { margin-block: 1rem; }
+.pr-reflection-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; padding-block: 1rem; border-block: 1px solid var(--readx-line); }
+.pr-reflection :is(p,blockquote) { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.85; font-size: var(--reading-text-size,1rem); }
+.pr-reflection h4 { margin: 0 0 .6rem; font-size: 1rem; font-weight: 700; }
+.pr-reflection blockquote { margin: .5rem 0; padding-inline-start: .7rem; border-inline-start: 3px solid #a08127; }
+.pr-reflection blockquote small,.pr-reflection-source p > b { display: block; font-size: .85rem; font-weight: 650; }
+.pr-reflection-source > summary { cursor: pointer; padding-block: .75rem; width: fit-content; }
+.pr-reflection-source p { margin: .65rem 0; padding: .55rem .75rem; border-inline-start: 3px solid transparent; }
+.pr-reflection-source p[data-chosen=true] { border-color: currentColor; background: var(--readx-evidence); }
+@media (max-width:700px) { .pr-reflection-pair { grid-template-columns: minmax(0,1fr); gap: 1rem; } }
+@media print { .pr-reflection-source { display: none; } }

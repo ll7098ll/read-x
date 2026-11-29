@@ -1,0 +1,21 @@
+{
+  "asOf": "2026-11-19",
+  "passed": true,
+  "contentSnapshotHash": "2dd7049809fecb95f984947fdf39e87060520b498b9bdcfe4f4c58f051bb1373",
+  "sets": 18,
+  "questions": 78,
+  "mediaPanels": 31,
+  "mapRoutesChecked": 6,
+  "filledCourses": [
+    "plan-G1-media-06",
+    "plan-G2-media-05",
+    "plan-G3-media-03",
+    "plan-G4-media-07",
+    "plan-G5-media-04",
+    "plan-G6-media-06"
+  ],
+  "revisedUnits": 8,
+  "browserRuntime": "not_tested",
+  "teacherApproval": "pending",
+  "studentCalibration": "pending"
+}

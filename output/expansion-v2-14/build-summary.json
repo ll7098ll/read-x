@@ -1,0 +1,33 @@
+{
+  "asOf": "2026-11-19",
+  "passed": true,
+  "contentSnapshotHash": "fc6bae7f30214fc1fcbfb7ed8a5350ce33aa52a1983da0c018fb0f6653fda1a4",
+  "sets": 12,
+  "questions": 54,
+  "primaryCriteria": 24,
+  "filledCourses": [
+    "plan-G1-language-08",
+    "plan-G2-language-10",
+    "plan-G3-language-06",
+    "plan-G4-language-10",
+    "plan-G5-language-08",
+    "plan-G6-language-11"
+  ],
+  "revisedUnits": 5,
+  "firstResponseFile": {
+    "contentSnapshotHash": "fc6bae7f30214fc1fcbfb7ed8a5350ce33aa52a1983da0c018fb0f6653fda1a4",
+    "path": "학생용_새자료_첫응답.txt",
+    "sha256": "d0a5e7c7ee413a8705361f5982f78e096ceb64919f6f5edcedc55b91f694a5b9",
+    "questionIds": [
+      "PV2-G1-language-08-S6-A-Q1",
+      "PV2-G2-language-10-S6-A-Q1",
+      "PV2-G3-language-06-S6-A-Q1",
+      "PV2-G4-language-10-S6-A-Q1",
+      "PV2-G5-language-08-S6-A-Q1",
+      "PV2-G6-language-11-S6-A-Q1"
+    ]
+  },
+  "browserRuntime": "not_tested",
+  "teacherApproval": "pending",
+  "studentCalibration": "pending"
+}

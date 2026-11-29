@@ -1,0 +1,87 @@
+{
+  "asOf": "2026-11-26",
+  "passed": true,
+  "contentSnapshotHash": "c4cff31c5960ee56a5eec92035eff75ad820670ccceec6534f016be61267cdb3",
+  "sets": 36,
+  "questions": 156,
+  "mediaPanels": 66,
+  "firstResponse": {
+    "path": "학생용_매체_첫응답.html",
+    "sha256": "e9479e37dd929e65dd03aa1e6c7c9b73e7df1240301860935660d622e0dbddaa",
+    "questionIds": [
+      "PV2-G1-media-05-S1-A-Q1",
+      "PV2-G1-media-05-S2-A-Q1",
+      "PV2-G1-media-05-S3-A-Q1",
+      "PV2-G1-media-05-S4-A-Q1",
+      "PV2-G1-media-05-S5-A-Q1",
+      "PV2-G1-media-05-S6-A-Q1",
+      "PV2-G2-media-02-S1-A-Q1",
+      "PV2-G2-media-02-S2-A-Q1",
+      "PV2-G2-media-02-S3-A-Q1",
+      "PV2-G2-media-02-S4-A-Q1",
+      "PV2-G2-media-02-S5-A-Q1",
+      "PV2-G2-media-02-S6-A-Q1",
+      "PV2-G3-media-02-S1-A-Q1",
+      "PV2-G3-media-02-S2-A-Q1",
+      "PV2-G3-media-02-S3-A-Q1",
+      "PV2-G3-media-02-S4-A-Q1",
+      "PV2-G3-media-02-S5-A-Q1",
+      "PV2-G3-media-02-S6-A-Q1",
+      "PV2-G4-media-01-S1-A-Q1",
+      "PV2-G4-media-01-S2-A-Q1",
+      "PV2-G4-media-01-S3-A-Q1",
+      "PV2-G4-media-01-S4-A-Q1",
+      "PV2-G4-media-01-S5-A-Q1",
+      "PV2-G4-media-01-S6-A-Q1",
+      "PV2-G5-media-07-S1-A-Q1",
+      "PV2-G5-media-07-S2-A-Q1",
+      "PV2-G5-media-07-S3-A-Q1",
+      "PV2-G5-media-07-S4-A-Q1",
+      "PV2-G5-media-07-S5-A-Q1",
+      "PV2-G5-media-07-S6-A-Q1",
+      "PV2-G6-media-02-S1-A-Q1",
+      "PV2-G6-media-02-S2-A-Q1",
+      "PV2-G6-media-02-S3-A-Q1",
+      "PV2-G6-media-02-S4-A-Q1",
+      "PV2-G6-media-02-S5-A-Q1",
+      "PV2-G6-media-02-S6-A-Q1"
+    ],
+    "images": 66
+  },
+  "revisedUnits": 36,
+  "completedFirstStageCoverage": [
+    "plan-G1-media-05",
+    "plan-G2-media-02",
+    "plan-G3-media-02",
+    "plan-G4-media-01",
+    "plan-G5-media-07",
+    "plan-G6-media-02"
+  ],
+  "panelKinds": {
+    "route_map": 6,
+    "card": 31,
+    "bar_chart": 8,
+    "pictogram": 4,
+    "table": 17
+  },
+  "visualChecks": {
+    "barChartVisualChecks": {
+      "panels": 8,
+      "barMarksCheckedAgainstRenderedPixels": 16
+    },
+    "pictogramVisualChecks": {
+      "panels": 4,
+      "dataMarksCheckedAgainstRenderedPixels": 19
+    },
+    "routeMapVisualChecks": {
+      "panels": 6,
+      "pathMarksCheckedAgainstRenderedPixels": {
+        "open": 15,
+        "closed": 1,
+        "conditional": 1
+      }
+    }
+  },
+  "teacherApproval": "pending",
+  "studentCalibration": "pending"
+}

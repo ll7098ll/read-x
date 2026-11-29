@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "browser": "Microsoft Edge 157.0.4341.60",
+  "testedWritingQuestion": "PV2-G6-writing-11-S4-B-Q1",
+  "storedDraftFields": [
+    "plan",
+    "draft",
+    "revision",
+    "reason"
+  ],
+  "exportedSeparateDraftFields": true,
+  "teacherObservationForms": 18,
+  "teacherAnalyticCriteria": 3,
+  "studentWorkbookHash": "9d4e8ec7df441f1e873b7e1c00e88e6dabaa3f8e162691ddaac6e7b0f2cb672f",
+  "teacherWorkbookHash": "c75c799bfbb51e9b17717bdc1c48acaf17f357aad72b6f60fbda136acce58cde"
+}

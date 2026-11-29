@@ -1,0 +1,77 @@
+{
+  "asOf": "2026-11-26",
+  "passed": true,
+  "contentSnapshotHash": "7b7e882b227022e00e54a93ae27868d43a94a0dc9f85954952feec3c40265f53",
+  "sets": 36,
+  "questions": 156,
+  "mediaPanels": 72,
+  "firstResponse": {
+    "path": "학생용_매체_첫응답.html",
+    "sha256": "9008d69b5200f10de970018413f8d8547ad3d62e4726c158bfeaacf644a470a2",
+    "questionIds": [
+      "PV2-G1-media-04-S1-A-Q1",
+      "PV2-G1-media-04-S2-A-Q1",
+      "PV2-G1-media-04-S3-A-Q1",
+      "PV2-G1-media-04-S4-A-Q1",
+      "PV2-G1-media-04-S5-A-Q1",
+      "PV2-G1-media-04-S6-A-Q1",
+      "PV2-G2-media-01-S1-A-Q1",
+      "PV2-G2-media-01-S2-A-Q1",
+      "PV2-G2-media-01-S3-A-Q1",
+      "PV2-G2-media-01-S4-A-Q1",
+      "PV2-G2-media-01-S5-A-Q1",
+      "PV2-G2-media-01-S6-A-Q1",
+      "PV2-G3-media-01-S1-A-Q1",
+      "PV2-G3-media-01-S2-A-Q1",
+      "PV2-G3-media-01-S3-A-Q1",
+      "PV2-G3-media-01-S4-A-Q1",
+      "PV2-G3-media-01-S5-A-Q1",
+      "PV2-G3-media-01-S6-A-Q1",
+      "PV2-G4-media-08-S1-A-Q1",
+      "PV2-G4-media-08-S2-A-Q1",
+      "PV2-G4-media-08-S3-A-Q1",
+      "PV2-G4-media-08-S4-A-Q1",
+      "PV2-G4-media-08-S5-A-Q1",
+      "PV2-G4-media-08-S6-A-Q1",
+      "PV2-G5-media-02-S1-A-Q1",
+      "PV2-G5-media-02-S2-A-Q1",
+      "PV2-G5-media-02-S3-A-Q1",
+      "PV2-G5-media-02-S4-A-Q1",
+      "PV2-G5-media-02-S5-A-Q1",
+      "PV2-G5-media-02-S6-A-Q1",
+      "PV2-G6-media-05-S1-A-Q1",
+      "PV2-G6-media-05-S2-A-Q1",
+      "PV2-G6-media-05-S3-A-Q1",
+      "PV2-G6-media-05-S4-A-Q1",
+      "PV2-G6-media-05-S5-A-Q1",
+      "PV2-G6-media-05-S6-A-Q1"
+    ],
+    "images": 72
+  },
+  "pictogramChecks": {
+    "panels": 9,
+    "dataMarksCheckedAgainstRenderedPixels": 41
+  },
+  "barChartChecks": {
+    "panels": 2,
+    "barMarksCheckedAgainstRenderedPixels": 4
+  },
+  "revisedUnits": 36,
+  "panelKinds": {
+    "pictogram": 9,
+    "card": 45,
+    "table": 14,
+    "bar_chart": 2,
+    "screen": 2
+  },
+  "completedFirstStageCoverage": [
+    "plan-G1-media-04",
+    "plan-G2-media-01",
+    "plan-G3-media-01",
+    "plan-G4-media-08",
+    "plan-G5-media-02",
+    "plan-G6-media-05"
+  ],
+  "teacherApproval": "pending",
+  "studentCalibration": "pending"
+}

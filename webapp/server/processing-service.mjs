@@ -5,7 +5,7 @@ const fail=(status,message)=>{throw Object.assign(Error(message),{status});};
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const reference=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{2,99}$/.test(v);
 const rightsPath=path=>path.startsWith('/rights/')||path==='/privacy/notice';
-const authPath=path=>['/session','/login','/logout','/setup','/recover','/account/password'].includes(path)||path.startsWith('/auth/mfa/');
+const authPath=path=>['/session','/login','/logout','/setup','/recover','/activate','/account/password'].includes(path)||path.startsWith('/auth/mfa/');
 const legalPath=path=>path.startsWith('/privacy/')||path.startsWith('/audit/')||path.startsWith('/rights/');
 export function createProcessingService({db}){
  const all=(table,tenant)=>db.prepare(`SELECT body FROM ${table} WHERE tenant_id=?`).all(tenant).map(r=>JSON.parse(r.body));
@@ -16,7 +16,7 @@ export function createProcessingService({db}){
   if(!u||authPath(path)||rightsPath(path))return;
   const blocked=restrictionIds(s,at);
   if(path==='/privacy/verifications'&&u.role==='teacher'&&u.isOwner&&[body?.studentId,body?.parentId].some(id=>s.users.some(v=>v.id===id&&v.tenantId===u.tenantId&&v.deletedAt)))throw processingBlocked();
-  if(blocked.has(u.id)&&!(u.role==='parent'&&(path==='/privacy/dashboard'||path==='/privacy/withdraw')))throw processingBlocked();
+  if(blocked.has(u.id)&&!(u.role==='parent'&&['/privacy/dashboard','/privacy/withdraw','/privacy/sms/withdraw'].includes(path)))throw processingBlocked();
   if(path==='/privacy/verifications'&&blocked.has(body?.parentId))throw processingBlocked();
   if(legalPath(path)&&path!=='/privacy/consents')return;
   if(path==='/org/dashboard')return;
@@ -28,7 +28,7 @@ export function createProcessingService({db}){
  };
  const stateForRead=(s,u,path,method,at)=>{
   if(authPath(path)||rightsPath(path)||legalPath(path))return s;
-  const read=method==='GET'||path==='/overview'||path==='/overview/export'||path==='/overview/print';if(!read)return s;
+  const read=method==='GET'||['/overview','/overview/export','/overview/print','/review-queue'].includes(path);if(!read)return s;
   const blocked=restrictionIds(s,at);if(!blocked.size)return s;
   const operational=path==='/org/dashboard',users=s.users.filter(v=>operational||!blocked.has(v.id)).map(v=>({...v,childIds:v.childIds.filter(id=>!blocked.has(id))}));
   return {...s,[RESTRICTION_IDS]:blocked,users,assignments:s.assignments.map(a=>({...a,studentIds:a.studentIds.filter(id=>!blocked.has(id))})).filter(a=>a.studentIds.length),attempts:s.attempts.filter(a=>!blocked.has(a.studentId)),followups:s.followups.filter(f=>!blocked.has(f.studentId)),attendance:s.attendance.filter(r=>!blocked.has(r.studentId)),consultations:s.consultations.filter(r=>!blocked.has(r.studentId))};
@@ -72,6 +72,7 @@ export function createProcessingService({db}){
   else{subject.restrictionHistory||=[];subject.restrictionHistory.push({...old,liftedAt:at,liftedBy:actor.id,requesterReference:body.requesterReference,retentionReference:body.retentionReference});delete subject.processingRestriction;}
   const afterIds=restrictionIds(s,at),changed=new Set([...(mode==='apply'?afterIds:beforeIds)].filter(id=>!(mode==='apply'?beforeIds:afterIds).has(id))),touched=new Set([subject.id,...changed]);
   for(const u of s.users.filter(v=>touched.has(v.id))){u.revision++;delete u.deviceDraftKey;}
+  if(mode==='apply')s.recoveryCodes=(s.recoveryCodes||[]).filter(r=>r.purpose!=='activation'||!touched.has(r.userId));
   const revokeIds=revokedUsers(s,subject,changed,actor.id);
   for(const [key,session]of Object.entries(s.sessions))if(revokeIds.has(session.userId)&&session.userId!==actor.id)delete s.sessions[key];
   for(const a of s.attempts.filter(a=>a.tenantId===subject.tenantId&&changed.has(a.studentId))){

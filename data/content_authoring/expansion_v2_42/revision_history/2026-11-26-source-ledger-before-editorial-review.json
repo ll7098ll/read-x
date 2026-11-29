@@ -1,0 +1,173 @@
+{
+  "checkedOn": "2026-11-26",
+  "sources": [
+    {
+      "id": "nasa-moonlight",
+      "publisher": "미국 항공우주국",
+      "title": "Moonlight",
+      "url": "https://science.nasa.gov/moon/moonlight/",
+      "locator": "Moonlight 첫 부분",
+      "exposureFamilyIds": [
+        "lunar-reflected-sunlight"
+      ],
+      "facts": {
+        "reflect": "달은 스스로 빛을 내지 않고 달에 닿은 햇빛의 일부를 반사한다.",
+        "visible": "지구에서 달의 햇빛을 받는 부분을 보면 밝게 보인다."
+      }
+    },
+    {
+      "id": "noaa-turtle-hatch",
+      "publisher": "미국 해양대기청",
+      "title": "How do sea turtles hatch?",
+      "url": "https://oceanservice.noaa.gov/facts/turtle-hatch.html",
+      "locator": "어미의 산란과 새끼의 이동 단락",
+      "exposureFamilyIds": [
+        "marine-turtle-beach-hatching"
+      ],
+      "facts": {
+        "nest": "어미 바다거북은 해변으로 올라와 모래에 구덩이를 파고 알을 낳는다.",
+        "hatch": "모래 둥지에서 나온 어린 바다거북은 바다로 향한다."
+      }
+    },
+    {
+      "id": "noaa-tide-pool",
+      "publisher": "미국 해양대기청",
+      "title": "What is a tide pool?",
+      "url": "https://oceanservice.noaa.gov/facts/tide-pool.html",
+      "locator": "웅덩이에 갇힌 바닷물과 사는 생물",
+      "exposureFamilyIds": [
+        "rocky-tide-pool-trapped-water"
+      ],
+      "facts": {
+        "water": "썰물에 바닷물이 물러가도 바위의 움푹 패인 곳에 바닷물이 남을 수 있다.",
+        "animal": "고둥과 작은 물고기 등이 바닷물 웅덩이에 산다."
+      }
+    },
+    {
+      "id": "usgs-transpiration",
+      "publisher": "미국 지질조사국",
+      "title": "Evapotranspiration and the Water Cycle",
+      "url": "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle",
+      "locator": "What is transpiration?, 세 단계 설명",
+      "exposureFamilyIds": [
+        "leaf-transpiration-root-to-air"
+      ],
+      "facts": {
+        "roots": "뿌리는 흙에서 물을 흡수하고 물은 식물의 조직을 따라 이동한다.",
+        "leaves": "잎에서 물이 수증기 형태로 공기 중에 나온다."
+      }
+    },
+    {
+      "id": "noaa-rainbow",
+      "publisher": "미국 해양대기청 위성정보서비스",
+      "title": "What Causes a Rainbow?",
+      "url": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow",
+      "locator": "The Short Answer, What Makes the Colors?",
+      "exposureFamilyIds": [
+        "MET-RAINBOW"
+      ],
+      "facts": {
+        "drops": "햇빛이 물방울을 지나며 굽고 안쪽에서 반사되며 여러 빛깔로 나뉘어 보인다.",
+        "position": "햇빛을 등지고 앞쪽 공기에 물방울이 있을 때 관찰자에게 무지개가 보일 수 있다."
+      }
+    },
+    {
+      "id": "usgs-cold-glass",
+      "publisher": "미국 지질조사국",
+      "title": "The Water Cycle",
+      "url": "https://pubs.usgs.gov/gip/7000045/report.pdf",
+      "locator": "찬 잔 바깥의 물방울 그림과 설명",
+      "exposureFamilyIds": [
+        "cold-glass-condensation"
+      ],
+      "facts": {
+        "vapor": "공기 중 수증기가 찬 잔 곁에서 식으면 작은 액체 물방울이 될 수 있다.",
+        "outside": "찬 잔의 바깥 물방울은 공기 중 수증기가 응결해 생길 수 있다."
+      }
+    },
+    {
+      "id": "unesco-jikji",
+      "publisher": "유네스코 세계기록유산",
+      "title": "Jikji (vol. II)",
+      "url": "https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests",
+      "locator": "본문의 인쇄 기록과 현존 범위",
+      "exposureFamilyIds": [
+        "korean-movable-type-records"
+      ],
+      "facts": {
+        "print": "직지는 1377년 7월 청주 흥덕사에서 금속활자로 인쇄되었다.",
+        "surviving": "등재된 직지 하권은 현재 남은 금속활자 인쇄 증거 중 가장 오래된 사례이며, 더 이른 인쇄를 언급한 기록도 있다."
+      }
+    },
+    {
+      "id": "nmk-hangul-types",
+      "publisher": "국립중앙박물관",
+      "title": "큐레이터 추천 소장품 한글 금속활자",
+      "url": "https://www.museum.go.kr/MUSEUM/contents/M0501000000.do?relicRecommendId=16880&schM=view",
+      "locator": "소장 가치와 을해자병용 활자 단락",
+      "exposureFamilyIds": [
+        "korean-movable-type-records"
+      ],
+      "facts": {
+        "value": "국립중앙박물관 소장 한글 금속활자는 조선 시대 한글 사용과 활자 제작 방법을 살펴볼 자료다.",
+        "type": "을해자와 함께 쓴 한글 금속활자는 한문을 한글로 풀이한 『능엄경언해』를 찍는 데 쓰였다."
+      }
+    },
+    {
+      "id": "un-population-estimates",
+      "publisher": "유엔 경제사회국 인구부",
+      "title": "World Population Prospects 2024",
+      "url": "https://population.un.org/wpp/",
+      "locator": "2024년 개정판 개요의 추계와 전망",
+      "exposureFamilyIds": [
+        "un-population-estimates-projections"
+      ],
+      "facts": {
+        "past": "2024년판의 과거 인구 추정은 인구총조사와 인구동태 등록, 대표성을 갖춘 표본 조사 등의 자료를 바탕으로 한다.",
+        "future": "2024년판 후반의 인구 전망은 앞으로 가능할 여러 결과를 보여 준다."
+      }
+    },
+    {
+      "id": "nws-climate-normals",
+      "publisher": "미국 국립기상청",
+      "title": "U.S. Climate Normals Updated for the 1991–2020 Period",
+      "url": "https://www.weather.gov/dtx/newclimatenormals",
+      "locator": "What are Climate Normals?",
+      "exposureFamilyIds": [
+        "us-climate-normals-period"
+      ],
+      "facts": {
+        "period": "미국의 기후 평년값은 기온과 강수량 같은 자료의 30년 평균을 바탕으로 한다.",
+        "purpose": "특정한 날의 날씨를 오랜 기간의 날씨와 비교하는 기준으로 사용할 수 있다."
+      }
+    },
+    {
+      "id": "nasa-eclipse-types",
+      "publisher": "미국 항공우주국",
+      "title": "Eclipses and the Moon",
+      "url": "https://science.nasa.gov/moon/eclipses/",
+      "locator": "Lunar Eclipse Basics, Solar Eclipse Basics",
+      "exposureFamilyIds": [
+        "solar-and-lunar-eclipse-geometry"
+      ],
+      "facts": {
+        "lunar": "월식 때 지구가 태양과 달 사이에 놓이고 지구의 그림자가 달에 드리운다.",
+        "solar": "일식 때 달이 태양과 지구 사이에 놓여 지구의 일부 지역에서 태양을 가린다."
+      }
+    },
+    {
+      "id": "noaa-tide-current",
+      "publisher": "미국 해양대기청",
+      "title": "What’s the difference between a tide and a current?",
+      "url": "https://oceanservice.noaa.gov/facts/tidescurrents.html",
+      "locator": "첫 정의와 설명 단락",
+      "exposureFamilyIds": [
+        "tidal-height-and-water-current"
+      ],
+      "facts": {
+        "tide": "조석은 바닷물 높이가 주기적으로 오르내리는 현상이다.",
+        "current": "흐르는 물의 움직임을 물살이라고 하며, 조석과 관련된 물살은 조류라고 한다."
+      }
+    }
+  ]
+}

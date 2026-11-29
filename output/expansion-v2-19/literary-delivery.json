@@ -1,0 +1,92 @@
+{
+  "asOf": "2026-11-19",
+  "contentSnapshotHash": "8caaaf96dc63df50cfa9706d6d596a855e7c9a65c02e23328ee2342d07fc52a9",
+  "passed": true,
+  "files": [
+    {
+      "path": "output/expansion-v2-19/작품_모음.txt",
+      "role": "works_only_anthology",
+      "works": 18,
+      "sha256": "5cea55ce21f8e4c39f7ff18b7335433243c90242f8b078d113dda6f35924c2b5"
+    },
+    {
+      "path": "output/expansion-v2-19/학생용_초1_첫해석_과제지.txt",
+      "role": "primary_interpretation_only",
+      "grade": 1,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G1-literature-02-S2-B-Q1",
+        "PV2-G1-literature-02-S3-B-Q1",
+        "PV2-G1-literature-02-S4-B-Q1"
+      ],
+      "sha256": "cd4c5e7953d1e70122391ac8481fe4380c9bfc29354eff0b44105daa405186ef"
+    },
+    {
+      "path": "output/expansion-v2-19/학생용_초2_첫해석_과제지.txt",
+      "role": "primary_interpretation_only",
+      "grade": 2,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G2-literature-09-S2-B-Q1",
+        "PV2-G2-literature-09-S3-B-Q1",
+        "PV2-G2-literature-09-S4-B-Q1"
+      ],
+      "sha256": "a29cefb0c137976fda7965ad84c790a261167e4f6327cd237689b01345030a1e"
+    },
+    {
+      "path": "output/expansion-v2-19/학생용_초3_첫해석_과제지.txt",
+      "role": "primary_interpretation_only",
+      "grade": 3,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G3-literature-05-S2-B-Q1",
+        "PV2-G3-literature-05-S3-B-Q1",
+        "PV2-G3-literature-05-S4-B-Q1"
+      ],
+      "sha256": "59116c4f91197e3f6cbf83daf12e6e8bd0efe664b7864ea1fdf76cca2cef5173"
+    },
+    {
+      "path": "output/expansion-v2-19/학생용_초4_첫해석_과제지.txt",
+      "role": "primary_interpretation_only",
+      "grade": 4,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G4-literature-08-S2-B-Q1",
+        "PV2-G4-literature-08-S3-B-Q1",
+        "PV2-G4-literature-08-S4-B-Q1"
+      ],
+      "sha256": "e789848d671cf0a320c10f4bac4d5f94c791da92aa23fe2eb9518f5d43b03c8a"
+    },
+    {
+      "path": "output/expansion-v2-19/학생용_초5_첫해석_과제지.txt",
+      "role": "primary_interpretation_only",
+      "grade": 5,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G5-literature-07-S2-B-Q1",
+        "PV2-G5-literature-07-S3-B-Q1",
+        "PV2-G5-literature-07-S4-B-Q1"
+      ],
+      "sha256": "405613fa08be49b4618d4f7fe90063c2a2e30d13219907b0bfbdcb852a8a6393"
+    },
+    {
+      "path": "output/expansion-v2-19/학생용_초6_첫해석_과제지.txt",
+      "role": "primary_interpretation_only",
+      "grade": 6,
+      "primaryTasks": 3,
+      "questionIds": [
+        "PV2-G6-literature-09-S2-B-Q1",
+        "PV2-G6-literature-09-S3-B-Q1",
+        "PV2-G6-literature-09-S4-B-Q1"
+      ],
+      "sha256": "2289878bcf48ffd3ffd62b9dd4cd687cc8d3fa7619a58b58d327a4e3bfd9cb1d"
+    }
+  ],
+  "uniquePrimaryTasks": 18,
+  "scope": "작품 모음은 작품만, 첫 해석 과제지는 작품·제시 자료·주 과제를 전달. 보조 문항 ID·교사용 예시 답·지도문 미포함을 실제 파일에서 확인.",
+  "limits": [
+    "학년별 텍스트 과제지의 인쇄 페이지 배치 검증은 별도.",
+    "첫 응답 불변 저장·노출 차단·교사 승인 기능은 없으므로 교사가 전용 과제지를 먼저 주고 원문을 보관.",
+    "같은 작품의 재출력은 새 작품·독립 확인 자료로 중복 집계하지 않음."
+  ]
+}

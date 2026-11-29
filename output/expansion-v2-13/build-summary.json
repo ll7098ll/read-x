@@ -1,0 +1,20 @@
+{
+  "asOf": "2026-11-19",
+  "passed": true,
+  "contentSnapshotHash": "122610322e9d4659f9fb7a4381dc6107dae4fe2a16e236e0a68aa9929f0f5516",
+  "sets": 18,
+  "questions": 78,
+  "writingProductionTasks": 18,
+  "primaryAnalyticCriteria": 38,
+  "revisedUnits": 5,
+  "filledCourses": [
+    "plan-G1-writing-09",
+    "plan-G2-writing-08",
+    "plan-G3-writing-08",
+    "plan-G4-writing-10",
+    "plan-G5-writing-07",
+    "plan-G6-writing-11"
+  ],
+  "browserRuntime": "not_tested",
+  "teacherApproval": "pending"
+}

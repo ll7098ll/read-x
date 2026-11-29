@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "browser": "Microsoft Edge 158.0.4370.33",
+  "checkedWidth": 390,
+  "sets": 36,
+  "questions": 156,
+  "firstResponseQuestions": 36,
+  "gradeStageCombinations": 36,
+  "firstResponseDownload": true,
+  "firstResponseRestored": true,
+  "editionIsolation": true,
+  "studentChoiceRestored": true,
+  "studentTeacherSeparation": true,
+  "teacherExampleExpand": true,
+  "factualCreditsInBothStudentEditions": 7,
+  "teacherFactualAuditPanels": 7,
+  "studentWorkbookHash": "b1ae22e0fb4807375996dcd283b108b45f356e48998750b31d345b68ac37ec6f",
+  "teacherWorkbookHash": "f17dfb9d6d1b7b6f5e6795f67f6f2321bf4cec7f6a7960a567c8d4324c2aa42a",
+  "firstResponseWorkbookHash": "2e84f63e12ff9fc662db116f085b8a7cb4ecb04d224ad11a5971e361c1ee80ec"
+}

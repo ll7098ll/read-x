@@ -1,0 +1,75 @@
+{
+  "checkedOn": "2026-11-19",
+  "sources": [
+    {
+      "id": "smithsonian-sand-cat",
+      "publisher": "스미스소니언 국립동물원",
+      "title": "Sand cat",
+      "url": "https://nationalzoo.si.edu/animals/sand-cat",
+      "locator": "Native Habitat, Food/Eating Habits, Fun Facts",
+      "exposureFamilyIds": ["smithsonian-sand-cat-adaptations"],
+      "facts": {
+        "dry": "모래고양이는 풀이 적고 건조한 환경에서 산다.",
+        "hearing": "모래고양이는 청각으로 땅속에서 움직이는 먹잇감의 소리를 알아차릴 수 있다.",
+        "feet": "발바닥의 빽빽한 털과 발바닥 살이 모래 위의 움직임을 돕고 극심한 더위와 추위로부터 발을 지켜 준다."
+      }
+    },
+    {
+      "id": "nlk-braille-2024",
+      "publisher": "국립국어원",
+      "title": "2024 개정 한국 점자 규정",
+      "url": "https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=710&mn_id=208&pageIndex=1",
+      "locator": "첨부 본문 제1항 및 점형 배열",
+      "exposureFamilyIds": ["braille-six-dot-cell"],
+      "facts": {
+        "cell": "한국 점자 한 칸은 세로 세 자리, 가로 두 줄에 배열된 여섯 점 자리로 이루어진다.",
+        "pattern": "여섯 자리 중 점을 조합하여 점형을 만든다."
+      }
+    },
+    {
+      "id": "loc-braille",
+      "publisher": "미국 의회도서관 국립도서관서비스",
+      "title": "About Braille",
+      "url": "https://www.loc.gov/nls/services-and-resources/informational-publications/about-braille/",
+      "locator": "점자 칸의 솟은 점과 손끝으로 읽는 방법",
+      "exposureFamilyIds": ["braille-six-dot-cell"],
+      "facts": {
+        "touch": "점자는 솟은 점의 배열을 손끝으로 읽을 수 있는 문자 체계다."
+      }
+    },
+    {
+      "id": "mof-tidal-flat",
+      "publisher": "해양수산부 연안포털",
+      "title": "연안용어사전",
+      "url": "https://coast.mof.go.kr/coastKnowledge/coastDictionary.do?dt2=&keyword=&page=9&searchFlag=",
+      "locator": "간석지 항목",
+      "exposureFamilyIds": ["tidal-flat-mud-sand-tides"],
+      "facts": {
+        "tides": "조석에 따라 물속에 잠겼다 드러나는 바닷가의 비교적 평평한 부분을 간석지라고 한다."
+      }
+    },
+    {
+      "id": "getbol-nomination",
+      "publisher": "대한민국 세계유산 등재 신청단",
+      "title": "Getbol, Korean Tidal Flats – Nomination Dossier, Description of Property",
+      "url": "https://whc.unesco.org/document/172303",
+      "locator": "2.a Description of Property 첫 문단",
+      "exposureFamilyIds": ["tidal-flat-mud-sand-tides"],
+      "facts": {
+        "sediment": "갯벌 바닥에는 모래가 많은 부분과 진흙이 많은 부분이 나타날 수 있다."
+      }
+    },
+    {
+      "id": "noaa-marine-mammals",
+      "publisher": "미국 해양대기청",
+      "title": "Marine mammals",
+      "url": "https://www.noaa.gov/education/resource-collections/marine-life/marine-mammals",
+      "locator": "What is a marine mammal? 및 분류 소개",
+      "exposureFamilyIds": ["noaa-marine-mammal-traits"],
+      "facts": {
+        "traits": "바다에 사는 포유류는 허파로 공기를 들이마시고 새끼에게 젖을 먹인다.",
+        "group": "고래와 돌고래는 바다 포유류 가운데 고래류에 포함된다."
+      }
+    }
+  ]
+}

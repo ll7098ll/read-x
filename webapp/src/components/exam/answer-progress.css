@@ -1,0 +1,13 @@
+.rx-answer-progress { min-width: 0; width: min(100%, 36rem); padding-block: .65rem; color: var(--readx-ink); }
+.rx-answer-progress > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .8rem; font-variant-numeric: tabular-nums; }
+.rx-answer-progress span { color: var(--readx-muted); }
+.rx-answer-progress progress { display: block; width: 100%; height: .45rem; margin-top: .45rem; accent-color: var(--readx-action); }
+.rx-answer-progress progress::-webkit-progress-bar { border-radius: 1rem; background: var(--readx-line); }
+.rx-answer-progress progress::-webkit-progress-value { border-radius: 1rem; background: var(--readx-action); }
+.pr-cause-preview { margin: .75rem 0; padding: 0 .85rem; border-inline-start: 3px solid var(--readx-line); }
+.pr-cause-preview summary { padding-block: .75rem; cursor: pointer; }
+.pr-cause-preview .readx-cause-example { max-width: 35rem; }
+.rx-app .reading-display[data-text-size=large] :is(.pr-question textarea,.pr-options label,.placement-diagnostic article p,.placement-diagnostic legend,.placement-option,.placement-diagnostic textarea,.readx-cause-steps p) { font-size: var(--reading-text-size); line-height: 1.8; }
+.placement-diagnostic :is(legend, article p, .placement-option) { word-break: keep-all; overflow-wrap: anywhere; }
+.rx-app .mx-player.mx-large :is(.mx-reading p,.mx-question legend,.mx-choice) { font-size: 1.45rem; line-height: 1.8; }
+.pr-paragraph > p { white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }

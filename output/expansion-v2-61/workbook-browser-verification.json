@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "browser": "Microsoft Edge 158.0.4370.33",
+  "mobileWidth": 390,
+  "gradeStageCombinations": 36,
+  "firstResponseQuestionCount": 36,
+  "studentQuestionCount": 156,
+  "checkedStudentChoiceQuestionIds": [
+    "PV2-G1-literature-09-S2-A-Q2",
+    "PV2-G2-literature-02-S2-A-Q2",
+    "PV2-G3-literature-09-S2-A-Q2",
+    "PV2-G4-literature-04-S2-A-Q2",
+    "PV2-G5-literature-10-S2-A-Q2",
+    "PV2-G6-literature-08-S2-A-Q2"
+  ],
+  "teacherStage6SolutionsChecked": 6,
+  "firstResponseDownloadVerified": true,
+  "firstResponseRestored": true,
+  "editionIsolation": true,
+  "poemsChecked": 10,
+  "poemLinesChecked": 64,
+  "multilineTeacherExamplesChecked": 5,
+  "studentWorkbookHash": "a3ae8de3ca3c598d8559faee138714d1304ff3d156da8aeaf6b4fcb5df0621ac",
+  "teacherWorkbookHash": "551ad4f48608f635bd92f131092b2e9509c68d299bba205da0c2871ae4662401",
+  "firstResponseWorkbookHash": "0867c14fe554b6c874e8cddcdd5b69aa9b7224e954f01069d2f98ebc3264e454"
+}
