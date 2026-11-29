@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { installWorkbookRelease } from './install-workbook-release.mjs';
 import {readFile,writeFile,mkdir,readdir,stat} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
@@ -127,12 +128,13 @@ export function addMediaReadingControls(html) {
 export async function prepareWorkbooks(root,app){
   const manifestPath=resolve(root,'data/content_authoring/architecture_v2/authored_batches.json');
   const destination=resolve(app,'public/workbooks');
-  if (existsSync(manifestPath) && !existsSync(resolve(app,'.workbook-release'))) {
+  const releaseApp = resolve(app) === resolve(fileURLToPath(new URL('../', import.meta.url)));
+  if (releaseApp && existsSync(manifestPath) && !existsSync(resolve(app,'.workbook-release'))) {
     const source = JSON.parse(await readFile(manifestPath,'utf8'));
     const hasOriginals = source.batches.every(batch => existsSync(resolve(root,batch.artifacts,'학생용_문제집.html')));
     if (!hasOriginals) await installWorkbookRelease(app, destination);
   }
-  if(!existsSync(manifestPath) || existsSync(resolve(app,'.workbook-release'))){
+  if(!existsSync(manifestPath) || (releaseApp && existsSync(resolve(app,'.workbook-release')))){
     // The hosted source copy contains the prepared public assets, not authoring originals.
     const index=JSON.parse(await readFile(resolve(destination,'index.json'),'utf8'));
     if (existsSync(manifestPath)) {
