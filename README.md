@@ -1,12 +1,62 @@
+<div align="center">
+
+![Read X · 리드엑스 Banner](./docs/assets/banner.svg)
+
 # Read X · 리드엑스
 
-**읽는 방법을 배우는 초등 1~6학년 문해력 코스웨어.**
+**읽는 방법을 배우는 초등 1~6학년 통합 문해력 코스웨어 플랫폼**  
+*Elementary Grade 1–6 Literacy Courseware Platform (Diagnosis · Reading · Writing · Operations)*
 
-2022 개정 교육과정과 문해력 목표 위계를 바탕으로 글의 단서를 찾고, 관계를 설명하고, 자기 글로 표현하는 학습을 제공합니다. 학생의 진단·배치·수업·성취 확인과 교사 검토, 보호자 결과 공개, 학원 운영 기능을 함께 개발합니다.
+![React](https://img.shields.io/badge/React-Vite_SPA-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Courseware](https://img.shields.io/badge/Courseware-초1~6_문해력-2563EB?style=flat-square) ![Demo](https://img.shields.io/badge/Demo-VITE_EXAM_MODE=demo-059669?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/read-x/)
 
-**현재 기준: 2026-11-18, 운영 구현 14차까지의 소스와 최신 집필 자료.** 가상 자료로 개발·검증 중이며 실제 학생 개인정보 운영 준비 23개 통제는 미완료입니다. [현재 구현과 한계](docs/PROJECT_STATUS.md)를 먼저 확인하세요.
+[🌐 라이브 데모](https://ll7098ll.github.io/read-x/) · [✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
 
-[문서 목차](docs/README.md) · [개발 환경](docs/DEVELOPMENT.md) · [시스템 구조](docs/ARCHITECTURE.md) · [콘텐츠 안내](docs/CONTENT.md) · [공개 계획](docs/GITHUB_PUBLICATION_PLAN_2026-11-18.md) · [변경 기록](CHANGELOG.md)
+</div>
+
+---
+
+## ✨ 핵심 기능
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f1.svg" width="32" align="left" hspace="10" alt="초등 1~6학년 전 학년 문해력 위계" />
+      <strong>초등 1~6학년 전 학년 문해력 위계</strong><br/><br/>
+      글의 단서 찾기, 관계 설명하기, 자기 글로 표현하기까지 2022 개정 교육과정 목표 위계를 체계화했습니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f2.svg" width="32" align="left" hspace="10" alt="진단·배치·수업·성취 통합 학습 흐름" />
+      <strong>진단·배치·수업·성취 통합 학습 흐름</strong><br/><br/>
+      학습자 수준 진단 후 맞춤 지문 배치와 4주 집중 코스, 모의 평가 대시보드를 일관되게 제공합니다.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f3.svg" width="32" align="left" hspace="10" alt="교사 검토 · 보호자 공개 · 운영 분리" />
+      <strong>교사 검토 · 보호자 공개 · 운영 분리</strong><br/><br/>
+      학생 학습 화면, 교사 첨삭·검토 뷰, 보호자 리포트 공개 경계와 비공개 문항 보호 번들링을 구현했습니다.
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/assets/icons/f4.svg" width="32" align="left" hspace="10" alt="무서버 정적 데모 체험판 즉시 실행" />
+      <strong>무서버 정적 데모 체험판 즉시 실행</strong><br/><br/>
+      VITE_EXAM_MODE=demo 빌드로 민감 문항을 완전히 분리한 안전한 정적 체험판을 GitHub Pages에서 바로 체험합니다.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🏗️ 아키텍처 및 워크플로
+
+<div align="center">
+
+![Read X · 리드엑스 Architecture & Workflow](./docs/assets/architecture.svg)
+
+</div>
+
+---
+
+## 📖 상세 안내 및 가이드
 
 ## 주요 기능
 
