@@ -1,34 +1,309 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: item_bank_expository
+    // Document ID: slotId (e.g., 'G5-EXP-V3-2')
+    // Fields:
+    //   - slot_id: string (required, matches document ID, 1..50 chars)
+    //   - grade_num: int (required, 1..6)
+    //   - subskill_code: string (required, 1..50 chars)
+    //   - domain: string (required, 1..100 chars)
+    //   - status: string (optional, 'draft' | 'reviewed' | 'published')
+    //   - (additional SlotLessonPackage structured fields, max 40 top-level keys)
+    //
+    // Collection: item_bank_common
+    // Document ID: code (e.g., 'G5-COM-A1')
+    // Fields:
+    //   - code: string (required, matches document ID, 1..50 chars)
+    //   - grade_num: int (required, 1..6)
+    //   - title: string (required, 1..200 chars)
+    //   - status: string (optional, 'draft' | 'reviewed' | 'published')
+    //   - (additional CommonRemedialSlot structured fields, max 40 top-level keys)
+    //
+    // Collection: curriculum_goals
+    // Document ID: goalCode (or bundle key such as 'expository_96' / 'common_36')
+    // Fields:
+    //   - taxonomy goal metadata (max 30 top-level keys)
+    //
+    // Collection: student_profiles
+    // Document ID: studentId (matches Firebase Auth UID of the student)
+    // Fields (no privilege/role fields allowed):
+    //   - studentId: string (optional, immutable, must equal document ID)
+    //   - uid: string (optional, immutable, must equal document ID)
+    //   - name: string (optional, 1..100 chars)
+    //   - grade: string (optional, <= 50 chars)
+    //   - grade_num: int (optional, 1..6)
+    //   - smartScores, dynamicSubskillScores, completedSlots, clueNotesByGrade,
+    //     completedStepsByGrade, reading_habit, xray_overview: map (optional, bounded)
+    //   - streakDays: int (optional, 0..10000)
+    //   - unlockedVaccines, savedVocab, weak_skills, scores_16: list (optional, bounded)
+    //   - triage, triage_label, top_trap: string (optional, bounded)
+    //   - kread, kread_target: number (optional, 0..3000)
+    //   - createdAt: timestamp | string (optional, immutable, <= 64 chars)
+    //   - updatedAt: timestamp | string (optional, <= 64 chars)
+    //
+    // Collection: question_attempts
+    // Document ID: attemptId
+    // Fields (immutable telemetry):
+    //   - id: string (optional, <= 128 chars)
+    //   - studentId: string (required, immutable, matches auth.uid on create, 1..128 chars)
+    //   - slot_id: string (required, 1..50 chars)
+    //   - grade_num: int (required, 1..6)
+    //   - subskill_code: string (optional, <= 50 chars)
+    //   - q_no: int (required, 1..100)
+    //   - selected_option: int (required, 0..20)
+    //   - is_correct: bool (required)
+    //   - trap_code: string (optional, <= 50 chars)
+    //   - reading_time_sec: number (optional, 0..7200)
+    //   - scaffolding_used: int (optional, 0..20)
+    //   - timestamp: timestamp | string (required, <= 64 chars)
+    //
+    // Collection: clinic_assignments
+    // Document ID: assignmentId
+    // Fields:
+    //   - id: string (optional, <= 128 chars)
+    //   - studentId: string (required, immutable, 1..128 chars)
+    //   - teacherId: string (optional, 1..128 chars)
+    //   - title: string (required, 1..200 chars)
+    //   - slotId: string (required, 1..50 chars)
+    //   - type: string (required, 'reading' | 'clinic' | 'vocab' | 'cat')
+    //   - assignedBy: string (required, 1..100 chars)
+    //   - dueDate: string (optional, <= 64 chars)
+    //   - status: string (required, 'pending' | 'completed')
+    //   - score: number (optional, 0..100)
+    //   - completedAt: timestamp | string (optional, <= 64 chars)
+    //   - trapWarning: string (optional, <= 300 chars)
+    //   - createdAt: timestamp | string (optional, immutable, <= 64 chars)
+    //   - updatedAt: timestamp | string (optional, <= 64 chars)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.role == 'admin';
+    }
+
+    function isTeacherOrAdmin() {
+      return isAuthenticated() && request.auth.token.role in ['teacher', 'admin'];
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isTimestampOrShortString(val) {
+      return val is timestamp || (val is string && val.size() > 0 && val.size() <= 64);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidExpositorySlot(data, slotId) {
+      return data.keys().size() <= 40 &&
+             hasRequiredFields(data, ['slot_id', 'grade_num', 'subskill_code', 'domain']) &&
+             data.slot_id is string && data.slot_id == slotId && data.slot_id.size() <= 50 &&
+             data.grade_num is int && data.grade_num >= 1 && data.grade_num <= 6 &&
+             data.subskill_code is string && data.subskill_code.size() > 0 && data.subskill_code.size() <= 50 &&
+             data.domain is string && data.domain.size() > 0 && data.domain.size() <= 100 &&
+             (!('status' in data) || data.status in ['draft', 'reviewed', 'published']);
+    }
+
+    function isValidCommonSlot(data, code) {
+      return data.keys().size() <= 40 &&
+             hasRequiredFields(data, ['code', 'grade_num', 'title']) &&
+             data.code is string && data.code == code && data.code.size() <= 50 &&
+             data.grade_num is int && data.grade_num >= 1 && data.grade_num <= 6 &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 200 &&
+             (!('status' in data) || data.status in ['draft', 'reviewed', 'published']);
+    }
+
+    function isValidCurriculumGoal(data) {
+      return data.keys().size() > 0 && data.keys().size() <= 30 &&
+             (!('code' in data) || (data.code is string && data.code.size() <= 50)) &&
+             (!('grade' in data) || (data.grade is string && data.grade.size() <= 50)) &&
+             (!('sub_skill_name' in data) || (data.sub_skill_name is string && data.sub_skill_name.size() <= 200));
+    }
+
+    function isValidStudentProfile(data, studentId) {
+      return hasOnlyAllowedFields(data, [
+               'studentId', 'uid', 'name', 'grade', 'grade_num',
+               'smartScores', 'dynamicSubskillScores', 'completedSlots',
+               'streakDays', 'unlockedVaccines', 'savedVocab',
+               'clueNotesByGrade', 'completedStepsByGrade',
+               'reading_habit', 'xray_overview',
+               'triage', 'triage_label', 'kread', 'kread_target',
+               'weak_skills', 'top_trap', 'scores_16',
+               'createdAt', 'updatedAt'
+             ]) &&
+             (!('studentId' in data) || (data.studentId is string && data.studentId == studentId && data.studentId.size() <= 128)) &&
+             (!('uid' in data) || (data.uid is string && data.uid == studentId && data.uid.size() <= 128)) &&
+             (!('name' in data) || (data.name is string && data.name.size() > 0 && data.name.size() <= 100)) &&
+             (!('grade' in data) || (data.grade is string && data.grade.size() <= 50)) &&
+             (!('grade_num' in data) || (data.grade_num is int && data.grade_num >= 1 && data.grade_num <= 6)) &&
+             (!('smartScores' in data) || (data.smartScores is map && data.smartScores.keys().size() <= 10)) &&
+             (!('dynamicSubskillScores' in data) || (data.dynamicSubskillScores is map && data.dynamicSubskillScores.keys().size() <= 150)) &&
+             (!('completedSlots' in data) || (data.completedSlots is map && data.completedSlots.keys().size() <= 200)) &&
+             (!('streakDays' in data) || (data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 10000)) &&
+             (!('unlockedVaccines' in data) || (data.unlockedVaccines is list && data.unlockedVaccines.size() <= 50)) &&
+             (!('savedVocab' in data) || (data.savedVocab is list && data.savedVocab.size() <= 500)) &&
+             (!('clueNotesByGrade' in data) || (data.clueNotesByGrade is map && data.clueNotesByGrade.keys().size() <= 10)) &&
+             (!('completedStepsByGrade' in data) || (data.completedStepsByGrade is map && data.completedStepsByGrade.keys().size() <= 10)) &&
+             (!('reading_habit' in data) || (data.reading_habit is map && data.reading_habit.keys().size() <= 15)) &&
+             (!('xray_overview' in data) || (data.xray_overview is map && data.xray_overview.keys().size() <= 15)) &&
+             (!('triage' in data) || data.triage in ['critical', 'fragile', 'guessing', 'mastered']) &&
+             (!('triage_label' in data) || (data.triage_label is string && data.triage_label.size() <= 100)) &&
+             (!('kread' in data) || (data.kread is number && data.kread >= 0 && data.kread <= 3000)) &&
+             (!('kread_target' in data) || (data.kread_target is number && data.kread_target >= 0 && data.kread_target <= 3000)) &&
+             (!('weak_skills' in data) || (data.weak_skills is list && data.weak_skills.size() <= 50)) &&
+             (!('top_trap' in data) || (data.top_trap is string && data.top_trap.size() <= 100)) &&
+             (!('scores_16' in data) || (data.scores_16 is list && data.scores_16.size() <= 32)) &&
+             (!('createdAt' in data) || isTimestampOrShortString(data.createdAt)) &&
+             (!('updatedAt' in data) || isTimestampOrShortString(data.updatedAt));
+    }
+
+    function isValidQuestionAttempt(data) {
+      return hasRequiredFields(data, ['studentId', 'slot_id', 'grade_num', 'q_no', 'selected_option', 'is_correct', 'timestamp']) &&
+             hasOnlyAllowedFields(data, [
+               'id', 'studentId', 'slot_id', 'grade_num', 'subskill_code',
+               'q_no', 'selected_option', 'is_correct', 'trap_code',
+               'reading_time_sec', 'scaffolding_used', 'timestamp'
+             ]) &&
+             (!('id' in data) || (data.id is string && data.id.size() > 0 && data.id.size() <= 128)) &&
+             data.studentId is string && data.studentId.size() > 0 && data.studentId.size() <= 128 &&
+             data.slot_id is string && data.slot_id.size() > 0 && data.slot_id.size() <= 50 &&
+             data.grade_num is int && data.grade_num >= 1 && data.grade_num <= 6 &&
+             (!('subskill_code' in data) || (data.subskill_code is string && data.subskill_code.size() <= 50)) &&
+             data.q_no is int && data.q_no >= 1 && data.q_no <= 100 &&
+             data.selected_option is int && data.selected_option >= 0 && data.selected_option <= 20 &&
+             data.is_correct is bool &&
+             (!('trap_code' in data) || (data.trap_code is string && data.trap_code.size() <= 50)) &&
+             (!('reading_time_sec' in data) || (data.reading_time_sec is number && data.reading_time_sec >= 0 && data.reading_time_sec <= 7200)) &&
+             (!('scaffolding_used' in data) || (data.scaffolding_used is int && data.scaffolding_used >= 0 && data.scaffolding_used <= 20)) &&
+             isTimestampOrShortString(data.timestamp);
+    }
+
+    function isValidClinicAssignment(data) {
+      return hasRequiredFields(data, ['studentId', 'slotId', 'title', 'type', 'assignedBy', 'status']) &&
+             hasOnlyAllowedFields(data, [
+               'id', 'studentId', 'teacherId', 'title', 'slotId', 'type',
+               'assignedBy', 'dueDate', 'status', 'score', 'completedAt',
+               'trapWarning', 'createdAt', 'updatedAt'
+             ]) &&
+             (!('id' in data) || (data.id is string && data.id.size() > 0 && data.id.size() <= 128)) &&
+             data.studentId is string && data.studentId.size() > 0 && data.studentId.size() <= 128 &&
+             (!('teacherId' in data) || (data.teacherId is string && data.teacherId.size() > 0 && data.teacherId.size() <= 128)) &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 200 &&
+             data.slotId is string && data.slotId.size() > 0 && data.slotId.size() <= 50 &&
+             data.type in ['reading', 'clinic', 'vocab', 'cat'] &&
+             data.assignedBy is string && data.assignedBy.size() > 0 && data.assignedBy.size() <= 100 &&
+             (!('dueDate' in data) || (data.dueDate is string && data.dueDate.size() <= 64)) &&
+             data.status in ['pending', 'completed'] &&
+             (!('score' in data) || (data.score is number && data.score >= 0 && data.score <= 100)) &&
+             (!('completedAt' in data) || isTimestampOrShortString(data.completedAt)) &&
+             (!('trapWarning' in data) || (data.trapWarning is string && data.trapWarning.size() <= 300)) &&
+             (!('createdAt' in data) || isTimestampOrShortString(data.createdAt)) &&
+             (!('updatedAt' in data) || isTimestampOrShortString(data.updatedAt));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
     // 1. Item Bank Collections (96 Expository + 36 Common Foundation + Master Taxonomy)
-    // Readable by all authenticated learners/parents/teachers; writable by teachers & admins
+    // Non-PII public educational content; writable only by teachers/admins
     match /item_bank_expository/{slotId} {
       allow read: if true;
-      allow write: if request.auth != null && (request.auth.token.role == 'admin' || request.auth.token.role == 'teacher');
+      allow create, update: if isTeacherOrAdmin() && isValidExpositorySlot(request.resource.data, slotId);
+      allow delete: if isTeacherOrAdmin();
     }
+
     match /item_bank_common/{code} {
       allow read: if true;
-      allow write: if request.auth != null && (request.auth.token.role == 'admin' || request.auth.token.role == 'teacher');
+      allow create, update: if isTeacherOrAdmin() && isValidCommonSlot(request.resource.data, code);
+      allow delete: if isTeacherOrAdmin();
     }
+
     match /curriculum_goals/{goalCode} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.token.role == 'admin';
+      allow create, update: if isAdmin() && isValidCurriculumGoal(request.resource.data);
+      allow delete: if isAdmin();
     }
 
     // 2. Learner Profiles & 6D X-Ray Mastery State
+    // Restricted to owning student or teacher/admin
     match /student_profiles/{studentId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && (request.auth.uid == studentId || request.auth.token.role == 'teacher' || request.auth.token.role == 'admin');
+      allow read: if isOwner(studentId) || isTeacherOrAdmin();
+      allow create: if (isOwner(studentId) || isTeacherOrAdmin()) &&
+                       isValidStudentProfile(request.resource.data, studentId);
+      allow update: if (isOwner(studentId) || isTeacherOrAdmin()) &&
+                       isValidStudentProfile(request.resource.data, studentId) &&
+                       areImmutableFieldsUnchanged(['studentId', 'uid', 'createdAt']);
+      allow delete: if isAdmin();
     }
 
-    // 3. Question Attempt Telemetry & Clinic Assignments
+    // 3. Question Attempt Telemetry
+    // Readable only by owning student or teacher/admin; immutable once logged by the student
     match /question_attempts/{attemptId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null;
+      allow read: if isAuthenticated() &&
+                     (resource.data.studentId == request.auth.uid || isTeacherOrAdmin());
+      allow create: if isAuthenticated() &&
+                       request.resource.data.studentId == request.auth.uid &&
+                       isValidQuestionAttempt(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
     }
+
+    // 4. Clinic Assignments
+    // Teachers/admins manage assignments; students can read their own and mark pending -> completed
     match /clinic_assignments/{assignmentId} {
-      allow read, write: if request.auth != null;
+      allow read: if isAuthenticated() &&
+                     (resource.data.studentId == request.auth.uid || isTeacherOrAdmin());
+      allow create: if isTeacherOrAdmin() &&
+                       isValidClinicAssignment(request.resource.data) &&
+                       request.resource.data.status == 'pending' &&
+                       (!('teacherId' in request.resource.data) ||
+                        request.resource.data.teacherId == request.auth.uid ||
+                        isAdmin());
+      allow update: if (isTeacherOrAdmin() &&
+                        isValidClinicAssignment(request.resource.data) &&
+                        areImmutableFieldsUnchanged(['studentId', 'createdAt'])) ||
+                       (isAuthenticated() &&
+                        resource.data.studentId == request.auth.uid &&
+                        isValidClinicAssignment(request.resource.data) &&
+                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'score', 'completedAt', 'updatedAt']) &&
+                        resource.data.status == 'pending' &&
+                        request.resource.data.status == 'completed');
+      allow delete: if isTeacherOrAdmin();
+    }
+
+    // Explicit top-level default deny for all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
