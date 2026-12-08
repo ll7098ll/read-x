@@ -9,7 +9,7 @@
 
 ![React](https://img.shields.io/badge/React-Vite_SPA-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Courseware](https://img.shields.io/badge/Courseware-초1~6_문해력-2563EB?style=flat-square) ![Demo](https://img.shields.io/badge/Demo-VITE_EXAM_MODE=demo-059669?style=flat-square) [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](./LICENSE) [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://ll7098ll.github.io/read-x/)
 
-[🌐 라이브 데모](https://ll7098ll.github.io/read-x/) · [✨ 핵심 기능](#-핵심-기능) · [🏗️ 아키텍처 & 흐름](#️-아키텍처-및-워크플로) · [📖 상세 문서](#-상세-안내-및-가이드)
+[🌐 라이브 데모](https://ll7098ll.github.io/read-x/) · [✨ 핵심 기능](#-핵심-기능) · [🔄 아키텍처](#-아키텍처-및-워크플로) · [🚀 빠른 시작](#빠른-시작) · [📁 프로젝트 구조](#기술과-파일-구성)
 
 </div>
 
@@ -46,7 +46,7 @@
 
 ---
 
-## 🏗️ 아키텍처 및 워크플로
+## 🔄 아키텍처 및 워크플로
 
 <div align="center">
 
@@ -56,9 +56,7 @@
 
 ---
 
-## 📖 상세 안내 및 가이드
-
-## 주요 기능
+## 📚 영역별 세부 기능
 
 | 사용자 | 기능 |
 | --- | --- |
