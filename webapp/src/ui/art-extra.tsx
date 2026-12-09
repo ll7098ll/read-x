@@ -9,18 +9,33 @@ import React from "react";
  * - `ArtDefsExtra`의 그라데이션 4개를 `ArtDefs` 안에 옮긴다(id는 그대로).
  * - `coverKeywordsExtra`를 `objectRules` 앞에 둔다: `const objectRules = [...coverKeywordsExtra, ...기존 objectRules]`.
  * - 이 파일의 `Ground`는 art.tsx의 것과 같으니 지운다.
+ * - 교과 '안전'을 더한다(`safetySubject` 참고): `Subject`에 "safety", `subjectRules`의 사회 규칙 **앞에** `[/안전/, "safety"]`,
+ *   `subjectObject.safety = "trafficlight"`, `subjectLabel.safety = "안전"`, tokens.css에 `--sub-safety`·`--on-sub-safety`.
  */
 
 export type ExtraObjectKey =
   | "magnet" | "compass" | "droplet" | "cloud" | "rock" | "fossil" | "bulb" | "rocket" | "moon" | "microscope" | "bean" | "leaf" | "ant" | "flower" | "tadpole"
   | "map" | "coin" | "bus" | "letter" | "hanok" | "factory" | "ship" | "yut"
   | "fraction" | "clock" | "triangle" | "gauge"
-  | "trafficlight" | "pencilcase"
+  | "pencilcase"
+  | "trafficlight"
   | "drum" | "palette" | "whistle" | "handshake";
 
 /** art.tsx의 ObjectKey와 같은 값. 합친 뒤에는 ObjectKey를 쓴다. */
 type BaseObjectKey = "beaker" | "planet" | "sprout" | "thermometer" | "globe" | "pie" | "book" | "landmark" | "shield" | "bars" | "ruler" | "blocks" | "speaker" | "sun" | "paw";
 export type CoverObjectKey = BaseObjectKey | ExtraObjectKey;
+
+/**
+ * 교과 '안전' 추가안. 1·2학년 안전한 생활과 통합교과의 안전 단원(예: "통합교과(하루·안전 1-1)")이 사회 대신 이 교과 색을 받는다.
+ * 타일 색은 사회(살구)와 구별되는 연분홍, 글자 색은 그 위에서 대비 5.7:1.
+ */
+export const safetySubject = {
+  key: "safety",
+  label: "안전",
+  rule: /안전/,
+  defaultObject: "trafficlight",
+  tokens: { "--sub-safety": "#ffdbe0", "--on-sub-safety": "#a3263b" },
+} as const;
 
 /** 기존 6색으로 낼 수 없는 재질(돌, 나무, 하늘, 기와)만 더한다. ArtDefs와 함께 앱에 한 번만 둔다. */
 export function ArtDefsExtra() {
