@@ -1,0 +1,84 @@
+{
+  "checkedOn": "2026-11-29",
+  "scope": "초6 설명 지문의 일반 과학 문장을 기관 자료와 대조했다. 관찰 카드와 학생 초고는 자체 창작했다.",
+  "sources": [
+    {
+      "id": "nasa-light-waves",
+      "publisher": "미국 항공우주국",
+      "title": "Wave Behaviors",
+      "url": "https://science.nasa.gov/ems/03_behaviors/",
+      "locator": "Reflection 첫 단락",
+      "exposureFamilyIds": ["plane-mirror-beam-direction"],
+      "facts": {"reflection": "빛이 물체에 닿아 되돌아 나가는 현상을 반사라고 한다."}
+    },
+    {
+      "id": "usgs-evaporation",
+      "publisher": "미국 지질조사국",
+      "title": "Water Cycle Processes",
+      "url": "https://pubs.usgs.gov/gip/235/gip235_print.pdf",
+      "locator": "Evaporation 설명",
+      "exposureFamilyIds": ["water-surface-evaporation"],
+      "facts": {
+        "change": "증발할 때 액체 상태의 물이 수증기로 바뀐다.",
+        "surface": "끓지 않는 물의 표면에서도 증발이 일어날 수 있다."
+      }
+    },
+    {
+      "id": "nasa-sound-wave",
+      "publisher": "미국 항공우주국",
+      "title": "Physics in Everyday Objects and Activities",
+      "url": "https://science.gsfc.nasa.gov/attic/cosmicopia.gsfc.nasa.gov/qa_sp_ev.html",
+      "locator": "Sound in Space와 Tuning Fork in Space",
+      "exposureFamilyIds": ["sound-vibration-air-propagation"],
+      "facts": {
+        "start": "물체의 떨림은 주변 공기의 압력에 변화를 일으킬 수 있다.",
+        "air": "공기의 압력 변화는 소리의 파동으로 공기를 지나 전달된다."
+      }
+    },
+    {
+      "id": "nidcd-hearing",
+      "publisher": "미국 국립보건원 산하 국립청각·의사소통장애연구소",
+      "title": "How Do We Hear?",
+      "url": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+      "locator": "소리 파동이 귀에 들어오는 과정의 1~2단계",
+      "exposureFamilyIds": ["sound-wave-eardrum-vibration"],
+      "facts": {"eardrum": "귀에 들어간 소리의 파동은 고막을 떨게 한다."}
+    },
+    {
+      "id": "doe-heat-flow",
+      "publisher": "미국 에너지부",
+      "title": "Heat Flow",
+      "url": "https://bsesc.energy.gov/energy-basics/heat-flow",
+      "locator": "How?의 Conduction 단락",
+      "exposureFamilyIds": ["heat-conduction-contact-temperature"],
+      "facts": {
+        "contact": "온도가 다른 물체의 표면이 맞닿을 때 열이 전도로 전달될 수 있다.",
+        "direction": "열은 더 따뜻한 쪽에서 더 서늘한 쪽으로 전달된다."
+      }
+    },
+    {
+      "id": "usgs-water-density",
+      "publisher": "미국 지질조사국",
+      "title": "Water Density",
+      "url": "https://www.usgs.gov/water-science-school/science/water-density?qt-science_center_objects=0",
+      "locator": "Water Density와 Ice is less dense than water",
+      "exposureFamilyIds": ["water-density-ice-floating"],
+      "facts": {
+        "meaning": "밀도는 단위 부피당 질량으로 정한다.",
+        "ice": "얼음의 밀도는 액체 물의 밀도보다 낮고, 이 밀도 차이 때문에 얼음은 물에 뜬다."
+      }
+    },
+    {
+      "id": "usgs-condensation-cooling",
+      "publisher": "미국 지질조사국",
+      "title": "Evaporation and the Water Cycle",
+      "url": "https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle?qt-science_center_objects=0",
+      "locator": "What is evaporation and why does it occur? 마지막 단락의 응결과 냉각 설명",
+      "exposureFamilyIds": ["water-vapor-condensation-cooling"],
+      "facts": {
+        "change": "응결할 때 수증기가 액체 물로 바뀐다.",
+        "cooling": "수증기를 포함한 공기가 충분히 식으면 물방울이 생길 수 있다."
+      }
+    }
+  ]
+}

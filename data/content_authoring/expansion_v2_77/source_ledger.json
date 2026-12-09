@@ -1,0 +1,26 @@
+{
+  "checkedOn": "2026-11-30",
+  "scope": "잎자루의 위치는 국립수목원 식물용어집을 참고했다. 직접 인용 예시와 검토 기준은 국립국어원 문장 부호 규정의 설명과 대조했다. 전시, 공지, 인물과 실제로 한 말로 제시된 기록은 과제용 창작이다.",
+  "sources": [
+    {
+      "id": "kna-leaf-petiole",
+      "publisher": "국립수목원",
+      "title": "알기 쉽게 정리한 식물용어",
+      "url": "https://www.forest.go.kr/newkfsweb/cmm/fms/BoardFileDown.do?atchFileId=FILE_000000020037388&bbsId=&dwldHistYn=&fileSn=0&fn=%EC%95%8C%EA%B2%8C+%EC%89%BD%EA%B2%8C+%EC%A0%95%EB%A6%AC%ED%95%9C+%EC%8B%9D%EB%AC%BC%EC%9A%A9%EC%96%B4.pdf",
+      "locator": "제5장 잎, 76쪽 ‘잎자루’ 항목",
+      "exposureFamilyIds": ["petiole-connects-leaf-blade-stem"],
+      "facts": {
+        "position": "잎자루는 잎몸을 줄기에 잇는 부분이다."
+      }
+    },
+    {
+      "id": "nikl-direct-quotation",
+      "publisher": "국립국어원",
+      "title": "따옴표와 작은따옴표는 어떤 경우에 사용하나요?",
+      "url": "https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=307840",
+      "locator": "국립국어원이 첨부한 문장 부호 해설의 큰따옴표 항목 (2)",
+      "editorialUse": "초5 직접 인용에서 기록에 있는 문구를 그대로 가져오고 큰따옴표로 범위를 표시할 때 참고했다.",
+      "lessons": [[5, "S2"], [5, "S5"], [5, "S6"]]
+    }
+  ]
+}

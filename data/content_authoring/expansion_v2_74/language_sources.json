@@ -1,0 +1,22 @@
+{
+  "checkedOn": "2026-11-29",
+  "scope": "초1·2의 첫소리, 모음과 낱말 끝소리 예를 표준 발음 설명과 대조했다. 낱말 묶음과 상황은 자체 집필했다. 아래 자료는 음성 합성의 실제 발음을 확인하는 대신 사용할 수 없다.",
+  "sources": [
+    {
+      "id": "nikl-standard-inventory",
+      "publisher": "국립국어원",
+      "title": "표준 발음법 본문과 해설",
+      "url": "https://www.korean.go.kr/front/page/pageView.do?mn_id=95&page_id=P000098",
+      "locator": "제2장 자음과 모음, 제2항 국어 자음과 제4항 단모음",
+      "checkedUsage": "낱말 첫머리의 자음 ㄷ·ㄸ·ㅌ, ㅂ·ㅃ·ㅍ 등과 모음 ㅏ·ㅓ·ㅗ·ㅜ를 서로 다른 소리로 비교한다."
+    },
+    {
+      "id": "nikl-final-neutralization",
+      "publisher": "국립국어원",
+      "title": "온라인가나다 답변과 우리말샘 ‘평폐쇄음화’ 인용",
+      "url": "https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=&pageIndex=1&qna_seq=310092",
+      "locator": "답변 가운데 어말의 낫·낮·낯이 ㄷ 소리로 실현되는 예",
+      "checkedUsage": "‘낫’과 ‘낮’을 각각 단독으로 읽으면 둘 다 [낟]으로 들릴 수 있다. 해당 문항은 들은 소리를 구분하되 표기를 소리만으로 맞히라고 요구하지 않는다."
+    }
+  ]
+}

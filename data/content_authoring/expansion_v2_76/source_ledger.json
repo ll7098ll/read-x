@@ -1,0 +1,53 @@
+{
+  "checkedOn": "2026-11-29",
+  "scope": "해풍, 개기 일식 동안 위치마다 다른 가림과 해빙·빙산의 형성을 기관 원문에서 확인했다. 띠 관찰, 전시 안내, 기타 인물·시설·수치 기록은 자체 집필한 가상 장면이다.",
+  "sources": [
+    {
+      "id": "noaa-sea-breeze",
+      "publisher": "미국 해양대기청",
+      "title": "What are sea breezes and why do they occur?",
+      "url": "https://www.ndbc.noaa.gov/education/seabreeze_ans.shtml",
+      "locator": "육지와 바다 표면의 낮 가열 속도 차이 및 육지로 흐르는 지표 공기의 설명",
+      "exposureFamilyIds": ["daytime-coast-sea-breeze-direction"],
+      "facts": {
+        "warming": "낮에 육지 표면은 바다 표면보다 빨리 따뜻해질 수 있다.",
+        "direction": "해풍이 형성되면 지표 부근에서 바다 쪽 공기가 해안의 육지 쪽으로 흐른다."
+      }
+    },
+    {
+      "id": "nasa-eclipse-types",
+      "publisher": "미국 항공우주국",
+      "title": "Types of Solar Eclipses",
+      "url": "https://science.nasa.gov/eclipses/types/",
+      "locator": "일식의 공통 설명 및 Total Solar Eclipse와 Partial Solar Eclipse",
+      "exposureFamilyIds": ["total-solar-eclipse-path-partial-outside"],
+      "facts": {
+        "alignment": "일식 때 달이 태양과 지구 사이를 지난다.",
+        "total-path": "개기 일식 때 달의 짙은 중심 그림자가 지나가는 좁은 경로에서는 완전히 가려지는 순간이 있다.",
+        "partial-region": "개기 경로 밖에서도 달의 옅은 그림자가 닿는 곳에서는 태양이 일부 가려진다."
+      }
+    },
+    {
+      "id": "nsidc-sea-ice",
+      "publisher": "미국 국립빙설자료센터",
+      "title": "Sea Ice",
+      "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice",
+      "locator": "What is sea ice?",
+      "exposureFamilyIds": ["sea-ice-forms-from-seawater"],
+      "facts": {
+        "sea-ice": "해빙은 바닷물이 얼어 형성한, 해수면에 뜨는 얼음이다."
+      }
+    },
+    {
+      "id": "nsidc-glaciers-iceberg",
+      "publisher": "미국 국립빙설자료센터",
+      "title": "Glaciers",
+      "url": "https://nsidc.org/learn/parts-cryosphere/glaciers",
+      "locator": "What is an iceberg?",
+      "exposureFamilyIds": ["iceberg-detached-glacier-ice"],
+      "facts": {
+        "iceberg": "빙산은 빙하에서 떨어져 나와 물에 뜨는 큰 얼음 덩어리다."
+      }
+    }
+  ]
+}

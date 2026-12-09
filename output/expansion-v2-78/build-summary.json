@@ -1,0 +1,73 @@
+{
+  "asOf": "2026-11-30",
+  "passed": true,
+  "contentSnapshotHash": "a0fb772d35f9f20d538e6c0d4cbe862d23b90a978169bad1f7d305fb7398da40",
+  "sets": 36,
+  "questions": 156,
+  "primaryWritingTasks": 36,
+  "revisedUnits": 36,
+  "setsByGrade": {
+    "1": 6,
+    "2": 6,
+    "3": 6,
+    "4": 6,
+    "5": 6,
+    "6": 6
+  },
+  "completedFirstStageCoverage": [
+    "plan-G1-writing-12",
+    "plan-G3-writing-03",
+    "plan-G4-writing-01",
+    "plan-G6-writing-05"
+  ],
+  "firstResponseWorkbook": {
+    "path": "학생용_쓰기_첫초고.html",
+    "sha256": "5c777dd4c9fafa15617c2c8583396d825faa35835e9d25720c93d11e1706d767",
+    "questionIds": [
+      "PV2-G1-writing-12-S1-A-Q1",
+      "PV2-G1-writing-12-S2-A-Q1",
+      "PV2-G1-writing-12-S3-A-Q1",
+      "PV2-G1-writing-12-S4-A-Q1",
+      "PV2-G1-writing-12-S5-A-Q1",
+      "PV2-G1-writing-12-S6-A-Q1",
+      "PV2-G2-writing-12-S1-B-Q1",
+      "PV2-G2-writing-12-S2-B-Q1",
+      "PV2-G2-writing-12-S3-B-Q1",
+      "PV2-G2-writing-12-S4-B-Q1",
+      "PV2-G2-writing-12-S5-B-Q1",
+      "PV2-G2-writing-12-S6-B-Q1",
+      "PV2-G3-writing-03-S1-A-Q1",
+      "PV2-G3-writing-03-S2-A-Q1",
+      "PV2-G3-writing-03-S3-A-Q1",
+      "PV2-G3-writing-03-S4-A-Q1",
+      "PV2-G3-writing-03-S5-A-Q1",
+      "PV2-G3-writing-03-S6-A-Q1",
+      "PV2-G4-writing-01-S1-A-Q1",
+      "PV2-G4-writing-01-S2-A-Q1",
+      "PV2-G4-writing-01-S3-A-Q1",
+      "PV2-G4-writing-01-S4-A-Q1",
+      "PV2-G4-writing-01-S5-A-Q1",
+      "PV2-G4-writing-01-S6-A-Q1",
+      "PV2-G5-writing-05-S1-B-Q1",
+      "PV2-G5-writing-05-S2-B-Q1",
+      "PV2-G5-writing-05-S3-B-Q1",
+      "PV2-G5-writing-05-S4-B-Q1",
+      "PV2-G5-writing-05-S5-B-Q1",
+      "PV2-G5-writing-05-S6-B-Q1",
+      "PV2-G6-writing-05-S1-A-Q1",
+      "PV2-G6-writing-05-S2-A-Q1",
+      "PV2-G6-writing-05-S3-A-Q1",
+      "PV2-G6-writing-05-S4-A-Q1",
+      "PV2-G6-writing-05-S5-A-Q1",
+      "PV2-G6-writing-05-S6-A-Q1"
+    ]
+  },
+  "teacherApproval": "pending",
+  "studentCalibration": "pending",
+  "secondPracticeSkills": [
+    "plan-G2-writing-12",
+    "plan-G5-writing-05"
+  ],
+  "newFirstStageCells": 24,
+  "secondPracticeSets": 12
+}

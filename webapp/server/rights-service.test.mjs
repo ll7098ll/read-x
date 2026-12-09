@@ -28,10 +28,21 @@ async function fixture(t){
 }
 
 test('reviewed access bundle is encrypted, redacted, frozen across changes and restart, and delivered only after fresh authentication',async t=>{
- const f=await fixture(t);f.state(s=>s.consultations.push({id:randomUUID(),tenantId:f.roster.student.tenantId,studentId:f.roster.student.id,note:'PRIVATE-NOTE: 제3자 이름이 들어간 가상 상담'}));let r=await f.verify(await f.create());const p=await f.preview(r),path=p.redactableFields.find(p=>p.path.endsWith('/note')).path;
+ const f=await fixture(t),studentId=f.roster.student.id,date=new Date(f.now()+9*3600000).toISOString().slice(0,10);
+ const directory=await f.owner('/org/dashboard');
+ const profile=directory.users.find(user=>user.id===studentId),original=directory.classes.find(c=>c.id===profile.classId);
+ const destination=(await f.owner('/org/classes',{name:'가상 새 반'})).class;
+ const attendance={studentId,date,status:'present',revision:0};
+ await f.owner('/org/attendance',{...attendance,classId:original.id});
+ await f.owner('/org/accounts/'+studentId,{...profile,classId:destination.id,reason:'가상 전반'});
+ await f.owner('/org/attendance',{...attendance,classId:destination.id,status:'late'});
+ f.state(s=>s.consultations.push({id:randomUUID(),tenantId:f.roster.student.tenantId,studentId,note:'PRIVATE-NOTE: 제3자 이름이 들어간 가상 상담'}));
+ let r=await f.verify(await f.create('access',{scopes:['profile','consultations','attendance']}));
+ const p=await f.preview(r),path=p.redactableFields.find(p=>p.path.startsWith('/consultations/')&&p.path.endsWith('/note')).path;
  await f.action(r,'resolve',{outcome:'provide',scopes:r.scopes,sourceHash:p.sourceHash,redactions:[path],response:'일부 문구 제외',reviewReference:'REVIEW-001',reviewed:true},400);
  r=await f.action(r,'resolve',{outcome:'provide',scopes:r.scopes,sourceHash:p.sourceHash,redactions:[path],omissionReference:'REDACTION-001',response:'본인 기록 제공',reviewReference:'REVIEW-001',reviewed:true});assert.equal(r.status,'provided');
  await f.parent(`/rights/requests/${r.id}/download`,{},400);const file=await f.parent(`/rights/requests/${r.id}/download`,{currentPassword:password});assert.equal(file.hash,bundleHash(JSON.parse(file.json)));assert.ok(file.json.includes('[별도 검토로 제외]'));assert.equal(file.json.includes('PRIVATE-NOTE'),false);assert.equal(file.json.includes(f.other.student.name),false);assert.equal(file.json.includes('password'),false);
+ assert.deepEqual(JSON.parse(file.json).attendance.map(row=>[row.date,row.className,row.status]),[[date,original.name,'present'],[date,destination.name,'late']]);
  f.state(s=>{s.users.find(u=>u.id===f.roster.student.id).name='사본 제공 후 바뀐 이름';});await f.restart();assert.equal((await f.parent(`/rights/requests/${r.id}/download`,{currentPassword:password})).json,file.json);
  const db=new DatabaseSync(f.dbPath),raw=JSON.stringify([db.prepare('SELECT * FROM privacy_requests').all(),db.prepare('SELECT * FROM privacy_request_bundles').all()]),logs=JSON.stringify(db.prepare('SELECT body FROM access_log').all());db.close();assert.equal(raw.includes('PRIVATE-RIGHTS-DETAIL'),false);assert.equal(raw.includes('PRIVATE-NOTE'),false);assert.equal(logs.includes('PRIVATE-RIGHTS-DETAIL'),false);assert.equal(logs.includes(password),false);
 });

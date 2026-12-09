@@ -4,9 +4,9 @@
 
 ## 정적 체험판
 
-[개발 환경](DEVELOPMENT.md)의 `VITE_EXAM_MODE=demo`로 빌드한 `webapp/dist/`만 정적 호스팅에 게시한다. DB·키·원장·백업은 넣지 않는다. GitHub Actions는 검사만 하며 서비스 자동 배포는 하지 않는다.
+[개발 환경](DEVELOPMENT.md)의 `VITE_EXAM_MODE=demo`로 빌드한 `webapp/dist/`만 정적 호스팅에 게시한다. DB·키·원장·백업은 넣지 않는다. GitHub Actions는 `main`의 정적 체험판을 [GitHub Pages](https://ll7098ll.github.io/read-x/)에 배포한다.
 
-기존 Sites 이력은 [사이트 반영 기록](SITE_RELEASE_2026-11-14.md)에 있다. 이번 GitHub 공개는 해당 사이트를 재배포하지 않는다. 과거 사이트 버전을 최신 Git 커밋으로 간주하지 않는다.
+[ReadX 공개 체험판](https://readx-thinking-studio.gptpro2908176.chatgpt.site/)은 ChatGPT Sites에서 별도로 배포한다. 각 배포의 소스 버전과 게시 기록은 [사이트 반영 기록](SITE_RELEASE_2026-11-14.md)에 남긴다.
 
 ## 계정 서버
 

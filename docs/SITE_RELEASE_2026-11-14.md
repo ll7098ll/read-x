@@ -160,3 +160,16 @@
 - HTML SHA-256: `f7c733604da6adf849142bac2ab46d50977c64a64a4d8829e2556c9f8b2b7d4b`
 - Native content hash: `sha256:4e6ade68c8a1e8812b390e7c45ff29d15e24aa659f31c09014222ff4444e062e`
 - 증거: `output/audit-purge-site-final-build-2026-11-18.log`, `output/audit-purge-integration-2026-11-18.log`, `output/audit-purge-production-boundary-2026-11-18.log`, `output/audit-purge-artifact-check-2026-11-18.json`, `output/site-release-v14-2026-11-18.json`
+
+## 2026-12-02 버전 92 · 70~78차 교재와 듣기 음원
+
+완료된 70~78차 교재의 학생용 자료와 교사용 해설 27개를 추가했다. 새 자료는 288세트·1,248문항이며, 초1·초2 소리 구별 자료에는 듣기 음원 12개를 연결했다. 공개 자료실에서 교재 238개와 음원 246개를 이용할 수 있다. 독립 교사 검토와 실제 학생 응답에 따른 난도 확인은 후속 과제로 남아 있다.
+
+앞서 검증한 반별 출석 기록의 소스도 포함했다. 학원 계정용 빌드에서는 같은 날 다른 반의 출석 기록을 따로 저장한다. 공개 체험판 배포에서 실제 학원 운영이나 계정 기능을 활성화하지 않았다.
+
+화면·도메인 검사 87개와 서버 검사 308개를 통과했다. 배포 묶음 1,158개 파일을 검증했고 공개 주소에서 새 교재 27개와 음원 12개를 대조했다.
+
+- [ReadX 공개 자료실](https://readx-thinking-studio.gptpro2908176.chatgpt.site/#/features)
+- 배포 기록 `appgdep_6b0fb229b0ac8191a52efe90e3b87a66` · `2026-12-02T05:53:11.440905+00:00` · `succeeded`
+- 소스 커밋 `da138d37bfcc2ae65004b04ce3cd0765f7bc9db3`
+- 검사 기록 `output/site-release-v92-2026-12-02.json`, `output/readx-content-20261202/build.log`, `output/readx-content-20261202/live-verification.json`

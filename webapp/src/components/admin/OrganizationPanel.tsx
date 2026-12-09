@@ -18,14 +18,23 @@ import {learningPath, teacherReviewPath} from '../../services/examNavigation';
 const value = (f: FormData, key: string) => String(f.get(key) || '').trim();
 const today = () => new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 const statuses = { enrolled:'재원', leave:'휴원', withdrawn:'퇴원' };
+type AttendanceRecord = {id:string;studentId:string;studentName:string;classId:string;date:string;status:string;note:string;revision:number};
 export function OrganizationPanel({ user, onChanged }: {user:ExamUser;onChanged:()=>Promise<unknown>}) {
   const [data,setData]=useState<any>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');
   const [accountSearch, setAccountSearch] = useState('');
   const [code,setCode]=useState<any>(null),[date,setDate]=useState(today),[classId,setClassId]=useState('');
-  const refresh=async()=>{if(user.role==='teacher'){const d=await examApi('/org/dashboard');setData(d);setClassId(old=>old||d.classes.find(c=>c.active)?.id||'');}};
+  const refresh=async()=>{if(user.role==='teacher'){const d=await examApi('/org/dashboard');setData(d);setClassId(old=>d.classes.some(c=>c.id===old)?old:d.classes.find(c=>c.active)?.id||'');}};
   useEffect(()=>{void refresh().catch(e=>setError(e.message));},[user.id]);
-  const act=async(path:string,body:unknown,success='저장했습니다.',proof?:FormData)=>{if(busy)return;setBusy(true);setError('');setMessage('');try{const r=await examApi(path,proof?{...(body as object),...sensitiveProof(proof)}:body);if(r.code)setCode(r);await refresh();await onChanged();setMessage(success);return r;}catch(e){setError(e.message);}finally{setBusy(false);}};
+  const act=async(path:string,body:unknown,success='저장했습니다.',proof?:FormData)=>{if(busy)return;setBusy(true);setError('');setMessage('');try{const r=await examApi(path,proof?{...(body as object),...sensitiveProof(proof)}:body);if(r.code)setCode(r);await refresh();await onChanged();setMessage(success);return r;}catch(e){if(path==='/org/attendance'&&[404,409,423].includes(e.status))await refresh().catch(()=>{});setError(e.message);}finally{setBusy(false);}};
   const people=data?.users||[],students=people.filter(u=>u.role==='student'),classes=data?.classes||[];
+  const attendanceRows=((data?.attendance||[]) as AttendanceRecord[]).filter(r=>r.classId===classId&&r.date===date);
+  const currentStudents:ExamUser[]=date&&classes.some(c=>c.id===classId&&c.active)
+    ? students.filter(s=>s.classId===classId&&s.active!==false&&s.studentStatus!=='withdrawn'&&!s.processingRestricted) : [];
+  const currentIds=new Set(currentStudents.map(s=>s.id));
+  const historicalRows=attendanceRows.filter(r=>!currentIds.has(r.studentId));
+  const saveAttendance=(studentId:string,record:AttendanceRecord|undefined,form:FormData)=>act('/org/attendance',{
+    studentId,classId,date,status:value(form,'status'),note:value(form,'note'),revision:record?.revision??0,recordId:record?.id,
+  },'출석을 저장했습니다.');
   const teacher = user.role === 'teacher';
   const query = accountSearch.trim().toLocaleLowerCase('ko-KR');
   const accountMatches = (account: any) => {
@@ -70,7 +79,16 @@ export function OrganizationPanel({ user, onChanged }: {user:ExamUser;onChanged:
         {data.organization.privacyMode==='synthetic'&&<section className="ex-card"><h2>가상 자료 보호자 연결 변경</h2>{people.filter(v=>v.role==='parent').map(v=><form key={v.id+':'+v.revision} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void act('/org/guardian-links',{parentId:v.id,revision:v.revision,studentIds:f.getAll('child'),reason:value(f,'reason')},'자녀 연결을 변경했습니다. 보호자가 다시 로그인해야 합니다.',f);}}><h3>{v.name}</h3><fieldset><legend>가상 자료의 연결 자녀</legend>{students.map(s=><label className="ex-check" key={s.id}><input type="checkbox" name="child" value={s.id} defaultChecked={v.childIds.includes(s.id)}/>{s.name}</label>)}</fieldset><label>연결 변경 사유<input name="reason" required maxLength={1000}/></label><SensitiveActionFields user={user}/><button disabled={busy}>자녀 연결 저장</button></form>)}</section>}
       </>}
       <section className="ex-card" id="organization-attendance" tabIndex={-1} aria-labelledby="organization-attendance-title"><h2 id="organization-attendance-title">출석</h2><label>반<select value={classId} onChange={e=>setClassId(e.target.value)}><option value="">반 선택</option>{classes.map(c=><option value={c.id} key={c.id}>{c.name}</option>)}</select></label><label>출석 일자<input type="date" value={date} onChange={e=>setDate(e.target.value)}/></label>
-        {students.filter(s=>s.classId===classId).map(s=>{const r=data.attendance.find(r=>r.studentId===s.id&&r.date===date);return <form key={`${s.id}:${date}:${r?.revision||0}`} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void act('/org/attendance',{studentId:s.id,date,status:value(f,'status'),note:value(f,'note'),revision:r?.revision||0},'출석을 저장했습니다.');}}><h3>{s.name}</h3><div className="ex-fields"><label>출석 상태<select name="status" defaultValue={r?.status||'present'}><option value="present">출석</option><option value="absent">결석</option><option value="late">지각</option><option value="excused">사유 인정</option></select></label><label>메모<input name="note" maxLength={1000} defaultValue={r?.note||''}/></label><button disabled={busy}>출석 저장</button></div></form>;})}
+        {currentStudents.map(student=>{
+          const record=attendanceRows.find(row=>row.studentId===student.id);
+          return <AttendanceEditor key={`${classId}:${date}:${student.id}:${record?.revision??0}`} name={student.name} record={record}
+            busy={busy} onSave={form=>saveAttendance(student.id,record,form)}/>;
+        })}
+        {!!historicalRows.length&&<section aria-label="기존 출석 기록"><h3>기존 출석 기록</h3>
+          {historicalRows.map(record=><AttendanceEditor key={`${record.id}:${record.revision}`} name={record.studentName} record={record}
+            busy={busy} onSave={form=>saveAttendance(record.studentId,record,form)}/>)}
+        </section>}
+        {!!classId&&!!date&&!currentStudents.length&&!historicalRows.length&&<p>이 반에서 표시할 출석 기록이 없습니다.</p>}
       </section>
       <section className="ex-card" id="organization-consultations" tabIndex={-1} aria-labelledby="organization-consultations-title"><h2 id="organization-consultations-title">상담 메모</h2><p>운영자와 담당 교사만 확인하는 기록입니다.</p><form onSubmit={async e=>{e.preventDefault();const form=e.currentTarget,f=new FormData(form);const r=await act('/org/consultations',{studentId:value(f,'student'),note:value(f,'note'),revision:0},'상담 메모를 저장했습니다.');if(r)form.reset();}}><label>학생<select name="student" required><option value="">학생 선택</option>{students.map(s=><option value={s.id} key={s.id}>{s.name}</option>)}</select></label><label>상담 내용<textarea name="note" required maxLength={5000}/></label><button disabled={busy}>상담 메모 저장</button></form>{data.consultations.map(r=><form key={r.id+':'+r.revision} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void act('/org/consultations',{id:r.id,revision:r.revision,note:value(f,'note')},'상담 메모를 수정했습니다.');}}><h3>{people.find(v=>v.id===r.studentId)?.name||'이전 반 학생'}</h3><label>기록된 상담 내용<textarea name="note" defaultValue={r.note} maxLength={5000} required/></label><button disabled={busy}>상담 수정</button></form>)}</section>
       {user.isOwner && <>
@@ -92,6 +110,19 @@ export function OrganizationPanel({ user, onChanged }: {user:ExamUser;onChanged:
     {code?.purpose==='activation'&&<IssuedActivationCodes invites={[code]} onClose={()=>setCode(null)}/>}
     {code&&code.purpose!=='activation'&&<section className="ex-card" role="status"><h2>일회용 복구 코드</h2><p>{code.username} · {new Date(code.expiresAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}까지 유효</p><label>본인 확인 후 전달할 코드<textarea readOnly value={code.code} rows={3}/></label><p>코드는 한 번만 사용할 수 있습니다. 이 화면을 닫은 뒤에는 다시 표시되지 않습니다.</p><button onClick={()=>setCode(null)}>복구 코드 닫기</button></section>}
   </section>;
+}
+
+function AttendanceEditor({name,record,busy,onSave}: {name:string;record?:AttendanceRecord;busy:boolean;onSave:(form:FormData)=>Promise<unknown>}) {
+  return <form aria-label={name+' 출석'} onSubmit={event=>{event.preventDefault();void onSave(new FormData(event.currentTarget));}}>
+    <h3>{name}</h3>
+    <div className="ex-fields">
+      <label>출석 상태<select name="status" defaultValue={record?.status||'present'}>
+        <option value="present">출석</option><option value="absent">결석</option><option value="late">지각</option><option value="excused">사유 인정</option>
+      </select></label>
+      <label>메모<input name="note" maxLength={1000} defaultValue={record?.note||''}/></label>
+      <button disabled={busy}>출석 저장</button>
+    </div>
+  </form>;
 }
 
 function AccountEditor({user:v,actor,classes,busy,onSave}:any) {

@@ -51,7 +51,11 @@ export function createLiveErasure({db,vault,processing}){
    const bundle=db.prepare('SELECT * FROM privacy_request_bundles WHERE request_id=? AND tenant_id=?').get(r.id,tenant);if(bundle){if(bundle.version!==r.bundle?.version)throw Error('삭제 검토 사본 버전이 일치하지 않습니다.');const data=vault.open(JSON.parse(bundle.payload),{tenantId:tenant,id:r.id+':bundle:'+bundle.version});if(hash(data)!==r.bundle.hash)throw Error('삭제 검토 사본이 일치하지 않습니다.');buckets.rights.push({source:'privacy_request_bundles',key:r.id,value:data});}
   }
   if(Buffer.byteLength(JSON.stringify(buckets))>32*1024*1024)fail(413,'한 번의 삭제 검토 범위를 초과했습니다. 운영자의 별도 분할·검증 절차가 필요합니다.');
-  const membership={exam:s.assignments.filter(a=>a.tenantId===tenant&&a.studentIds.includes(id)).map(a=>({id:a.id,studentIds:a.studentIds})),pilot:rows('pilot_sessions',tenant).filter(r=>r.value.studentIds.includes(id)).map(r=>({id:r.id,value:r.value})),reading:rows('learning_assignments',tenant).filter(r=>r.value.studentIds.includes(id)).map(r=>({id:r.id,value:r.value})),guardians:s.users.filter(u=>u.tenantId===tenant&&u.childIds.includes(id)).map(u=>({id:u.id,revision:u.revision,childIds:u.childIds}))};
+  const hasMember=a=>a.studentIds.includes(id)||Object.hasOwn(a.enrollmentIds??{},id)||Object.hasOwn(a.studentClosures??{},id);
+  const membership={exam:s.assignments.filter(a=>a.tenantId===tenant&&hasMember(a)).map(a=>({id:a.id,studentIds:a.studentIds,enrollmentId:a.enrollmentIds?.[id]})),
+   pilot:rows('pilot_sessions',tenant).filter(r=>hasMember(r.value)).map(r=>({id:r.id,value:r.value})),
+   reading:rows('learning_assignments',tenant).filter(r=>hasMember(r.value)).map(r=>({id:r.id,value:r.value})),
+   guardians:s.users.filter(u=>u.tenantId===tenant&&u.childIds.includes(id)).map(u=>({id:u.id,revision:u.revision,childIds:u.childIds}))};
   return {buckets,membership};
  };
  const validatePolicy=(policy,residuals,at)=>{

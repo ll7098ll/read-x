@@ -41,7 +41,8 @@ export function buildRightsBundle({db,state:s,subject:u,scopes,vault}){
   out.privacy.smsDeliveries=s.smsOutbox.filter(r=>r.tenantId===u.tenantId&&(r.parentId===u.id||r.studentId===u.id))
    .map(r=>pick(r,['kind','createdAt','status','acceptedAt']));
  }
- if(scopes.includes('attendance'))out.attendance=s.attendance.filter(r=>r.tenantId===u.tenantId&&r.studentId===u.id).map(r=>pick(r,['id','date','status','note','createdAt','updatedAt']));
+ if(scopes.includes('attendance'))out.attendance=s.attendance.filter(r=>r.tenantId===u.tenantId&&r.studentId===u.id)
+  .map(r=>({...pick(r,['id','date','status','note','createdAt','updatedAt']),className:s.classes.find(c=>c.tenantId===u.tenantId&&c.id===r.classId)?.name??null}));
  if(scopes.includes('consultations'))out.consultations=s.consultations.filter(r=>r.tenantId===u.tenantId&&r.studentId===u.id).map(r=>pick(r,['id','note','createdAt','updatedAt']));
  if(scopes.includes('tuition'))out.tuition=(s.tuitionInvoices??[]).filter(r=>r.tenantId===u.tenantId&&r.studentId===u.id)
   .map(r=>({...pick(r,['id','period','amount','reference','retentionReference','retentionUntil','chargeHistory','issuedAt']),

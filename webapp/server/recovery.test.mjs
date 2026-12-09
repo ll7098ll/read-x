@@ -323,6 +323,105 @@ test('encrypted snapshot backup restores through current deletion replay, never 
  const f=await fixture(t);await populate(f);const backupKeyring=ring(),archive=join(f.dir,'snapshot.readxbackup'),made=await createEncryptedBackup({...options(f,f.dbPath,'verify'),outPath:archive,backupKeyring,expiresAt:f.now()+30*86400000});assert.equal(made.encrypted,true);assert.equal(made.restoreDrillCompleted,false);assert.equal((await readdir(f.dir)).some(name=>name.startsWith('.readx-backup-stage-')),false);const bytes=await readFile(archive);assert.equal(bytes.includes(Buffer.from('SENSITIVE-CONSULTATION')),false);assert.equal(bytes.includes(Buffer.from(f.roster.student.name)),false);assert.equal(bytes.includes(Buffer.from(backupKeyring.keys.test)),false);await assert.rejects(createEncryptedBackup({...options(f,f.dbPath,'verify'),outPath:archive,backupKeyring,expiresAt:f.now()+86400000}),/덮어쓰지/);await removeSubject(f);const target=join(f.dir,'restored-encrypted.sqlite'),restored=await restoreEncryptedBackup({...options(f,target,'replay'),archivePath:archive,targetDbPath:target,expectedSha256:made.sha256,backupKeyring});assert.equal(restored.oldCredentialsRevoked,true);assert.equal(restored.recovery.replay.eraseEvents,1);assert.throws(()=>createExamService({...keys(f),dbPath:target,recoveryJournalPath:journalPath(f),timer:false,privacyMode:'synthetic'}),e=>e.code==='MAINTENANCE_REQUIRED');await f.close();const service=createExamService({...keys(f),dbPath:target,recoveryJournalPath:journalPath(f),timer:false,privacyMode:'synthetic'});service.close();const db=new DatabaseSync(target),s=JSON.parse(db.prepare('SELECT body FROM exam_state WHERE id=1').get().body);assert.equal(s.users.find(u=>u.id===f.roster.student.id).password,undefined);assert.ok(s.users.find(u=>u.id===f.other.student.id).restoreCredentialHold);db.close();await assert.rejects(restoreEncryptedBackup({...options(f,target,'replay'),archivePath:archive,targetDbPath:target,expectedSha256:made.sha256,backupKeyring}),/덮어쓰지/);
 });
 
+test('restoring an older backup withholds withdrawn reports through account recovery and guardian relinking',async t=>{
+ const f=await fixture(t),{assignment,attempt,run}=await populate(f);
+ const examPath='/attempts/'+attempt.id,assignmentPath='/assignments/'+assignment.id,readingPath='/learning/runs/'+run.id;
+ const studentId=f.roster.student.id,parentId=f.roster.parent.id;
+ await f.student(examPath+'/answers',{changes:[{id:'g5-01-q1',choice:2,seq:1}]});
+ await f.student(examPath+'/submit',{});
+ const {assignment:released}=await f.owner(assignmentPath+'/release',{});
+ const examNote='복원 검증용 가상 시험 지도 의견';
+ await f.owner(examPath+'/review',{note:examNote,publish:true,reviewState:(await f.owner(examPath)).attempt.reviewState});
+
+ const response=structuredClone(run.run),questions=run.lesson.levelQuestions?.standard||run.lesson.questions;
+ for(const q of questions){
+  const answer={choice:q.responseKind==='explanation'?null:q.answer,evidence:q.evidence,reason:'가상의 응답 근거를 연결했습니다.',hintLevel:0};
+  response.responses[q.id]={...answer,revealed:false,submissions:[{id:randomUUID(),...answer}]};
+ }
+ const saved=await f.student(readingPath+'/save',{revision:run.revision,mutationId:randomUUID(),run:response,writing:'복원할 가상 학생 글'});
+ const submitted=await f.student(readingPath+'/submit',{revision:saved.revision});
+ const reviews=Object.fromEntries(questions.map(q=>[q.id,{outcome:'success',note:'가상 읽기 근거 검토'}]));
+ const readingNote='복원 검증용 가상 읽기 의견';
+ const published=await f.owner(readingPath+'/review',{revision:submitted.revision,reviews,note:readingNote,publish:true});
+ assert.equal((await f.parent(examPath)).attempt.note,examNote);
+ assert.equal((await f.parent(readingPath)).note,readingNote);
+
+ const backupKeyring=ring(),archivePath=join(f.dir,'before-withdrawal.readxbackup');
+ const backupFile=await createEncryptedBackup({...options(f,f.dbPath,'verify'),outPath:archivePath,backupKeyring,expiresAt:f.now()+86400000});
+ f.advance(1000);
+ await f.owner(assignmentPath+'/withdraw-results',{publishedAt:released.studentPublishedAt,publicationVersion:released.publicationVersion,
+  reference:'FIXTURE-EXAM-WITHDRAW',confirmed:true,currentPassword:password});
+ await f.owner(readingPath+'/revoke',{revision:published.revision});
+ await f.parent(examPath,undefined,404);
+ await f.parent(readingPath,undefined,404);
+ const history=createAccessArchive({...options(f,f.dbPath,'verify'),backupKeyring,outPath:join(f.dir,'after-withdrawal.readxaudit'),expiresAt:f.now()+86400000});
+ await f.close();
+
+ const target=join(f.dir,'report-restore.sqlite');
+ const restore=await restoreEncryptedBackup({...options(f,target,'replay'),archivePath,targetDbPath:target,
+  expectedSha256:backupFile.sha256,backupKeyring,accessArchivePath:history.path,accessArchiveSha256:history.sha256,auditAnchor:history.checkpoint});
+ assert.ok(restore.recovery.accessArchive.imported>0);
+ assert.deepEqual(restore.recovery.replay.withheldReportPublications,{examAssignments:1,guardianExamReports:1,readingReports:1,readingRuns:1});
+ const restoredDb=new DatabaseSync(target,{readOnly:true});
+ try{
+  const stored=restoredDb.prepare('SELECT body FROM learning_releases WHERE id=?').get(f.roster.student.tenantId+':'+run.id);
+  const readingSnapshot=JSON.parse(stored.body);
+  assert.equal(readingSnapshot.processingWithheld,true);
+  assert.equal(readingSnapshot.snapshot.note,readingNote);
+ }finally{restoredDb.close();}
+ const replay=maintainDatabase({...options(f,target,'replay'),auditAnchor:history.checkpoint}).replay;
+ assert.deepEqual(replay.withheldReportPublications,{examAssignments:0,guardianExamReports:0,readingReports:0,readingRuns:0});
+
+ const recovery=spawnSync(process.execPath,[fileURLToPath(new URL('./recover-owner.mjs',import.meta.url)),'--db',target,
+  '--username','owner','--restore-identity-and-role-verified','--restore-reference','FIXTURE-OWNER-RESTORE'],
+  {env:{...process.env,READX_AUDIT_KEYS:JSON.stringify(f.auditKeyring)},encoding:'utf8'});
+ assert.equal(recovery.status,0,recovery.stderr);
+ const api=await restoredApi(f,target);
+ const call=async(path,body,status=200)=>{
+  const result=await api(path,body);
+  assert.equal(result.status,status,path+': '+JSON.stringify(result.data));
+  return result.data;
+ };
+ const ownerPassword='Fixture-New-Owner-2026!',studentPassword='Fixture-New-Student-2026!',parentPassword='Fixture-New-Parent-2026!';
+ const signIn=(username,password)=>call('/login',{username,password});
+ await call('/recover',{username:'owner',code:recovery.stdout.match(/\b[a-f0-9]{64}\b/)[0],newPassword:ownerPassword});
+ await signIn('owner',ownerPassword);
+ for(const [id,username,newPassword] of [[studentId,'student',studentPassword],[parentId,'parent',parentPassword]]){
+  const {code}=await call('/org/accounts/'+id+'/reset',{reason:'가상 복원 계정 확인',restoreReviewed:true,restoreReference:'FIXTURE-ACCOUNT-RESTORE'});
+  await call('/recover',{username,code,newPassword});
+  await signIn('owner',ownerPassword);
+ }
+ const roster=await call('/org/dashboard'),parent=roster.users.find(user=>user.id===parentId);
+ assert.deepEqual(parent.childIds,[]);
+ await call('/org/guardian-links',{parentId,studentIds:[studentId],revision:parent.revision,reason:'가상 보호자 관계 복원 확인'});
+ assert.deepEqual((await signIn('parent',parentPassword)).user.childIds,[studentId]);
+ await call(examPath,undefined,404);
+ await call(readingPath,undefined,404);
+ assert.deepEqual((await call('/notifications')).items,[]);
+ await signIn('student',studentPassword);
+ const waiting=await call(examPath);
+ assert.equal(waiting.report,null);
+ assert.equal(waiting.attempt.status,'submitted');
+ assert.equal(waiting.attempt.answers['g5-01-q1'],2);
+
+ await signIn('owner',ownerPassword);
+ const heldExam=await call(examPath),heldReading=await call(readingPath);
+ assert.equal(heldExam.attempt.note,examNote);
+ assert.equal(heldExam.assignment.closedAt,released.closedAt);
+ assert.equal(heldReading.publishedAt,undefined);
+ assert.equal(heldReading.revision,published.revision+1);
+ assert.equal(heldReading.note,readingNote);
+ assert.equal(heldReading.report.writing,'복원할 가상 학생 글');
+ await call(assignmentPath+'/release',{publicationVersion:released.publicationVersion},409);
+ await call(assignmentPath+'/release',{publicationVersion:heldExam.assignment.publicationVersion});
+ const freshExam=await call(examPath);
+ await call(examPath+'/review',{reviewState:freshExam.attempt.reviewState,note:examNote,publish:true});
+ await call(readingPath+'/review',{revision:heldReading.revision,reviews:{},note:readingNote,publish:true});
+ await signIn('parent',parentPassword);
+ assert.equal((await call(examPath)).attempt.note,examNote);
+ assert.equal((await call(readingPath)).note,readingNote);
+});
+
 test('modified ciphertext, wrong keys, truncated envelopes and mismatched file hashes cannot produce a usable restored database',async t=>{
  const f=await fixture(t),backupKeyring=ring(),archive=join(f.dir,'protected.readxbackup'),made=await createEncryptedBackup({...options(f,f.dbPath,'verify'),outPath:archive,backupKeyring,expiresAt:f.now()+86400000}),original=await readFile(archive);let number=0;
  const attempt=async(bytes,key=backupKeyring,sha)=>{const input=join(f.dir,'bad-'+(++number)+'.readxbackup'),target=join(f.dir,'bad-target-'+number+'.sqlite');await writeFile(input,bytes);const expected=sha||createHash('sha256').update(bytes).digest('hex');await assert.rejects(restoreEncryptedBackup({...options(f,target,'replay'),archivePath:input,targetDbPath:target,expectedSha256:expected,backupKeyring:key}));await assert.rejects(readFile(target));assert.equal((await readdir(f.dir)).some(name=>name.startsWith('.readx-backup-stage-')),false);};

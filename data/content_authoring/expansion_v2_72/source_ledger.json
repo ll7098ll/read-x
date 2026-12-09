@@ -1,0 +1,81 @@
+{
+  "checkedOn": "2026-11-29",
+  "scope": "바닷가 물웅덩이, 하구, 화석, 지하수의 일반 사실을 기관 원문과 대조했다. 과제와 예시 답, 가상의 카드와 시설 이야기는 자체 집필했다.",
+  "sources": [
+    {
+      "id": "nps-intertidal",
+      "publisher": "미국 국립공원관리청",
+      "title": "Intertidal",
+      "url": "https://www.nps.gov/subjects/oceans/intertidal.htm",
+      "locator": "Rocky Shores의 tide pools 단락",
+      "exposureFamilyIds": ["rocky-tide-pool-trapped-water"],
+      "facts": {
+        "trapped": "물이 빠질 때 바위 사이에 갇힌 바닷물이 물웅덩이를 이룬다.",
+        "refuge": "물웅덩이는 공기에 오래 노출되기 어려운 동물에게 물이 있는 자리를 제공한다.",
+        "examples": "물웅덩이에서 볼 수 있는 동물에는 게와 불가사리 등이 있다."
+      }
+    },
+    {
+      "id": "noaa-estuary-water",
+      "publisher": "미국 해양대기청",
+      "title": "What is an estuary? Estuaries Tutorial",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_estuaries/est01_whatis.html",
+      "locator": "담수와 바닷물 혼합, 조수와 날씨에 따른 염분 변화 단락",
+      "exposureFamilyIds": ["estuary-fresh-seawater-mixing"],
+      "facts": {
+        "mix": "바다와 만나는 하구에는 강에서 온 담수와 바닷물이 섞이는 곳이 있다.",
+        "salinity": "하구 물의 염분은 밀물과 썰물, 날씨 등 조건에 따라 달라질 수 있다."
+      }
+    },
+    {
+      "id": "noaa-estuary-habitat",
+      "publisher": "미국 해양대기청",
+      "title": "What is an estuary?",
+      "url": "https://oceanservice.noaa.gov/facts/estuary.html",
+      "locator": "먹이와 번식 장소, 어린 물고기의 서식에 관한 본문",
+      "exposureFamilyIds": ["estuary-juvenile-fish-habitat"],
+      "facts": {"nursery": "하구는 일부 어린 물고기가 먹이를 찾고 성장하는 장소로 쓰인다."}
+    },
+    {
+      "id": "nps-permineralization",
+      "publisher": "미국 국립공원관리청",
+      "title": "Permineralization and Replacement",
+      "url": "https://www.nps.gov/articles/000/permineralization-and-replacement.htm",
+      "locator": "Permineralization의 틈을 지나는 지하수와 형태 보존 설명",
+      "exposureFamilyIds": ["fossil-wood-mineral-filled-pores"],
+      "facts": {
+        "pore-water": "광물 성분을 녹인 지하수가 묻힌 나무의 작은 틈을 흐를 수 있다.",
+        "fill": "녹아 있던 성분이 광물로 굳어 조직의 틈을 채우는 것은 화석이 만들어지는 과정의 하나다.",
+        "shape": "광물이 틈을 채운 화석은 원래 물질의 형태를 보존할 수 있다."
+      }
+    },
+    {
+      "id": "usgs-aquifer",
+      "publisher": "미국 지질조사국",
+      "title": "Aquifers and Groundwater",
+      "url": "https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater",
+      "locator": "Groundwater and aquifers와 Water movement in aquifers",
+      "exposureFamilyIds": ["aquifer-porosity-permeability-recharge"],
+      "facts": {
+        "spaces": "지하수는 땅속 토양과 암석의 빈틈을 채운다.",
+        "definition": "물을 품고 우물과 샘으로 물을 쉽게 내보낼 수 있는 지층을 대수층이라 한다.",
+        "flow": "서로 연결된 틈이 많고 충분히 크면 지하수가 움직이기 쉽다.",
+        "recharge": "강수에서 비롯된 물이 지하로 스며들어 대수층으로 보태질 수 있다.",
+        "recharge-rate": "물이 다시 채워지는 빠르기는 대수층에 따라 다르다."
+      }
+    },
+    {
+      "id": "nps-fossil-mold-cast",
+      "publisher": "미국 국립공원관리청",
+      "title": "Mold, Casts, and Steinkerns",
+      "url": "https://www.nps.gov/articles/000/mold-casts-and-steinkerns.htm",
+      "locator": "Formation의 조개껍데기 자국과 알갱이·광물의 채움 설명",
+      "exposureFamilyIds": ["fossil-shell-impression-and-cast"],
+      "facts": {
+        "impression": "퇴적물에 껍데기의 입체 모양이 찍힐 수 있다.",
+        "mold": "껍데기가 녹아 없어지면 겉모양의 오목한 인상이 남을 수 있다.",
+        "cast": "껍데기의 오목한 자리를 퇴적물이나 광물이 채우면 볼록한 본이 생길 수 있다."
+      }
+    }
+  ]
+}

@@ -46,7 +46,11 @@ async function fixture(t,options={}) {
   },expected);
   const withdraw=(p,id,overrides={},expected=200)=>submitConsent(p,'/privacy/withdraw',id,overrides,expected);
   const assign=(id,expected=200)=>owner('/assignments',{studentIds:[id],opensAt:at-1000,closesAt:at+3600000},expected);
-  return {owner,setup,classroom,client,publish,register,verify,prepare,grant,withdraw,revision,assign,close,enrollStaff,proof,deliver:service.runSmsDelivery,now:()=>at,setTime:value=>{at=value;}};
+  const review=async(path,body,expected=200)=>{
+    const {attempt}=await owner(path.slice(0,-'/review'.length));
+    return owner(path,{...body,reviewState:attempt.reviewState},expected);
+  };
+  return {owner,setup,classroom,client,publish,register,verify,prepare,grant,withdraw,revision,assign,review,close,enrollStaff,proof,deliver:service.runSmsDelivery,now:()=>at,setTime:value=>{at=value;}};
 }
 
 test('guardian tuition shows only released billing summaries under the current verified grant',async t=>{
@@ -144,7 +148,11 @@ test('withdrawal revokes live child access, parent reports and exports; replay c
   assert.equal((await student('/notifications')).items[0].kind,'exam_assignment');
   assert.deepEqual((await parent('/notifications')).items,[]);
   const r=(await student(`/assignments/${a.id}/start`,{})).attempt;
-  await student(`/attempts/${r.id}/submit`,{});await f.owner(`/assignments/${a.id}/release`,{});await f.owner(`/attempts/${r.id}/review`,{note:'가상 공개 의견',publish:true});
+  await student(`/attempts/${r.id}/submit`,{});await f.owner(`/assignments/${a.id}/release`,{});
+  const reviewPath=`/attempts/${r.id}/review`;
+  assert.equal((await f.owner(reviewPath,{note:'이전 요청 형식',publish:true},409)).code,'EXAM_GUARDIAN_REVIEW_CHANGED');
+  await parent(`/attempts/${r.id}`,undefined,404);
+  await f.review(reviewPath,{note:'가상 공개 의견',publish:true});
   assert.ok((await parent(`/attempts/${r.id}`)).report);assert.equal((await parent('/overview')).records.length,1);
   const notice=(await parent('/notifications')).items[0];
   assert.equal(notice.target,`#/parent/exams/${r.id}`);
@@ -188,7 +196,7 @@ test('optional consent changes preserve the current grant, student session and d
   assert.equal((await student(`/attempts/${attempt.id}/submit`,{})).attempt.status,'submitted');
   await f.owner(`/assignments/${assignment.id}/release`,{});
   const attemptPath=`/attempts/${attempt.id}`;
-  await f.owner(attemptPath+'/review',{note:'선택 변경 검증',publish:true});
+  await f.review(attemptPath+'/review',{note:'선택 변경 검증',publish:true});
   assert.ok((await parent(attemptPath)).report);
   await f.withdraw(parent,one.student.id);
   await parent(route,{...next,baseConsentId:updated.consentId,requestId:randomUUID()},409);
@@ -477,7 +485,7 @@ test('guardian report SMS rechecks consent and publication and retries over the 
   return `/attempts/${attempt.id}/review`;
  };
  const beforeConsent=await examReport();
- await f.owner(beforeConsent,{publish:true,note:'가상 결과'});
+ await f.review(beforeConsent,{publish:true,note:'가상 결과'});
  await f.deliver();assert.equal(calls.length,0);
  await enroll();
 
@@ -503,15 +511,15 @@ test('guardian report SMS rechecks consent and publication and retries over the 
  const interrupted=await examReport(),gate=new DatabaseSync(dbPath);
  try{
   gate.exec("CREATE TRIGGER synthetic_sms_rollback BEFORE INSERT ON access_log WHEN json_extract(NEW.body,'$.route')='/attempts/:id/review' BEGIN SELECT RAISE(ABORT,'synthetic audit outage'); END");
-  await f.owner(interrupted,{publish:true,note:'가상 승인 실패'},500);
+  await f.review(interrupted,{publish:true,note:'가상 승인 실패'},500);
   gate.exec('DROP TRIGGER synthetic_sms_rollback');
  }finally{gate.close();}
  assert.equal((await queue()).counts.waiting,0);
  const action=await examReport(),canceled=await examReport();
- await f.owner(canceled,{publish:true,note:'철회 예정 가상 결과'});
- await f.owner(canceled,{revoke:true});
- await f.owner(action,{publish:true,note:'가상 공개 문구'});
- f.setTime(f.now()+1);await f.owner(action,{publish:true,note:'가상 의견 수정'});
+ await f.review(canceled,{publish:true,note:'철회 예정 가상 결과'});
+ await f.review(canceled,{revoke:true});
+ await f.review(action,{publish:true,note:'가상 공개 문구'});
+ f.setTime(f.now()+1);await f.review(action,{publish:true,note:'가상 의견 수정'});
  assert.equal((await queue()).counts.waiting,2);
  await f.deliver();
  assert.equal((await queue()).counts.waiting,1);
@@ -662,7 +670,7 @@ test('a lost NHN Cloud reply checks the existing message without another send an
   const {attempt}=await student('/assignments/'+assignment.id+'/start',{});
   await student('/attempts/'+attempt.id+'/submit',{});
   await f.owner('/assignments/'+assignment.id+'/release',{});
-  await f.owner('/attempts/'+attempt.id+'/review',{publish:true,note:'가상 공개 의견'});
+  await f.review('/attempts/'+attempt.id+'/review',{publish:true,note:'가상 공개 의견'});
  };
  await publish();
  await f.deliver();
@@ -721,6 +729,54 @@ test('teacher and other guardian cannot forge verification or consent, and ordin
   await f.owner('/org/parents',{name:'가상 미근거 보호자',username:'no_reference',password},409);
   const later=(await f.owner('/org/parents',{name:'가상 나중 보호자',username:'later_parent',password,registrationReference:'TEST-PARENT-ENROLL',childIds:[one.student.id],isOwner:true})).user;
   assert.equal(later.role,'parent');assert.notEqual(later.isOwner,true);assert.equal(later.mustChangePassword,true);assert.deepEqual(later.childIds,[]);
+});
+
+test('ordinary teachers see current class consent status without guardian evidence or consent choices',async t=>{
+  const f=await fixture(t),{policy,one,verification,parent,student}=await f.prepare();
+  const grant=await f.grant(parent,policy,one.student.id,{optional:{test_optional:true}});
+  const b=(await f.owner('/org/classes',{name:'가상 이동 반'})).class;
+  const staff=async (username,classId)=>{
+    await f.owner('/org/teachers',{name:username,username,password,classIds:[classId],...f.proof()});
+    const teacher=f.client();
+    await teacher('/login',{username,password});
+    await f.enrollStaff(teacher);
+    return teacher;
+  };
+  const before=await staff('status_teacher_a',f.classroom.id),after=await staff('status_teacher_b',b.id);
+  const dashboard='/privacy/dashboard';
+  const summary=consentStatus=>[{id:one.student.id,name:one.student.name,consentStatus}];
+  const assertSummary=async(teacher,expected)=>{
+    const data=await teacher(dashboard);
+    assert.deepEqual(data.students,expected);
+    for(const key of ['candidates','consents','verifications','policies'])assert.deepEqual(data[key],[]);
+    assert.equal(data.policy.version,policy.version);
+    assert.equal(data.policy.reviewReference,undefined);
+  };
+  await assertSummary(before,summary('granted'));
+  await assertSummary(after,[]);
+  await student('/login',{username:'student1',password});
+  assert.deepEqual((await student(dashboard)).students,[]);
+  const ownerView=await f.owner(dashboard);
+  assert.equal(ownerView.students[0].registrationReference,'TEST-ENROLL-1');
+  assert.equal(ownerView.verifications[0].reference,'TEST-VERIFY-001');
+  assert.equal(ownerView.consents[0].optional.test_optional,true);
+
+  const account=(await f.owner('/org/dashboard')).users.find(user=>user.id===one.student.id);
+  await f.owner('/org/accounts/'+account.id,{...account,classId:b.id,reason:'가상 학생 전반',...f.proof()});
+  await assertSummary(before,[]);
+  await assertSummary(after,summary('granted'));
+  await f.owner('/privacy/verifications/'+verification.id+'/revoke',{reason:'가상 확인 해제',...f.proof()});
+  await assertSummary(after,summary('verification_pending'));
+  const moved=(await f.owner('/org/dashboard')).users.find(user=>user.id===one.student.id);
+  await f.owner('/org/accounts/'+moved.id,{...moved,studentStatus:'withdrawn',reason:'가상 학생 퇴원',...f.proof()});
+  await assertSummary(after,[]);
+  const receipt=await parent(dashboard);
+  assert.deepEqual(receipt.students,[]);
+  assert.equal(receipt.consents[0].id,grant.consentId);
+  assert.equal(receipt.consents[0].optional.test_optional,true);
+  assert.equal(receipt.consents[0].policy.version,policy.version);
+  assert.equal(receipt.consents[0].requestId,undefined);
+  assert.equal(receipt.consents[0].fingerprint,undefined);
 });
 
 test('consent and notices survive restart; production rejects a synthetic DB',async t=>{

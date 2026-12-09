@@ -3,6 +3,7 @@ import {readFile,realpath,stat} from 'node:fs/promises';
 import {extname,relative,resolve,sep} from 'node:path';
 import {sha256} from './production-binding.mjs';
 import {handleLocalHealth} from './health-probe.mjs';
+import {readPublicAssets} from './public-assets.mjs';
 
 const contentTypes={
   '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
@@ -28,7 +29,7 @@ function assetNotFound(res){
   res.end('파일을 찾을 수 없습니다.');
 }
 
-export async function createReadxServer({service,dist,allowRequest=()=>true,cacheControl='no-cache',approvedIndexSha256,approvedAssets,checkHealth}) {
+export async function createReadxServer({service,dist,allowRequest=()=>true,cacheControl='no-cache',approvedIndexSha256,approvedAssets,checkHealth,assetCheckIntervalMs=5*60_000}) {
   const root=await realpath(dist);
   const indexPath=resolve(root,'index.html');
   if(!(await stat(indexPath)).isFile())throw Error('먼저 npm run build를 실행해 주세요.');
@@ -46,7 +47,7 @@ export async function createReadxServer({service,dist,allowRequest=()=>true,cach
     const result=checkHealth(name);
     return name==='ready'&&assetsChanged&&result==='OK'?'BUNDLE_ASSETS_CHANGED':result;
   };
-  return createServer(async(req,res)=>{
+  const server=createServer(async(req,res)=>{
     let path;
     try{path=new URL(req.url,'http://localhost').pathname;}catch{res.writeHead(400);res.end();return;}
     if(checkHealth&&handleLocalHealth(req,res,path,localHealth))return;
@@ -94,4 +95,25 @@ export async function createReadxServer({service,dist,allowRequest=()=>true,cach
       res.end('운영 파일을 확인하는 동안 이 자료를 제공할 수 없습니다.');
     }
   });
+  if(approvedAssets&&checkHealth){
+    let timer,closed=false;
+    const scheduleCheck=()=>{
+      timer=setTimeout(checkAssets,assetCheckIntervalMs);
+      timer.unref();
+    };
+    async function checkAssets(){
+      if(closed||assetsChanged)return;
+      try{
+        if(await realpath(root)!==root)throw Error();
+        const {files}=await readPublicAssets(root);
+        if(files.size!==approvedAssets.size||[...approvedAssets].some(([name,hash])=>files.get(name)!==hash)){
+          assetsChanged=true;
+        }
+      }catch{assetsChanged=true;}
+      if(!closed&&!assetsChanged)scheduleCheck();
+    }
+    server.once('listening',scheduleCheck);
+    server.once('close',()=>{closed=true;clearTimeout(timer);});
+  }
+  return server;
 }

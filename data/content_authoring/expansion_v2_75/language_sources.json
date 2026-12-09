@@ -1,0 +1,33 @@
+{
+  "checkedOn": "2026-11-29",
+  "scope": "어휘의 뜻과 낱말 뒤에 붙은 ‘-장이’, ‘-쟁이’, ‘-기’의 쓰임을 대조했다. 낱말을 보여 주는 장면과 답은 자체 집필했다.",
+  "sources": [
+    {
+      "id": "nikl-ga-neum",
+      "publisher": "국립국어원",
+      "title": "한국어기초사전 ‘가늠하다’",
+      "url": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=28115&nation=eng",
+      "locator": "둘째 뜻과 크기를 가늠한다는 쓰임",
+      "lessons": [[3, "S2"]],
+      "checkedUsage": "사물의 크기 등을 대강 짐작할 때 ‘가늠하다’를 쓸 수 있다."
+    },
+    {
+      "id": "nikl-jangi-jaengi",
+      "publisher": "국립국어원",
+      "title": "표준어 사정 원칙 제9항",
+      "url": "https://www.korean.go.kr/front/page/pageView.do?mn_id=94&page_id=P000088",
+      "locator": "제9항 붙임 2와 유기장이·멋쟁이 해설",
+      "lessons": [[6, "S5"]],
+      "checkedUsage": "수공업 기술자를 나타내는 ‘유기장이’와 사람의 차림새 특징을 가리키는 ‘멋쟁이’는 서로 다른 표기로 굳은 낱말이다."
+    },
+    {
+      "id": "nikl-ki-machine",
+      "publisher": "국립국어원",
+      "title": "한국어기초사전 ‘-기(機)’",
+      "url": "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=73337",
+      "locator": "기계나 장비를 뜻하는 접미사와 ‘세탁기’, ‘탈수기’의 예",
+      "lessons": [[6, "S6"]],
+      "checkedUsage": "‘세탁기’, ‘탈수기’의 ‘기’는 해당 기능을 하는 기계의 뜻을 더한다."
+    }
+  ]
+}

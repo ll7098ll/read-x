@@ -3,6 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import {createHash,randomUUID} from 'node:crypto';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {DatabaseSync} from 'node:sqlite';
 import { createExamService } from './exam-service.mjs';
 
 const password = 'Learning-Integration-2026';
@@ -171,7 +175,9 @@ test('old-version replacement moves only eligible unstarted students and safely 
 });
 
 test('teacher approval, immutable first answers, server grading, submission and frozen parent release', async t => {
-  const f = await fixture(t);
+  const dir=await mkdtemp(join(tmpdir(),'readx-current-reading-release-'));
+  const dbPath=join(dir,'test.sqlite'),f=await fixture(t,{dbPath});
+  t.after(()=>rm(dir,{recursive:true,force:true}));
   await f.teacher('/learning/assignments', { lessonId:f.preview.lesson.id, studentIds:[f.enrolled.student.id], level:'standard', dueAt:Date.now()+86400000 },409);
   await approve(f); const { assignment } = await f.create();
   const notices=await f.student('/notifications');
@@ -229,7 +235,35 @@ test('teacher approval, immutable first answers, server grading, submission and 
   assert.equal(changed.target,`#/teacher/classes/${first.id}`);
   assert.equal((await f.parent(`/learning/runs/${first.id}`)).note,'공개된 의견');
   assert.deepEqual(await f.parent(publication),{revision:published.revision});
+  const db=new DatabaseSync(dbPath);
+  try{
+    const releaseId=f.enrolled.student.tenantId+':'+first.id;
+    const stored=db.prepare('SELECT body FROM learning_releases WHERE id=?').get(releaseId).body;
+    const release=JSON.parse(stored);
+    const update=db.prepare('UPDATE learning_releases SET body=? WHERE id=?');
+    for(const invalid of [
+      {...release,assignmentId:randomUUID()},
+      {...release,publishedAt:release.publishedAt-1},
+      {...release,snapshot:{...release.snapshot,studentId:randomUUID()}},
+      {...release,snapshot:{...release.snapshot,revision:changedDraft.revision+1}},
+      {...release,processingWithheld:true},
+    ]){
+      update.run(JSON.stringify(invalid),releaseId);
+      await f.parent(`/learning/runs/${first.id}`,undefined,404);
+      await f.parent(publication,undefined,404);
+      assert.deepEqual((await f.parent('/learning/dashboard')).runs,[]);
+      assert.deepEqual((await f.parent('/notifications')).items,[]);
+      const overview=await f.parent('/overview');
+      assert.equal(overview.records.find(record=>record.assignmentId===assignment.id).status,'awaiting_release');
+      assert.equal(overview.totals.teacherExplanation.denominator,0);
+      assert.equal((await reviewQueue()).items[0].stage,'reading_release');
+      assert.equal((await f.teacher(`/learning/runs/${first.id}`)).publishedAt,undefined);
+    }
+    update.run(stored,releaseId);
+  }finally{db.close();}
+  assert.equal((await f.parent(`/learning/runs/${first.id}`)).note,'공개된 의견');
   const revoke=`/learning/runs/${first.id}/revoke`;
+  await f.teacher(revoke,{},409);
   await f.teacher(revoke,{revision:published.revision},409);
   await f.teacher(revoke,{revision:changedDraft.revision});
   const revoked=await f.teacher(`/learning/runs/${first.id}`);

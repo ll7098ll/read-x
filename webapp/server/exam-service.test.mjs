@@ -156,6 +156,46 @@ test('teacher assignment → two students → item statistics → parent release
   await f.parent1(`/attempts/${a1.id}`, undefined, 404);
 });
 
+test('guardian report review rejects stale saves, publication and revocation across same-time mutations and grading changes',async t=>{
+  const f=await fixture(t), base='/assignments/'+f.assignment.id;
+  const {attempt}=await f.student1(base+'/start',{});
+  const detail='/attempts/'+attempt.id, review=detail+'/review';
+  await f.student1(detail+'/submit',{});
+  await f.teacher(base+'/release',{});
+  const initial=(await f.teacher(detail)).attempt.reviewState;
+  assert.ok(initial);
+  assert.equal((await f.student1(detail)).attempt.reviewState,undefined);
+  const published=await f.teacher(review,{reviewState:initial,note:'가상 첫 의견',publish:true});
+  assert.notEqual(published.reviewState,initial);
+  const parentView=await f.parent1(detail);
+  assert.equal(parentView.attempt.reviewState,undefined);
+  assert.equal(parentView.attempt.note,'가상 첫 의견');
+  for(const body of [{note:'가상 오래된 초안'}, {note:'가상 오래된 공개',publish:true},{revoke:true}]){
+    assert.equal((await f.teacher(review,{...body,reviewState:initial},409)).code,'EXAM_GUARDIAN_REVIEW_CHANGED');
+  }
+  assert.equal((await f.parent1(detail)).attempt.note,'가상 첫 의견');
+  await f.teacher(review,{reviewState:published.reviewState,publish:true,revoke:true,note:'가상 모순'},400);
+  const saved=await f.teacher(review,{reviewState:published.reviewState,note:'가상 최신 지도 의견'});
+  assert.notEqual(saved.reviewState,published.reviewState);
+  assert.equal((await f.teacher(detail)).attempt.reviewState,saved.reviewState);
+  await f.teacher(review,{reviewState:published.reviewState,revoke:true},409);
+  assert.equal((await f.parent1(detail)).attempt.note,'가상 첫 의견');
+  const revoked=await f.teacher(review,{reviewState:saved.reviewState,note:'저장하지 않은 로컬 초안',revoke:true});
+  await f.parent1(detail,undefined,404);
+  assert.equal((await f.teacher(detail)).attempt.note,'가상 최신 지도 의견');
+  assert.notEqual(revoked.reviewState,saved.reviewState);
+  const correction={version:1,reference:'QA-GUARDIAN-FENCE',notice:'가상 문항 재검토',
+    changes:[{questionId:'g5-01-q1',kind:'void',explanation:'가상 편집 검토에서 제외했습니다.'}]};
+  const preview=await f.teacher(base+'/grading-preview',correction);
+  await f.teacher(base+'/grading',{...correction,previewHash:preview.previewHash,confirmed:true,currentPassword:password});
+  assert.equal((await f.teacher(review,{reviewState:revoked.reviewState,note:'정정 전 공개',publish:true},409)).code,'EXAM_GUARDIAN_REVIEW_CHANGED');
+  assert.equal((await f.teacher(detail)).attempt.note,'가상 최신 지도 의견');
+  const current=(await f.teacher(detail)).attempt.reviewState;
+  await f.teacher(review,{reviewState:current,note:'가상 정정 후 의견',publish:true});
+  assert.equal((await f.parent1(detail)).report.version,2);
+  assert.equal((await f.parent1(detail)).attempt.note,'가상 정정 후 의견');
+});
+
 test('teacher review queue binds exam release to current submissions and tracks guardian publication separately',async t=>{
   const f=await fixture(t),path=`/assignments/${f.assignment.id}`;
   assert.deepEqual((await f.teacher('/review-queue',{})).items,[]);
@@ -397,7 +437,7 @@ test('all void rules yield no score; restore uses a new revision and withdrawal 
   await f.student1('/notifications/read',{ids:[previous.id]},404);
   const withdraw={publishedAt:assignment.studentPublishedAt,publicationVersion:assignment.publicationVersion,reference:'EXAM-REMOVE-01',confirmed:true,currentPassword:password};
   await f.teacher(base+'/withdraw-results',{...withdraw,publishedAt:assignment.studentPublishedAt-1},409);
-  await f.teacher(base+'/withdraw-results',withdraw);
+  const firstWithdrawal=await f.teacher(base+'/withdraw-results',withdraw);
   assert.equal((await f.student1(detail)).report,null);
   assert.equal((await f.student1('/notifications')).items.length,0);
   assert.equal((await f.parent1('/notifications')).items.length,0);
@@ -407,7 +447,14 @@ test('all void rules yield no score; restore uses a new revision and withdrawal 
   await f.parent1(detail+'/print',{},404);
   assert.equal((await f.parent1('/overview')).totals.examAccuracy.percent,null);
   await f.student2(base+'/start',{},409);
-  await f.teacher(base+'/release',{});
+  const afterWithdrawal=(await f.teacher('/review-queue',{kind:'exam'})).items.find(item=>item.assignmentId===f.assignment.id&&item.release)?.release;
+  assert.ok(afterWithdrawal,'withdrawn results are eligible for a fresh review');
+  await f.teacher(base+'/release',{},409);
+  const stale=await f.teacher(base+'/release',{publicationVersion:0,gradingVersion:3},409);
+  assert.equal(stale.code,'EXAM_PUBLICATION_CHANGED');
+  await f.teacher(base+'/release',{publicationVersion:firstWithdrawal.assignment.publicationVersion,gradingVersion:2},409);
+  assert.equal((await f.student1(detail)).report,null);
+  const reissued=await f.teacher(base+'/release',{publicationVersion:firstWithdrawal.assignment.publicationVersion,gradingVersion:3});
   assert.equal((await f.student1(detail)).report.version,3);
   assert.deepEqual((await f.student1('/notifications')).items.map(n=>n.kind),['exam_result']);
   await f.parent1(detail,undefined,404);
@@ -415,6 +462,16 @@ test('all void rules yield no score; restore uses a new revision and withdrawal 
   assert.deepEqual((await f.parent1('/notifications')).items.map(n=>n.kind),['exam_result']);
   await f.teacher(base+'/withdraw-results',withdraw,409);
   assert.equal((await f.parent1(detail)).report.percent,100);
+  await f.teacher(base+'/withdraw-results',{...withdraw,publishedAt:reissued.assignment.studentPublishedAt,publicationVersion:reissued.assignment.publicationVersion});
+  const current=(await f.teacher('/review-queue',{kind:'exam'})).items.find(item=>item.assignmentId===f.assignment.id&&item.release)?.release;
+  assert.ok(current);
+  assert.notEqual(current.hash,afterWithdrawal.hash);
+  await f.teacher(base+'/release',{reviewQueueHash:afterWithdrawal.hash},409);
+  assert.equal((await f.student1(detail)).report,null);
+  await f.parent1(detail,undefined,404);
+  await f.teacher(base+'/release',{reviewQueueHash:current.hash});
+  assert.equal((await f.student1(detail)).report.version,3);
+  await f.parent1(detail,undefined,404);
 });
 
 test('server deadline, login revocation, invalid writes, origin and permission boundaries', async t => {

@@ -4,11 +4,12 @@ import { createPlacementService } from './placement-service.mjs';
 import { createCourseService } from './course-service.mjs';
 import { createCalibrationApplication } from './calibration-application.mjs';
 import { createPilotService } from './pilot-service.mjs';
-import {activeAccount,canTeachClass,classForStudents} from '../shared/organization.mjs';
+import {activeAccount,canTeachClass,classForStudents,assignmentEnrollments,hasAssignmentEnrollment} from '../shared/organization.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import {learningHoldState,validLearningHold} from './learning-content-hold.mjs';
 import {ACCESS_META} from '../shared/access-meta.mjs';
+import {currentReadingRelease} from './learning-publication.mjs';
 
 const lessons = JSON.parse(readFileSync(new URL('../src/data/corpusLessons.generated.json', import.meta.url), 'utf8'));
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
@@ -49,7 +50,7 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
     if(!state.classes.some(room=>room.tenantId===tenantId&&room.id===assignment.classId&&room.active))return [];
     const started=new Set(runs.filter(run=>run.assignmentId===assignment.id).map(run=>run.studentId));
     const eligible=new Set(state.users.filter(student=>student.tenantId===tenantId&&student.role==='student'&&
-      student.classId===assignment.classId&&activeAccount(student,at)).map(student=>student.id));
+      activeAccount(student,at)&&hasAssignmentEnrollment(state,assignment,student)).map(student=>student.id));
     return assignment.studentIds.filter(id=>eligible.has(id)&&!blocked.has(id)&&!started.has(id)&&!assignment.studentClosures?.[id]);
   };
   const moveLearningLinks=(tenantId,studentId,sourceId,assignment,at)=>{
@@ -75,7 +76,7 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
   };
   function availabilityImpact(state,tenantId,at,assignments,runs){
     const rooms=new Map(state.classes.filter(room=>room.tenantId===tenantId).map(room=>[room.id,room.name]));
-    const eligible=new Set(state.users.filter(student=>student.tenantId===tenantId&&student.role==='student'&&activeAccount(student,at)).map(student=>student.id));
+    const eligible=new Map(state.users.filter(student=>student.tenantId===tenantId&&student.role==='student'&&activeAccount(student,at)).map(student=>[student.id,student]));
     const assignmentIds=new Set(assignments.map(assignment=>assignment.id));
     const started=new Map();
     for(const run of runs){
@@ -90,7 +91,7 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
       const participants=started.get(assignment.id);
       for(const studentId of assignment.studentIds){
         if(participants?.has(studentId))startedCount++;
-        else if(at<=assignment.dueAt&&eligible.has(studentId)&&!assignment.studentClosures?.[studentId])waiting++;
+        else if(at<=assignment.dueAt&&hasAssignmentEnrollment(state,assignment,eligible.get(studentId))&&!assignment.studentClosures?.[studentId])waiting++;
       }
       if(!waiting&&!startedCount)continue;
       const rows=impact.get(assignment.lesson.id)??[];
@@ -154,12 +155,12 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
   const reviewWork=({user,state,at})=>{
     const assignments=new Map(all('learning_assignments',user.tenantId).filter(a=>canTeachClass(user,a.classId)).map(a=>[a.id,a]));
     const blocked=restrictionIds(state,at);
-    const releases=new Map(all('learning_releases',user.tenantId).filter(r=>!r.processingWithheld).map(r=>[r.id,r]));
+    const releases=new Map(all('learning_releases',user.tenantId).map(r=>[r?.id,r]));
     return all('learning_runs',user.tenantId).flatMap(run=>{
       const assignment=assignments.get(run.assignmentId);
       if(!assignment?.studentIds.includes(run.studentId)||blocked.has(run.studentId)||!['submitted','reviewed'].includes(run.status))return [];
-      const snapshot=releases.get(run.id)?.snapshot;
-      const previouslyPublished=!!snapshot&&!!run.publishedAt;
+      const snapshot=currentReadingRelease(releases.get(run.id),run,assignment)?.snapshot;
+      const previouslyPublished=!!snapshot;
       if(previouslyPublished&&reviewContent(run)===reviewContent(snapshot))return [];
       return [{run,assignment,previouslyPublished,complete:completedReview(run,assignment)}];
     });
@@ -245,13 +246,25 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
       audit('learning.approve', l.id); return { ok: true };
     }
     if (path === '/learning/dashboard' && method === 'GET') {
-      const accessible = a => u.role === 'teacher' ? canTeachClass(u,a.classId) : a.studentIds.some(id => u.role === 'student' ? id === u.id : u.childIds.includes(id));
       const stored=all('learning_assignments',u.tenantId),visibleRuns=visibleAll('learning_runs');
       const selfRuns=new Set(visibleRuns.filter(r=>r.studentId===u.id).map(r=>r.assignmentId));
+      const startedStudents=new Set(visibleRuns.map(r=>r.assignmentId+':'+r.studentId));
+      const learners=new Map(state.users.filter(v=>v.tenantId===u.tenantId&&v.role==='student').map(v=>[v.id,v]));
+      const visibleStudents=a=>u.role==='teacher'?a.studentIds:a.studentIds.filter(id=>
+        (u.role==='student'?id===u.id:u.childIds.includes(id))&&
+        (startedStudents.has(a.id+':'+id)||hasAssignmentEnrollment(state,a,learners.get(id))));
+      const accessible=a=>u.role==='teacher'?canTeachClass(u,a.classId):visibleStudents(a).length>0;
       const assignments=visibleAll('learning_assignments',stored).filter(accessible)
         .filter(a=>u.role!=='student'||!a.studentClosures?.[u.id]||selfRuns.has(a.id));
-      const runs=visibleRuns.filter(r=>u.role==='teacher'?assignments.some(a=>a.id===r.assignmentId):u.role==='student'&&r.studentId===u.id);
-      const released = visibleAll('learning_releases').filter(r => u.role === 'parent' && u.childIds.includes(r.studentId));
+      const assignmentById=new Map(assignments.map(a=>[a.id,a]));
+      const runById=new Map(visibleRuns.map(r=>[r.id,r]));
+      const releases=new Map();
+      for(const saved of all('learning_releases',u.tenantId)){
+        const release=currentReadingRelease(saved,runById.get(saved?.id),assignmentById.get(saved?.assignmentId));
+        if(release)releases.set(release.id,release);
+      }
+      const runs=visibleRuns.filter(r=>u.role==='teacher'?assignmentById.has(r.assignmentId):u.role==='student'&&r.studentId===u.id);
+      const released=u.role==='parent'?[...releases.values()].filter(r=>u.childIds.includes(r.studentId)):[];
       const approvals=new Map(all('learning_approvals',u.tenantId).map(a=>[a.id,a]));
       const replacements=new Set(u.role==='student'?stored.flatMap(a=>(a.contentReplacements??[]).map(r=>r.assignmentId)):[]);
       const selected=u.role==='student'?query?.get('assignment'):null;
@@ -276,8 +289,8 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
           ...(count?{replacement:{contentHash:approval.contentHash,count}}:{}),
           ...(replacements.has(a.id)?{replacedEdition:true}:{}),
           ...(a.studentClosures?{closedStudentIds:a.studentIds.filter(id=>a.studentClosures[id]&&(u.role==='teacher'||id===u.id))}:{}),
-          studentIds:a.studentIds.filter(id=>u.role==='teacher'||(u.role==='student'?id===u.id:u.childIds.includes(id)))};
-      }), runs: [...runs.map(r => ({ id: r.id, assignmentId: r.assignmentId, studentId: r.studentId, status: r.status, revision: r.revision, updatedAt: r.updatedAt, publishedAt: r.publishedAt,dueAtOverride:r.dueAtOverride })), ...released.map(r => ({ id: r.id, assignmentId: r.assignmentId, studentId: r.studentId, status: 'published', updatedAt: r.publishedAt, publishedAt: r.publishedAt }))] };
+          studentIds:visibleStudents(a)};
+      }), runs: [...runs.map(r => ({ id: r.id, assignmentId: r.assignmentId, studentId: r.studentId, status: r.status, revision: r.revision, updatedAt: r.updatedAt, publishedAt: releases.get(r.id)?.publishedAt,dueAtOverride:r.dueAtOverride })), ...released.map(r => ({ id: r.id, assignmentId: r.assignmentId, studentId: r.studentId, status: 'published', updatedAt: r.publishedAt, publishedAt: r.publishedAt }))] };
     }
     if (path === '/learning/assignments' && method === 'POST') {
       teacher(); const l = lessons.find(l => l.id === body.lessonId), approval = l && get('learning_approvals', l.id, u.tenantId);
@@ -286,7 +299,8 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
       const ids = [...new Set(Array.isArray(body.studentIds) ? body.studentIds : [])];
       if (!ids.length || ids.some(id => !state.users.some(s => s.id === id && s.tenantId === u.tenantId && s.role === 'student')) || !levels.includes(body.level) || !Number.isFinite(body.dueAt) || body.dueAt <= at) fail(400, '학생·글 수준·마감 시각을 확인해 주세요.');
       const classId=classForStudents(state,u,ids,body.classId,at);
-      const a = { id: randomUUID(), tenantId: u.tenantId, classId, teacherId: u.id, title: clean(body.title, 100) || l.title, lesson: structuredClone(l), contentHash: hash(l), approval: structuredClone(approval), studentIds: ids, level: body.level, dueAt: body.dueAt, createdAt: at };
+      const a = { id: randomUUID(), tenantId: u.tenantId, classId, teacherId: u.id, title: clean(body.title, 100) || l.title, lesson: structuredClone(l), contentHash: hash(l), approval: structuredClone(approval), studentIds: ids, level: body.level, dueAt: body.dueAt, createdAt: at,
+        enrollmentIds:assignmentEnrollments(state,u.tenantId,ids) };
       put('learning_assignments', a, u.tenantId); audit('learning.assign', a.id); return { assignment: summary(a) };
     }
     const replacement=/^\/learning\/assignments\/([^/]+)\/replace$/.exec(path);
@@ -311,6 +325,7 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
         body:{lessonId:current.id,studentIds,classId:source.classId,level:source.level,title:source.title,dueAt:body.dueAt}});
       const moved=new Set(studentIds);
       source.studentIds=source.studentIds.filter(id=>!moved.has(id));
+      if(source.enrollmentIds)for(const id of moved)delete source.enrollmentIds[id];
       source.contentReplacements??=[];
       source.contentReplacements.push({requestId:body.requestId,contentHash:approval.contentHash,dueAt:assignment.dueAt,
         assignmentId:assignment.id,moved:moved.size,at});
@@ -334,6 +349,7 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
       if (!a || u.role !== 'student' || !a.studentIds.includes(u.id)) fail(404, '배정된 수업을 찾을 수 없습니다.');
       const old = visibleAll('learning_runs').find(r => r.assignmentId === a.id && r.studentId === u.id);
       if (old) return view(old, a, u);
+      if(!hasAssignmentEnrollment(state,a,u))fail(409,'이전 재원 기간의 읽기 과제는 지금 시작할 수 없습니다.');
       if(blocksStart(get('learning_approvals',a.lesson.id,u.tenantId),a))fail(409,'선생님이 이 수업의 새 시작을 중지했습니다.');
       if (a.studentClosures?.[u.id]) fail(409, '재배치 전 수업입니다. 현재 계획에서 학습해 주세요.');
       if (at > a.dueAt) fail(409, '수업 제출 기간이 지났습니다. 선생님에게 문의해 주세요.');
@@ -344,16 +360,22 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
     if (match) {
       const r = get('learning_runs', match[1], u.tenantId);
       if (!r) fail(404, '수업 기록을 찾을 수 없습니다.');
+      const a = get('learning_assignments', r.assignmentId, u.tenantId);
+      if (!a) fail(404, '수업 기록을 찾을 수 없습니다.');
       if (u.role === 'parent') {
-        const published = get('learning_releases', r.id, u.tenantId);
-        if(method!=='GET'||match[2]&&match[2]!=='publication'||!published||published.processingWithheld||
-          !u.childIds.includes(r.studentId))fail(404,'공개된 자녀 기록이 없습니다.');
+        if(method!=='GET'||match[2]&&match[2]!=='publication'||!u.childIds.includes(r.studentId)){
+          fail(404,'공개된 자녀 기록이 없습니다.');
+        }
+        const published=currentReadingRelease(get('learning_releases',r.id,u.tenantId),r,a);
+        if(!published)fail(404,'공개된 자녀 기록이 없습니다.');
         if(match[2]==='publication')return {revision:published.snapshot.revision};
         return {...published.snapshot,assignment:{...published.snapshot.assignment,studentIds:[r.studentId]}};
       }
-      const a = get('learning_assignments', r.assignmentId, u.tenantId);
       if (!(u.role === 'teacher' && canTeachClass(u,a.classId)) && !(u.role === 'student' && r.studentId === u.id)) fail(404, '본인의 수업 기록만 확인할 수 있습니다.');
-      if (!match[2] && method === 'GET') return view(r, a, u);
+      if (!match[2] && method === 'GET') {
+        const release=r.publishedAt&&currentReadingRelease(get('learning_releases',r.id,u.tenantId),r,a);
+        return view(release||!r.publishedAt?r:{...r,publishedAt:undefined},a,u);
+      }
       if (match[2] === 'save' && method === 'POST') {
         if (u.role !== 'student' || r.status !== 'in_progress') fail(409, '진행 중인 본인 수업만 수정할 수 있습니다.');
         if (!clean(body.mutationId, 150)) fail(400, '저장 요청 식별자가 필요합니다.');
@@ -392,7 +414,7 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
       }
       if (match[2] === 'revoke' && method === 'POST') {
         teacher();
-        if(body.revision!==undefined&&body.revision!==r.revision)fail(409,'공개 상태가 변경되었습니다. 최신 기록을 확인해 주세요.');
+        if(body.revision!==r.revision)fail(409,'공개 상태가 변경되었습니다. 최신 기록을 확인해 주세요.');
         const removed=db.prepare('DELETE FROM learning_releases WHERE id=? AND tenant_id=?').run(u.tenantId+':'+r.id,u.tenantId);
         if(removed.changes||r.publishedAt!=null){
           delete r.publishedAt;

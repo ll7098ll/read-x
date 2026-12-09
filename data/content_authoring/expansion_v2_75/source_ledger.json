@@ -1,0 +1,69 @@
+{
+  "checkedOn": "2026-11-29",
+  "scope": "초5의 전문어 비교에 들어간 물리·수학·지구과학 개념을 원문에서 확인했다. 사진 모임, 시장, 모둠 회의와 전시장 운영 기록은 학습용 가상 자료다.",
+  "sources": [
+    {
+      "id": "openstax-physics-work",
+      "publisher": "OpenStax",
+      "title": "Work: The Scientific Definition",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition",
+      "locator": "College Physics 2e, 7.1의 변위가 없을 때의 예와 식",
+      "exposureFamilyIds": ["mechanical-work-no-displacement"],
+      "facts": {"no-displacement": "힘이 작용해도 그 힘의 작용으로 다루는 물체의 위치가 바뀌지 않으면 그 힘이 물체에 한 일은 0이다."}
+    },
+    {
+      "id": "openstax-angle-definition",
+      "publisher": "OpenStax",
+      "title": "Angles",
+      "url": "https://openstax.org/books/algebra-and-trigonometry/pages/7-1-angles",
+      "locator": "Algebra and Trigonometry, 7.1의 각 정의와 도 단위",
+      "exposureFamilyIds": ["angle-common-vertex-degree-measure"],
+      "facts": {
+        "angle": "각은 한 끝점을 공유하는 두 반직선이 이룬다.",
+        "degrees": "두 반직선이 벌어진 정도를 각의 크기로 나타내며 도 단위를 쓸 수 있다."
+      }
+    },
+    {
+      "id": "usgs-water-cycle",
+      "publisher": "미국 지질조사국",
+      "title": "Water Cycle",
+      "url": "https://www.usgs.gov/special-topics/water-science-school/water-cycle",
+      "locator": "Evaporation과 Condensation / Precipitation",
+      "exposureFamilyIds": ["water-surface-evaporation", "water-vapor-condensation-cooling", "precipitation-water-returns-to-surface"],
+      "facts": {
+        "evaporation": "지표의 액체 물 일부는 증발해 대기로 이동한다.",
+        "return": "대기 중에서 응결한 물은 비나 눈 등의 강수로 지표에 돌아올 수 있다."
+      }
+    },
+    {
+      "id": "openstax-pressure",
+      "publisher": "OpenStax",
+      "title": "Pressure",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-3-pressure",
+      "locator": "College Physics 2e, 11.3의 압력 정의와 Figure 11.5의 접촉 면적 예",
+      "exposureFamilyIds": ["pressure-normal-force-per-area"],
+      "facts": {
+        "definition": "평균 압력은 면에 수직으로 작용하는 힘을 그 면의 넓이로 나눈 값이다.",
+        "same-force": "면에 수직으로 같은 힘이 작용할 때 평균 압력은 면적이 작을수록 더 크다."
+      }
+    },
+    {
+      "id": "openstax-kinetic-friction",
+      "publisher": "OpenStax",
+      "title": "Friction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+      "locator": "College Physics 2e, 5.1의 운동 마찰과 상대 운동 설명",
+      "exposureFamilyIds": ["kinetic-friction-opposes-relative-slip"],
+      "facts": {"slip": "맞닿은 두 면이 서로 미끄러질 때 운동 마찰력은 두 면의 상대적 미끄러짐을 방해하는 방향으로 작용한다."}
+    },
+    {
+      "id": "nps-superposition",
+      "publisher": "미국 국립공원관리청",
+      "title": "Geologic Principles—Superposition and Original Horizontality",
+      "url": "https://home.nps.gov/articles/geologic-principles-superposition-and-original-horizontality.htm",
+      "locator": "Superposition의 퇴적 쌓임과 위아래 순서",
+      "exposureFamilyIds": ["sedimentary-superposition-undisturbed-layers"],
+      "facts": {"sequence": "퇴적 순서가 뒤바뀌지 않은 층에서는 아래층이 더 오래되었고 위층이 더 나중에 쌓였다."}
+    }
+  ]
+}

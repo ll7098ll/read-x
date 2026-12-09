@@ -13,9 +13,17 @@ export function eraseOwned({db,state:s,tenantId,subjectId,tombstone,keepRequestI
   if(started.has(a.id))a.hasStarted=true;
   a.studentIds=a.studentIds.filter(id=>id!==subjectId);
   if(a.examSupports)delete a.examSupports[subjectId];
+  if(a.enrollmentIds)delete a.enrollmentIds[subjectId];
+  if(a.studentClosures)delete a.studentClosures[subjectId];
  }
  for(const table of ['learning_assignments','pilot_sessions'])for(const row of db.prepare(`SELECT id,body FROM ${table} WHERE tenant_id=?`).all(tenantId)){
-  const a=JSON.parse(row.body);if(a.studentIds.includes(subjectId)){a.studentIds=a.studentIds.filter(id=>id!==subjectId);db.prepare(`UPDATE ${table} SET body=? WHERE id=? AND tenant_id=?`).run(JSON.stringify(a),row.id,tenantId);}
+  const a=JSON.parse(row.body);
+  if(!a.studentIds.includes(subjectId)&&!Object.hasOwn(a.enrollmentIds??{},subjectId)&&
+    !Object.hasOwn(a.studentClosures??{},subjectId))continue;
+  a.studentIds=a.studentIds.filter(id=>id!==subjectId);
+  if(a.enrollmentIds)delete a.enrollmentIds[subjectId];
+  if(a.studentClosures)delete a.studentClosures[subjectId];
+  db.prepare(`UPDATE ${table} SET body=? WHERE id=? AND tenant_id=?`).run(JSON.stringify(a),row.id,tenantId);
  }
  for(const row of db.prepare('SELECT id FROM privacy_requests WHERE tenant_id=? AND subject_id=? AND id<>?').all(tenantId,subjectId,keepRequestId)){
   if(keepRequestIds.has(row.id))continue;

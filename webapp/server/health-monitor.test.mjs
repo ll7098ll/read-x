@@ -1,11 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
+import {setTimeout as pause} from 'node:timers/promises';
+import {probeHealth} from './check-health.mjs';
 import {createHealthDelivery,readMonitorConfig,runHealthMonitor} from './health-monitor.mjs';
+import {readPublicAssets} from './public-assets.mjs';
+import {createReadxServer} from './web-server.mjs';
 
 async function fixture(t){
  const folder=await mkdtemp(join(tmpdir(),'readx-health-monitor-'));
@@ -28,6 +32,65 @@ async function fixture(t){
  const poll=(opts={},wait=30000)=>{at+=wait;return runHealthMonitor({config,now:()=>at,deliver:async event=>messages.push(event),...opts});};
  return {folder,config,codes,poll,messages};
 }
+
+test('an unrequested deployment asset change opens a monitor incident and a verified restart resolves it',async t=>{
+ const folder=await mkdtemp(join(tmpdir(),'readx-asset-monitor-'));
+ const dist=join(folder,'dist'),workbooks=join(dist,'workbooks'),workbook=join(workbooks,'lesson.html');
+ let server;
+ const close=async()=>{
+  if(!server?.listening)return;
+  server.closeAllConnections();
+  await new Promise(resolve=>server.close(resolve));
+ };
+ t.after(async()=>{await close();await rm(folder,{recursive:true,force:true});});
+ await mkdir(workbooks,{recursive:true});
+ await writeFile(join(dist,'index.html'),'<h1>Fixture</h1>');
+ const contents='<p>Approved lesson</p>';
+ await writeFile(workbook,contents);
+ const {files}=await readPublicAssets(dist);
+ const start=async port=>{
+  server=await createReadxServer({service:{handler(_req,res){res.writeHead(204).end();}},dist,
+   approvedIndexSha256:files.get('index.html'),approvedAssets:files,checkHealth:()=> 'OK',assetCheckIntervalMs:20});
+  await new Promise((resolve,reject)=>{
+   server.once('error',reject);
+   server.listen(port,'localhost',()=>{server.off('error',reject);resolve();});
+  });
+ };
+ await start(0);
+ const port=server.address().port,messages=[];
+ const config={port,label:'asset-watch-test',path:join(folder,'test.ops-monitor.sqlite'),target:{kind:'log'}};
+ let at=Date.UTC(2026,10,29);
+ const poll=()=>runHealthMonitor({config,now:()=>at+=30_000,deliver:async event=>messages.push(event)});
+ const ready=async ()=>(await probeHealth(port,'ready')).checks[0].code;
+ const waitForChange=async()=>{
+  for(let step=0;step<80;step++){
+   const code=await ready();
+   if(code==='BUNDLE_ASSETS_CHANGED')return;
+   assert.equal(code,'OK');
+   await pause(25);
+  }
+  assert.fail('Approved assets changed without an alert');
+ };
+ assert.equal((await poll()).healthOk,true);
+ // Use only health probes while the altered file is still unrequested.
+ await writeFile(workbook,'changed lesson');
+ await waitForChange();
+ assert.equal((await probeHealth(port,'live')).ok,true);
+ await poll();await poll();
+ assert.deepEqual(messages.map(e=>[e.check,e.status,e.code]),[['ready','opened','BUNDLE_ASSETS_CHANGED']]);
+ assert.ok(!JSON.stringify(messages).includes('lesson.html'));
+ await writeFile(workbook,contents);
+ assert.equal(await ready(),'BUNDLE_ASSETS_CHANGED');
+ await close();
+ await start(port);
+ assert.equal(await ready(),'OK');
+ await poll();await poll();
+ assert.equal(messages.at(-1).status,'resolved');
+ assert.equal(messages.at(-1).incidentId,messages[0].incidentId);
+ await writeFile(join(workbooks,'unapproved.html'),'<p>Unexpected copy</p>');
+ await waitForChange();
+ assert.equal((await fetch('http://localhost:'+port+'/workbooks/unapproved.html')).status,404);
+});
 
 test('independent local probes signal a sustained failure, change and recovery without cascading alerts',async t=>{
  const f=await fixture(t);

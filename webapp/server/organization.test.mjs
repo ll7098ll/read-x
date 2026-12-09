@@ -765,20 +765,61 @@ test('class permissions cover exams and reading; a transfer preserves the origin
   await f.teacherA('/learning/approvals',{lessonId:p.id,contentHash:preview.contentHash,note:'반 권한 확인용 시범 승인',pilot:true});
   const la=(await f.teacherA('/learning/assignments',{lessonId:p.id,studentIds:[f.one.student.id],level:'standard',dueAt:f.now()+3600000})).assignment;
   const lr=await f.student(`/learning/assignments/${la.id}/start`,{});
+  const pending=(await f.teacherA('/assignments',{title:'가상 미시작 시험 재원 검증',studentIds:[f.one.student.id],opensAt:f.now()-1000,closesAt:f.now()+3600000})).assignment;
+  const readingBody={lessonId:p.id,studentIds:[f.one.student.id],level:'standard',dueAt:f.now()+3600000};
+  const pendingReading=(await f.teacherA('/learning/assignments',readingBody)).assignment;
+  const startExam='/assignments/'+pending.id+'/start',startReading='/learning/assignments/'+pendingReading.id+'/start';
+  const expectOldWorkEnded=async()=>{
+    assert.ok(!(await f.student('/dashboard')).assignments.some(entry=>entry.id===pending.id));
+    assert.ok(!(await f.student('/learning/dashboard')).assignments.some(entry=>entry.id===pendingReading.id));
+    assert.ok(!(await f.parent('/dashboard')).assignments.some(entry=>entry.id===pending.id));
+    assert.ok(!(await f.parent('/learning/dashboard')).assignments.some(entry=>entry.id===pendingReading.id));
+    assert.ok(!(await f.student('/overview')).records.some(entry=>[pending.id,pendingReading.id].includes(entry.assignmentId)));
+    assert.ok(!(await f.student('/notifications')).items.some(entry=>entry.target.includes(pendingReading.id)||entry.title==='가상 미시작 시험 재원 검증'));
+    assert.equal((await f.student(startExam,{},403)).code,'EXAM_ASSIGNMENT_REMOVED');
+    await f.student(startReading,{},409);
+  };
   await f.teacherB(`/learning/runs/${lr.id}`,undefined,404);
   const before=(await f.owner('/org/dashboard')).users.find(u=>u.id===f.one.student.id);
   await f.owner('/org/accounts/'+before.id,{...before,name:before.name,active:true,classId:f.b.id,studentStatus:'enrolled',reason:'B반으로 이동',revision:before.revision});
   await f.student('/dashboard',undefined,401);
   await f.student('/login',{username:'student1',password});
+  await expectOldWorkEnded();
+  assert.deepEqual((await f.teacherA('/dashboard')).assignments.find(entry=>entry.id===pending.id).endedEnrollmentStudentIds,[before.id]);
+  assert.equal((await f.student(`/learning/assignments/${la.id}/start`,{})).id,lr.id);
   assert.equal((await f.student(`/attempts/${attempt.id}`)).attempt.id,attempt.id);
   assert.equal((await f.teacherA(`/learning/runs/${lr.id}`)).id,lr.id);
   await f.teacherB(`/learning/runs/${lr.id}`,undefined,404);
   await f.teacherA('/assignments',{studentIds:[before.id],opensAt:f.now()-1000,closesAt:f.now()+3600000},400);
+  await f.teacherA('/learning/assignments',readingBody,400);
   const next=await f.teacherB('/assignments',{studentIds:[before.id],opensAt:f.now()-1000,closesAt:f.now()+3600000});assert.ok(next.assignment.id);
   await f.student(`/attempts/${attempt.id}/submit`,{});
   assert.equal((await f.teacherA('/review-queue',{classId:f.a.id})).items[0].assignmentId,a.id);
   assert.deepEqual((await f.teacherB('/review-queue',{})).items,[]);
   await f.teacherB('/review-queue',{classId:f.a.id},404);
+
+  const changeEnrollment=async(classId,studentStatus,reason)=>{
+    const user=(await f.owner('/org/dashboard')).users.find(entry=>entry.id===before.id);
+    await f.owner('/org/accounts/'+before.id,{name:user.name,active:true,classId,studentStatus,reason,revision:user.revision});
+  };
+  await changeEnrollment(f.a.id,'enrolled','가상 학생 원래 반 복귀');
+  await f.student('/login',{username:'student1',password});
+  await expectOldWorkEnded();
+  const changed=await f.teacherA('/assignments/'+pending.id+'/reschedule',{title:pending.title,opensAt:pending.opensAt,
+    closesAt:pending.closesAt,classId:f.a.id,studentIds:[before.id],revision:0,confirmed:true,requestId:randomUUID()});
+  assert.equal(changed.assignment.scheduleRevision,1);
+  assert.ok((await f.student(startExam,{scheduleRevision:1})).attempt.id);
+
+  const beforeLeaving=await f.exam(),beforeLeavingReading=(await f.teacherA('/learning/assignments',readingBody)).assignment;
+  await changeEnrollment(f.a.id,'withdrawn','가상 학생 퇴원');
+  await f.student('/login',{username:'student1',password},401);
+  await changeEnrollment(f.a.id,'enrolled','가상 학생 재등록');
+  await f.student('/login',{username:'student1',password});
+  await f.student('/assignments/'+beforeLeaving.id+'/start',{},403);
+  await f.student('/learning/assignments/'+beforeLeavingReading.id+'/start',{},409);
+  assert.equal((await f.student(`/attempts/${attempt.id}`)).attempt.status,'submitted');
+  const currentReading=(await f.teacherA('/learning/assignments',readingBody)).assignment;
+  assert.ok((await f.student('/learning/assignments/'+currentReading.id+'/start',{})).id);
 });
 test('single-use recovery, old-session revocation and self password change',async t=>{
   const f=await fixture(t),anonymous=f.client();
@@ -822,6 +863,37 @@ test('attendance, private consultation and class closure obey membership and rev
   await f.parent('/org/dashboard',undefined,403);
   await f.owner('/org/classes/'+f.a.id,{name:f.a.name,active:false,revision:f.a.revision},409);
   assert.equal((await f.owner('/org/dashboard')).consultations.length,1);
+});
+
+test('same-day transfer keeps attendance distinct by class and versions corrections independently',async t=>{
+  const f=await fixture(t),studentId=f.one.student.id;
+  const koreanDay=at=>new Date(at+9*3600000).toISOString().slice(0,10);
+  const previousDay=koreanDay(f.now());
+  f.setTime(Date.parse(previousDay+'T00:00:00+09:00')+86400000+60000);
+  for(const [who,username] of [[f.owner,'owner'],[f.teacherA,'teacher_a'],[f.teacherB,'teacher_b']])await who('/login',{username,password});
+  const date=koreanDay(f.now());
+  const attendance=(who,body,expected)=>who('/org/attendance',{studentId,date,status:'present',revision:0,...body},expected);
+  const original=(await attendance(f.teacherA,{classId:f.a.id,status:'late',note:'이전 반 기록'})).record;
+  const profile=(await f.owner('/org/dashboard')).users.find(user=>user.id===studentId);
+  await f.owner('/org/accounts/'+studentId,{...profile,classId:f.b.id,reason:'가상 당일 전반'});
+  await attendance(f.owner,{revision:original.revision},409);
+  await attendance(f.teacherB,{classId:f.b.id,date:previousDay},409);
+  await attendance(f.teacherA,{classId:f.a.id,date:previousDay},409);
+  const next=(await attendance(f.teacherB,{classId:f.b.id,status:'absent',note:'새 반 기록'})).record;
+  assert.equal(next.classId,f.b.id);
+  assert.notEqual(next.id,original.id);
+  await attendance(f.teacherB,{classId:f.a.id,recordId:original.id,revision:original.revision},404);
+  await attendance(f.owner,{classId:f.b.id,recordId:original.id,revision:next.revision},409);
+  await attendance(f.teacherA,{classId:f.a.id,revision:original.revision},409);
+  const corrected=(await attendance(f.teacherA,{classId:f.a.id,recordId:original.id,revision:original.revision,
+    status:'excused',note:'이전 반 수정'})).record;
+  await attendance(f.teacherA,{classId:f.a.id,recordId:original.id,revision:original.revision},409);
+
+  const history=async who=>(await who('/org/dashboard')).attendance.filter(row=>row.studentId===studentId);
+  const a=await history(f.teacherA),b=await history(f.teacherB),all=await history(f.owner);
+  assert.deepEqual(a.map(r=>[r.id,r.studentName,r.note,r.revision]),[[corrected.id,profile.name,'이전 반 수정',2]]);
+  assert.deepEqual(b.map(r=>[r.id,r.note,r.revision]),[[next.id,'새 반 기록',1]]);
+  assert.deepEqual(all.map(r=>r.classId).sort(),[f.a.id,f.b.id].sort());
 });
 
 test('independent institutions keep separate approvals and local recovery cannot create an owner',async t=>{

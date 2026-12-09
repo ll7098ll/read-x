@@ -1,10 +1,32 @@
 import { upgradePrivacy, refreshPrivacy, currentPolicy } from './privacy.mjs';
-import {restrictionIds} from './processing-restrictions.mjs';
+import {processingBlocked,restrictionIds} from './processing-restrictions.mjs';
 import {issueActivationCode,usesActivation} from './account-activation.mjs';
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
 const text = (v, max = 100) => typeof v === 'string' && v.trim().length <= max ? v.trim() : '';
 export const activeAccount = (u, at) => !!u && u.active !== false && !(u.role === 'student' && (u.studentStatus && u.studentStatus !== 'enrolled' || u.validUntil && u.validUntil <= at || u.consentStatus && !['granted','synthetic'].includes(u.consentStatus)));
 export const canTeachClass = (u, classId) => u?.role === 'teacher' && (u.isOwner || u.classIds?.includes(classId));
+const enrollmentHistory=(state,tenantId,studentId)=>(state.enrollments??[])
+  .filter(row=>row.tenantId===tenantId&&row.studentId===studentId);
+
+export function assignmentEnrollments(state,tenantId,studentIds){
+  return Object.fromEntries(studentIds.flatMap(id=>{
+    const current=enrollmentHistory(state,tenantId,id).at(-1);
+    return current&&current.endedAt==null?[[id,current.id]]:[];
+  }));
+}
+
+export function hasAssignmentEnrollment(state,assignment,student){
+  if(student?.role!=='student'||student.tenantId!==assignment.tenantId||
+    student.classId!==assignment.classId||student.studentStatus==='withdrawn')return false;
+  const history=enrollmentHistory(state,assignment.tenantId,student.id),current=history.at(-1);
+  const assigned=assignment.enrollmentIds?.[student.id];
+  if(!current)return assigned===undefined;
+  if(current.endedAt!=null||current.classId!==assignment.classId)return false;
+  if(assigned!==undefined)return assigned===current.id;
+  // Legacy assignments may predate the first enrollment record created during migration.
+  return history.length===1||assignment.createdAt>current.startedAt;
+}
+
 export const classForStudents = (s, u, ids, requested, at) => {
   const students = ids.map(id => s.users.find(v => v.id === id && v.tenantId === u.tenantId && v.role === 'student'));
   const classId = requested || students[0]?.classId;
@@ -57,7 +79,9 @@ export function organizationRoute({ s, u, path, method, body, at, uuid, makeUser
     const people = s.users.filter(v => v.tenantId === u.tenantId && (u.isOwner || v.id === u.id || v.role === 'student' && canTeachClass(u, v.classId) || v.role === 'parent' && [...v.childIds,...s.privacy.candidates.filter(c=>c.tenantId===u.tenantId&&c.parentId===v.id).map(c=>c.studentId)].some(id => s.users.some(st => st.id === id && canTeachClass(u, st.classId)))));
     const ids = new Set(people.filter(v => v.role === 'student').map(v => v.id));
     return { organization: s.organizations.find(o => o.id === u.tenantId), user: safeUser(u), classes, users: people.map(v => ({ ...safeUser(v), childIds: v.childIds.filter(id => u.isOwner || ids.has(id)) })),
-      attendance: s.attendance.filter(r => r.tenantId === u.tenantId && canTeachClass(u, r.classId)), consultations: s.consultations.filter(r => r.tenantId === u.tenantId && canTeachClass(u, r.classId)),
+      attendance: s.attendance.filter(r => r.tenantId === u.tenantId && canTeachClass(u, r.classId))
+        .map(r => ({...r,studentName:member(r.studentId)?.name || '이전 계정'})),
+      consultations: s.consultations.filter(r => r.tenantId === u.tenantId && canTeachClass(u, r.classId)),
       audit: u.isOwner ? s.audit.filter(a => a.tenantId ? a.tenantId===u.tenantId : s.users.some(v => v.id === a.actor && v.tenantId === u.tenantId)).slice(-100) : [] };
   }
   if (path === '/org/settings' && method === 'POST') {
@@ -116,9 +140,10 @@ export function organizationRoute({ s, u, path, method, body, at, uuid, makeUser
       const c = s.classes.find(c => c.id === body.classId && c.tenantId === u.tenantId && c.active);
       if (!c) fail(400, '운영 중인 반을 선택해 주세요.');
       if (body.validUntil != null && (!Number.isFinite(body.validUntil) || body.validUntil <= at)) fail(400, '이용 종료 시각을 확인해 주세요.');
-      if (v.classId !== c.id) {
-        for (const e of s.enrollments.filter(e => e.studentId === v.id && !e.endedAt)) e.endedAt = at;
-        s.enrollments.push({ id: uuid(), tenantId: u.tenantId, studentId: v.id, classId: c.id, startedAt: at, actor: u.id, reason: body.reason.trim() });
+      const wasWithdrawn=v.studentStatus==='withdrawn',withdrawn=body.studentStatus==='withdrawn';
+      if (v.classId !== c.id || wasWithdrawn!==withdrawn) {
+        for (const e of enrollmentHistory(s,u.tenantId,v.id).filter(e=>e.endedAt==null)) e.endedAt = at;
+        if(!withdrawn)s.enrollments.push({ id: uuid(), tenantId: u.tenantId, studentId: v.id, classId: c.id, startedAt: at, actor: u.id, reason: body.reason.trim() });
       }
       v.classId = c.id; v.className = c.name; v.studentStatus = body.studentStatus; v.validUntil = body.validUntil || null;
     }
@@ -141,12 +166,29 @@ export function organizationRoute({ s, u, path, method, body, at, uuid, makeUser
     parent.childIds = ids; parent.revision++; revokeSessions(parent.id); audit('guardian.links', parent.id, body.reason.trim()); return { user: safeUser(parent) };
   }
   if (path === '/org/attendance' && method === 'POST') {
-    teacher(); const v = scopedStudent(body.studentId);
+    teacher();
+    const v=member(body.studentId);
+    const classId=body.classId===undefined?v?.classId:body.classId;
+    const classroom=s.classes.find(c=>c.tenantId===u.tenantId&&c.id===classId);
+    if(v?.role!=='student'||!classroom||!canTeachClass(u,classId))fail(404,'담당 반의 학생 출석 기록을 찾을 수 없습니다.');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(body.date || '') || !Number.isFinite(Date.parse(body.date)) || new Date(body.date).toISOString().slice(0, 10) !== body.date || !['present','absent','late','excused'].includes(body.status)) fail(400, '출석 일자와 상태를 확인해 주세요.');
-    let r = s.attendance.find(r => r.tenantId === u.tenantId && r.studentId === v.id && r.date === body.date);
-    if (r && !canTeachClass(u, r.classId)) fail(403, '당시 반의 출석 수정 권한이 없습니다.');
-    if (body.revision !== (r?.revision || 0)) fail(409, '출석 기록이 변경되었습니다. 다시 확인해 주세요.');
-    if (!r) { r = { id: uuid(), tenantId: u.tenantId, classId: v.classId, studentId: v.id, date: body.date, revision: 0 }; s.attendance.push(r); }
+    if(body.note!=null&&(typeof body.note!=='string'||body.note.trim().length>1000))fail(400,'출석 메모는 1,000자 안에서 작성해 주세요.');
+    const history=enrollmentHistory(s,u.tenantId,v.id);
+    let r=s.attendance.find(row=>row.tenantId===u.tenantId&&row.classId===classId&&row.studentId===v.id&&row.date===body.date);
+    const current=v.classId===classId&&v.active!==false&&v.studentStatus!=='withdrawn'&&classroom.active;
+    if(!r&&v.classId!==classId&&!history.some(row=>row.classId===classId))fail(404,'담당 반의 학생 출석 기록을 찾을 수 없습니다.');
+    if(restrictionIds(s,at).has(v.id))throw processingBlocked();
+    const moved=history.length>1||history.some(row=>row.classId!==v.classId);
+    if(body.classId===undefined&&(moved||!current))fail(409,'학생의 재원 상태가 변경되었습니다. 반을 선택하고 다시 확인해 주세요.');
+    const recordChanged=(body.recordId!==undefined||r&&!current)&&body.recordId!==r?.id;
+    if(recordChanged||body.revision!==(r?.revision??0))fail(409,'출석 기록이 변경되었습니다. 다시 확인해 주세요.');
+    if(!r){
+      const dayStart=Date.parse(body.date+'T00:00:00+09:00');
+      const inClass=history.some(row=>row.classId===classId&&row.startedAt<dayStart+86400000&&(row.endedAt??Infinity)>dayStart);
+      if(!current||moved&&!inClass)fail(409,'선택한 날짜에 이 반의 새 출석을 기록할 수 없습니다. 반과 재원 기간을 확인해 주세요.');
+      r={id:uuid(),tenantId:u.tenantId,classId,studentId:v.id,date:body.date,revision:0,createdAt:at};
+      s.attendance.push(r);
+    }
     r.status = body.status; r.note = text(body.note, 1000); r.updatedAt = at; r.revision++; audit('attendance.save', r.id); return { record: r };
   }
   if (path === '/org/consultations' && method === 'POST') {

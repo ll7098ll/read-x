@@ -1,4 +1,4 @@
-import {classForStudents} from './organization.mjs';
+import {assignmentEnrollments,classForStudents,hasAssignmentEnrollment} from './organization.mjs';
 import {ACCESS_META} from './access-meta.mjs';
 
 const fail=(status,message)=>{throw Object.assign(Error(message),{status});};
@@ -50,15 +50,18 @@ export function changeExamSchedule({state,user,assignment,body,cancel,at,findFor
     const form=body.formId===undefined?beforeForm:findForm(body.formId,body.formVersion,body.formHash);
     const formChanged=form.id!==beforeForm.id||form.version!==beforeForm.version||form.contentHash!==beforeForm.contentHash;
     const retained=new Set(studentIds);
+    const students=new Map(state.users.filter(v=>v.tenantId===user.tenantId&&retained.has(v.id)).map(v=>[v.id,v]));
     const sameStudents=studentIds.length===previousStudents.length&&previousStudents.every(id=>retained.has(id));
-    if(!formChanged&&sameStudents&&title===assignment.title&&classId===assignment.classId&&
+    const sameEnrollment=id=>hasAssignmentEnrollment(state,assignment,students.get(id));
+    if(!formChanged&&sameStudents&&studentIds.every(sameEnrollment)&&title===assignment.title&&classId===assignment.classId&&
        body.opensAt===assignment.opensAt&&body.closesAt===assignment.closesAt){
       fail(400,'변경할 배정 내용을 선택해 주세요.');
     }
     for(const id of Object.keys(assignment.examSupports??{})){
-      if(formChanged||!retained.has(id)){delete assignment.examSupports[id];supportReviewsCleared++;}
+      if(formChanged||!sameEnrollment(id)){delete assignment.examSupports[id];supportReviewsCleared++;}
     }
     Object.assign(assignment,{title,classId,studentIds,opensAt:body.opensAt,closesAt:body.closesAt,
+      enrollmentIds:assignmentEnrollments(state,user.tenantId,studentIds),
       ...(formChanged?{form:structuredClone(form)}:{})});
   }
   assignment.scheduleRevision=revision+1;

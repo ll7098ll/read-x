@@ -37,6 +37,9 @@ const consentRevision = (hash, verification, decision) => hash(JSON.stringify([
   verification.tenantId, verification.studentId, verification.parentId, verification.id,
   decision?.requiredConsentId ?? decision?.id ?? null,
 ]));
+const guardianReceipt = ({id,studentId,studentName,policyId,policyHash,action,required,optional,at,
+  previousConsentId,requiredConsentId,termsAcknowledged}) => ({id,studentId,studentName,policyId,policyHash,
+  action,required,optional,at,previousConsentId,requiredConsentId,termsAcknowledged});
 
 export function currentGuardianDecision(s, student, at) {
   const verification = currentVerification(s, student.tenantId, student.id, at);
@@ -83,34 +86,43 @@ export function upgradePrivacy(s, uuid, at, mode = 'enforced') {
 export function privacyRoute({ s, u, path, method, body, at, uuid, hash, requireLegalDocuments=false }) {
   const audit = (action, id) => s.audit.push({ at, actor: u.id, action, id });
   const owner = () => { if (u.role !== 'teacher' || !u.isOwner) fail(403, '학원 운영 권한이 필요합니다.'); };
-  const scope = id => { const child = member(s, u.tenantId, id, 'student'); return child && (u.isOwner || u.classIds?.includes(child.classId)); };
   const revokeStudentSessions = id => { for (const [key, session] of Object.entries(s.sessions)) if (session.userId === id) delete s.sessions[key]; const student=member(s,u.tenantId,id,'student');if(student)delete student.deviceDraftKey; };
   const finish = () => { refreshPrivacy(s, at); return { ok: true }; };
   const o = s.organizations.find(o => o.id === u.tenantId);
   if (path === '/privacy/dashboard' && method === 'GET') {
-    const teacher = u.role === 'teacher';
-    const candidates = s.privacy.candidates.filter(v => v.tenantId === u.tenantId && (teacher ? scope(v.studentId) : v.parentId === u.id));
-    const verifications = s.privacy.verifications.filter(v => v.tenantId === u.tenantId && (teacher ? scope(v.studentId) : v.parentId === u.id));
-    const consents = s.privacy.consents.filter(v => v.tenantId === u.tenantId && (teacher ? scope(v.studentId) : v.parentId === u.id));
-    const allowedIds = new Set(teacher ? s.users.filter(v => v.tenantId === u.tenantId && scope(v.id)).map(v => v.id) : verifications.filter(v => !v.revokedAt && (!v.validUntil || v.validUntil > at)).map(v => v.studentId));
+    const isOwner = u.role === 'teacher' && u.isOwner;
     const policy = currentPolicy(s, u.tenantId);
+    const summary = ({id,name,consentStatus}) => ({id,name,consentStatus});
+    const base = { mode: o.privacyMode, serverNow: at, mustChangePassword: !!u.mustChangePassword,
+      policy: isOwner ? policy : publicPolicy(policy) };
+    if (!isOwner && u.role !== 'parent') {
+      const students = u.role === 'teacher' ? s.users.filter(v => v.tenantId === u.tenantId && v.role === 'student' &&
+        v.studentStatus !== 'withdrawn' && u.classIds?.includes(v.classId)).map(summary) : [];
+      return {...base, students, candidates: [], verifications: [], consents: [], policies: []};
+    }
+    const ownRecord = v => v.tenantId === u.tenantId && (isOwner || v.parentId === u.id);
+    const candidates = isOwner ? s.privacy.candidates.filter(ownRecord) : [];
+    const verifications = s.privacy.verifications.filter(ownRecord);
+    const consents = s.privacy.consents.filter(ownRecord);
     const relatedVersions=new Set(consents.map(c=>c.policyId));
-    const policies=s.privacy.policies.filter(p=>p.tenantId===u.tenantId&&(u.isOwner||relatedVersions.has(p.id)));
+    const policies=s.privacy.policies.filter(p=>p.tenantId===u.tenantId&&(isOwner||relatedVersions.has(p.id)));
     const consentPolicies=new Map(policies.map(({documents,...p})=>[p.id,publicPolicy(p)]));
-    return { mode: o.privacyMode, serverNow: at, mustChangePassword: !!u.mustChangePassword,
-      policy: u.isOwner ? policy : publicPolicy(policy),
-      policies: u.isOwner ? policies : policies.map(publicPolicy),
-      students: s.users.filter(v => v.tenantId === u.tenantId && allowedIds.has(v.id) && v.role === 'student').map(student => {
-        const summary = {id:student.id,name:student.name,consentStatus:student.consentStatus};
-        if(teacher)return {...summary,registrationReference:student.registrationReference,registrationAt:student.registrationAt};
-        const verification=currentVerification(s,u.tenantId,student.id,at);
-        return verification?.parentId===u.id?{...summary,
-          consentRevision:consentRevision(hash,verification,lastDecision(s,u.tenantId,student.id)),
-        }:summary;
-      }),
-      candidates: teacher ? candidates : [],
-      verifications: u.isOwner ? verifications : verifications.map(({ id, studentId, parentId, at, method, validUntil, revokedAt }) => ({ id, studentId, parentId, at, method, validUntil, revokedAt })),
-      consents: consents.map(c => ({ ...c, policy: consentPolicies.get(c.policyId) })) };
+    const verifiedIds = new Set(verifications.filter(v => !v.revokedAt && (!v.validUntil || v.validUntil > at)).map(v => v.studentId));
+    const students = s.users.filter(v => v.tenantId === u.tenantId && v.role === 'student' && (isOwner || verifiedIds.has(v.id))).flatMap(student => {
+      const view = summary(student);
+      if(isOwner)return [{...view,registrationReference:student.registrationReference,registrationAt:student.registrationAt}];
+      const verification=currentVerification(s,u.tenantId,student.id,at);
+      return verification?.parentId===u.id?[{...view,
+        consentRevision:consentRevision(hash,verification,lastDecision(s,u.tenantId,student.id)),
+      }]:[];
+    });
+    return {...base, students, candidates,
+      policies: isOwner ? policies : policies.map(publicPolicy),
+      verifications: isOwner ? verifications : verifications.map(({ id, studentId, parentId, at, method, validUntil, revokedAt }) => ({ id, studentId, parentId, at, method, validUntil, revokedAt })),
+      consents: consents.map(c => {
+        const consent = isOwner ? c : guardianReceipt(c);
+        return { ...consent, policy: consentPolicies.get(c.policyId) };
+      }) };
   }
   if (o.privacyMode === 'synthetic') fail(409, '가상 자료 검증 모드에서는 실제 보호자 동의를 기록할 수 없습니다.');
   if (['/privacy/policies','/privacy/policies/preview'].includes(path) && method === 'POST') {

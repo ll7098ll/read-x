@@ -310,7 +310,7 @@ export function createExamService({ dbPath, now = Date.now, allowSetup = process
       res.statusCode = status;
       if (!e.status) console.error('Exam service failed:', e instanceof SyntaxError?'저장 자료의 형식 검사 실패':e.message);
       const opsFailure=typeof e.code==='string'&&/^OPS_[A-Z_]+$/.test(e.code);
-      res.end(JSON.stringify({ error: opsFailure?'운영 정책·실행 기록 검증이 필요합니다. 서버 관리 담당자가 확인해 주세요.':e.code==='RECOVERY_SYNC_REQUIRED'?(e.committed?'변경은 DB에 저장되었지만 별도 삭제 원장 동기화를 확인하지 못했습니다. 서비스 복구 후 같은 요청 상태를 다시 확인해 주세요.':'별도 삭제 원장 동기화·복원 검증이 필요해 서비스 이용을 중지했습니다.'):e.code==='MAINTENANCE_REQUIRED'?'복구·정리 작업을 확인하는 동안 서비스 이용이 일시 중지됩니다.':status<500 ? e.message : '서버 저장에 실패했습니다. 잠시 후 다시 시도해 주세요.',...(opsFailure||['RECOVERY_SYNC_REQUIRED','MAINTENANCE_REQUIRED','RESTORE_CREDENTIALS_REQUIRED','ANSWER_STATE_CHANGED',SESSION_ACCOUNT_CHANGED].includes(e.code)?{code:e.code}:status===423?{code:'PROCESSING_RESTRICTED'}:{}) }));
+      res.end(JSON.stringify({ error: opsFailure?'운영 정책·실행 기록 검증이 필요합니다. 서버 관리 담당자가 확인해 주세요.':e.code==='RECOVERY_SYNC_REQUIRED'?(e.committed?'변경은 DB에 저장되었지만 별도 삭제 원장 동기화를 확인하지 못했습니다. 서비스 복구 후 같은 요청 상태를 다시 확인해 주세요.':'별도 삭제 원장 동기화·복원 검증이 필요해 서비스 이용을 중지했습니다.'):e.code==='MAINTENANCE_REQUIRED'?'복구·정리 작업을 확인하는 동안 서비스 이용이 일시 중지됩니다.':status<500 ? e.message : '서버 저장에 실패했습니다. 잠시 후 다시 시도해 주세요.',...(opsFailure||['RECOVERY_SYNC_REQUIRED','MAINTENANCE_REQUIRED','RESTORE_CREDENTIALS_REQUIRED','ANSWER_STATE_CHANGED','EXAM_SCHEDULE_CHANGED','EXAM_ASSIGNMENT_REMOVED','EXAM_PUBLICATION_CHANGED','EXAM_GUARDIAN_REVIEW_CHANGED',SESSION_ACCOUNT_CHANGED].includes(e.code)?{code:e.code}:status===423?{code:'PROCESSING_RESTRICTED'}:{}) }));
     }
   };
   function checkHealth(name){

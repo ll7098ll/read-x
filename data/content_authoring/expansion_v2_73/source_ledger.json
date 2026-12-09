@@ -1,0 +1,45 @@
+{
+  "checkedOn": "2026-11-29",
+  "scope": "초6의 별자리와 지도 지문 두 편에 들어간 개념을 기관 원문과 대조했다. 나머지 상황, 편집 초고, 가상 지도의 기호와 측정값은 연습을 위해 만들었다.",
+  "sources": [
+    {
+      "id": "iau-constellations",
+      "publisher": "국제천문연맹",
+      "title": "The Constellations",
+      "url": "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx",
+      "locator": "History and the Role of the IAU의 88개 목록과 경계 설명",
+      "exposureFamilyIds": ["iau-official-constellation-boundaries"],
+      "facts": {
+        "boundaries": "국제천문연맹은 별자리를 정해진 경계 안의 하늘 영역으로 정의한다.",
+        "count": "국제천문연맹이 정한 공식 별자리 목록은 88개이며 하늘 전체를 덮는다."
+      }
+    },
+    {
+      "id": "nasa-orion-shape",
+      "publisher": "미국 항공우주국",
+      "title": "The True Shape of Orion",
+      "url": "https://science.nasa.gov/asset/hubble/the-true-shape-of-orion/",
+      "locator": "About This Video의 평면 별 그림과 입체 시각화 설명",
+      "exposureFamilyIds": ["constellation-patterns-stars-at-different-distances"],
+      "facts": {"distance": "지구에서 볼 때 같은 그림에 들어 있는 별도 실제로는 지구에서 서로 다른 거리에 있을 수 있다."}
+    },
+    {
+      "id": "usgs-topographic-map-symbols",
+      "publisher": "미국 지질조사국",
+      "title": "Topographic Map Symbols",
+      "url": "https://pubs.usgs.gov/gip/TopographicMapSymbols/topomapsymbols.pdf",
+      "locator": "첫 쪽 도로·건물 등을 나타내는 기호와 기호 읽기 설명",
+      "exposureFamilyIds": ["map-symbols-showing-ground-features"],
+      "facts": {"symbols": "지도는 도로와 건물 같은 지표의 대상을 기호로 나타낸다."}
+    },
+    {
+      "id": "os-cartography-scale",
+      "publisher": "오드넌스 서베이",
+      "title": "What is Cartography?",
+      "url": "https://www.ordnancesurvey.co.uk/blog/what-is-cartography",
+      "locator": "Scale 항목의 1 대 25,000 예시",
+      "exposureFamilyIds": ["map-scale-1-to-25000-distance"],
+      "facts": {"scale": "축척 1 대 25,000 지도에서 지도 거리 1센티미터는 지상의 거리 250미터다."}
+    }
+  ]
+}

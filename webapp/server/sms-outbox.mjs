@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {restrictionIds} from '../shared/processing-restrictions.mjs';
 import {currentPolicy} from '../shared/privacy.mjs';
 import {verifiedSmsRecipient} from './guardian-sms.mjs';
+import {currentReadingRelease} from './learning-publication.mjs';
 
 const hour=3600000,retention=7*24*hour,queueLifetime=24*hour,maxAttempts=5,limit=2000;
 const publishedTime=at=>Number.isSafeInteger(at)&&at>0;
@@ -43,11 +44,10 @@ export function createSmsOutbox({db,dbId,relay,enabled,vault,transact,onError=()
     {studentId:attempt.studentId,publishedAt:attempt.parentPublishedAt}:null;
   }
   if(kind!=='reading_report')return null;
-  const run=row('learning_runs',tenantId,recordId),release=row('learning_releases',tenantId,recordId);
-  if(!run?.submittedAt||!publishedTime(run.publishedAt)||!release||release.processingWithheld||
-     release.studentId!==run.studentId||release.assignmentId!==run.assignmentId||release.publishedAt!==run.publishedAt)return null;
-  const assignment=row('learning_assignments',tenantId,run.assignmentId);
-  return assignment?.studentIds.includes(run.studentId)?{studentId:run.studentId,publishedAt:run.publishedAt}:null;
+  const run=row('learning_runs',tenantId,recordId);
+  if(!run)return null;
+  const release=currentReadingRelease(row('learning_releases',tenantId,recordId),run,row('learning_assignments',tenantId,run.assignmentId));
+  return release?{studentId:release.studentId,publishedAt:release.publishedAt}:null;
  };
  const candidate=({s,user,path,method,body})=>{
   if(user?.role!=='teacher'||!configured(s,user.tenantId))return null;

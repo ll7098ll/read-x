@@ -61,7 +61,8 @@ test('overview preserves first answers, distinguishes missing and zero, and uses
   published=await f.teacher(`/learning/runs/${r.run.id}/review`,{revision:published.revision,reviews:altered,note:'비공개 종합 수정'});
   const frozen=await f.parent('/overview',f.filters);assert.equal(frozen.totals.teacherExplanation.percent,80);assert.ok(!JSON.stringify(frozen).includes('비공개'));
   assert.equal((await f.student('/overview',f.filters)).totals.teacherExplanation.percent,60);
-  await f.teacher(`/learning/runs/${r.run.id}/revoke`,{});assert.equal((await f.parent('/overview',f.filters)).totals.teacherExplanation.denominator,0);
+  await f.teacher(`/learning/runs/${r.run.id}/revoke`,{revision:published.revision});
+  assert.equal((await f.parent('/overview',f.filters)).totals.teacherExplanation.denominator,0);
 });
 
 test('Korean date boundaries, class and student permissions and exported records match the report',async t=>{

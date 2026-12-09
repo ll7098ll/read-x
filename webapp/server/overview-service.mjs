@@ -1,8 +1,9 @@
 import {restrictionIds} from '../shared/processing-restrictions.mjs';
-import { canTeachClass } from '../shared/organization.mjs';
+import { canTeachClass,hasAssignmentEnrollment } from '../shared/organization.mjs';
 import { scoreAttempt } from '../shared/exam-grading.mjs';
 import {conditionKey,examConditions,readingSupportLabel} from '../shared/exam-support.mjs';
 import {ACCESS_META} from '../shared/access-meta.mjs';
+import {currentReadingRelease} from './learning-publication.mjs';
 
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
 export const ratio = (numerator, denominator) => ({ numerator, denominator, percent: denominator ? Math.round(numerator / denominator * 1000) / 10 : null });
@@ -46,7 +47,9 @@ export function createOverviewService({ db }) {
     if(!['/overview','/overview/export','/overview/print'].includes(path))fail(404,'리포트 요청을 찾을 수 없습니다.');
     if(!['GET','POST'].includes(method))fail(405,'조회 요청을 확인해 주세요.');
     if(path!=='/overview'&&method!=='POST')fail(405,'파일·인쇄 요청을 확인해 주세요.');
-    const blocked=restrictionIds(s,at),records=[],validExamItems=new Map(),releases=all('learning_releases',u.tenantId).filter(r=>!r.processingWithheld),runs=all('learning_runs',u.tenantId),assignments=all('learning_assignments',u.tenantId);
+    const blocked=restrictionIds(s,at),records=[],validExamItems=new Map(),runs=all('learning_runs',u.tenantId),assignments=all('learning_assignments',u.tenantId);
+    const releases=new Map(all('learning_releases',u.tenantId).map(r=>[r?.id,r]));
+    const learners=new Map(s.users.filter(v=>v.tenantId===u.tenantId&&v.role==='student').map(v=>[v.id,v]));
     const startDate=body.startDate || day(at-27*86400000),endDate=body.endDate || day(at);
     if(!validDay(startDate)||!validDay(endDate)||startDate>endDate||Date.parse(endDate)-Date.parse(startDate)>366*86400000) fail(400,'조회 기간은 올바른 날짜로 1년 이내에서 선택해 주세요.');
     const start=Date.parse(startDate+'T00:00:00+09:00'),end=Date.parse(endDate+'T23:59:59.999+09:00'),parent=u.role==='parent';
@@ -59,10 +62,12 @@ export function createOverviewService({ db }) {
     const identity=(a,id)=>({studentId:id,studentName:s.users.find(v=>v.id===id)?.name||'학생',classId:a.classId,className:s.classes.find(c=>c.id===a.classId&&c.tenantId===u.tenantId)?.name||'이전 반',title:a.title,assignedAt:a.createdAt,dueAt:a.dueAt||a.closesAt});
     for(const a of assignments)for(const id of a.studentIds){
       if(!include(a,id))continue;
-      const live=runs.find(r=>r.assignmentId===a.id&&r.studentId===id),release=live&&releases.find(r=>r.id===live.id),r=parent?release?.snapshot:live;
+      const live=runs.find(r=>r.assignmentId===a.id&&r.studentId===id);
+      if(!live&&!hasAssignmentEnrollment(s,a,learners.get(id)))continue;
+      const release=currentReadingRelease(releases.get(live?.id),live,a),r=parent?release?.snapshot:live;
       const submitted=!!r?.submittedAt,qs=a.lesson.levelQuestions?.[a.level]||a.lesson.questions;
       const observations=submitted?qs.map(q=>{const subs=r.run.responses[q.id]?.submissions||[];return {id:r.id+':'+q.id,skill:q.skill,goalId:a.lesson.goalIds?.[0]||a.lesson.id,goalTitle:a.lesson.concept||a.lesson.title,first:subs[0]||null,submissions:subs.length,review:r.reviews?.[q.id]||null};}):[];
-      const reviewedCount=observations.filter(o=>o.review).length,status=parent?release?'published':'awaiting_release':!r?'not_started':!submitted?'in_progress':r.publishedAt?'published':reviewedCount===qs.length?'reviewed':'submitted';
+      const reviewedCount=observations.filter(o=>o.review).length,status=parent?release?'published':'awaiting_release':!r?'not_started':!submitted?'in_progress':release?'published':reviewedCount===qs.length?'reviewed':'submitted';
       const sample= submitted?qs.map(q=>({q,subs:r.run.responses[q.id]?.submissions||[]})).find(v=>v.subs.length):null;
       records.push({kind:'lesson',id:a.id+':'+id,assignmentId:a.id,runId:r?.id||null,...identity(a,id),dueAt:Math.max(r?.dueAtOverride||0,a.dueAt),level:a.level,lessonTitle:a.lesson.title,status,submittedAt:submitted?r.submittedAt:null,publishedAt:release?.publishedAt||null,
         questionCount:qs.length,reviewedCount,observations,metrics:{activities:ratio(observations.filter(o=>o.first).length,parent&&!release?0:qs.length),...metrics(observations),examAccuracy:ratio(0,0)},
@@ -71,6 +76,7 @@ export function createOverviewService({ db }) {
     for(const a of s.assignments.filter(a=>a.tenantId===u.tenantId&&!a.cancelledAt))for(const id of a.studentIds){
       if(!include(a,id))continue;
       const r=s.attempts.find(r=>r.assignmentId===a.id&&r.studentId===id),submitted=r&&r.status!=='in_progress',released=!!(a.studentPublishedAt&&r?.parentPublishedAt),canScore=submitted&&(u.role==='teacher'||u.role==='student'&&a.studentPublishedAt||parent&&released);
+      if(!r&&!hasAssignmentEnrollment(s,a,learners.get(id)))continue;
       const result=canScore?scoreAttempt(r,a.form,a.gradingRevisions):null,status=parent?released?'published':'awaiting_release':!r?'not_started':!submitted?'in_progress':released?'published':'submitted';
       if (result) validExamItems.set(r.id,new Set(result.rows.filter(row=>row.outcome!=='excluded').map(row=>row.id)));
       records.push({kind:'exam',conditions:result?examConditions(r):null,gradingVersion:result?.version??null,gradingPending:result?.total===0,id:a.id+':'+id,assignmentId:a.id,runId:parent&&!released?null:r?.id||null,...identity(a,id),status,submittedAt:parent&&!released?null:submitted?r.submittedAt:null,publishedAt:released?r.parentPublishedAt:null,questionCount:a.form.passages.flatMap(p=>p.questions).length,reviewedCount:0,observations:[],

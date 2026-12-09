@@ -79,7 +79,13 @@ export function ExamPortal({ requestedRole = null }: { requestedRole?: ExamRole 
   useEffect(()=>{if(examDemo||!session?.user||mfaGate)return;const timer=setInterval(()=>{void examApi('/session').then(s=>{if(!s.user||!!s.user.processingRestricted!==!!session.user.processingRestricted||!!s.user.restoreCredentialHold!==!!session.user.restoreCredentialHold||JSON.stringify(s.user.childIds)!==JSON.stringify(session.user.childIds)){setDetail(null);setDashboard(null);setSession(s);if(s.user&&!s.user.processingRestricted)void init();}}).catch(e=>setError(e.message));},15000);return()=>clearInterval(timer);},[session?.user?.id,session?.user?.processingRestricted,session?.user?.restoreCredentialHold,JSON.stringify(session?.user?.childIds),mfaGate]);
   const run = async (action: () => Promise<unknown>) => {
     if (busy) return; setBusy(true); setError(''); setMessage('');
-    try { await action(); } catch (e) { setError(e.message); if (e.status === 401) { setSession(current=>({user:null,setupRequired:false,commissioning:current?.commissioning})); setDashboard(null); setDetail(null); } } finally { setBusy(false); }
+    try { await action(); } catch (e) {
+      if (['EXAM_SCHEDULE_CHANGED', 'EXAM_ASSIGNMENT_REMOVED', 'EXAM_PUBLICATION_CHANGED'].includes(e.code)) {
+        await refresh().catch(() => {});
+      }
+      setError(e.message);
+      if (e.status === 401) { setSession(current=>({user:null,setupRequired:false,commissioning:current?.commissioning})); setDashboard(null); setDetail(null); }
+    } finally { setBusy(false); }
   };
   const resultRequestEpoch=useRef(0);
   const open = async (id: string, questionId?: string, checkedAnswers?: Record<string, number | null>) => {
@@ -244,7 +250,7 @@ function TeacherDashboard({ dashboard: d, busy, onAction, onOpen }: { dashboard:
         {!a.cancelledAt&&<>
         {a.canChangeSchedule&&<ExamSchedulePanel key={a.id+':'+a.scheduleRevision} assignment={a} classes={d.classes??[]}
           students={d.users} forms={forms} at={d.serverNow} busy={busy} onAction={onAction}/>}
-        <div className="ex-table-wrap"><table><thead><tr><th>학생</th><th>상태</th><th>저장 답안</th><th>최근 저장</th><th>보호자</th><th>결과</th></tr></thead><tbody>{a.studentIds.map(id => { const attempt = d.attempts.find(v => v.assignmentId === a.id && v.studentId === id); return <tr key={id}><td>{name(id)}{!attempt&&a.supportPlans?.filter(plan=>plan.studentId===id&&(plan.extraMinutes||plan.readAloud)).map(plan=><small className="ex-muted" key={id}><br/>{plan.extraMinutes>0?`추가 ${plan.extraMinutes}분`:''}{plan.extraMinutes>0&&plan.readAloud?' · ':''}{plan.readAloud?'지문 읽기 승인':''}</small>)}</td><td>{attempt ? status(attempt.status) : a.closedAt ? '미응시 · 종료' : '미응시'}</td><td>{attempt ? `${attempt.answered}/${a.count}` : '—'}</td><td>{date(attempt?.lastSavedAt)}</td><td>{attempt?.parentPublishedAt ? '공개' : '비공개'}</td><td>{attempt && <button disabled={busy} onClick={() => onOpen(attempt.id)}>{attempt.status === 'in_progress' ? '진행 보기' : '개인 리포트'}</button>}</td></tr>; })}</tbody></table></div>
+        <div className="ex-table-wrap"><table><thead><tr><th>학생</th><th>상태</th><th>저장 답안</th><th>최근 저장</th><th>보호자</th><th>결과</th></tr></thead><tbody>{a.studentIds.map(id => { const attempt = d.attempts.find(v => v.assignmentId === a.id && v.studentId === id); const enrollmentEnded=a.endedEnrollmentStudentIds?.includes(id); return <tr key={id}><td>{name(id)}{!attempt&&!enrollmentEnded&&a.supportPlans?.filter(plan=>plan.studentId===id&&(plan.extraMinutes||plan.readAloud)).map(plan=><small className="ex-muted" key={id}><br/>{plan.extraMinutes>0?`추가 ${plan.extraMinutes}분`:''}{plan.extraMinutes>0&&plan.readAloud?' · ':''}{plan.readAloud?'지문 읽기 승인':''}</small>)}</td><td>{attempt ? status(attempt.status) : enrollmentEnded ? '재원 변경 · 시작 종료' : a.closedAt ? '미응시 · 종료' : '미응시'}</td><td>{attempt ? `${attempt.answered}/${a.count}` : '—'}</td><td>{date(attempt?.lastSavedAt)}</td><td>{attempt?.parentPublishedAt ? '공개' : '비공개'}</td><td>{attempt && <button disabled={busy} onClick={() => onOpen(attempt.id)}>{attempt.status === 'in_progress' ? '진행 보기' : '개인 리포트'}</button>}</td></tr>; })}</tbody></table></div>
         {!examDemo && d.user.isOwner && !a.closedAt && a.closesAt>d.serverNow && <ExamSupportPanel key={'support:'+a.scheduleRevision} assignment={a}
           students={d.users.filter(u=>u.role==='student'&&u.classId===a.classId&&u.active!==false&&
             (!u.studentStatus||u.studentStatus==='enrolled')&&(!u.validUntil||u.validUntil>d.serverNow)&&
@@ -252,7 +258,7 @@ function TeacherDashboard({ dashboard: d, busy, onAction, onOpen }: { dashboard:
             !d.attempts.some(attempt=>attempt.assignmentId===a.id&&attempt.studentId===u.id))}
           owner={d.user} busy={busy} onAction={onAction}/>}
         {!examDemo && d.user.isOwner && <ExamGradingPanel key={'grading:'+a.scheduleRevision} assignment={a} user={d.user} busy={busy} onAction={onAction}/>}
-        {!a.studentPublishedAt && <div className="ex-release"><p>결과를 공개하면 이 회차는 종료되어 미응시 학생은 새로 시작할 수 없습니다. 응시 중인 학생이 있으면 공개되지 않습니다.</p><button disabled={busy} onClick={() => { if (window.confirm('이 회차를 종료하고 학생에게 정답·해설을 공개할까요? 미응시 학생은 이후 시작할 수 없습니다.')) onAction(async () => { await examApi(`/assignments/${a.id}/release`, {scheduleRevision:a.scheduleRevision??0}); }); }}>회차 종료하고 학생 결과 공개</button></div>}
+        {!a.studentPublishedAt && <div className="ex-release"><p>결과를 공개하면 이 회차는 종료되어 미응시 학생은 새로 시작할 수 없습니다. 응시 중인 학생이 있으면 공개되지 않습니다.</p><button disabled={busy} onClick={() => { if (window.confirm('이 회차를 종료하고 학생에게 정답·해설을 공개할까요? 미응시 학생은 이후 시작할 수 없습니다.')) onAction(async () => { await examApi(`/assignments/${a.id}/release`, {scheduleRevision:a.scheduleRevision??0,publicationVersion:a.publicationVersion??0,gradingVersion:a.gradingVersion??1}); }); }}>회차 종료하고 학생 결과 공개</button></div>}
         </>}
       </section>)}
     </>}
@@ -320,10 +326,32 @@ function ExamPlayer({ detail: d, user, readServer }: { detail: ExamDetail; user:
     void (async()=>{try {
       const saved = await store.get(key);if(!alive)return;
       if (saved) { const restored = { ...d.attempt.answers };
-        for (const c of Object.values(saved.pending || {}) as Pending[]) if (items.some(q => q.id === c.id) && Number.isSafeInteger(c.seq) && c.seq > (sequences.current[c.id] || 0) && (c.choice === null || Number.isInteger(c.choice) && c.choice >= 0 && c.choice < 5)) { pending.current[c.id] = c; sequences.current[c.id] = c.seq; restored[c.id] = c.choice; }
+        const conflicts: number[] = [];
+        for (const q of items) {
+          const change = saved.pending?.[q.id] as Pending | undefined;
+          if (change?.id !== q.id || !Number.isSafeInteger(change.seq) || change.seq < 1 ||
+              (change.choice !== null && (!Number.isInteger(change.choice) || change.choice < 0 || change.choice >= q.options.length))) continue;
+          const serverSeq = sequences.current[q.id] || 0;
+          if (change.seq <= serverSeq) {
+            if ((restored[q.id] ?? null) === change.choice) continue;
+            conflicts.push(q.number);
+          } else {
+            sequences.current[q.id] = change.seq;
+          }
+          pending.current[q.id] = change;
+          restored[q.id] = change.choice;
+        }
         if (saved.dirtyFlags && Array.isArray(saved.flags) && saved.flags.every(id => items.some(q => q.id === id))) { flagRef.current = saved.flags; dirtyFlags.current = true; setFlags(saved.flags); }
         const n=saved.position;if(Number.isInteger(n)&&n>=0&&n<passages.length){position.current=n;setPIndex(n);}
-        updateAnswers(restored); if (Object.keys(pending.current).length || dirtyFlags.current) setSaveState('기기 초안 복구 · 서버 저장 대기');
+        updateAnswers(restored);
+        if (conflicts.length) {
+          recheckRef.current = true;
+          setRecheck(true);
+          setError(`${conflicts.join(', ')}번은 기기 초안과 서버에 저장된 답안이 다릅니다. 지금 화면에는 기기 초안이 표시됩니다. 서버 답안을 불러온 뒤 해당 문항을 다시 확인해 주세요.`);
+          setSaveState('서버 답안 확인 필요');
+        } else if (Object.keys(pending.current).length || dirtyFlags.current) {
+          setSaveState('기기 초안 복구 · 서버 저장 대기');
+        }
       }
       setCacheStatus(saved?examDemo?'체험 초안 복구 완료':'암호화 기기 초안 복구 완료':'보관된 기기 초안 없음');
     } catch(e) {if(alive){setCacheError(e.message);setCacheStatus('기기 초안 복구 미확인 · 서버 기록 사용');}}
@@ -450,9 +478,63 @@ function ExamPlayer({ detail: d, user, readServer }: { detail: ExamDetail; user:
   </section>;
 }
 
+function GuardianExamReview({ detail, busy, onAction }: { detail: ExamDetail; busy: boolean; onAction: (a: () => Promise<void>) => void }) {
+  const { id, reviewState, note: saved = '', parentPublishedAt } = detail.attempt;
+  const [draft, setDraft] = useState<{ base: string | undefined; text: string } | null>(null);
+  const [rejectedState, setRejectedState] = useState<string | null>(null);
+  const conflict = rejectedState !== null || (draft !== null && draft.base !== reviewState);
+  const disabled = busy || !reviewState || conflict;
+  const note = conflict ? saved : draft?.text ?? saved;
+
+  const update = (operation: 'save' | 'publish' | 'revoke') => {
+    if (disabled || !reviewState) return;
+    onAction(async () => {
+      try {
+        const result = await examApi<{ reviewState: string }>(`/attempts/${id}/review`, {
+          reviewState,
+          ...(operation === 'revoke' ? { revoke: true } : { note, ...(operation === 'publish' ? { publish: true } : {}) }),
+        });
+        setDraft(operation === 'revoke' && draft ? { base: result.reviewState, text: draft.text } : null);
+      } catch (e) {
+        if (e.code !== 'EXAM_GUARDIAN_REVIEW_CHANGED') throw e;
+        setRejectedState(reviewState);
+      }
+    });
+  };
+  const resume = (keepDraft: boolean) => {
+    setRejectedState(null);
+    setDraft(keepDraft && draft ? { base: reviewState, text: draft.text } : null);
+  };
+  return <>
+    {conflict && <div className="ex-error no-print">
+      <p role="alert">지도 의견이나 공개 상태가 바뀌었습니다. 최신 상태와 저장된 의견을 확인해 주세요.</p>
+      {draft && <details><summary>내 초안 보기</summary><p className="ex-note-text">{draft.text}</p></details>}
+      {reviewState && rejectedState !== reviewState && <div className="ex-actions">
+        <button disabled={busy} onClick={() => resume(false)}>최신 의견으로 계속</button>
+        {draft && <button disabled={busy} onClick={() => resume(true)}>내 초안 이어 쓰기</button>}
+      </div>}
+    </div>}
+    {(!reviewState || rejectedState === reviewState) && <button className="no-print" disabled={busy} onClick={() => onAction(async () => {})}>최신 검토 상태 확인</button>}
+    <label>{conflict ? '서버에 저장된 의견' : '학생·보호자에게 전할 관찰과 다음 활동'}
+      <textarea rows={4} value={note} maxLength={2000} readOnly={disabled}
+        onChange={e => setDraft(e.target.value === saved ? null : { base: reviewState, text: e.target.value })}
+        placeholder="실제 응답 문항을 근거로 지도 의견을 적어 주세요."/>
+    </label>
+    <div className="ex-actions no-print">
+      <button disabled={disabled} onClick={() => update('save')}>의견 저장</button>
+      <button className="ex-primary" disabled={disabled || !detail.assignment.studentPublishedAt || !note.trim()}
+        onClick={() => update('publish')}>이 의견과 결과를 보호자에게 공개</button>
+      {parentPublishedAt && <button disabled={disabled} onClick={() => update('revoke')}>보호자 공개 회수</button>}
+    </div>
+    <p className="ex-muted">{parentPublishedAt
+      ? `보호자 공개 ${date(parentPublishedAt)}. 수정한 의견은 다시 공개해야 보호자에게 반영됩니다.`
+      : '공개하면 연결된 보호자가 자신의 계정으로 리포트를 확인할 수 있습니다.'}</p>
+  </>;
+}
+
 function ResultView({ detail: original, role, busy, onAction }: { detail: ExamDetail; role: ExamRole; busy: boolean; onAction: (a: () => Promise<void>) => void }) {
   const [printDetail,setPrintDetail]=useState<ExamDetail|null>(null),[printBusy,setPrintBusy]=useState(false),[printError,setPrintError]=useState('');const d=printDetail||original;
-  const [filter, setFilter] = useState('all'), [selected, setSelected] = useState(d.initialQuestionId || ''), [note, setNote] = useState(d.attempt.note || '');
+  const [filter, setFilter] = useState('all'), [selected, setSelected] = useState(d.initialQuestionId || '');
   const [printing, setPrinting] = useState(false);
   const [unsynced,setUnsynced] = useState<number[]>([]),[recoveryError,setRecoveryError]=useState('');
   useEffect(()=>{if(role!=='student')return;let alive=true;void draftStore(d.attempt.studentId).get(`readx-exam-pending:${d.attempt.studentId}:${d.attempt.id}`).then(saved=>{if(!alive)return;setUnsynced((Object.values(saved?.pending||{}) as Pending[]).filter(c=>(d.attempt.answers?.[c.id]??null)!==c.choice).map(c=>d.form.passages.flatMap(p=>p.questions).find(q=>q.id===c.id)?.number).filter(Boolean));}).catch(e=>{if(alive)setRecoveryError(e.message);});return()=>{alive=false;};},[d.attempt.id,role]);
@@ -480,7 +562,11 @@ function ResultView({ detail: original, role, busy, onAction }: { detail: ExamDe
     <section className="ex-card"><h2>{role === 'parent' ? '아이와 함께 살펴볼 점' : '확인한 목표와 다음 학습'}</h2><div className="ex-goals">{report.goals.map(g => <article key={g.label}><b>{g.label}</b><strong>{g.correct}/{g.total}</strong><p>{g.correct === g.total ? '이번 문항에서 모두 정답을 골랐어요.' : '틀리거나 비운 문항의 근거를 다시 살펴봐요.'}</p><button className="no-print" onClick={() => { const q = report.rows.find(q => q.goal === g.label && (q.outcome === 'wrong' || q.outcome === 'unanswered')) || report.rows.find(q => q.goal === g.label && q.outcome !== 'excluded'); setFilter('all'); setSelected(q.id); setTimeout(() => document.getElementById(`report-${q.id}`)?.scrollIntoView({ behavior: 'smooth' }), 30); }}>관련 문항 보기</button></article>)}</div></section>
     {d.attempt.conditions&&<section className="ex-card"><h2>응시 조건</h2><p>{examConditionLabel(d.attempt.conditions)}</p></section>}
     {!examDemo&&role==='teacher'&&<ReadingSupportReview attempt={d.attempt} busy={busy} onAction={onAction}/>}
-    {(d.attempt.note || role === 'teacher') && <section className="ex-card"><h2><GraduationCap size={21}/> 선생님의 지도 의견</h2>{role === 'teacher' ? <><label>학생·보호자에게 전할 관찰과 다음 활동<textarea rows={4} value={note} maxLength={2000} onChange={e => setNote(e.target.value)} placeholder="실제 응답 문항을 근거로 지도 의견을 적어 주세요."/></label><div className="ex-actions no-print"><button disabled={busy} onClick={() => onAction(async () => { await examApi(`/attempts/${d.attempt.id}/review`, { note }); })}>의견 저장</button><button className="ex-primary" disabled={busy || !d.assignment.studentPublishedAt || !note.trim()} onClick={() => onAction(async () => { await examApi(`/attempts/${d.attempt.id}/review`, { note, publish: true }); })}>이 의견과 결과를 보호자에게 공개</button>{d.attempt.parentPublishedAt && <button disabled={busy} onClick={() => onAction(async () => { await examApi(`/attempts/${d.attempt.id}/review`, { note, revoke: true }); })}>보호자 공개 회수</button>}</div><p className="ex-muted">{d.attempt.parentPublishedAt ? `보호자 공개 ${date(d.attempt.parentPublishedAt)}. 수정한 의견은 다시 공개해야 보호자에게 반영됩니다.` : '공개하면 연결된 보호자가 자신의 계정으로 리포트를 확인할 수 있습니다.'}</p></> : <p className="ex-note-text">{d.attempt.note}</p>}</section>}
+    {(d.attempt.note || role === 'teacher') && <section className="ex-card">
+      <h2><GraduationCap size={21}/> 선생님의 지도 의견</h2>
+      {role === 'teacher' ? <GuardianExamReview detail={original} busy={busy} onAction={onAction}/>
+        : <p className="ex-note-text">{d.attempt.note}</p>}
+    </section>}
     <section className="ex-card"><div className="ex-section-title"><div><span className="ex-eyebrow">ANSWER → EVIDENCE → NEXT STEP</span><h2>문항별 리포트</h2></div><select className="no-print" aria-label="문항 필터" value={filter} onChange={e => setFilter(e.target.value)}><option value="all">모든 문항</option><option value="review">오답·미응답</option><option value="correct">정답</option><option value="wrong">오답</option><option value="unanswered">미응답</option>{!!report.excluded && <option value="excluded">채점 제외</option>}</select></div>
       {!rows.length && <Empty>이 조건에 해당하는 문항이 없습니다.</Empty>}{rows.map(q => { const p = d.form.passages.find(p => p.id === q.passageId); const followup = d.followups.find(f => f.questionId === q.id); return <details className="ex-report-item" key={q.id} id={`report-${q.id}`} open={printing || selected === q.id} onToggle={e => { if (!printing && e.currentTarget.open && selected !== q.id) setSelected(q.id); }}><summary onClick={e => { e.preventDefault(); setSelected(selected === q.id ? '' : q.id); }}><span className={`ex-outcome ${q.outcome}`}>{outcomeLabels[q.outcome]}</span><b>{q.number}. {q.prompt}</b><small>내 답 {q.choice === null ? '없음' : q.choice + 1} · {q.acceptedAnswers.length ? '인정 답 '+q.acceptedAnswers.map(i=>i+1).join(', ') : '채점 제외'}</small></summary><div className="ex-item-body"><p className="ex-muted">{q.domain} · {q.skill} · {q.goal}</p>{q.scenario && <blockquote><b>보기</b>{q.scenario}</blockquote>}<div className="ex-two"><div><h3>선지마다 이유가 있어요</h3>{q.options.map((o, i) => <div key={i} className={`ex-choice-report ${q.acceptedAnswers.includes(i) ? 'is-answer' : ''} ${i === q.choice ? 'is-choice' : ''}`}><strong>{i + 1}. {o}</strong><span>{q.acceptedAnswers.includes(i) && '✓ 인정 답 '}{i === q.choice && '● 내 선택'}</span><p>{q.reasons[i]}</p></div>)}</div><div>{!q.correction&&<h3>판단의 근거</h3>}{q.evidence.map(id => <EvidenceReference passage={p} id={id} key={id}/>)}<h3>{q.correction?'변경된 채점 기준':'이렇게 생각해 보세요'}</h3><p>{q.explanation}</p>{!q.correction&&<p className="ex-observation">{q.outcome === 'correct' ? '이번 문항의 정답을 골랐습니다. 판단에 쓴 근거도 확인해 보세요.' : q.choice === null ? '답을 남기지 않았습니다. 내용을 이해하지 못했다고 단정하지 않고 추가로 확인합니다.' : `선택한 선지에서 확인할 점: ${q.reasons[q.choice]} 실제 생각은 후속 질문으로 확인합니다.`}</p>}{role === 'parent' && q.outcome !== 'excluded' && <div className="ex-family-question"><HeartHandshake size={18}/><strong>함께 나눌 질문</strong><p>“어느 문장을 보면 이 답을 판단할 수 있을까? 다른 답 하나는 왜 고르지 않았는지 말해 줄래?”</p></div>}
       {role === 'teacher' && <button className="no-print" disabled={busy || !!followup || !d.assignment.studentPublishedAt || q.outcome === 'excluded'} onClick={() => onAction(async () => { await examApi(`/attempts/${d.attempt.id}/followups`, { questionId: q.id }); })}>{followup ? '보충학습 배정됨' : '이 문항 보충·새 글 확인 배정'}</button>}</div></div><details className="ex-source-text"><summary>전체 지문과 근거 위치 펼치기</summary><Passage passage={p} evidence={q.evidence}/></details>{followup && <Followup key={`${followup.id}:${followup.reviewedAt}:${followup.completedAt}`} followup={followup} role={role} busy={busy} onAction={onAction}/>}</div></details>; })}

@@ -101,5 +101,19 @@ test('audit failure rolls back restriction, paused deadlines, sessions and reque
 });
 
 test('historical-class permission cannot mutate a restricted transferred student record',async t=>{
- const f=await fixture(t),e=await f.exam(),a=f.state().classes[0],b=(await f.owner('/org/classes',{name:'다른 반'})).class;await f.owner('/org/teachers',{name:'이전 반 교사',username:'old_teacher',password,classIds:[a.id]});const teacher=f.client();await teacher('/login',{username:'old_teacher',password});let student=f.state().users.find(u=>u.id===f.one.student.id);await f.owner(`/org/accounts/${student.id}`,{revision:student.revision,name:student.name,active:true,classId:b.id,studentStatus:'enrolled',reason:'반 이동'});await f.apply(await f.request());await teacher('/login',{username:'old_teacher',password});await teacher(`/attempts/${e.attempt.id}/review`,{note:'역사 반 권한 우회'},423);assert.equal(f.state().attempts.find(a=>a.id===e.attempt.id).note,undefined);
+ const f=await fixture(t),e=await f.exam(),a=f.state().classes[0],b=(await f.owner('/org/classes',{name:'다른 반'})).class;
+ await f.owner('/org/teachers',{name:'이전 반 교사',username:'old_teacher',password,classIds:[a.id]});
+ const teacher=f.client();await teacher('/login',{username:'old_teacher',password});
+ const student=f.state().users.find(u=>u.id===f.one.student.id);
+ const date=new Date(f.now()+9*3600000).toISOString().slice(0,10);
+ const body={studentId:student.id,classId:a.id,date,status:'present',revision:0};
+ const {record}=await teacher('/org/attendance',body);
+ await f.owner(`/org/accounts/${student.id}`,{revision:student.revision,name:student.name,active:true,classId:b.id,studentStatus:'enrolled',reason:'반 이동'});
+ await f.apply(await f.request());
+ await teacher('/login',{username:'old_teacher',password});
+ await teacher(`/attempts/${e.attempt.id}/review`,{note:'역사 반 권한 우회'},423);
+ await teacher('/org/attendance',{...body,recordId:record.id,revision:record.revision,status:'absent'},423);
+ assert.deepEqual((await teacher('/org/dashboard')).attendance,[]);
+ assert.equal(f.state().attendance.find(r=>r.id===record.id).status,'present');
+ assert.equal(f.state().attempts.find(a=>a.id===e.attempt.id).note,undefined);
 });

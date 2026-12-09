@@ -1,4 +1,4 @@
-import {activeAccount} from '../shared/organization.mjs';
+import {activeAccount,hasAssignmentEnrollment} from '../shared/organization.mjs';
 import {restrictionIds} from '../shared/processing-restrictions.mjs';
 import {ACCESS_META} from '../shared/access-meta.mjs';
 
@@ -23,11 +23,13 @@ export function createNotifications({learning,hash,assistance}){
       byId.set(id,{id,kind,studentId,...(isParent?{studentName:student.name}:{}),at:when,title,target});
     };
     const exams=new Map(state.assignments.filter(a=>a.tenantId===user.tenantId).map(a=>[a.id,a]));
-    const completed=new Set();
+    const started=new Set(),completed=new Set();
     for(const attempt of state.attempts){
-      if(attempt.tenantId!==user.tenantId||!students.has(attempt.studentId)||!attempt.submittedAt)continue;
+      if(attempt.tenantId!==user.tenantId||!students.has(attempt.studentId))continue;
       const exam=exams.get(attempt.assignmentId);
       if(!exam?.studentIds.includes(attempt.studentId))continue;
+      started.add(exam.id);
+      if(!attempt.submittedAt)continue;
       completed.add(exam.id);
       if(exam.studentPublishedAt&&(!isParent||attempt.parentPublishedAt)){
         const publishedAt=isParent?attempt.parentPublishedAt:exam.studentPublishedAt;
@@ -41,7 +43,7 @@ export function createNotifications({learning,hash,assistance}){
       }
     }
     if(!isParent)for(const exam of exams.values()){
-      if(!exam.studentIds.includes(user.id))continue;
+      if(!exam.studentIds.includes(user.id)||!started.has(exam.id)&&!hasAssignmentEnrollment(state,exam,user))continue;
       if(exam.cancelledAt){
         add('exam_cancelled',exam.id,user.id,exam.cancelledAt,exam.title,'#/student/exams',exam.scheduleRevision);
       }else if(!exam.closedAt&&exam.closesAt>at&&!completed.has(exam.id)){

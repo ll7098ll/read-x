@@ -1,6 +1,7 @@
 import {IssuedActivationCodes,type ActivationInvite} from '../exam/IssuedActivationCodes';
 import React, { useEffect, useRef, useState } from 'react';
 import { examApi } from '../../services/examApi';
+import { useVisibleReportCheck } from '../../services/useVisibleReportCheck';
 import type { ExamUser } from '../../types/exam';
 import {SensitiveActionFields,sensitiveProof} from '../exam/SensitiveActionFields';
 import {legalDocumentLimits,smsNoticeFields} from '../../../shared/privacy.mjs';
@@ -105,7 +106,16 @@ export function PrivacyPanel({user,people,onChanged,commissioning=false}: {user:
   const [smsNoticeEnabled,setSmsNoticeEnabled]=useState(false);
   const [preview,setPreview]=useState<{version:string;contentHash:string}|null>(null);
   const pending=useRef(new Map<string,string>());
-  const refresh=async()=>setData(await examApi('/privacy/dashboard'));
+  const staffSummary=user.role==='teacher'&&!user.isOwner;
+  const refresh=async()=>{setData(await examApi('/privacy/dashboard'));setError('');};
+  const summaryVisible=useVisibleReportCheck(staffSummary&&data?user.id:null,{
+    load:()=>examApi('/privacy/dashboard'),
+    onCurrent:setData,
+    onUnavailable:reason=>{
+      setData(null);
+      setError(reason==='access'?'학생 동의 상태를 볼 수 있는 권한을 확인하지 못했습니다.':'연결을 확인한 뒤 학생 동의 상태를 다시 불러와 주세요.');
+    },
+  });
   useEffect(()=>{void refresh().catch(e=>setError(e.message));},[user.id]);
   useEffect(()=>{setOptional(data?.policy?.optional.map(v=>v.id)||[]);},[data?.policy?.id]);
   useEffect(()=>{setSmsNoticeEnabled(!!data?.policy?.smsNotice);},[data?.policy?.id]);
@@ -151,7 +161,9 @@ export function PrivacyPanel({user,people,onChanged,commissioning=false}: {user:
     finally{setBusy(false);}
   };
   const heading=commissioning?'개인정보 안내문':'보호자 확인·동의';
-  if(!data)return <section className="ex-card"><h2>{heading}</h2>{error?<p role="alert">{error}</p>:<p>이력을 불러오는 중입니다.</p>}</section>;
+  if(!data||!summaryVisible)return <section className="ex-card"><h2>{heading}</h2>{error?<><p role="alert">{error}</p>
+    <button type="button" onClick={()=>{setError('');void refresh().catch(e=>setError(e.message));}}>다시 불러오기</button></>
+    :<p role="status">{staffSummary?'학생 동의 상태를 확인하고 있습니다.':'이력을 불러오는 중입니다.'}</p>}</section>;
   const students=people.filter(v=>v.role==='student'),parents=people.filter(v=>v.role==='parent');
   const policyVersions=new Map(data.policies.map(p=>[p.id,p]));
   return <section className="ex-card"><h2>{heading}</h2>{error&&<p className="ex-error" role="alert">{error}</p>}{message&&<p className="ex-success" role="status">{message}</p>}
@@ -209,7 +221,7 @@ export function PrivacyPanel({user,people,onChanged,commissioning=false}: {user:
           }}><button disabled={busy||!s.consentRevision}>필수 동의 철회·이용 중지</button></form>
         </section>;})}
       </>}
-      {!commissioning&&<details><summary>기록된 동의·철회 이력 {data.consents.length}건</summary>{data.consents.slice().reverse().map(c=><article key={c.id}><p>{c.studentName} · {when(c.at)} · {c.action==='withdraw'?'필수 동의 철회':c.previousConsentId?'선택 동의 변경':'동의 선택 저장'} · 안내문 {c.policy?.version||'미게시'}{c.termsAcknowledged===true&&!c.previousConsentId&&' · 이용조건 확인'}</p>{c.action==='grant'&&<ul>{Object.entries(c.optional).map(([key,v])=><li key={key}>{c.policy?.optional.find(item=>item.id===key)?.title||key} · {v?'동의':'동의하지 않음'}</li>)}</ul>}{c.policy&&<details><summary>당시 안내문</summary><PolicyNotice policy={policyVersions.get(c.policyId)||c.policy}/></details>}</article>)}</details>}
+      {!commissioning&&!staffSummary&&<details><summary>기록된 동의·철회 이력 {data.consents.length}건</summary>{data.consents.slice().reverse().map(c=><article key={c.id}><p>{c.studentName} · {when(c.at)} · {c.action==='withdraw'?'필수 동의 철회':c.previousConsentId?'선택 동의 변경':'동의 선택 저장'} · 안내문 {c.policy?.version||'미게시'}{c.termsAcknowledged===true&&!c.previousConsentId&&' · 이용조건 확인'}</p>{c.action==='grant'&&<ul>{Object.entries(c.optional).map(([key,v])=><li key={key}>{c.policy?.optional.find(item=>item.id===key)?.title||key} · {v?'동의':'동의하지 않음'}</li>)}</ul>}{c.policy&&<details><summary>당시 안내문</summary><PolicyNotice policy={policyVersions.get(c.policyId)||c.policy}/></details>}</article>)}</details>}
     </>}
   </section>;
 }

@@ -1,0 +1,4657 @@
+{
+  "schemaVersion": "readx-six-stage-pilot-1",
+  "batch": "expansion-v2-74",
+  "asOf": "2026-11-29",
+  "sets": [
+    {
+      "id": "PV2-G1-language-04-S1-A",
+      "version": 2,
+      "microSkillId": "plan-G1-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 1,
+      "track": "language",
+      "stage": "S1",
+      "stageLabel": "뜻 익히기",
+      "variant": "A",
+      "title": "같게 시작하는 소리",
+      "purpose": "practice",
+      "familyId": "PV2-G1-language-04-S1-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G1-language-04-S1-A-p1",
+          "text": "연습: 먼저 배, 별, 펜을 들어요. 배와 별은 첫소리가 같아요. 펜의 첫소리는 달라요. 낱말의 맨 앞에 귀를 기울여요.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S1-A-p1-s1",
+              "text": "연습: 먼저 배, 별, 펜을 들어요."
+            },
+            {
+              "id": "PV2-G1-language-04-S1-A-p1-s2",
+              "text": "배와 별은 첫소리가 같아요."
+            },
+            {
+              "id": "PV2-G1-language-04-S1-A-p1-s3",
+              "text": "펜의 첫소리는 달라요."
+            },
+            {
+              "id": "PV2-G1-language-04-S1-A-p1-s4",
+              "text": "낱말의 맨 앞에 귀를 기울여요."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G1-language-04-S1-A-p2",
+          "text": "기준 낱말: 들어 볼 낱말은 비.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S1-A-p2-s1",
+              "text": "기준 낱말: 들어 볼 낱말은 비."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G1-language-04-S1-A-p3",
+          "text": "골라 듣기: 첫째, 풀. 둘째, 불. 셋째, 뿔.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S1-A-p3-s1",
+              "text": "골라 듣기: 첫째, 풀."
+            },
+            {
+              "id": "PV2-G1-language-04-S1-A-p3-s2",
+              "text": "둘째, 불."
+            },
+            {
+              "id": "PV2-G1-language-04-S1-A-p3-s3",
+              "text": "셋째, 뿔."
+            }
+          ]
+        }
+      ],
+      "charCount": 114,
+      "contentHash": "91f1ecee2c0dd4aa8d13c0da59981a39fb310cf1c83033c794d0a9413aee49a3",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "생활어·짧은 문장·직접 관찰 가능한 대상. 두 특징이나 행동을 연결하고 한두 문장으로 표현.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "낱말의 첫소리를 비교하는 방법 익히기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 연습 낱말 세 개를 먼저 들려 준 뒤 같은 첫소리와 다른 첫소리를 설명함.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G1-language-04-S1-A-Q1",
+          "kind": "single_choice",
+          "prompt": "기준 낱말과 첫소리가 같은 것은 몇째인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S1-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S1-A-p2",
+              "sentenceId": "PV2-G1-language-04-S1-A-p2-s1",
+              "quote": "들어 볼 낱말은 비",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S1-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G1-language-04-S1-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S1-A-p3",
+              "sentenceId": "PV2-G1-language-04-S1-A-p3-s2",
+              "quote": "둘째, 불",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S1-A-A1",
+              "turnIndex": 2
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "options": [
+            {
+              "text": "둘째",
+              "reason": "비와 불의 맨 앞소리는 ㅂ이에요."
+            },
+            {
+              "text": "첫째",
+              "reason": "풀은 ㅍ으로 시작해요."
+            },
+            {
+              "text": "셋째",
+              "reason": "뿔은 ㅃ으로 시작해요."
+            }
+          ],
+          "correctIndex": 0,
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G1-language-04-S1-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2,
+          "explanation": "비와 불의 맨 앞소리는 ㅂ이에요."
+        },
+        {
+          "id": "PV2-G1-language-04-S1-A-Q2",
+          "kind": "explanation",
+          "prompt": "연습에서 함께 같은 첫소리로 시작한 낱말 두 개를 말하거나 적어요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S1-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S1-A-p1",
+              "sentenceId": "PV2-G1-language-04-S1-A-p1-s2",
+              "quote": "배와 별은 첫소리가 같아요",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S1-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "배와 별.",
+          "rubric": [
+            {
+              "criterion": "연습에서 함께 같은 첫소리로 시작한 낱말 두 개를 말하거나 적어요.",
+              "levels": {
+                "0": "배와 펜을 한 짝이라고 함",
+                "1": "배나 별 하나만 댐",
+                "2": "배와 별."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S1-A-Q3",
+          "kind": "explanation",
+          "prompt": "연습에서 첫소리가 달랐던 낱말은 무엇인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S1-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S1-A-p1",
+              "sentenceId": "PV2-G1-language-04-S1-A-p1-s3",
+              "quote": "펜의 첫소리는 달라요",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S1-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "펜.",
+          "rubric": [
+            {
+              "criterion": "연습에서 첫소리가 달랐던 낱말은 무엇인가요?",
+              "levels": {
+                "0": "별이라고 말함",
+                "1": "첫소리만 적음",
+                "2": "펜."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G1-language-04-S1-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G1-language-04-S1-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "925cd6b49f5baced754f17f45d6c20db87a7288b99d576993b5bc1755015825c"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G1-language-04-S1-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "연습",
+            "text": "먼저 배, 별, 펜을 들어요. 배와 별은 첫소리가 같아요. 펜의 첫소리는 달라요. 낱말의 맨 앞에 귀를 기울여요.",
+            "paragraphId": "PV2-G1-language-04-S1-A-p1"
+          },
+          {
+            "role": "기준 낱말",
+            "text": "들어 볼 낱말은 비.",
+            "paragraphId": "PV2-G1-language-04-S1-A-p2"
+          },
+          {
+            "role": "골라 듣기",
+            "text": "첫째, 풀. 둘째, 불. 셋째, 뿔.",
+            "paragraphId": "PV2-G1-language-04-S1-A-p3"
+          }
+        ],
+        "script": "연습. 먼저 배, 별, 펜을 들어요. 배와 별은 첫소리가 같아요. 펜의 첫소리는 달라요. 낱말의 맨 앞에 귀를 기울여요.\n\n기준 낱말. 들어 볼 낱말은 비.\n\n골라 듣기. 첫째, 풀. 둘째, 불. 셋째, 뿔.",
+        "studentInstruction": "연습을 듣고 나서 기준 낱말과 같은 소리로 시작하는 번호를 골라요.",
+        "primaryQuestionId": "PV2-G1-language-04-S1-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "eb49a9d84ad8e852ff13cdcf4c9479c1faf4c712a98da911f8b7cb04c0c89e54",
+      "learnerStageLabel": "낱말의 첫소리를 비교하는 방법 익히기",
+      "presentationOrder": [
+        "PV2-G1-language-04-S1-A-Q1",
+        "PV2-G1-language-04-S1-A-Q2",
+        "PV2-G1-language-04-S1-A-Q3"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G1-language-04-S1-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "연습 낱말 세 개를 먼저 들려 준 뒤 같은 첫소리와 다른 첫소리를 설명함.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G1-language-04-S2-A",
+      "version": 2,
+      "microSkillId": "plan-G1-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 1,
+      "track": "language",
+      "stage": "S2",
+      "stageLabel": "단서 짚기",
+      "variant": "A",
+      "title": "세 낱말의 맨 앞",
+      "purpose": "practice",
+      "familyId": "PV2-G1-language-04-S2-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G1-language-04-S2-A-p1",
+          "text": "기준 낱말: 첫소리를 들을 낱말은 떡.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S2-A-p1-s1",
+              "text": "기준 낱말: 첫소리를 들을 낱말은 떡."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G1-language-04-S2-A-p2",
+          "text": "골라 듣기: 첫째, 달. 둘째, 탈. 셋째, 딸.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S2-A-p2-s1",
+              "text": "골라 듣기: 첫째, 달."
+            },
+            {
+              "id": "PV2-G1-language-04-S2-A-p2-s2",
+              "text": "둘째, 탈."
+            },
+            {
+              "id": "PV2-G1-language-04-S2-A-p2-s3",
+              "text": "셋째, 딸."
+            }
+          ]
+        }
+      ],
+      "charCount": 49,
+      "contentHash": "3d471c072fa4ab096c5dbdb79dc6dc81b7231bd3e6dc4cacd5073d1aebe84df0",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "생활어·짧은 문장·직접 관찰 가능한 대상. 두 특징이나 행동을 연결하고 한두 문장으로 표현.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "예사소리·된소리·거센소리 가운데 같은 첫소리 짚기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 첫소리 차이뿐 아니라 같은 끝소리도 짚어 들은 부분을 명료하게 함.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G1-language-04-S2-A-Q1",
+          "kind": "single_choice",
+          "prompt": "기준 낱말처럼 시작하는 것은 몇째인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S2-A-p1",
+              "sentenceId": "PV2-G1-language-04-S2-A-p1-s1",
+              "quote": "첫소리를 들을 낱말은 떡",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S2-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S2-A-p2",
+              "sentenceId": "PV2-G1-language-04-S2-A-p2-s3",
+              "quote": "셋째, 딸",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S2-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "options": [
+            {
+              "text": "첫째",
+              "reason": "달은 ㄷ으로 시작해요."
+            },
+            {
+              "text": "둘째",
+              "reason": "탈은 ㅌ으로 시작해요."
+            },
+            {
+              "text": "셋째",
+              "reason": "떡과 딸의 첫소리는 ㄸ이에요."
+            }
+          ],
+          "correctIndex": 2,
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G1-language-04-S2-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2,
+          "explanation": "떡과 딸의 첫소리는 ㄸ이에요."
+        },
+        {
+          "id": "PV2-G1-language-04-S2-A-Q2",
+          "kind": "explanation",
+          "prompt": "둘째 낱말을 들은 대로 말하거나 적어요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S2-A-p2",
+              "sentenceId": "PV2-G1-language-04-S2-A-p2-s2",
+              "quote": "둘째, 탈",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S2-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "탈.",
+          "rubric": [
+            {
+              "criterion": "둘째 낱말을 들은 대로 말하거나 적어요.",
+              "levels": {
+                "0": "달이라고 함",
+                "1": "첫소리만 내거나 말함",
+                "2": "탈."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S2-A-Q3",
+          "kind": "explanation",
+          "prompt": "첫째 낱말과 셋째 낱말에서 다른 곳을 짚고, 같은 끝소리도 말하거나 적어요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S2-A-p2",
+              "sentenceId": "PV2-G1-language-04-S2-A-p2-s1",
+              "quote": "첫째, 달",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S2-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G1-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S2-A-p2",
+              "sentenceId": "PV2-G1-language-04-S2-A-p2-s3",
+              "quote": "셋째, 딸",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S2-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "맨 앞소리가 다르고 끝에는 둘 다 ㄹ 소리가 나요.",
+          "rubric": [
+            {
+              "criterion": "첫째 낱말과 셋째 낱말에서 다른 곳을 짚고, 같은 끝소리도 말하거나 적어요.",
+              "levels": {
+                "0": "끝소리만 다르다고 함",
+                "1": "다른 자리 또는 같은 끝소리 중 하나만 말함",
+                "2": "맨 앞소리가 다르고 끝에는 둘 다 ㄹ 소리가 나요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S2-A-Q4",
+          "kind": "matching",
+          "prompt": "낱말의 맨 앞이 같은 짝을 직접 말하거나 적어요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S2-A-p1",
+              "sentenceId": "PV2-G1-language-04-S2-A-p1-s1",
+              "quote": "첫소리를 들을 낱말은 떡",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S2-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S2-A-p2",
+              "sentenceId": "PV2-G1-language-04-S2-A-p2-s3",
+              "quote": "셋째, 딸",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S2-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "떡과 딸.",
+          "rubric": [
+            {
+              "criterion": "낱말의 맨 앞이 같은 짝을 직접 말하거나 적어요.",
+              "levels": {
+                "0": "떡과 탈을 한 짝이라 함",
+                "1": "하나만 댐",
+                "2": "떡과 딸."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G1-language-04-S2-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G1-language-04-S2-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "e94859bcbe21361027b7b1bd432887a14d76b60845d5e84b42e5e9464cc3c1c5"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G1-language-04-S2-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "기준 낱말",
+            "text": "첫소리를 들을 낱말은 떡.",
+            "paragraphId": "PV2-G1-language-04-S2-A-p1"
+          },
+          {
+            "role": "골라 듣기",
+            "text": "첫째, 달. 둘째, 탈. 셋째, 딸.",
+            "paragraphId": "PV2-G1-language-04-S2-A-p2"
+          }
+        ],
+        "script": "기준 낱말. 첫소리를 들을 낱말은 떡.\n\n골라 듣기. 첫째, 달. 둘째, 탈. 셋째, 딸.",
+        "studentInstruction": "기준 낱말의 처음을 듣고 첫째, 둘째, 셋째 중 하나를 골라요.",
+        "primaryQuestionId": "PV2-G1-language-04-S2-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "141b5644963bcbc577655804c83ba26937ab74a650bc716f7752a820bf5131a4",
+      "learnerStageLabel": "예사소리·된소리·거센소리 가운데 같은 첫소리 짚기",
+      "presentationOrder": [
+        "PV2-G1-language-04-S2-A-Q1",
+        "PV2-G1-language-04-S2-A-Q2",
+        "PV2-G1-language-04-S2-A-Q3",
+        "PV2-G1-language-04-S2-A-Q4"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G1-language-04-S2-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "첫소리 차이뿐 아니라 같은 끝소리도 짚어 들은 부분을 명료하게 함.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G1-language-04-S3-A",
+      "version": 2,
+      "microSkillId": "plan-G1-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 1,
+      "track": "language",
+      "stage": "S3",
+      "stageLabel": "관계 엮기",
+      "variant": "A",
+      "title": "두 묶음에서 찾는 첫소리",
+      "purpose": "practice",
+      "familyId": "PV2-G1-language-04-S3-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G1-language-04-S3-A-p1",
+          "text": "가 묶음: 기준 낱말은 개. 첫째, 코. 둘째, 가방. 셋째, 꽃.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S3-A-p1-s1",
+              "text": "가 묶음: 기준 낱말은 개."
+            },
+            {
+              "id": "PV2-G1-language-04-S3-A-p1-s2",
+              "text": "첫째, 코."
+            },
+            {
+              "id": "PV2-G1-language-04-S3-A-p1-s3",
+              "text": "둘째, 가방."
+            },
+            {
+              "id": "PV2-G1-language-04-S3-A-p1-s4",
+              "text": "셋째, 꽃."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G1-language-04-S3-A-p2",
+          "text": "나 묶음: 기준 낱말은 쌀. 첫째, 수건. 둘째, 시장. 셋째, 썰매.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S3-A-p2-s1",
+              "text": "나 묶음: 기준 낱말은 쌀."
+            },
+            {
+              "id": "PV2-G1-language-04-S3-A-p2-s2",
+              "text": "첫째, 수건."
+            },
+            {
+              "id": "PV2-G1-language-04-S3-A-p2-s3",
+              "text": "둘째, 시장."
+            },
+            {
+              "id": "PV2-G1-language-04-S3-A-p2-s4",
+              "text": "셋째, 썰매."
+            }
+          ]
+        }
+      ],
+      "charCount": 77,
+      "contentHash": "7f77402dab382134bf174f0a271b3453c804f5c8aa03ad17871c2b5e55a9140c",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "생활어·짧은 문장·직접 관찰 가능한 대상. 두 특징이나 행동을 연결하고 한두 문장으로 표현.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "각 묶음의 기준과 고를 번호를 연결하기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 익숙하지 않은 꽈리를 꽃으로 바꿔 낱말을 아는 정도가 첫소리 판단에 주는 부담을 줄임.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G1-language-04-S3-A-Q1",
+          "kind": "explanation",
+          "prompt": "가부터 나까지, 기준 낱말과 첫소리가 같은 번호를 하나씩 적거나 말해요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S3-A-p1",
+              "sentenceId": "PV2-G1-language-04-S3-A-p1-s1",
+              "quote": "기준 낱말은 개",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S3-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S3-A-p1",
+              "sentenceId": "PV2-G1-language-04-S3-A-p1-s3",
+              "quote": "둘째, 가방",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S3-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S3-A-p2",
+              "sentenceId": "PV2-G1-language-04-S3-A-p2-s1",
+              "quote": "기준 낱말은 쌀",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S3-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G1-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S3-A-p2",
+              "sentenceId": "PV2-G1-language-04-S3-A-p2-s4",
+              "quote": "셋째, 썰매",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S3-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "가 둘째, 나 셋째.",
+          "rubric": [
+            {
+              "criterion": "가부터 나까지, 기준 낱말과 첫소리가 같은 번호를 하나씩 적거나 말해요.",
+              "levels": {
+                "0": "두 묶음에서 다른 첫소리의 낱말만 고름",
+                "1": "가와 나 중 하나만 맞힘",
+                "2": "가 둘째, 나 셋째."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G1-language-04-S3-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S3-A-Q2",
+          "kind": "explanation",
+          "prompt": "가의 첫째에서 들은 낱말을 말해요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S3-A-p1",
+              "sentenceId": "PV2-G1-language-04-S3-A-p1-s2",
+              "quote": "첫째, 코",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S3-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "코.",
+          "rubric": [
+            {
+              "criterion": "가의 첫째에서 들은 낱말을 말해요.",
+              "levels": {
+                "0": "개라고 함",
+                "1": "첫소리만 적음",
+                "2": "코."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S3-A-Q3",
+          "kind": "explanation",
+          "prompt": "나의 기준 낱말과 첫소리가 같은 낱말을 하나만 말하거나 적어요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S3-A-p2",
+              "sentenceId": "PV2-G1-language-04-S3-A-p2-s1",
+              "quote": "기준 낱말은 쌀",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S3-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G1-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S3-A-p2",
+              "sentenceId": "PV2-G1-language-04-S3-A-p2-s4",
+              "quote": "셋째, 썰매",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S3-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "썰매.",
+          "rubric": [
+            {
+              "criterion": "나의 기준 낱말과 첫소리가 같은 낱말을 하나만 말하거나 적어요.",
+              "levels": {
+                "0": "수건이라고 함",
+                "1": "맨 앞을 말하나 낱말이 빠짐",
+                "2": "썰매."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S3-A-Q4",
+          "kind": "matching",
+          "prompt": "가와 나에서 알맞게 고른 두 낱말을 가부터 차례로 이어 말해요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S3-A-p1",
+              "sentenceId": "PV2-G1-language-04-S3-A-p1-s3",
+              "quote": "둘째, 가방",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S3-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S3-A-p2",
+              "sentenceId": "PV2-G1-language-04-S3-A-p2-s4",
+              "quote": "셋째, 썰매",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S3-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "가방, 썰매.",
+          "rubric": [
+            {
+              "criterion": "가와 나에서 알맞게 고른 두 낱말을 가부터 차례로 이어 말해요.",
+              "levels": {
+                "0": "꽃, 시장이라고 함",
+                "1": "둘 중 하나만 말함",
+                "2": "가방, 썰매."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G1-language-04-S3-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G1-language-04-S3-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "10a35d83d00e43622f6ce78bafc992623fce0458a2b079648277469494321f31"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G1-language-04-S3-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "가 묶음",
+            "text": "기준 낱말은 개. 첫째, 코. 둘째, 가방. 셋째, 꽃.",
+            "paragraphId": "PV2-G1-language-04-S3-A-p1"
+          },
+          {
+            "role": "나 묶음",
+            "text": "기준 낱말은 쌀. 첫째, 수건. 둘째, 시장. 셋째, 썰매.",
+            "paragraphId": "PV2-G1-language-04-S3-A-p2"
+          }
+        ],
+        "script": "가 묶음. 기준 낱말은 개. 첫째, 코. 둘째, 가방. 셋째, 꽃.\n\n나 묶음. 기준 낱말은 쌀. 첫째, 수건. 둘째, 시장. 셋째, 썰매.",
+        "studentInstruction": "가와 나에는 서로 다른 기준 낱말이 나와요. 묶음마다 번호 하나를 고르세요.",
+        "primaryQuestionId": "PV2-G1-language-04-S3-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "8b04812673f054ca1c8db183a806e403c3bf5339a0605450eae1c814d6bd4185",
+      "learnerStageLabel": "각 묶음의 기준과 고를 번호를 연결하기",
+      "presentationOrder": [
+        "PV2-G1-language-04-S3-A-Q1",
+        "PV2-G1-language-04-S3-A-Q2",
+        "PV2-G1-language-04-S3-A-Q3",
+        "PV2-G1-language-04-S3-A-Q4"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G1-language-04-S3-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "익숙하지 않은 꽈리를 꽃으로 바꿔 낱말을 아는 정도가 첫소리 판단에 주는 부담을 줄임.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G1-language-04-S4-A",
+      "version": 2,
+      "microSkillId": "plan-G1-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 1,
+      "track": "language",
+      "stage": "S4",
+      "stageLabel": "의미 풀기",
+      "variant": "A",
+      "title": "먼저 들은 답을 다시 살피기",
+      "purpose": "practice",
+      "familyId": "PV2-G1-language-04-S4-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G1-language-04-S4-A-p1",
+          "text": "기준과 보기: 기준 낱말은 까치. 첫째, 기차. 둘째, 꼬리. 셋째, 코.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S4-A-p1-s1",
+              "text": "기준과 보기: 기준 낱말은 까치."
+            },
+            {
+              "id": "PV2-G1-language-04-S4-A-p1-s2",
+              "text": "첫째, 기차."
+            },
+            {
+              "id": "PV2-G1-language-04-S4-A-p1-s3",
+              "text": "둘째, 꼬리."
+            },
+            {
+              "id": "PV2-G1-language-04-S4-A-p1-s4",
+              "text": "셋째, 코."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G1-language-04-S4-A-p2",
+          "text": "친구의 답: 나는 첫째 낱말을 골랐어. 기준 낱말과 첫째 낱말의 첫소리가 같다고 들었어.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S4-A-p2-s1",
+              "text": "친구의 답: 나는 첫째 낱말을 골랐어."
+            },
+            {
+              "id": "PV2-G1-language-04-S4-A-p2-s2",
+              "text": "기준 낱말과 첫째 낱말의 첫소리가 같다고 들었어."
+            }
+          ]
+        }
+      ],
+      "charCount": 91,
+      "contentHash": "3cd4043e37457442d8b1b49a2cbf0a070b35500fb181ffd9e6a8d33e8f2a059f",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "생활어·짧은 문장·직접 관찰 가능한 대상. 두 특징이나 행동을 연결하고 한두 문장으로 표현.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "비슷하게 들린 첫소리의 잘못된 짝 고치기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 화면에 친구가 고른 번호를 미리 표시하지 않고 먼저 듣도록 바꿈.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G1-language-04-S4-A-Q1",
+          "kind": "explanation",
+          "prompt": "친구의 답은 듣고 나서 확인해요. 어느 번호로 고칠까요? 기준 낱말과 그 번호의 낱말을 서로 견주어 말하거나 적어요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S4-A-p1",
+              "sentenceId": "PV2-G1-language-04-S4-A-p1-s1",
+              "quote": "기준 낱말은 까치",
+              "start": 8,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S4-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S4-A-p1",
+              "sentenceId": "PV2-G1-language-04-S4-A-p1-s3",
+              "quote": "둘째, 꼬리",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S4-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S4-A-p2",
+              "sentenceId": "PV2-G1-language-04-S4-A-p2-s1",
+              "quote": "나는 첫째 낱말을 골랐어",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S4-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "둘째로 고쳐요. 까치와 꼬리는 ㄲ으로 시작해요.",
+          "rubric": [
+            {
+              "criterion": "친구의 답은 듣고 나서 확인해요. 어느 번호로 고칠까요? 기준 낱말과 그 번호의 낱말을 서로 견주어 말하거나 적어요.",
+              "levels": {
+                "0": "첫째 기차가 까치와 같은 첫소리라고 함",
+                "1": "번호를 맞히지만 두 낱말이나 첫소리가 빠짐",
+                "2": "둘째로 고쳐요. 까치와 꼬리는 ㄲ으로 시작해요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G1-language-04-S4-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S4-A-Q2",
+          "kind": "explanation",
+          "prompt": "친구가 처음 고른 번호는?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S4-A-p2",
+              "sentenceId": "PV2-G1-language-04-S4-A-p2-s1",
+              "quote": "나는 첫째 낱말을 골랐어",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S4-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "첫째.",
+          "rubric": [
+            {
+              "criterion": "친구가 처음 고른 번호는?",
+              "levels": {
+                "0": "셋째라고 함",
+                "1": "번호를 빠뜨림",
+                "2": "첫째."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S4-A-Q3",
+          "kind": "explanation",
+          "prompt": "셋째에서는 어느 낱말이 들렸나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S4-A-p1",
+              "sentenceId": "PV2-G1-language-04-S4-A-p1-s4",
+              "quote": "셋째, 코",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S4-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "코.",
+          "rubric": [
+            {
+              "criterion": "셋째에서는 어느 낱말이 들렸나요?",
+              "levels": {
+                "0": "꼬리라고 함",
+                "1": "한 글자는 맞지만 다른 소리를 덧붙임",
+                "2": "코."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S4-A-Q4",
+          "kind": "revision",
+          "prompt": "첫째와 둘째가 첫소리부터 같다고 생각한 친구에게 차이를 알려 줘요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S4-A-p1",
+              "sentenceId": "PV2-G1-language-04-S4-A-p1-s2",
+              "quote": "첫째, 기차",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S4-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S4-A-p1",
+              "sentenceId": "PV2-G1-language-04-S4-A-p1-s3",
+              "quote": "둘째, 꼬리",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S4-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "기차는 ㄱ, 꼬리는 ㄲ으로 시작해요.",
+          "rubric": [
+            {
+              "criterion": "첫째와 둘째가 첫소리부터 같다고 생각한 친구에게 차이를 알려 줘요.",
+              "levels": {
+                "0": "두 낱말 모두 ㄱ으로 시작한다고 함",
+                "1": "두 낱말만 반복함",
+                "2": "기차는 ㄱ, 꼬리는 ㄲ으로 시작해요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G1-language-04-S4-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G1-language-04-S4-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "1e1ef8ebb47ebf380b4c1638b4075c796f9c360a679cdc19e07fbae03f1ec5e0"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G1-language-04-S4-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "기준과 보기",
+            "text": "기준 낱말은 까치. 첫째, 기차. 둘째, 꼬리. 셋째, 코.",
+            "paragraphId": "PV2-G1-language-04-S4-A-p1"
+          },
+          {
+            "role": "친구의 답",
+            "text": "나는 첫째 낱말을 골랐어. 기준 낱말과 첫째 낱말의 첫소리가 같다고 들었어.",
+            "paragraphId": "PV2-G1-language-04-S4-A-p2"
+          }
+        ],
+        "script": "기준과 보기. 기준 낱말은 까치. 첫째, 기차. 둘째, 꼬리. 셋째, 코.\n\n친구의 답. 나는 첫째 낱말을 골랐어. 기준 낱말과 첫째 낱말의 첫소리가 같다고 들었어.",
+        "studentInstruction": "기준, 세 낱말, 친구의 답이 이어서 나와요. 직접 들은 첫소리로 답을 확인해요.",
+        "primaryQuestionId": "PV2-G1-language-04-S4-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "b17aff3ab9d167268886e90f78629ab70122ea5d5404c11f3e95ade6474293a3",
+      "learnerStageLabel": "비슷하게 들린 첫소리의 잘못된 짝 고치기",
+      "presentationOrder": [
+        "PV2-G1-language-04-S4-A-Q1",
+        "PV2-G1-language-04-S4-A-Q2",
+        "PV2-G1-language-04-S4-A-Q3",
+        "PV2-G1-language-04-S4-A-Q4"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G1-language-04-S4-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "화면에 친구가 고른 번호를 미리 표시하지 않고 먼저 듣도록 바꿈.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G1-language-04-S5-A",
+      "version": 2,
+      "microSkillId": "plan-G1-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 1,
+      "track": "language",
+      "stage": "S5",
+      "stageLabel": "근거 따지기",
+      "variant": "A",
+      "title": "가운데 소리에 끌린 답",
+      "purpose": "practice",
+      "familyId": "PV2-G1-language-04-S5-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G1-language-04-S5-A-p1",
+          "text": "골라 듣기: 기준 낱말은 소. 첫째, 쏙. 둘째, 솜. 셋째, 종.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S5-A-p1-s1",
+              "text": "골라 듣기: 기준 낱말은 소."
+            },
+            {
+              "id": "PV2-G1-language-04-S5-A-p1-s2",
+              "text": "첫째, 쏙."
+            },
+            {
+              "id": "PV2-G1-language-04-S5-A-p1-s3",
+              "text": "둘째, 솜."
+            },
+            {
+              "id": "PV2-G1-language-04-S5-A-p1-s4",
+              "text": "셋째, 종."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G1-language-04-S5-A-p2",
+          "text": "두 답: 유리의 말. 가운데에서 같은 소리가 나니 첫째가 맞아. 소이의 말. 시작하는 소리를 들어 보면 둘째가 맞아.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S5-A-p2-s1",
+              "text": "두 답: 유리의 말."
+            },
+            {
+              "id": "PV2-G1-language-04-S5-A-p2-s2",
+              "text": "가운데에서 같은 소리가 나니 첫째가 맞아."
+            },
+            {
+              "id": "PV2-G1-language-04-S5-A-p2-s3",
+              "text": "소이의 말."
+            },
+            {
+              "id": "PV2-G1-language-04-S5-A-p2-s4",
+              "text": "시작하는 소리를 들어 보면 둘째가 맞아."
+            }
+          ]
+        }
+      ],
+      "charCount": 103,
+      "contentHash": "eb91403092d807b8892f635478ce4d9d5cf0bb4c79e961ce9cc1a9c4ce1eba57",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "생활어·짧은 문장·직접 관찰 가능한 대상. 두 특징이나 행동을 연결하고 한두 문장으로 표현.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "가운데 소리와 처음 소리를 혼동한 설명 따지기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 쏙과 소의 가운데 소리는 실제로 같고 첫소리는 다르다는 대조를 명시함.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G1-language-04-S5-A-Q1",
+          "kind": "explanation",
+          "prompt": "유리와 소이 중 누구의 답을 고르나요? 첫째와 둘째를 기준 낱말과 각각 견주어 말하거나 적어요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S5-A-p1",
+              "sentenceId": "PV2-G1-language-04-S5-A-p1-s1",
+              "quote": "기준 낱말은 소",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S5-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S5-A-p1",
+              "sentenceId": "PV2-G1-language-04-S5-A-p1-s2",
+              "quote": "첫째, 쏙",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S5-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S5-A-p1",
+              "sentenceId": "PV2-G1-language-04-S5-A-p1-s3",
+              "quote": "둘째, 솜",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S5-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S5-A-p2",
+              "sentenceId": "PV2-G1-language-04-S5-A-p2-s4",
+              "quote": "시작하는 소리를 들어 보면 둘째가 맞아",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S5-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "소이의 둘째가 맞아요. 소와 솜은 첫소리가 ㅅ으로 같아요. 쏙은 가운데 소리가 소와 같아도 ㅆ으로 시작해요.",
+          "rubric": [
+            {
+              "criterion": "유리와 소이 중 누구의 답을 고르나요? 첫째와 둘째를 기준 낱말과 각각 견주어 말하거나 적어요.",
+              "levels": {
+                "0": "유리처럼 가운데 소리가 같다는 이유로 첫째를 고름",
+                "1": "소이 또는 둘째를 고르나 첫째와 둘째의 처음 소리를 모두 비교하지 않음",
+                "2": "소이의 둘째가 맞아요. 소와 솜은 첫소리가 ㅅ으로 같아요. 쏙은 가운데 소리가 소와 같아도 ㅆ으로 시작해요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G1-language-04-S5-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S5-A-Q2",
+          "kind": "explanation",
+          "prompt": "유리가 고른 번호는 무엇이었나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S5-A-p2",
+              "sentenceId": "PV2-G1-language-04-S5-A-p2-s2",
+              "quote": "가운데에서 같은 소리가 나니 첫째가 맞아",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S5-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "첫째.",
+          "rubric": [
+            {
+              "criterion": "유리가 고른 번호는 무엇이었나요?",
+              "levels": {
+                "0": "둘째라고 함",
+                "1": "이유만 말함",
+                "2": "첫째."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S5-A-Q3",
+          "kind": "explanation",
+          "prompt": "셋째 낱말을 들은 대로 말해요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S5-A-p1",
+              "sentenceId": "PV2-G1-language-04-S5-A-p1-s4",
+              "quote": "셋째, 종",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S5-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "종.",
+          "rubric": [
+            {
+              "criterion": "셋째 낱말을 들은 대로 말해요.",
+              "levels": {
+                "0": "솜이라고 함",
+                "1": "일부 소리만 말함",
+                "2": "종."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S5-A-Q4",
+          "kind": "matching",
+          "prompt": "기준과 둘째에서 같은 맨 앞소리는?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S5-A-p1",
+              "sentenceId": "PV2-G1-language-04-S5-A-p1-s1",
+              "quote": "기준 낱말은 소",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S5-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S5-A-p1",
+              "sentenceId": "PV2-G1-language-04-S5-A-p1-s3",
+              "quote": "둘째, 솜",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S5-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "ㅅ.",
+          "rubric": [
+            {
+              "criterion": "기준과 둘째에서 같은 맨 앞소리는?",
+              "levels": {
+                "0": "ㅆ이라고 함",
+                "1": "두 낱말만 말함",
+                "2": "ㅅ."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S5-A-Q5",
+          "kind": "revision",
+          "prompt": "“가운데가 같으면 첫소리도 같다”는 말을 이 묶음에 맞게 고쳐요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S5-A-p1",
+              "sentenceId": "PV2-G1-language-04-S5-A-p1-s1",
+              "quote": "기준 낱말은 소",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S5-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S5-A-p1",
+              "sentenceId": "PV2-G1-language-04-S5-A-p1-s2",
+              "quote": "첫째, 쏙",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S5-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "소와 쏙은 가운데 소리가 같아도 처음 소리는 달라요.",
+          "rubric": [
+            {
+              "criterion": "“가운데가 같으면 첫소리도 같다”는 말을 이 묶음에 맞게 고쳐요.",
+              "levels": {
+                "0": "쏙과 소는 맨 앞이 같다고 말함",
+                "1": "다르다고만 말함",
+                "2": "소와 쏙은 가운데 소리가 같아도 처음 소리는 달라요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G1-language-04-S5-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G1-language-04-S5-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "f1ff99c3bcaa78f049b904f42ae877291dc44710436a9af1618541792d7fb575"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G1-language-04-S5-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "골라 듣기",
+            "text": "기준 낱말은 소. 첫째, 쏙. 둘째, 솜. 셋째, 종.",
+            "paragraphId": "PV2-G1-language-04-S5-A-p1"
+          },
+          {
+            "role": "두 답",
+            "text": "유리의 말. 가운데에서 같은 소리가 나니 첫째가 맞아. 소이의 말. 시작하는 소리를 들어 보면 둘째가 맞아.",
+            "paragraphId": "PV2-G1-language-04-S5-A-p2"
+          }
+        ],
+        "script": "골라 듣기. 기준 낱말은 소. 첫째, 쏙. 둘째, 솜. 셋째, 종.\n\n두 답. 유리의 말. 가운데에서 같은 소리가 나니 첫째가 맞아. 소이의 말. 시작하는 소리를 들어 보면 둘째가 맞아.",
+        "studentInstruction": "두 친구가 다른 번호를 골라요. 낱말의 맨 앞소리를 기준으로 맞는 설명을 찾아요.",
+        "primaryQuestionId": "PV2-G1-language-04-S5-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "3983a8f657f51cb8e23c7599646e3b98d3c5d4ea7a674cac68017e7531bb6393",
+      "learnerStageLabel": "가운데 소리와 처음 소리를 혼동한 설명 따지기",
+      "presentationOrder": [
+        "PV2-G1-language-04-S5-A-Q1",
+        "PV2-G1-language-04-S5-A-Q2",
+        "PV2-G1-language-04-S5-A-Q3",
+        "PV2-G1-language-04-S5-A-Q4",
+        "PV2-G1-language-04-S5-A-Q5"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G1-language-04-S5-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "쏙과 소의 가운데 소리는 실제로 같고 첫소리는 다르다는 대조를 명시함.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G1-language-04-S6-A",
+      "version": 2,
+      "microSkillId": "plan-G1-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 1,
+      "track": "language",
+      "stage": "S6",
+      "stageLabel": "새롭게 엮기",
+      "variant": "A",
+      "title": "연습에 없던 두 소리",
+      "purpose": "transfer_check",
+      "familyId": "PV2-G1-language-04-S6-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G1-language-04-S6-A-p1",
+          "text": "가 묶음: 기준 낱말은 파도. 첫째, 피리. 둘째, 바다. 셋째, 빵.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S6-A-p1-s1",
+              "text": "가 묶음: 기준 낱말은 파도."
+            },
+            {
+              "id": "PV2-G1-language-04-S6-A-p1-s2",
+              "text": "첫째, 피리."
+            },
+            {
+              "id": "PV2-G1-language-04-S6-A-p1-s3",
+              "text": "둘째, 바다."
+            },
+            {
+              "id": "PV2-G1-language-04-S6-A-p1-s4",
+              "text": "셋째, 빵."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G1-language-04-S6-A-p2",
+          "text": "나 묶음: 기준 낱말은 토끼. 첫째, 따개비. 둘째, 두부. 셋째, 털.",
+          "sentences": [
+            {
+              "id": "PV2-G1-language-04-S6-A-p2-s1",
+              "text": "나 묶음: 기준 낱말은 토끼."
+            },
+            {
+              "id": "PV2-G1-language-04-S6-A-p2-s2",
+              "text": "첫째, 따개비."
+            },
+            {
+              "id": "PV2-G1-language-04-S6-A-p2-s3",
+              "text": "둘째, 두부."
+            },
+            {
+              "id": "PV2-G1-language-04-S6-A-p2-s4",
+              "text": "셋째, 털."
+            }
+          ]
+        }
+      ],
+      "charCount": 80,
+      "contentHash": "99b33ea241527d38c744faa3b4ced6fcf6a0d2d62c38e670f24af5693d55650b",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "생활어·짧은 문장·직접 관찰 가능한 대상. 두 특징이나 행동을 연결하고 한두 문장으로 표현.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "새 낱말에서 첫소리 비교를 두 번 적용하기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 기준 낱말과 같은 소리를 내는 보기가 어느 묶음에 있는지 자연스럽게 물음.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G1-language-04-S6-A-Q1",
+          "kind": "explanation",
+          "prompt": "가의 번호와 나의 번호를 적거나 말해요. 둘 중 한 묶음에서 첫소리가 다른 보기를 하나 더 알려 줘요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p1",
+              "sentenceId": "PV2-G1-language-04-S6-A-p1-s1",
+              "quote": "기준 낱말은 파도",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p1",
+              "sentenceId": "PV2-G1-language-04-S6-A-p1-s2",
+              "quote": "첫째, 피리",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p1",
+              "sentenceId": "PV2-G1-language-04-S6-A-p1-s3",
+              "quote": "둘째, 바다",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p2",
+              "sentenceId": "PV2-G1-language-04-S6-A-p2-s1",
+              "quote": "기준 낱말은 토끼",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p2",
+              "sentenceId": "PV2-G1-language-04-S6-A-p2-s4",
+              "quote": "셋째, 털",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "가 첫째, 나 셋째예요. 예를 들어 가의 둘째 바다는 파도와 첫소리가 달라요.",
+          "rubric": [
+            {
+              "criterion": "가의 번호와 나의 번호를 적거나 말해요. 둘 중 한 묶음에서 첫소리가 다른 보기를 하나 더 알려 줘요.",
+              "levels": {
+                "0": "가와 나의 답을 다르게 고르거나 다른 보기를 같은 첫소리라고 함",
+                "1": "두 번호나 다른 보기 중 일부가 빠짐",
+                "2": "가 첫째, 나 셋째예요. 예를 들어 가의 둘째 바다는 파도와 첫소리가 달라요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G1-language-04-S6-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S6-A-Q2",
+          "kind": "explanation",
+          "prompt": "가의 셋째 낱말은?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p1",
+              "sentenceId": "PV2-G1-language-04-S6-A-p1-s4",
+              "quote": "셋째, 빵",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "빵.",
+          "rubric": [
+            {
+              "criterion": "가의 셋째 낱말은?",
+              "levels": {
+                "0": "바다라고 함",
+                "1": "들린 첫소리만 냄",
+                "2": "빵."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S6-A-Q3",
+          "kind": "explanation",
+          "prompt": "나의 둘째 낱말은?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p2",
+              "sentenceId": "PV2-G1-language-04-S6-A-p2-s3",
+              "quote": "둘째, 두부",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "두부.",
+          "rubric": [
+            {
+              "criterion": "나의 둘째 낱말은?",
+              "levels": {
+                "0": "털이라고 함",
+                "1": "한 음절만 말함",
+                "2": "두부."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S6-A-Q4",
+          "kind": "matching",
+          "prompt": "피리가 기준 낱말과 같은 첫소리를 내는 묶음은?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p1",
+              "sentenceId": "PV2-G1-language-04-S6-A-p1-s1",
+              "quote": "기준 낱말은 파도",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p1",
+              "sentenceId": "PV2-G1-language-04-S6-A-p1-s2",
+              "quote": "첫째, 피리",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "가 묶음.",
+          "rubric": [
+            {
+              "criterion": "피리가 기준 낱말과 같은 첫소리를 내는 묶음은?",
+              "levels": {
+                "0": "나 묶음이라고 함",
+                "1": "피리만 말함",
+                "2": "가 묶음."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S6-A-Q5",
+          "kind": "revision",
+          "prompt": "“토끼와 두부가 같은 소리로 시작한다”에서 두부를 무엇으로 바꿀까요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p2",
+              "sentenceId": "PV2-G1-language-04-S6-A-p2-s1",
+              "quote": "기준 낱말은 토끼",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p2",
+              "sentenceId": "PV2-G1-language-04-S6-A-p2-s4",
+              "quote": "셋째, 털",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "털.",
+          "rubric": [
+            {
+              "criterion": "“토끼와 두부가 같은 소리로 시작한다”에서 두부를 무엇으로 바꿀까요?",
+              "levels": {
+                "0": "따개비라고 함",
+                "1": "첫소리만 말함",
+                "2": "털."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G1-language-04-S6-A-Q6",
+          "kind": "explanation",
+          "prompt": "가와 나에서 고른 낱말 두 개를 차례로 말하거나 적어요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p1",
+              "sentenceId": "PV2-G1-language-04-S6-A-p1-s2",
+              "quote": "첫째, 피리",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G1-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-04-S6-A-p2",
+              "sentenceId": "PV2-G1-language-04-S6-A-p2-s4",
+              "quote": "셋째, 털",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G1-language-04-S6-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "피리, 털.",
+          "rubric": [
+            {
+              "criterion": "가와 나에서 고른 낱말 두 개를 차례로 말하거나 적어요.",
+              "levels": {
+                "0": "바다, 두부라고 함",
+                "1": "한 낱말만 맞음",
+                "2": "피리, 털."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G1-language-04-S6-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G1-language-04-S6-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "df9423f97f014dc5030499860d652b44633fc03ec2012d0820f9d02b0b3b07d2"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G1-language-04-S6-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "가 묶음",
+            "text": "기준 낱말은 파도. 첫째, 피리. 둘째, 바다. 셋째, 빵.",
+            "paragraphId": "PV2-G1-language-04-S6-A-p1"
+          },
+          {
+            "role": "나 묶음",
+            "text": "기준 낱말은 토끼. 첫째, 따개비. 둘째, 두부. 셋째, 털.",
+            "paragraphId": "PV2-G1-language-04-S6-A-p2"
+          }
+        ],
+        "script": "가 묶음. 기준 낱말은 파도. 첫째, 피리. 둘째, 바다. 셋째, 빵.\n\n나 묶음. 기준 낱말은 토끼. 첫째, 따개비. 둘째, 두부. 셋째, 털.",
+        "studentInstruction": "가와 나의 기준이 달라요. 각 묶음에서 하나씩 고르고 다른 첫소리를 하나 들어 설명해요.",
+        "primaryQuestionId": "PV2-G1-language-04-S6-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "7e368b5384e32bef715b3f1a76c98564c8bc273b9878e022d1642f2cf54d07e6",
+      "learnerStageLabel": "새 낱말에서 첫소리 비교를 두 번 적용하기",
+      "presentationOrder": [
+        "PV2-G1-language-04-S6-A-Q1",
+        "PV2-G1-language-04-S6-A-Q2",
+        "PV2-G1-language-04-S6-A-Q3",
+        "PV2-G1-language-04-S6-A-Q4",
+        "PV2-G1-language-04-S6-A-Q5",
+        "PV2-G1-language-04-S6-A-Q6"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G1-language-04-S6-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "기준 낱말과 같은 소리를 내는 보기가 어느 묶음에 있는지 자연스럽게 물음.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G2-language-04-S1-A",
+      "version": 2,
+      "microSkillId": "plan-G2-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 2,
+      "track": "language",
+      "stage": "S1",
+      "stageLabel": "뜻 익히기",
+      "variant": "A",
+      "title": "처음과 끝 사이의 소리",
+      "purpose": "practice",
+      "familyId": "PV2-G2-language-04-S1-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G2-language-04-S1-A-p1",
+          "text": "연습: 산과 선은 시작하는 소리와 끝나는 소리가 같아요. 가운데 소리가 달라요.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S1-A-p1-s1",
+              "text": "연습: 산과 선은 시작하는 소리와 끝나는 소리가 같아요."
+            },
+            {
+              "id": "PV2-G2-language-04-S1-A-p1-s2",
+              "text": "가운데 소리가 달라요."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G2-language-04-S1-A-p2",
+          "text": "기준 낱말: 버스. 처음 나오는 한 음절의 가운데 소리를 잘 들어요.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S1-A-p2-s1",
+              "text": "기준 낱말: 버스."
+            },
+            {
+              "id": "PV2-G2-language-04-S1-A-p2-s2",
+              "text": "처음 나오는 한 음절의 가운데 소리를 잘 들어요."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G2-language-04-S1-A-p3",
+          "text": "골라 듣기: 첫째, 발. 둘째, 벌. 셋째, 볼.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S1-A-p3-s1",
+              "text": "골라 듣기: 첫째, 발."
+            },
+            {
+              "id": "PV2-G2-language-04-S1-A-p3-s2",
+              "text": "둘째, 벌."
+            },
+            {
+              "id": "PV2-G2-language-04-S1-A-p3-s3",
+              "text": "셋째, 볼."
+            }
+          ]
+        }
+      ],
+      "charCount": 111,
+      "contentHash": "a68a0a1b9474c1cfb232ed2d61bf88296228801031eb2953ff5e61fabd4e3ab8",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "짧은 문단·생활 규칙·두 조건. 가까운 정보의 관계와 단순 예외를 설명.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "낱말 가운데에서 바뀌는 모음 알아보기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 한 글자를 보여 주는 과제처럼 읽히던 말을 첫 음절 속의 가운데 소리로 밝힘.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G2-language-04-S1-A-Q1",
+          "kind": "single_choice",
+          "prompt": "기준 낱말의 첫 음절과 가운데 소리가 같은 것은?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S1-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S1-A-p2",
+              "sentenceId": "PV2-G2-language-04-S1-A-p2-s1",
+              "quote": "버스.",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S1-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G2-language-04-S1-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S1-A-p3",
+              "sentenceId": "PV2-G2-language-04-S1-A-p3-s2",
+              "quote": "둘째, 벌",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S1-A-A1",
+              "turnIndex": 2
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "options": [
+            {
+              "text": "둘째",
+              "reason": "버스의 처음 음절인 버와 벌의 가운데 소리는 ㅓ예요."
+            },
+            {
+              "text": "첫째",
+              "reason": "발의 가운데 소리는 ㅏ예요."
+            },
+            {
+              "text": "셋째",
+              "reason": "볼의 가운데 소리는 ㅗ예요."
+            }
+          ],
+          "correctIndex": 0,
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G2-language-04-S1-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2,
+          "explanation": "버스의 처음 음절인 버와 벌의 가운데 소리는 ㅓ예요."
+        },
+        {
+          "id": "PV2-G2-language-04-S1-A-Q2",
+          "kind": "explanation",
+          "prompt": "연습의 두 낱말에서 바뀌는 부분을 말해요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S1-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S1-A-p1",
+              "sentenceId": "PV2-G2-language-04-S1-A-p1-s2",
+              "quote": "가운데 소리가 달라요",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S1-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "가운데 소리가 바뀌어요.",
+          "rubric": [
+            {
+              "criterion": "연습의 두 낱말에서 바뀌는 부분을 말해요.",
+              "levels": {
+                "0": "끝소리만 바뀐다고 함",
+                "1": "소리가 바뀐다고만 함",
+                "2": "가운데 소리가 바뀌어요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S1-A-Q3",
+          "kind": "explanation",
+          "prompt": "보기 세 낱말 중 끝에 모두 들리는 같은 소리는?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S1-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S1-A-p3",
+              "sentenceId": "PV2-G2-language-04-S1-A-p3-s1",
+              "quote": "첫째, 발",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S1-A-A1",
+              "turnIndex": 2
+            },
+            {
+              "materialId": "PV2-G2-language-04-S1-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S1-A-p3",
+              "sentenceId": "PV2-G2-language-04-S1-A-p3-s2",
+              "quote": "둘째, 벌",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S1-A-A1",
+              "turnIndex": 2
+            },
+            {
+              "materialId": "PV2-G2-language-04-S1-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S1-A-p3",
+              "sentenceId": "PV2-G2-language-04-S1-A-p3-s3",
+              "quote": "셋째, 볼",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S1-A-A1",
+              "turnIndex": 2
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "ㄹ.",
+          "rubric": [
+            {
+              "criterion": "보기 세 낱말 중 끝에 모두 들리는 같은 소리는?",
+              "levels": {
+                "0": "ㄴ이라고 함",
+                "1": "한 낱말만 말함",
+                "2": "ㄹ."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G2-language-04-S1-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G2-language-04-S1-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "8d6d87baee4c2d4f6cca996b01baf6ffeb6d82c0f796f24f369865fdb6ea0077"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G2-language-04-S1-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "연습",
+            "text": "산과 선은 시작하는 소리와 끝나는 소리가 같아요. 가운데 소리가 달라요.",
+            "paragraphId": "PV2-G2-language-04-S1-A-p1"
+          },
+          {
+            "role": "기준 낱말",
+            "text": "버스. 처음 나오는 한 음절의 가운데 소리를 잘 들어요.",
+            "paragraphId": "PV2-G2-language-04-S1-A-p2"
+          },
+          {
+            "role": "골라 듣기",
+            "text": "첫째, 발. 둘째, 벌. 셋째, 볼.",
+            "paragraphId": "PV2-G2-language-04-S1-A-p3"
+          }
+        ],
+        "script": "연습. 산과 선은 시작하는 소리와 끝나는 소리가 같아요. 가운데 소리가 달라요.\n\n기준 낱말. 버스. 처음 나오는 한 음절의 가운데 소리를 잘 들어요.\n\n골라 듣기. 첫째, 발. 둘째, 벌. 셋째, 볼.",
+        "studentInstruction": "연습을 듣고 첫소리와 끝소리 사이의 소리에 귀를 기울여요.",
+        "primaryQuestionId": "PV2-G2-language-04-S1-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "45f844e9a51c0281d5dc96869fa16ab2ecbe1ced27694fd6b905f140c2efdeb0",
+      "learnerStageLabel": "낱말 가운데에서 바뀌는 모음 알아보기",
+      "presentationOrder": [
+        "PV2-G2-language-04-S1-A-Q1",
+        "PV2-G2-language-04-S1-A-Q2",
+        "PV2-G2-language-04-S1-A-Q3"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G2-language-04-S1-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "한 글자를 보여 주는 과제처럼 읽히던 말을 첫 음절 속의 가운데 소리로 밝힘.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G2-language-04-S2-A",
+      "version": 2,
+      "microSkillId": "plan-G2-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 2,
+      "track": "language",
+      "stage": "S2",
+      "stageLabel": "단서 짚기",
+      "variant": "A",
+      "title": "첫 글자에서 찾은 모음",
+      "purpose": "practice",
+      "familyId": "PV2-G2-language-04-S2-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G2-language-04-S2-A-p1",
+          "text": "기준 낱말: 고무. 비교할 것은 처음 나오는 한 음절의 모음이에요.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S2-A-p1-s1",
+              "text": "기준 낱말: 고무."
+            },
+            {
+              "id": "PV2-G2-language-04-S2-A-p1-s2",
+              "text": "비교할 것은 처음 나오는 한 음절의 모음이에요."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G2-language-04-S2-A-p2",
+          "text": "골라 듣기: 첫째, 국. 둘째, 공. 셋째, 강.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S2-A-p2-s1",
+              "text": "골라 듣기: 첫째, 국."
+            },
+            {
+              "id": "PV2-G2-language-04-S2-A-p2-s2",
+              "text": "둘째, 공."
+            },
+            {
+              "id": "PV2-G2-language-04-S2-A-p2-s3",
+              "text": "셋째, 강."
+            }
+          ]
+        }
+      ],
+      "charCount": 65,
+      "contentHash": "6392dfa0ef03f4bc4b0b94a2f57ac7352d9402b04cfa93816154df4783e61766",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "짧은 문단·생활 규칙·두 조건. 가까운 정보의 관계와 단순 예외를 설명.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "두 음절 낱말의 처음 음절만 떼어 듣기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 고무의 둘째 음절 대신 처음 한 음절의 모음을 살핀다는 지시와 풀이를 맞춤.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G2-language-04-S2-A-Q1",
+          "kind": "single_choice",
+          "prompt": "기준 낱말의 첫 음절과 가운데 소리가 같은 보기는?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S2-A-p1",
+              "sentenceId": "PV2-G2-language-04-S2-A-p1-s1",
+              "quote": "고무.",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S2-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S2-A-p2",
+              "sentenceId": "PV2-G2-language-04-S2-A-p2-s2",
+              "quote": "둘째, 공",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S2-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "feedbackVisibility": "after_first_response",
+          "options": [
+            {
+              "text": "첫째",
+              "reason": "국의 모음은 ㅜ로 고무의 둘째 음절과 같아요."
+            },
+            {
+              "text": "셋째",
+              "reason": "강의 모음은 ㅏ예요."
+            },
+            {
+              "text": "둘째",
+              "reason": "고무의 처음 소리인 고와 공에는 모음 ㅗ가 있어요."
+            }
+          ],
+          "correctIndex": 2,
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G2-language-04-S2-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2,
+          "explanation": "고무의 처음 소리인 고와 공에는 모음 ㅗ가 있어요."
+        },
+        {
+          "id": "PV2-G2-language-04-S2-A-Q2",
+          "kind": "explanation",
+          "prompt": "기준 낱말에서 비교한 음절은 앞쪽인가요, 뒤쪽인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S2-A-p1",
+              "sentenceId": "PV2-G2-language-04-S2-A-p1-s1",
+              "quote": "고무.",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S2-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S2-A-p1",
+              "sentenceId": "PV2-G2-language-04-S2-A-p1-s2",
+              "quote": "비교할 것은 처음 나오는 한 음절의 모음이에요",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S2-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "앞쪽의 고예요.",
+          "rubric": [
+            {
+              "criterion": "기준 낱말에서 비교한 음절은 앞쪽인가요, 뒤쪽인가요?",
+              "levels": {
+                "0": "뒤쪽의 무예요.",
+                "1": "앞쪽이라고만 함",
+                "2": "앞쪽의 고예요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S2-A-Q3",
+          "kind": "matching",
+          "prompt": "끝소리까지 같은 보기 둘을 번호로 골라요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S2-A-p2",
+              "sentenceId": "PV2-G2-language-04-S2-A-p2-s2",
+              "quote": "둘째, 공",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S2-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G2-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S2-A-p2",
+              "sentenceId": "PV2-G2-language-04-S2-A-p2-s3",
+              "quote": "셋째, 강",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S2-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "둘째와 셋째.",
+          "rubric": [
+            {
+              "criterion": "끝소리까지 같은 보기 둘을 번호로 골라요.",
+              "levels": {
+                "0": "첫째와 둘째를 고름",
+                "1": "번호 하나만 맞음",
+                "2": "둘째와 셋째."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S2-A-Q4",
+          "kind": "explanation",
+          "prompt": "첫째 보기와 가운데 소리가 같은 쪽은 기준 낱말의 앞인가요, 뒤인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S2-A-p1",
+              "sentenceId": "PV2-G2-language-04-S2-A-p1-s1",
+              "quote": "고무.",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S2-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S2-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S2-A-p2",
+              "sentenceId": "PV2-G2-language-04-S2-A-p2-s1",
+              "quote": "첫째, 국",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S2-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "뒤의 무예요.",
+          "rubric": [
+            {
+              "criterion": "첫째 보기와 가운데 소리가 같은 쪽은 기준 낱말의 앞인가요, 뒤인가요?",
+              "levels": {
+                "0": "앞의 고라고 함",
+                "1": "뒤라고만 씀",
+                "2": "뒤의 무예요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G2-language-04-S2-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G2-language-04-S2-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "5c20b411cc7f8819fe970e2a84b95f6e0f64df7474a743bdfa9c9f712bf8b4c8"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G2-language-04-S2-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "기준 낱말",
+            "text": "고무. 비교할 것은 처음 나오는 한 음절의 모음이에요.",
+            "paragraphId": "PV2-G2-language-04-S2-A-p1"
+          },
+          {
+            "role": "골라 듣기",
+            "text": "첫째, 국. 둘째, 공. 셋째, 강.",
+            "paragraphId": "PV2-G2-language-04-S2-A-p2"
+          }
+        ],
+        "script": "기준 낱말. 고무. 비교할 것은 처음 나오는 한 음절의 모음이에요.\n\n골라 듣기. 첫째, 국. 둘째, 공. 셋째, 강.",
+        "studentInstruction": "기준 낱말에서 처음 나오는 한 음절의 모음을 들어요. 둘째 음절의 모음은 기준에 쓰지 않아요.",
+        "primaryQuestionId": "PV2-G2-language-04-S2-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "ab20afcc6f131b9c9bddf61b8f84cf310595e7980e6ff2684cd251f0fbcc9c65",
+      "learnerStageLabel": "두 음절 낱말의 처음 음절만 떼어 듣기",
+      "presentationOrder": [
+        "PV2-G2-language-04-S2-A-Q1",
+        "PV2-G2-language-04-S2-A-Q2",
+        "PV2-G2-language-04-S2-A-Q3",
+        "PV2-G2-language-04-S2-A-Q4"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G2-language-04-S2-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "고무의 둘째 음절 대신 처음 한 음절의 모음을 살핀다는 지시와 풀이를 맞춤.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G2-language-04-S3-A",
+      "version": 2,
+      "microSkillId": "plan-G2-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 2,
+      "track": "language",
+      "stage": "S3",
+      "stageLabel": "관계 엮기",
+      "variant": "A",
+      "title": "두 줄 끝에서 이어지는 소리",
+      "purpose": "practice",
+      "familyId": "PV2-G2-language-04-S3-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G2-language-04-S3-A-p1",
+          "text": "가 묶음: 첫째, 감. 둘째, 간. 셋째, 강.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S3-A-p1-s1",
+              "text": "가 묶음: 첫째, 감."
+            },
+            {
+              "id": "PV2-G2-language-04-S3-A-p1-s2",
+              "text": "둘째, 간."
+            },
+            {
+              "id": "PV2-G2-language-04-S3-A-p1-s3",
+              "text": "셋째, 강."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G2-language-04-S3-A-p2",
+          "text": "나 묶음: 첫째, 산. 둘째, 상. 셋째, 삼.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S3-A-p2-s1",
+              "text": "나 묶음: 첫째, 산."
+            },
+            {
+              "id": "PV2-G2-language-04-S3-A-p2-s2",
+              "text": "둘째, 상."
+            },
+            {
+              "id": "PV2-G2-language-04-S3-A-p2-s3",
+              "text": "셋째, 삼."
+            }
+          ]
+        }
+      ],
+      "charCount": 53,
+      "contentHash": "b4d625e058eb57f767d24c505a7a345c7dc050553d223549815e550473357db3",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "짧은 문단·생활 규칙·두 조건. 가까운 정보의 관계와 단순 예외를 설명.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "다른 첫소리에서도 같은 끝소리 짝짓기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 가의 두 낱말에 대응하는 나의 번호를 순차적으로 고르게 하고 예시에 각각의 끝소리를 보탬.",
+      "guideVisibility": "instruction",
+      "questions": [
+        {
+          "id": "PV2-G2-language-04-S3-A-Q1",
+          "kind": "matching",
+          "prompt": "가의 첫째와 같은 끝소리를 나에서 골라요. 가의 셋째와 같은 끝소리도 나에서 골라 두 번호를 순서대로 말하거나 적어요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S3-A-p1",
+              "sentenceId": "PV2-G2-language-04-S3-A-p1-s1",
+              "quote": "첫째, 감",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S3-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S3-A-p1",
+              "sentenceId": "PV2-G2-language-04-S3-A-p1-s3",
+              "quote": "셋째, 강",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S3-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S3-A-p2",
+              "sentenceId": "PV2-G2-language-04-S3-A-p2-s2",
+              "quote": "둘째, 상",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S3-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G2-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S3-A-p2",
+              "sentenceId": "PV2-G2-language-04-S3-A-p2-s3",
+              "quote": "셋째, 삼",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S3-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "나의 셋째, 나의 둘째예요. 감과 삼은 ㅁ, 강과 상은 ㅇ으로 끝나요.",
+          "rubric": [
+            {
+              "criterion": "가의 첫째와 같은 끝소리를 나에서 골라요. 가의 셋째와 같은 끝소리도 나에서 골라 두 번호를 순서대로 말하거나 적어요.",
+              "levels": {
+                "0": "가의 번호와 똑같은 나의 번호를 두 번 고름",
+                "1": "한 짝만 맞음",
+                "2": "나의 셋째, 나의 둘째예요. 감과 삼은 ㅁ, 강과 상은 ㅇ으로 끝나요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G2-language-04-S3-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S3-A-Q2",
+          "kind": "explanation",
+          "prompt": "가에서 끝이 ㄴ으로 들리는 번호는?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S3-A-p1",
+              "sentenceId": "PV2-G2-language-04-S3-A-p1-s2",
+              "quote": "둘째, 간",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S3-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "둘째.",
+          "rubric": [
+            {
+              "criterion": "가에서 끝이 ㄴ으로 들리는 번호는?",
+              "levels": {
+                "0": "셋째라고 함",
+                "1": "간만 써 번호가 빠짐",
+                "2": "둘째."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S3-A-Q3",
+          "kind": "explanation",
+          "prompt": "나에서 첫째에 들리는 낱말은?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S3-A-p2",
+              "sentenceId": "PV2-G2-language-04-S3-A-p2-s1",
+              "quote": "첫째, 산",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S3-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "산.",
+          "rubric": [
+            {
+              "criterion": "나에서 첫째에 들리는 낱말은?",
+              "levels": {
+                "0": "상이라고 함",
+                "1": "한 소리만 맞음",
+                "2": "산."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S3-A-Q4",
+          "kind": "explanation",
+          "prompt": "간과 산에서 같은 부분은 어디인가요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S3-A-p1",
+              "sentenceId": "PV2-G2-language-04-S3-A-p1-s2",
+              "quote": "둘째, 간",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S3-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S3-A-p2",
+              "sentenceId": "PV2-G2-language-04-S3-A-p2-s1",
+              "quote": "첫째, 산",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S3-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "끝소리 ㄴ이 같아요.",
+          "rubric": [
+            {
+              "criterion": "간과 산에서 같은 부분은 어디인가요?",
+              "levels": {
+                "0": "첫소리가 같다고 함",
+                "1": "소리가 같다고만 함",
+                "2": "끝소리 ㄴ이 같아요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G2-language-04-S3-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G2-language-04-S3-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "d3c6062a021726930b01f59ca634f2d73cffc013495f8b7938c55102b404587a"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G2-language-04-S3-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "가 묶음",
+            "text": "첫째, 감. 둘째, 간. 셋째, 강.",
+            "paragraphId": "PV2-G2-language-04-S3-A-p1"
+          },
+          {
+            "role": "나 묶음",
+            "text": "첫째, 산. 둘째, 상. 셋째, 삼.",
+            "paragraphId": "PV2-G2-language-04-S3-A-p2"
+          }
+        ],
+        "script": "가 묶음. 첫째, 감. 둘째, 간. 셋째, 강.\n\n나 묶음. 첫째, 산. 둘째, 상. 셋째, 삼.",
+        "studentInstruction": "가와 나에 들리는 낱말에서 끝소리가 같은 짝을 찾아요.",
+        "primaryQuestionId": "PV2-G2-language-04-S3-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "c6fe06d32d37b3b2e7b80ee9e8940f802cf6de51244a7d1675f540ecb0839910",
+      "learnerStageLabel": "다른 첫소리에서도 같은 끝소리 짝짓기",
+      "presentationOrder": [
+        "PV2-G2-language-04-S3-A-Q1",
+        "PV2-G2-language-04-S3-A-Q2",
+        "PV2-G2-language-04-S3-A-Q3",
+        "PV2-G2-language-04-S3-A-Q4"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G2-language-04-S3-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "가의 두 낱말에 대응하는 나의 번호를 순차적으로 고르게 하고 예시에 각각의 끝소리를 보탬.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G2-language-04-S4-A",
+      "version": 2,
+      "microSkillId": "plan-G2-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 2,
+      "track": "language",
+      "stage": "S4",
+      "stageLabel": "의미 풀기",
+      "variant": "A",
+      "title": "끝을 바꾸면 달라지는 짝",
+      "purpose": "practice",
+      "familyId": "PV2-G2-language-04-S4-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G2-language-04-S4-A-p1",
+          "text": "골라 듣기: 기준 낱말은 달. 첫째, 문. 둘째, 묵. 셋째, 물.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S4-A-p1-s1",
+              "text": "골라 듣기: 기준 낱말은 달."
+            },
+            {
+              "id": "PV2-G2-language-04-S4-A-p1-s2",
+              "text": "첫째, 문."
+            },
+            {
+              "id": "PV2-G2-language-04-S4-A-p1-s3",
+              "text": "둘째, 묵."
+            },
+            {
+              "id": "PV2-G2-language-04-S4-A-p1-s4",
+              "text": "셋째, 물."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G2-language-04-S4-A-p2",
+          "text": "친구의 답: 나는 처음에 첫째를 골랐어. 달과 끝소리가 같다고 생각했어.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S4-A-p2-s1",
+              "text": "친구의 답: 나는 처음에 첫째를 골랐어."
+            },
+            {
+              "id": "PV2-G2-language-04-S4-A-p2-s2",
+              "text": "달과 끝소리가 같다고 생각했어."
+            }
+          ]
+        }
+      ],
+      "charCount": 78,
+      "contentHash": "3b9e2d4b1ca050e59479557b1dfd7adacef910b2df860fc8694350bffd8a484f",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "짧은 문단·생활 규칙·두 조건. 가까운 정보의 관계와 단순 예외를 설명.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "가운데가 같은 낱말에서 끝소리로 답 고치기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 보기에서 같게 들리는 가운데와 구별해서 들어야 할 끝을 정확히 안내함.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G2-language-04-S4-A-Q1",
+          "kind": "explanation",
+          "prompt": "친구의 답을 고쳐요. 기준 낱말의 끝소리와 고른 낱말의 끝소리를 말이나 글로 밝혀요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S4-A-p1",
+              "sentenceId": "PV2-G2-language-04-S4-A-p1-s1",
+              "quote": "기준 낱말은 달",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S4-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S4-A-p1",
+              "sentenceId": "PV2-G2-language-04-S4-A-p1-s2",
+              "quote": "첫째, 문",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S4-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S4-A-p1",
+              "sentenceId": "PV2-G2-language-04-S4-A-p1-s4",
+              "quote": "셋째, 물",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S4-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S4-A-p2",
+              "sentenceId": "PV2-G2-language-04-S4-A-p2-s1",
+              "quote": "나는 처음에 첫째를 골랐어",
+              "start": 7,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S4-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "셋째 물로 고쳐요. 달과 물의 끝소리는 ㄹ이에요. 첫째 문은 ㄴ으로 끝나요.",
+          "rubric": [
+            {
+              "criterion": "친구의 답을 고쳐요. 기준 낱말의 끝소리와 고른 낱말의 끝소리를 말이나 글로 밝혀요.",
+              "levels": {
+                "0": "첫째의 ㄴ이 달과 같다고 함",
+                "1": "번호를 맞히나 끝소리가 빠짐",
+                "2": "셋째 물로 고쳐요. 달과 물의 끝소리는 ㄹ이에요. 첫째 문은 ㄴ으로 끝나요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G2-language-04-S4-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S4-A-Q2",
+          "kind": "explanation",
+          "prompt": "둘째의 끝에서 나는 소리는?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S4-A-p1",
+              "sentenceId": "PV2-G2-language-04-S4-A-p1-s3",
+              "quote": "둘째, 묵",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S4-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "ㄱ.",
+          "rubric": [
+            {
+              "criterion": "둘째의 끝에서 나는 소리는?",
+              "levels": {
+                "0": "ㄴ이라고 함",
+                "1": "낱말만 적음",
+                "2": "ㄱ."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S4-A-Q3",
+          "kind": "explanation",
+          "prompt": "첫째와 셋째는 맨 앞에서 같은 소리가 나나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S4-A-p1",
+              "sentenceId": "PV2-G2-language-04-S4-A-p1-s2",
+              "quote": "첫째, 문",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S4-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S4-A-p1",
+              "sentenceId": "PV2-G2-language-04-S4-A-p1-s4",
+              "quote": "셋째, 물",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S4-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "둘 다 ㅁ으로 시작해요.",
+          "rubric": [
+            {
+              "criterion": "첫째와 셋째는 맨 앞에서 같은 소리가 나나요?",
+              "levels": {
+                "0": "첫소리가 다르다고 함",
+                "1": "같다고만 함",
+                "2": "둘 다 ㅁ으로 시작해요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S4-A-Q4",
+          "kind": "revision",
+          "prompt": "“문과 물은 가운데가 같으니 끝도 같다”에서 잘못된 점을 고쳐요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S4-A-p1",
+              "sentenceId": "PV2-G2-language-04-S4-A-p1-s2",
+              "quote": "첫째, 문",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S4-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S4-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S4-A-p1",
+              "sentenceId": "PV2-G2-language-04-S4-A-p1-s4",
+              "quote": "셋째, 물",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S4-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "문은 ㄴ으로, 물은 ㄹ로 끝나요.",
+          "rubric": [
+            {
+              "criterion": "“문과 물은 가운데가 같으니 끝도 같다”에서 잘못된 점을 고쳐요.",
+              "levels": {
+                "0": "둘 다 ㄹ로 끝난다고 함",
+                "1": "다르다고만 함",
+                "2": "문은 ㄴ으로, 물은 ㄹ로 끝나요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G2-language-04-S4-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G2-language-04-S4-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "b0d5d8489eadb3783d3757d947b00e23c00a29da32a24894da4b8434ca0db379"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G2-language-04-S4-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "골라 듣기",
+            "text": "기준 낱말은 달. 첫째, 문. 둘째, 묵. 셋째, 물.",
+            "paragraphId": "PV2-G2-language-04-S4-A-p1"
+          },
+          {
+            "role": "친구의 답",
+            "text": "나는 처음에 첫째를 골랐어. 달과 끝소리가 같다고 생각했어.",
+            "paragraphId": "PV2-G2-language-04-S4-A-p2"
+          }
+        ],
+        "script": "골라 듣기. 기준 낱말은 달. 첫째, 문. 둘째, 묵. 셋째, 물.\n\n친구의 답. 나는 처음에 첫째를 골랐어. 달과 끝소리가 같다고 생각했어.",
+        "studentInstruction": "세 보기의 가운데 소리는 같아요. 친구의 답을 들은 뒤 기준 낱말과 보기의 끝소리를 비교해요.",
+        "primaryQuestionId": "PV2-G2-language-04-S4-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "ff9f7d910b8662f00ce570a9267479c600b0a3b18e3cfe39465e7ad96559f93d",
+      "learnerStageLabel": "가운데가 같은 낱말에서 끝소리로 답 고치기",
+      "presentationOrder": [
+        "PV2-G2-language-04-S4-A-Q1",
+        "PV2-G2-language-04-S4-A-Q2",
+        "PV2-G2-language-04-S4-A-Q3",
+        "PV2-G2-language-04-S4-A-Q4"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G2-language-04-S4-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "보기에서 같게 들리는 가운데와 구별해서 들어야 할 끝을 정확히 안내함.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G2-language-04-S5-A",
+      "version": 2,
+      "microSkillId": "plan-G2-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 2,
+      "track": "language",
+      "stage": "S5",
+      "stageLabel": "근거 따지기",
+      "variant": "A",
+      "title": "다르게 적어도 같은 소리",
+      "purpose": "practice",
+      "familyId": "PV2-G2-language-04-S5-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G2-language-04-S5-A-p1",
+          "text": "세 낱말: 첫째, 낫. 둘째, 난. 셋째, 낮.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S5-A-p1-s1",
+              "text": "세 낱말: 첫째, 낫."
+            },
+            {
+              "id": "PV2-G2-language-04-S5-A-p1-s2",
+              "text": "둘째, 난."
+            },
+            {
+              "id": "PV2-G2-language-04-S5-A-p1-s3",
+              "text": "셋째, 낮."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G2-language-04-S5-A-p2",
+          "text": "두 답: 미소의 말. 첫째와 셋째는 같은 소리였어. 누리의 말. 셋째는 둘째와 같은 끝소리였어.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S5-A-p2-s1",
+              "text": "두 답: 미소의 말."
+            },
+            {
+              "id": "PV2-G2-language-04-S5-A-p2-s2",
+              "text": "첫째와 셋째는 같은 소리였어."
+            },
+            {
+              "id": "PV2-G2-language-04-S5-A-p2-s3",
+              "text": "누리의 말."
+            },
+            {
+              "id": "PV2-G2-language-04-S5-A-p2-s4",
+              "text": "셋째는 둘째와 같은 끝소리였어."
+            }
+          ]
+        }
+      ],
+      "charCount": 80,
+      "contentHash": "d6ca871d499d97187b64c34f6d2c05fba00b9369a7c4d0388d09e24b364b69c7",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "짧은 문단·생활 규칙·두 조건. 가까운 정보의 관계와 단순 예외를 설명.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "혼자 읽은 낱말의 끝소리가 같은지 근거로 따지기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 글자 표기 없이도 구별할 들리는 끝소리를 묻고 교사용 예에서 [낟]과 [난]을 정확히 표시함.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G2-language-04-S5-A-Q1",
+          "kind": "explanation",
+          "prompt": "어느 설명이 들은 소리에 맞나요? 첫째와 셋째가 끝나는 소리와 둘째의 다른 점을 알려 줘요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S5-A-p1",
+              "sentenceId": "PV2-G2-language-04-S5-A-p1-s1",
+              "quote": "첫째, 낫",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S5-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S5-A-p1",
+              "sentenceId": "PV2-G2-language-04-S5-A-p1-s2",
+              "quote": "둘째, 난",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S5-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S5-A-p1",
+              "sentenceId": "PV2-G2-language-04-S5-A-p1-s3",
+              "quote": "셋째, 낮",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S5-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S5-A-p2",
+              "sentenceId": "PV2-G2-language-04-S5-A-p2-s2",
+              "quote": "첫째와 셋째는 같은 소리였어",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S5-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "미소의 설명이 맞아요. 첫째와 셋째는 모두 [낟]으로 들려요. 둘째는 [난]처럼 ㄴ으로 끝나요.",
+          "rubric": [
+            {
+              "criterion": "어느 설명이 들은 소리에 맞나요? 첫째와 셋째가 끝나는 소리와 둘째의 다른 점을 알려 줘요.",
+              "levels": {
+                "0": "난이 나머지와 같은 끝소리라고 함",
+                "1": "미소나 번호를 고르지만 끝소리를 설명하지 않음",
+                "2": "미소의 설명이 맞아요. 첫째와 셋째는 모두 [낟]으로 들려요. 둘째는 [난]처럼 ㄴ으로 끝나요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G2-language-04-S5-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S5-A-Q2",
+          "kind": "explanation",
+          "prompt": "누리가 같다고 한 번호는?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S5-A-p2",
+              "sentenceId": "PV2-G2-language-04-S5-A-p2-s4",
+              "quote": "셋째는 둘째와 같은 끝소리였어",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S5-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "둘째와 셋째.",
+          "rubric": [
+            {
+              "criterion": "누리가 같다고 한 번호는?",
+              "levels": {
+                "0": "첫째와 셋째라고 함",
+                "1": "번호 하나만 말함",
+                "2": "둘째와 셋째."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S5-A-Q3",
+          "kind": "explanation",
+          "prompt": "이 묶음의 둘째가 끝나는 소리는?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S5-A-p1",
+              "sentenceId": "PV2-G2-language-04-S5-A-p1-s2",
+              "quote": "둘째, 난",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S5-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "ㄴ.",
+          "rubric": [
+            {
+              "criterion": "이 묶음의 둘째가 끝나는 소리는?",
+              "levels": {
+                "0": "ㄷ이라고 함",
+                "1": "난이라고만 함",
+                "2": "ㄴ."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S5-A-Q4",
+          "kind": "explanation",
+          "prompt": "두 낱말을 따로 들었을 때 글자까지 무조건 같다고 할 수 있나요?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S5-A-p1",
+              "sentenceId": "PV2-G2-language-04-S5-A-p1-s1",
+              "quote": "첫째, 낫",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S5-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S5-A-p1",
+              "sentenceId": "PV2-G2-language-04-S5-A-p1-s3",
+              "quote": "셋째, 낮",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S5-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "소리가 같아도 어떻게 적는지는 소리만으로 알 수 없어요.",
+          "rubric": [
+            {
+              "criterion": "두 낱말을 따로 들었을 때 글자까지 무조건 같다고 할 수 있나요?",
+              "levels": {
+                "0": "소리가 같으면 언제나 글자도 같다고 함",
+                "1": "알 수 없다고만 함",
+                "2": "소리가 같아도 어떻게 적는지는 소리만으로 알 수 없어요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S5-A-Q5",
+          "kind": "revision",
+          "prompt": "“둘째와 셋째의 끝소리가 같아”를 들은 대로 고쳐요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S5-A-p1",
+              "sentenceId": "PV2-G2-language-04-S5-A-p1-s2",
+              "quote": "둘째, 난",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S5-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S5-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S5-A-p1",
+              "sentenceId": "PV2-G2-language-04-S5-A-p1-s3",
+              "quote": "셋째, 낮",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S5-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "둘째는 ㄴ으로, 셋째는 ㄷ 소리로 끝나요.",
+          "rubric": [
+            {
+              "criterion": "“둘째와 셋째의 끝소리가 같아”를 들은 대로 고쳐요.",
+              "levels": {
+                "0": "둘 다 ㄴ으로 끝난다고 말함",
+                "1": "하나의 끝소리만 말함",
+                "2": "둘째는 ㄴ으로, 셋째는 ㄷ 소리로 끝나요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G2-language-04-S5-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G2-language-04-S5-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "157560a1aa7da358355eab284889e6beb083aac460d45474edf49b4748f8a025"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G2-language-04-S5-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "세 낱말",
+            "text": "첫째, 낫. 둘째, 난. 셋째, 낮.",
+            "paragraphId": "PV2-G2-language-04-S5-A-p1"
+          },
+          {
+            "role": "두 답",
+            "text": "미소의 말. 첫째와 셋째는 같은 소리였어. 누리의 말. 셋째는 둘째와 같은 끝소리였어.",
+            "paragraphId": "PV2-G2-language-04-S5-A-p2"
+          }
+        ],
+        "script": "세 낱말. 첫째, 낫. 둘째, 난. 셋째, 낮.\n\n두 답. 미소의 말. 첫째와 셋째는 같은 소리였어. 누리의 말. 셋째는 둘째와 같은 끝소리였어.",
+        "studentInstruction": "번호를 하나씩 들을 때마다 낱말의 끝에 귀를 기울여요. 같은 끝소리가 나는 번호를 찾아요.",
+        "primaryQuestionId": "PV2-G2-language-04-S5-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "0c1a8e780c3df4d7b0a91d314f052e9b0d0c03f7f1e355ac8e5b07c9a532d5bc",
+      "learnerStageLabel": "혼자 읽은 낱말의 끝소리가 같은지 근거로 따지기",
+      "presentationOrder": [
+        "PV2-G2-language-04-S5-A-Q1",
+        "PV2-G2-language-04-S5-A-Q2",
+        "PV2-G2-language-04-S5-A-Q3",
+        "PV2-G2-language-04-S5-A-Q4",
+        "PV2-G2-language-04-S5-A-Q5"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G2-language-04-S5-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory",
+          "nikl-final-neutralization"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "글자 표기 없이도 구별할 들리는 끝소리를 묻고 교사용 예에서 [낟]과 [난]을 정확히 표시함.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    },
+    {
+      "id": "PV2-G2-language-04-S6-A",
+      "version": 2,
+      "microSkillId": "plan-G2-language-04",
+      "skillName": "비슷한 소리 구별",
+      "grade": 2,
+      "track": "language",
+      "stage": "S6",
+      "stageLabel": "새롭게 엮기",
+      "variant": "A",
+      "title": "다른 두 소리를 정확히 전하기",
+      "purpose": "transfer_check",
+      "familyId": "PV2-G2-language-04-S6-A",
+      "paragraphs": [
+        {
+          "id": "PV2-G2-language-04-S6-A-p1",
+          "text": "가 묶음: 첫째, 골. 둘째, 굴.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S6-A-p1-s1",
+              "text": "가 묶음: 첫째, 골."
+            },
+            {
+              "id": "PV2-G2-language-04-S6-A-p1-s2",
+              "text": "둘째, 굴."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G2-language-04-S6-A-p2",
+          "text": "나 묶음: 첫째, 밤. 둘째, 방.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S6-A-p2-s1",
+              "text": "나 묶음: 첫째, 밤."
+            },
+            {
+              "id": "PV2-G2-language-04-S6-A-p2-s2",
+              "text": "둘째, 방."
+            }
+          ]
+        },
+        {
+          "id": "PV2-G2-language-04-S6-A-p3",
+          "text": "친구의 부탁: 두 묶음의 낱말을 자꾸 바꿔 들어. 어디의 소리가 달라지는지 먼저 알려 줘. 한 묶음의 낱말을 다시 말해 주면 도움이 될 거야.",
+          "sentences": [
+            {
+              "id": "PV2-G2-language-04-S6-A-p3-s1",
+              "text": "친구의 부탁: 두 묶음의 낱말을 자꾸 바꿔 들어."
+            },
+            {
+              "id": "PV2-G2-language-04-S6-A-p3-s2",
+              "text": "어디의 소리가 달라지는지 먼저 알려 줘."
+            },
+            {
+              "id": "PV2-G2-language-04-S6-A-p3-s3",
+              "text": "한 묶음의 낱말을 다시 말해 주면 도움이 될 거야."
+            }
+          ]
+        }
+      ],
+      "charCount": 119,
+      "contentHash": "a773a1fe050a810ce34456cb0290895d4678c3571a1242e511d2216baacb819f",
+      "textDemand": {
+        "format": "낱말별로 짧게 나눈 교사용 듣기 대본",
+        "gradeCondition": "짧은 문단·생활 규칙·두 조건. 가까운 정보의 관계와 단순 예외를 설명.",
+        "lengthReview": "화면의 읽기 분량이 아닌 음성의 길이와 낱말 사이 쉼을 점검한다."
+      },
+      "taskDemand": {
+        "operation": "새 낱말 쌍에서 모음과 끝소리의 차이를 나눠 적용하기",
+        "evidenceDistance": "기준 낱말과 번호를 붙여 제시한 낱말 사이",
+        "support": "대본과 보조 문항을 보기 전에 첫 답을 받는다."
+      },
+      "teacherGuide": "첫 응답 전에 문제의 표기와 대본을 보여 주지 않는다. 들은 소리를 말하거나 가리키거나 번호를 적는 답을 수용한다. 받은 도움과 첫 응답, 다시 들은 뒤의 응답을 구별한다. 수정 기록. 첫 화면의 설명에서 달라질 자리를 미리 좁히지 않고, 친구가 들은 낱말도 확인하도록 부탁을 보탬.",
+      "guideVisibility": "teacher_only_after_response",
+      "questions": [
+        {
+          "id": "PV2-G2-language-04-S6-A-Q1",
+          "kind": "explanation",
+          "prompt": "각 묶음에서 달라진 자리를 말해요. 두 묶음 중 하나는 들은 낱말이나 달라진 소리를 하나 더 붙여 친구에게 설명해요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p1",
+              "sentenceId": "PV2-G2-language-04-S6-A-p1-s1",
+              "quote": "첫째, 골",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p1",
+              "sentenceId": "PV2-G2-language-04-S6-A-p1-s2",
+              "quote": "둘째, 굴",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p2",
+              "sentenceId": "PV2-G2-language-04-S6-A-p2-s1",
+              "quote": "첫째, 밤",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p2",
+              "sentenceId": "PV2-G2-language-04-S6-A-p2-s2",
+              "quote": "둘째, 방",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p3",
+              "sentenceId": "PV2-G2-language-04-S6-A-p3-s2",
+              "quote": "어디의 소리가 달라지는지 먼저 알려 줘",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 2
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "가의 골과 굴은 가운데 소리가 달라요. 나의 밤과 방은 끝소리가 달라요. 예를 들어 밤은 ㅁ, 방은 ㅇ으로 끝나요.",
+          "rubric": [
+            {
+              "criterion": "각 묶음에서 달라진 자리를 말해요. 두 묶음 중 하나는 들은 낱말이나 달라진 소리를 하나 더 붙여 친구에게 설명해요.",
+              "levels": {
+                "0": "가와 나 모두 같은 자리의 소리가 바뀐다고 함",
+                "1": "두 자리 중 하나만 맞거나 들은 짝의 설명이 빠짐",
+                "2": "가의 골과 굴은 가운데 소리가 달라요. 나의 밤과 방은 끝소리가 달라요. 예를 들어 밤은 ㅁ, 방은 ㅇ으로 끝나요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [
+              "PV2-G2-language-04-S6-A-C1"
+            ],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S6-A-Q2",
+          "kind": "explanation",
+          "prompt": "가의 두 낱말에서 바뀌지 않은 끝소리는?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p1",
+              "sentenceId": "PV2-G2-language-04-S6-A-p1-s1",
+              "quote": "첫째, 골",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p1",
+              "sentenceId": "PV2-G2-language-04-S6-A-p1-s2",
+              "quote": "둘째, 굴",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "ㄹ.",
+          "rubric": [
+            {
+              "criterion": "가의 두 낱말에서 바뀌지 않은 끝소리는?",
+              "levels": {
+                "0": "ㅁ이라고 함",
+                "1": "끝소리라고만 함",
+                "2": "ㄹ."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S6-A-Q3",
+          "kind": "explanation",
+          "prompt": "나의 첫째 낱말의 끝소리는?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p2",
+              "sentenceId": "PV2-G2-language-04-S6-A-p2-s1",
+              "quote": "첫째, 밤",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "ㅁ.",
+          "rubric": [
+            {
+              "criterion": "나의 첫째 낱말의 끝소리는?",
+              "levels": {
+                "0": "ㅇ이라고 함",
+                "1": "낱말을 그대로 말함",
+                "2": "ㅁ."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S6-A-Q4",
+          "kind": "matching",
+          "prompt": "두 낱말의 모음이 ㅏ로 같은 묶음은?",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p2",
+              "sentenceId": "PV2-G2-language-04-S6-A-p2-s1",
+              "quote": "첫째, 밤",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 1
+            },
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p2",
+              "sentenceId": "PV2-G2-language-04-S6-A-p2-s2",
+              "quote": "둘째, 방",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "나 묶음.",
+          "rubric": [
+            {
+              "criterion": "두 낱말의 모음이 ㅏ로 같은 묶음은?",
+              "levels": {
+                "0": "가라고 함",
+                "1": "한 낱말만 제시함",
+                "2": "나 묶음."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S6-A-Q5",
+          "kind": "revision",
+          "prompt": "“가에서는 끝소리가 달라”를 고쳐요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p1",
+              "sentenceId": "PV2-G2-language-04-S6-A-p1-s1",
+              "quote": "첫째, 골",
+              "start": 6,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p1",
+              "sentenceId": "PV2-G2-language-04-S6-A-p1-s2",
+              "quote": "둘째, 굴",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 0
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "가의 골과 굴은 가운데 소리가 달라요.",
+          "rubric": [
+            {
+              "criterion": "“가에서는 끝소리가 달라”를 고쳐요.",
+              "levels": {
+                "0": "두 낱말의 처음이 달라요.",
+                "1": "틀렸다고만 함",
+                "2": "가의 골과 굴은 가운데 소리가 달라요."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        },
+        {
+          "id": "PV2-G2-language-04-S6-A-Q6",
+          "kind": "explanation",
+          "prompt": "가의 둘째와 나의 둘째를 들은 차례대로 말하거나 적어요.",
+          "evidence": [
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p1",
+              "sentenceId": "PV2-G2-language-04-S6-A-p1-s2",
+              "quote": "둘째, 굴",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 0
+            },
+            {
+              "materialId": "PV2-G2-language-04-S6-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-language-04-S6-A-p2",
+              "sentenceId": "PV2-G2-language-04-S6-A-p2-s2",
+              "quote": "둘째, 방",
+              "start": 0,
+              "evidenceKind": "audio",
+              "assetId": "PV2-G2-language-04-S6-A-A1",
+              "turnIndex": 1
+            }
+          ],
+          "acceptableResponses": "들은 소리나 선택을 말·글·가리키기로 답해도 된다. 요청한 설명의 뜻이 같은 답을 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "expectedAnswer": "굴, 방.",
+          "rubric": [
+            {
+              "criterion": "가의 둘째와 나의 둘째를 들은 차례대로 말하거나 적어요.",
+              "levels": {
+                "0": "골, 밤이라고 함",
+                "1": "둘 중 하나만 맞음",
+                "2": "굴, 방."
+              }
+            }
+          ],
+          "curriculumCoverage": {
+            "state": "preparation_or_related_activity",
+            "linkIds": [],
+            "notFullStandardAchievement": true
+          },
+          "version": 2
+        }
+      ],
+      "source": {
+        "authorship": "직접 쓴 낱말 묶음과 듣기 안내",
+        "factualBasis": "초성·모음·종성 비교 예를 국립국어원 설명과 대조했다.",
+        "officialStandards": [],
+        "curriculumAudit": {
+          "version": 1,
+          "checkedOn": "2026-11-29",
+          "basis": "저장소의 국어과 교육과정 원문 및 성취기준과 주 과제의 범위를 비교함.",
+          "decision": "related_only_goal_scope_review",
+          "scope": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+          "remainingGap": "단독으로 성취기준의 전체 수행을 판단하기 어려움.",
+          "links": [
+            {
+              "subject": "국어",
+              "statement": "한글 자모의 이름과 소릿값을 알고 정확하게 발음하고 쓴다.",
+              "gradeBand": [
+                1,
+                2
+              ],
+              "sourcePath": "research/curriculum_2022/extracted/annex_05.txt",
+              "sourceLine": 537,
+              "noticeVersion": "2022-33",
+              "id": "PV2-G2-language-04-S6-A-C1",
+              "code": "2국04-01",
+              "sourceHash": "eac47a7ccb29979179bd5335c2558d9ed0a431a4a84f9e88dcdc23672b71fc7f",
+              "alignmentState": "source_text_checked_candidate",
+              "role": "learning_support",
+              "roleLabel": "해당 성취기준을 준비하는 읽기 활동",
+              "includedComponent": "한글 소릿값의 차이를 실제 낱말 듣기로 구별하는 준비",
+              "notAssessed": [
+                "이 과제만으로 성취기준 전체 및 학년 난도를 판정하는 일"
+              ],
+              "questionIds": [
+                "PV2-G2-language-04-S6-A-Q1"
+              ]
+            }
+          ],
+          "teacherApproval": "pending"
+        },
+        "curriculumAuditHash": "a4203b97fa7ff7112ff065a3267daaba1cee597623c02db510d3dad6f766f396"
+      },
+      "review": {
+        "state": "draft",
+        "goalMapping": "needs_formal_goal_scope_review",
+        "teacherApproval": "pending",
+        "studentCalibration": "pending",
+        "publication": "unpublished"
+      },
+      "batch": "expansion-v2-74",
+      "listening": {
+        "id": "PV2-G2-language-04-S6-A-A1",
+        "taskType": "sound_discrimination",
+        "version": 2,
+        "turns": [
+          {
+            "role": "가 묶음",
+            "text": "첫째, 골. 둘째, 굴.",
+            "paragraphId": "PV2-G2-language-04-S6-A-p1"
+          },
+          {
+            "role": "나 묶음",
+            "text": "첫째, 밤. 둘째, 방.",
+            "paragraphId": "PV2-G2-language-04-S6-A-p2"
+          },
+          {
+            "role": "친구의 부탁",
+            "text": "두 묶음의 낱말을 자꾸 바꿔 들어. 어디의 소리가 달라지는지 먼저 알려 줘. 한 묶음의 낱말을 다시 말해 주면 도움이 될 거야.",
+            "paragraphId": "PV2-G2-language-04-S6-A-p3"
+          }
+        ],
+        "script": "가 묶음. 첫째, 골. 둘째, 굴.\n\n나 묶음. 첫째, 밤. 둘째, 방.\n\n친구의 부탁. 두 묶음의 낱말을 자꾸 바꿔 들어. 어디의 소리가 달라지는지 먼저 알려 줘. 한 묶음의 낱말을 다시 말해 주면 도움이 될 거야.",
+        "studentInstruction": "가와 나에서 두 낱말씩 나와요. 처음·가운데·끝 중 어디가 바뀌는지 살펴요.",
+        "primaryQuestionId": "PV2-G2-language-04-S6-A-Q1",
+        "transcriptVisibility": "teacher_only",
+        "timeAlignment": "not_measured",
+        "authorship": "synthetic_builtin_voice",
+        "listeningReview": "pending",
+        "observationFields": [
+          "음성 재생 횟수와 대독 또는 다른 지원 여부",
+          "대본이나 후속 문항을 보기 전 실제로 고른 답과 설명",
+          "다시 들은 뒤 바뀐 응답과 확인한 소리"
+        ]
+      },
+      "listeningHash": "765086db6bfec6984067ca094172909184902c4094ab402bccbcb97e47dddf4e",
+      "learnerStageLabel": "새 낱말 쌍에서 모음과 끝소리의 차이를 나눠 적용하기",
+      "presentationOrder": [
+        "PV2-G2-language-04-S6-A-Q1",
+        "PV2-G2-language-04-S6-A-Q2",
+        "PV2-G2-language-04-S6-A-Q3",
+        "PV2-G2-language-04-S6-A-Q4",
+        "PV2-G2-language-04-S6-A-Q5",
+        "PV2-G2-language-04-S6-A-Q6"
+      ],
+      "languageReview": {
+        "primaryQuestionId": "PV2-G2-language-04-S6-A-Q1",
+        "firstResponse": "글자 없이 음성과 주 과제로 먼저 답한다.",
+        "editorialReferenceIds": [
+          "nikl-standard-inventory"
+        ],
+        "teacherApproval": "pending",
+        "revision": {
+          "reason": "첫 화면의 설명에서 달라질 자리를 미리 좁히지 않고, 친구가 들은 낱말도 확인하도록 부탁을 보탬.",
+          "fromVersion": 1,
+          "toVersion": 2,
+          "previousSnapshotPath": "data/content_authoring/expansion_v2_74/revision_history/2026-11-29-before-editorial-review.json",
+          "previousSnapshotHash": "e977bf648e549779d4ebed23149397918016c570dbc446392860df3770ccb085"
+        }
+      }
+    }
+  ],
+  "scope": "초1·2 비슷한 소리 구별의 단계별 첫 듣기 과제 12세트와 문항 52개."
+}

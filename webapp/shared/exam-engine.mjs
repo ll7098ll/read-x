@@ -1,4 +1,4 @@
-import { upgradeOrganization, canTeachClass, classForStudents, activeAccount, organizationRoute } from './organization.mjs';
+import { upgradeOrganization, canTeachClass, classForStudents, activeAccount, organizationRoute, assignmentEnrollments, hasAssignmentEnrollment } from './organization.mjs';
 import { currentPolicy, publicPolicy, privacyRoute, refreshPrivacy } from './privacy.mjs';
 import { exam, allItems, publicForm, transfers } from './g5-01.mjs';
 import {restrictionIds} from './processing-restrictions.mjs';
@@ -11,7 +11,7 @@ import {examReleasePreview} from './exam-release-preview.mjs';
 import {changeExamSchedule,scheduleLocked,validateScheduleWindow} from './exam-assignment-planning.mjs';
 export {scoreAttempt} from './exam-grading.mjs';
 
-const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
+const fail = (status, message, code) => { throw Object.assign(new Error(message), { status, code }); };
 const credentialRejected = (status,error) => ({[RESPONSE_STATUS]:status,[CREDENTIAL_REJECTED]:true,error});
 const safeUser = ({ id, name, username, role, tenantId, className, childIds, isOwner, classId, classIds, active, studentStatus, validUntil, revision, consentStatus, mustChangePassword, restoreCredentialHold, mfa,onboardingPending }) => ({ id, name, username, role, tenantId, className, childIds, isOwner, classId, classIds, active, studentStatus, validUntil, revision, consentStatus, mustChangePassword, restoreCredentialHold:!!restoreCredentialHold, mfaEnabled:!!mfa?.secret,...(onboardingPending?{onboardingPending:true}:{}) });
 const text = (value, max = 100) => typeof value === 'string' && value.trim().length <= max ? value.trim() : '';
@@ -126,6 +126,10 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
     deadlineAt: a.deadlineAt, submittedAt: a.submittedAt, answered: Object.values(a.answers).filter(v => v !== null).length,
     lastSavedAt: a.lastSavedAt, parentPublishedAt: a.parentPublishedAt, conditions:examConditions(a),
     readingReviewRevision:a.examSupport?.readAloud?(a.examSupport.readingRevision??0):undefined });
+  const guardianReviewState = (attempt, assignment) => hash(JSON.stringify([
+    attempt.id, attempt.guardianReviewRevision ?? 0, attempt.parentPublishedAt ?? null,
+    assignment.publicationVersion ?? 0, assignment.gradingRevisions?.at(-1)?.version ?? 1
+  ]));
   const followupMaterial = (s, f) => {
     const attempt = s.attempts.find(a => a.id === f.attemptId);
     const assignment = attempt && s.assignments.find(a => a.id === attempt.assignmentId);
@@ -252,13 +256,24 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
       return extensionRoute({user:u,state:s,path,method,body,query:url.searchParams,at});
     }
     if (path === '/dashboard' && method === 'GET') {
-      const assignments = s.assignments.filter(a => a.tenantId === u.tenantId && (u.role === 'teacher' ? (demo || canTeachClass(u,a.classId)) : !a.cancelledAt&&a.studentIds.some(id => u.role === 'student' ? id === u.id : u.childIds.includes(id))));
+      const tenantAttempts=s.attempts.filter(a=>a.tenantId===u.tenantId);
+      const startedStudents=new Set(tenantAttempts.map(a=>a.assignmentId+':'+a.studentId));
+      const learners=new Map(s.users.filter(v=>v.tenantId===u.tenantId&&v.role==='student').map(v=>[v.id,v]));
+      const assignments=s.assignments.flatMap(a=>{
+        if(a.tenantId!==u.tenantId)return [];
+        if(u.role==='teacher')return demo||canTeachClass(u,a.classId)?[a]:[];
+        if(a.cancelledAt)return [];
+        const studentIds=a.studentIds.filter(id=>(u.role==='student'?id===u.id:u.childIds.includes(id))&&
+          (demo||startedStudents.has(a.id+':'+id)||hasAssignmentEnrollment(s,a,learners.get(id))));
+        return studentIds.length?[{...a,studentIds}]:[];
+      });
       const attempts = s.attempts.filter(a => canRead(u, a, s));
       const historicalIds=new Set(assignments.flatMap(a=>a.studentIds));
       const users = s.users.filter(v => v.tenantId === u.tenantId && (u.role === 'teacher' && (demo || u.isOwner || v.id === u.id || v.role === 'student' && (canTeachClass(u,v.classId)||historicalIds.has(v.id)) || v.role === 'parent' && v.childIds.some(id=>s.users.some(st=>st.id===id&&canTeachClass(u,st.classId)))) || v.id === u.id || u.role === 'parent' && u.childIds.includes(v.id)));
-      const started=new Set(s.attempts.filter(a=>a.tenantId===u.tenantId).map(a=>a.assignmentId));
+      const started=new Set(tenantAttempts.map(a=>a.assignmentId));
       return { user: safeUser(u), serverNow: at, classes: demo ? [] : s.classes.filter(c=>c.tenantId===u.tenantId&&u.role==='teacher'&&canTeachClass(u,c.id)), users: users.map(v=>({...safeUser(v),...(!demo && u.role==='teacher' && !u.isOwner && v.role==='student' && !canTeachClass(u,v.classId)?{username:'',classId:undefined,className:'이전 반',active:false,studentStatus:'transferred',validUntil:undefined}:{}),childIds:v.childIds.filter(id=>u.role!=='teacher'||u.isOwner||users.some(st=>st.id===id&&st.role==='student'))})), assignments: assignments.map(a => ({
-        ...assignmentView(a,u),...(u.role==='teacher'?{canChangeSchedule:!demo&&!scheduleLocked(a,started.has(a.id))}:{})
+        ...assignmentView(a,u),...(u.role==='teacher'?{canChangeSchedule:!demo&&!scheduleLocked(a,started.has(a.id)),
+          endedEnrollmentStudentIds:demo?[]:a.studentIds.filter(id=>!startedStudents.has(a.id+':'+id)&&!hasAssignmentEnrollment(s,a,learners.get(id)))}:{})
       })), attempts: attempts.map(attemptView),
         followups: s.followups.filter(f => attempts.some(a => a.id === f.attemptId && (u.role !== 'student' || assignments.some(v => v.id === a.assignmentId && v.studentPublishedAt)))).map(f => followupView(s, f, u)),
         ...(u.role === 'teacher' ? { forms: [...forms.values()].map(formSummary) } : {}),
@@ -301,7 +316,8 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
       validateScheduleWindow(opensAt,closesAt,at);
       if (body.formId != null && typeof body.formId !== 'string') fail(400, '시험지를 선택해 주세요.');
       const form = findForm(body.formId ?? exam.id, body.formVersion, body.formHash);
-      const a = { id: randomUUID(), tenantId: u.tenantId, classId, createdBy: u.id, title: text(body.title, 100) || form.title, form: structuredClone(form), studentIds: ids, opensAt, closesAt, createdAt: at };
+      const a = { id: randomUUID(), tenantId: u.tenantId, classId, createdBy: u.id, title: text(body.title, 100) || form.title, form: structuredClone(form), studentIds: ids, opensAt, closesAt, createdAt: at,
+        ...(!demo?{enrollmentIds:assignmentEnrollments(s,u.tenantId,ids)}:{}) };
       s.assignments.push(a);
       s.audit.push({ at, actor: u.id, action: 'assignment.create', assignmentId:a.id, formId:form.id, formVersion:form.version, formHash:form.contentHash });
       return { assignment: assignmentView(a) };
@@ -311,11 +327,13 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
       const a = s.assignments.find(a => a.id === am[1] && a.tenantId === u.tenantId);
       if (!a || (u.role === 'teacher' && !demo && !canTeachClass(u,a.classId))) fail(404, '배정된 시험을 찾을 수 없습니다.');
       if (am[2] === 'start' && method === 'POST') {
-        if (u.role !== 'student' || !a.studentIds.includes(u.id)) fail(403, '배정받은 학생만 응시할 수 있습니다.');
+        if (u.role !== 'student') fail(403, '배정받은 학생만 응시할 수 있습니다.');
+        if (!a.studentIds.includes(u.id)) fail(403, '배정받은 학생만 응시할 수 있습니다.', 'EXAM_ASSIGNMENT_REMOVED');
         const old = s.attempts.find(v => v.assignmentId === a.id && v.studentId === u.id);
         if (old) return { attempt: attemptView(old) };
-        if(a.cancelledAt)fail(409,'선생님이 배정을 취소한 회차입니다.');
-        if((body.scheduleRevision??0)!==(a.scheduleRevision??0))fail(409,'시험 배정이 변경되었습니다. 새로고침한 뒤 최신 일정을 확인해 주세요.');
+        if(!demo&&!hasAssignmentEnrollment(s,a,u))fail(403,'이전 재원 기간의 시험은 지금 시작할 수 없습니다.','EXAM_ASSIGNMENT_REMOVED');
+        if(a.cancelledAt)fail(409,'선생님이 배정을 취소한 회차입니다.', 'EXAM_SCHEDULE_CHANGED');
+        if((body.scheduleRevision??0)!==(a.scheduleRevision??0))fail(409,'시험 배정이 변경되었습니다. 최신 일정과 응시 안내를 다시 확인해 주세요.', 'EXAM_SCHEDULE_CHANGED');
         if (at < a.opensAt || at >= a.closesAt || a.closedAt) fail(409, '현재 응시 가능한 시간이 아닙니다.');
         const support=supportPlan(a.examSupports?.[u.id]);
         const deadlineAt=Math.min(a.closesAt,at+(a.form.durationSec+support.extraMinutes*60)*1000);
@@ -338,6 +356,9 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
         const {studentId,extraMinutes,readAloud,revision}=body;
         if (!a.studentIds.includes(studentId)) fail(404,'해당 회차에 배정된 학생이 아닙니다.');
         classForStudents(s,u,[studentId],a.classId,at);
+        if(!hasAssignmentEnrollment(s,a,s.users.find(v=>v.id===studentId&&v.tenantId===u.tenantId))){
+          fail(409,'현재 재원 기간의 시험으로 다시 배정한 뒤 응시 지원을 승인해 주세요.');
+        }
         if (a.closedAt || a.closesAt<=at || s.attempts.some(v=>v.assignmentId===a.id&&v.studentId===studentId)) {
           fail(409,'응시 시작 또는 회차 마감 전에 지원 조건을 승인해 주세요.');
         }
@@ -409,10 +430,14 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
       }
       if (am[2] === 'release' && method === 'POST') {
         if(!Object.hasOwn(body,'reviewQueueHash')&&(body.scheduleRevision??0)!==(a.scheduleRevision??0)){
-          fail(409,'변경된 시험 배정을 확인한 뒤 결과를 공개해 주세요.');
+          fail(409,'변경된 시험 배정을 확인한 뒤 결과를 공개해 주세요.', 'EXAM_SCHEDULE_CHANGED');
         }
         if(Object.hasOwn(body,'reviewQueueHash')&&body.reviewQueueHash!==examReleasePreview(s,a,at,hash).hash){
           fail(409,'응시 또는 공개 상태가 바뀌었습니다. 검토 목록을 새로 불러와 주세요.');
+        }
+        if(!Object.hasOwn(body,'reviewQueueHash')&&((body.publicationVersion??0)!==(a.publicationVersion??0)||
+          Object.hasOwn(body,'gradingVersion')&&body.gradingVersion!==(a.gradingRevisions?.at(-1)?.version??1))){
+          fail(409,'공개 상태나 채점 기준이 바뀌었습니다. 최신 내용을 확인한 뒤 학생 결과를 공개해 주세요.', 'EXAM_PUBLICATION_CHANGED');
         }
         if (s.attempts.some(v => v.assignmentId === a.id && !restrictionIds(s,at).has(v.studentId)&&v.status === 'in_progress')) fail(409, '응시 중인 학생이 있습니다. 제출 또는 마감 후 공개해 주세요.');
         a.closedAt ||= at;
@@ -464,7 +489,8 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
         const released = u.role === 'teacher' || (assignment.studentPublishedAt && (u.role === 'student' || a.parentPublishedAt));
         const result = released && a.status !== 'in_progress' ? scoreAttempt(a, assignment.form, assignment.gradingRevisions) : null;
         const supervising=u.role==='teacher'&&a.status==='in_progress'&&a.examSupport?.readAloud&&method==='GET';
-        return { attempt: { ...attemptView(a), ...(u.role === 'student' ? { answers: a.answers, itemSeq: a.itemSeq, flags: a.flags } : {}), note: !released ? undefined : u.role === 'parent' ? a.publishedNote : a.note },
+        const reviewState = u.role === 'teacher' && method === 'GET' && result ? guardianReviewState(a, assignment) : undefined;
+        return { attempt: { ...attemptView(a), ...(u.role === 'student' ? { answers: a.answers, itemSeq: a.itemSeq, flags: a.flags } : {}), note: !released ? undefined : u.role === 'parent' ? a.publishedNote : a.note, reviewState },
           assignment: assignmentView(assignment, u), serverNow: at, studentName: s.users.find(v => v.id === a.studentId)?.name,
           form: u.role === 'student' || result || supervising ? publicForm(assignment.form) : null, report: result,
           followups: released ? s.followups.filter(f => f.attemptId === a.id).map(f => followupView(s, f, u)) : [] };
@@ -495,19 +521,32 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
       }
       if (match[2] === 'review' && method === 'POST') {
         teacher(); if (a.status === 'in_progress') fail(409, '제출 후 검토해 주세요.');
-        a.note = text(body.note, 2000);
+        const current = guardianReviewState(a, assignment);
+        const legacyFixture = body.reviewState === undefined && (demo ||
+          s.organizations.some(org => org.id === u.tenantId && org.privacyMode === 'synthetic'));
+        if (!legacyFixture && body.reviewState !== current) {
+          fail(409, '지도 의견이나 공개 상태가 바뀌었습니다. 최신 결과를 다시 확인해 주세요.', 'EXAM_GUARDIAN_REVIEW_CHANGED');
+        }
+        if ((body.publish !== undefined && typeof body.publish !== 'boolean') ||
+            (body.revoke !== undefined && typeof body.revoke !== 'boolean') || (body.publish && body.revoke)) {
+          fail(400, '보호자 공개 또는 회수 중 한 작업을 선택해 주세요.');
+        }
+        const note = text(body.note, 2000);
         if (body.publish) {
           if (!assignment.studentPublishedAt) fail(409, '회차의 학생 결과를 먼저 공개해 주세요.');
-          if (!a.note) fail(400, '보호자에게 전달할 지도 의견을 입력해 주세요.');
-          a.parentPublishedAt = at; a.publishedNote = a.note;
+          if (!note) fail(400, '보호자에게 전달할 지도 의견을 입력해 주세요.');
+          a.parentPublishedAt = at; a.publishedNote = note;
           a.parentPublishedGradingVersion = assignment.gradingRevisions?.at(-1)?.version ?? 1;
         }
         if (body.revoke) {
           delete a.parentPublishedAt;
           delete a.parentPublishedGradingVersion;
+        } else {
+          a.note = note;
         }
+        a.guardianReviewRevision = (a.guardianReviewRevision ?? 0) + 1;
         s.audit.push({ at, actor: u.id, action: 'attempt.review', attemptId: a.id, publish: !!body.publish, revoke: !!body.revoke });
-        return { ok: true };
+        return { ok: true, reviewState: guardianReviewState(a, assignment) };
       }
       if (match[2] === 'followups' && method === 'POST') {
         teacher();

@@ -11,6 +11,33 @@ const fail=message=>{throw Object.assign(Error(message),{code:'RECOVERY_REPLAY_R
 const reference=v=>typeof v==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{2,99}$/.test(v);
 const digest=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(v);
+
+function withholdRestoredReports(db,state,at){
+ let examAssignments=0,guardianExamReports=0;
+ for(const assignment of state.assignments){
+  if(!assignment.studentPublishedAt)continue;
+  delete assignment.studentPublishedAt;
+  delete assignment.studentPublishedGradingVersion;
+  assignment.publicationVersion=(assignment.publicationVersion??0)+1;
+  examAssignments++;
+ }
+ for(const attempt of state.attempts){
+  if(!attempt.parentPublishedAt)continue;
+  delete attempt.parentPublishedAt;
+  delete attempt.parentPublishedGradingVersion;
+  attempt.guardianReviewRevision=(attempt.guardianReviewRevision??0)+1;
+  guardianExamReports++;
+ }
+ // Keep the reviewed reading snapshot as history while removing its live grant.
+ const readingReports=db.prepare(`UPDATE learning_releases
+  SET body=json_set(body,'$.processingWithheld',json('true'),'$.withheldAt',?)
+  WHERE COALESCE(json_extract(body,'$.processingWithheld'),0)=0`).run(at).changes;
+ const readingRuns=db.prepare(`UPDATE learning_runs
+  SET body=json_set(json_remove(body,'$.publishedAt'),'$.revision',COALESCE(json_extract(body,'$.revision'),0)+1)
+  WHERE json_extract(body,'$.publishedAt') IS NOT NULL`).run().changes;
+ return {examAssignments,guardianExamReports,readingReports,readingRuns};
+}
+
 export function replayRecovery({db,dbPath,journal,dataKeyring,at=Date.now(),reviewReference}){
  if(!reference(reviewReference))fail('실제 복원·삭제 재처리 검토 문서 번호가 필요합니다.');
  const frames=journal.verify(),events=frames.slice(1).map(f=>f.event),head=frames.at(-1),pending=db.prepare('SELECT COUNT(*) n FROM recovery_events').get().n;
@@ -184,10 +211,11 @@ export function replayRecovery({db,dbPath,journal,dataKeyring,at=Date.now(),revi
   delete s.tuitionSettlementJobs;
   for(const u of s.users){delete u.deviceDraftKey;delete u.pendingMfa;delete u.smsEnrollment;if(u.deletedAt)continue;u.restoreCredentialHold={at,reference:reviewReference};u.mustChangePassword=true;u.revision++;if(u.role==='parent')u.childIds=[];if(u.mfa){u.mfa.recoveryRequired=true;u.mfa.version=randomUUID();u.mfa.backups=[];}}
   for(const v of s.privacy.verifications)if(!v.revokedAt){v.revokedAt=at;v.revokedBy='recovery';v.revokeReason='복원 후 실제 법정대리인 재확인 필요';}
+  const withheldReportPublications=withholdRestoredReports(db,s,at);
   db.prepare('UPDATE exam_state SET body=? WHERE id=1').run(JSON.stringify(s));
   db.exec('DELETE FROM recovery_events');for(const f of frames.slice(1))db.prepare('INSERT INTO recovery_events(seq,event_id,event) VALUES(?,?,?)').run(f.seq,f.event.eventId,JSON.stringify(f.event));
   db.prepare('UPDATE recovery_state SET seq=?,hash=?,database_id=? WHERE id=1').run(head.seq,head.hash,journal.databaseId);db.exec('COMMIT');
   return {ok:true,databaseId:journal.databaseId,journalSeq:head.seq,eraseEvents:events.filter(e=>e.type==='erase_owned').length,requiredRetainedRecords:holds.size,
-   rightsDeliveryChecked,rightsDeliveryReapplied,credentialsHeld:true,guardianReverificationRequired:true};
+   rightsDeliveryChecked,rightsDeliveryReapplied,withheldReportPublications,credentialsHeld:true,guardianReverificationRequired:true};
  }catch(e){db.exec('ROLLBACK');throw e;}
 }

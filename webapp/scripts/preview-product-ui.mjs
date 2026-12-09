@@ -5,11 +5,14 @@ import { createServer as createViteServer } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { createExamService } from '../server/exam-service.mjs';
+import { createReadxServer } from '../server/web-server.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const service=createExamService({dbPath:':memory:',privacyMode:'synthetic',timer:false});
-const vite=await createViteServer({root,configFile:false,plugins:[react()],server:{middlewareMode:true,hmr:false,fs:{deny:['.env','.env.*','**/server/**','**/.exam-data/**','**/.git/**']}}});
-const server=createHttpServer((req,res)=>req.url.startsWith('/api/exam/')?service.handler(req,res):vite.middlewares(req,res));
+const dist=process.env.READX_PRODUCT_PREVIEW_DIST;
+const vite=dist?null:await createViteServer({root,configFile:false,plugins:[react()],server:{middlewareMode:true,hmr:false,fs:{deny:['.env','.env.*','**/server/**','**/.exam-data/**','**/.git/**']}}});
+const server=dist?await createReadxServer({service,dist}):
+  createHttpServer((req,res)=>req.url.startsWith('/api/exam/')?service.handler(req,res):vite.middlewares(req,res));
 await new Promise(resolve=>server.listen(5194,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:5194',password='Preview-Only-2026!';
 const client=()=>{let cookie='';return async(path,body)=>{
@@ -36,5 +39,5 @@ try {
     if(i===0)await teacher(`/learning/runs/${current.id}/review`,{revision:submitted.revision,reviews:Object.fromEntries(current.lesson.questions.map(q=>[q.id,{outcome:'success',note:'글에서 찾은 근거와 자신의 생각을 잘 연결했어요.'}])),note:'조건이 달라지는 문장을 꼼꼼하게 찾았어요. 다음 읽기에서는 두 사례의 차이를 자기 말로 한 문장에 담아 보세요.',publish:true});
   }
   console.log('Synthetic UI preview ready: '+origin+'/#/teacher/home');
-}catch(error){console.error(error);await vite.close();server.close();service.close();process.exit(1);}
-for(const signal of ['SIGINT','SIGTERM'])process.once(signal,async()=>{await vite.close();server.close(()=>{service.close();process.exit(0);});});
+}catch(error){console.error(error);await vite?.close();server.close();service.close();process.exit(1);}
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,async()=>{await vite?.close();server.close(()=>{service.close();process.exit(0);});});

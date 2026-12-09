@@ -4,8 +4,8 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const releaseUrl = 'https://github.com/ll7098ll/read-x/releases/download/workbooks-2026-11-29/readx-workbooks-2026-11-29.zip';
-const releaseSha256 = '1c1564f653edcf36de6af1aaec821df8012122ae8a8116825fbc8bb90d2a7078';
+const releaseUrl = 'https://github.com/ll7098ll/read-x/releases/download/workbooks-2026-12-02/readx-workbooks-2026-12-02.zip';
+const releaseSha256 = '9d9597b996e3b9e09581bbbfea004d664f4273ec34a4e8d97876980977dadb68';
 
 export async function installWorkbookRelease(app, destination) {
   const response = await fetch(releaseUrl, { signal: AbortSignal.timeout(180_000) });

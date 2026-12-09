@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "mobileWidth": 390,
+  "gradeStageCombinations": 36,
+  "firstResponseQuestionCount": 36,
+  "studentQuestionCount": 156,
+  "specializedStageLabelsVerified": 6,
+  "teacherPrimarySolutionsChecked": 36,
+  "teacherChoiceExplanationsChecked": 6,
+  "firstResponseDownloadVerified": true,
+  "firstResponseRestored": true,
+  "editionIsolation": true,
+  "firstDraftFieldsChecked": 72,
+  "fullWritingFieldsChecked": 144,
+  "fullWritingResponseRoundTripVerified": true,
+  "revisionChecklistsChecked": 36,
+  "verifiedSourceParagraphCount": 90,
+  "threeParagraphExampleVerified": true,
+  "verifiedSourceLinksByEdition": {
+    "first": 1,
+    "full": 1,
+    "teacher": 1
+  },
+  "studentWorkbookHash": "8945a890c1ea0058869d425b843fce928588ab714ee2839ab58e8d8a1aefe5e8",
+  "teacherWorkbookHash": "e6bf3bfc890ebcffe26fc9210a56e2cc9039b4f526af1ba4de0069d2a01d3c73",
+  "firstResponseWorkbookHash": "9ab4d0d71edd03d208a51027336d85ee4120a84d112b633f025896b3a2d1f025"
+}
