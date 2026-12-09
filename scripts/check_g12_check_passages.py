@@ -1,4 +1,4 @@
-"""1·2학년 확인용 새 글(B·C) 검사기.
+"""확인용 새 글(B·C) 검사기. 1~6학년.
 
 사용: python -I -X utf8 scripts/check_g12_check_passages.py [파일 ...]
 차단 오류(BLOCK)가 하나라도 있으면 종료 코드 1. 경고(WARN)는 사람이 판단한다.
@@ -13,7 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "data" / "curriculum_2022" / "check_passages"
 CORPUS = ROOT / "data" / "curriculum_2022" / "passage_corpus.json"
-LENGTH = {1: (220, 400), 2: (250, 550)}
+LENGTH = {1: (220, 400), 2: (250, 550), 3: (550, 850), 4: (750, 1100), 5: (1000, 1500), 6: (1250, 1800)}
+OPTIONS = {1: 3, 2: 3, 3: 4, 4: 4, 5: 5, 6: 5}
+MAX_ITEMS = {1: 5, 2: 5, 3: 5, 4: 6, 5: 6, 6: 6}
 SKILLS = {"직접 확인", "정보 연결", "추론", "근거 판단", "적용", "쓰기"}
 KINDS = {"choice", "explanation", "writing"}
 
@@ -98,8 +100,8 @@ def check_passage(p: dict, practice: dict[str, list[str]], seen: set[str]) -> No
                 table_cells[f"r{r}c{c}"] = str(v)
 
     items = p["items"]
-    if not 3 <= len(items) <= 5:
-        block(pid, f"문항 수 {len(items)} (3~5)")
+    if not 3 <= len(items) <= MAX_ITEMS[p["grade"]]:
+        block(pid, f"문항 수 {len(items)} (3~{MAX_ITEMS[p['grade']]})")
     kinds = Counter(q.get("responseKind") for q in items)
     is_writing_goal = "-EXP-W" in p["goalId"]
     if is_writing_goal and kinds["writing"] == 0:
@@ -125,8 +127,9 @@ def check_passage(p: dict, practice: dict[str, list[str]], seen: set[str]) -> No
             block(qid, "응답 뒤 풀이 없음")
         if rk == "choice":
             opts = q.get("options") or []
-            if len(opts) != 3:
-                block(qid, f"선지 {len(opts)}개 (1·2학년은 3개)")
+            need = OPTIONS[p["grade"]]
+            if len(opts) != need:
+                block(qid, f"선지 {len(opts)}개 ({p['grade']}학년은 {need}개)")
             if len(set(opts)) != len(opts):
                 block(qid, "같은 선지가 있음")
             ans = q.get("answer")
