@@ -516,17 +516,38 @@ export const coverKeywordsExtra: [RegExp, CoverObjectKey][] = [
 ];
 // cover-keywords:end
 
-/**
- * coverFor() 확장안: 제목을 먼저 보고, 제목에 소재가 없을 때만 교과·개념 이름을 본다.
- * 지금 coverFor(text)는 "교과 개념 제목"을 한 글로 이어 찾아서, 교과 이름 속 말(예: 실과(순환경제), 물체의 운동)이
- * 제목의 소재보다 먼저 걸리는 글이 생긴다. 합칠 때 coverFor(text, title?)로 제목을 따로 받게 하고 이 순서를 쓴다.
+/*
+ * 제목 먼저 찾는 coverFor. art.tsx의 coverFor를 이것으로 바꾼다(합친 뒤 subjectRules·subjectObject는 art.tsx의 것을 쓰고 여기 사본은 지운다).
+ *
+ * 예전 coverFor(text)는 "교과 개념 제목"을 한 글로 이어 대응표 순서대로 찾아서, 교과·개념 이름 속 말
+ * (예: 실과(친환경 자동차)의 '전기', 실과(순환경제))이 제목의 소재보다 먼저 걸렸다.
+ * 이제 소재는 ① 제목 ② 제목에 없으면 text 전체 ③ 그래도 없으면 교과 기본 오브제 순서로 정한다. 교과 색은 예전처럼 text에서 정한다.
+ *
+ * title을 넘기지 않는 호출(coverFor(text), <Cover text>)은 예전과 똑같이 동작한다. 제목을 따로 아는 화면은 넘긴다:
+ *   coverFor(`${p.subject} ${p.conceptNames.join(" ")} ${p.title}`, p.title)
+ *   <Cover text={coverText} title={p.title} />   — Cover는 title을 coverFor에 그대로 넘기기만 하면 된다.
  */
-export function coverObjectFor(title: string, context = ""): CoverObjectKey | null {
-  for (const s of [title, context]) {
-    const hit = coverKeywordsExtra.find(([re]) => re.test(s));
-    if (hit) return hit[1];
-  }
-  return null;
+export type CoverSubject = "science" | "social" | "math" | "art" | "lang" | typeof safetySubject.key;
+const subjectRulesTitleFirst: [RegExp, CoverSubject][] = [
+  [/과학/, "science"], [/수학/, "math"], [safetySubject.rule, safetySubject.key],
+  [/사회|도덕|한국사|슬기로운|통합/, "social"], [/실과|미술|음악|예술|체육/, "art"], [/국어|문학/, "lang"],
+];
+const subjectObjectTitleFirst: Record<CoverSubject, CoverObjectKey> = {
+  science: "beaker", math: "pie", social: "globe", art: "sprout", lang: "book", safety: safetySubject.defaultObject,
+};
+const findObject = (s: string) => coverKeywordsExtra.find(([re]) => re.test(s))?.[1];
+
+/** 글의 교과와 소재를 보고 표지 색과 오브제를 고른다. 소재는 제목을 먼저 본다. 항상 값을 돌려준다. */
+export function coverFor(text: string, title?: string): { subject: CoverSubject; object: CoverObjectKey } {
+  // 교과: 글에서 가장 앞에 나오는 교과 이름. 다만 사회 묶음(통합 등)으로 정해졌는데 '안전'이 있으면 안전으로 본다
+  // ("통합교과(하루·안전 1-1)"는 '통합'이 앞에 있어도 안전 교과).
+  const found = subjectRulesTitleFirst
+    .map(([re, s], i) => ({ s, i, at: text.search(re) }))
+    .filter(x => x.at >= 0)
+    .sort((a, b) => a.at - b.at || a.i - b.i)[0];
+  const subject: CoverSubject = found?.s === "social" && safetySubject.rule.test(text) ? safetySubject.key : found?.s || "lang";
+  const object = (title && findObject(title)) || findObject(text) || subjectObjectTitleFirst[subject];
+  return { subject, object };
 }
 
 /* ───────────── 상황 그림 ───────────── */
