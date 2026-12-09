@@ -12,10 +12,10 @@ import React from "react";
  */
 
 export type ExtraObjectKey =
-  | "magnet" | "compass" | "droplet" | "cloud" | "rock" | "fossil" | "bulb" | "rocket" | "moon" | "microscope" | "bean" | "leaf" | "ant"
-  | "map" | "coin" | "bus" | "letter" | "hanok" | "factory" | "ship"
+  | "magnet" | "compass" | "droplet" | "cloud" | "rock" | "fossil" | "bulb" | "rocket" | "moon" | "microscope" | "bean" | "leaf" | "ant" | "flower" | "tadpole"
+  | "map" | "coin" | "bus" | "letter" | "hanok" | "factory" | "ship" | "yut"
   | "fraction" | "clock" | "triangle" | "gauge"
-  | "trafficlight" | "pencilcase" | "flower" | "tadpole" | "yut"
+  | "trafficlight" | "pencilcase"
   | "drum" | "palette" | "whistle" | "handshake";
 
 /** art.tsx의 ObjectKey와 같은 값. 합친 뒤에는 ObjectKey를 쓴다. */
