@@ -12,8 +12,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "data" / "curriculum_2022" / "check_passages"
-CORPUS = ROOT / "data" / "curriculum_2022" / "passage_corpus.json"
-LENGTH = {1: (220, 400), 2: (250, 550), 3: (550, 850), 4: (750, 1100), 5: (1000, 1500), 6: (1250, 1800)}
+LESSONS = ROOT / "data" / "curriculum_2022" / "revisions"
+STANDARDS = ROOT / "data" / "curriculum_2022" / "achievement_standards.json"
+STANDARD_IDS = {r["id"] for r in json.loads(STANDARDS.read_text(encoding="utf-8"))}
+MAX_LONGEST_SHARE = 0.4
+# webapp/src/data/readingPolicy.ts 의 기준글 범위
+LENGTH = {1: (250, 400), 2: (400, 600), 3: (600, 850), 4: (800, 1100), 5: (1100, 1500), 6: (1400, 1800)}
 OPTIONS = {1: 3, 2: 3, 3: 4, 4: 4, 5: 5, 6: 5}
 MAX_ITEMS = {1: 5, 2: 5, 3: 5, 4: 6, 5: 6, 6: 6}
 SKILLS = {"직접 확인", "정보 연결", "추론", "근거 판단", "적용", "쓰기"}
@@ -41,11 +45,12 @@ def ngrams(s: str, n: int = 8) -> set[str]:
 
 
 def practice_texts() -> dict[str, list[str]]:
-    corpus = json.loads(CORPUS.read_text(encoding="utf-8"))["passages"]
     out: dict[str, list[str]] = {}
-    for p in corpus:
-        for g in p.get("goalIds", []):
-            out.setdefault(g, []).append(" ".join(p["paragraphs"]))
+    for grade in LENGTH:
+        for p in json.loads((LESSONS / f"grade-{grade}.json").read_text(encoding="utf-8")):
+            text = " ".join(x["text"] for layer in p["layers"].values() for x in layer)
+            for g in p["goalIds"]:
+                out.setdefault(g, []).append(text)
     return out
 
 
@@ -75,6 +80,15 @@ def check_passage(p: dict, practice: dict[str, list[str]], seen: set[str]) -> No
         para_ids.add(para.get("id"))
         texts[para.get("id")] = para.get("text", "")
     text = body(p)
+    codes = p.get("standardIds") or []
+    band = str((p["grade"] + 1) // 2 * 2)
+    if not codes:
+        block(pid, "성취기준 코드(standardIds) 없음")
+    for c in codes:
+        if c not in STANDARD_IDS:
+            block(pid, f"없는 성취기준 코드: {c}")
+        elif not c.startswith(band):
+            block(pid, f"학년군이 다른 성취기준 코드: {c}")
     lo, hi = LENGTH[p["grade"]]
     n = len(text)
     if not lo <= n <= hi:
@@ -197,6 +211,16 @@ def main(argv: list[str]) -> int:
                 warn(g, "B와 C의 문구가 많이 겹침")
             if ps[0].get("subject") == ps[1].get("subject"):
                 warn(g, "C의 교과가 B와 같음")
+    by_grade: dict[int, list[bool]] = {}
+    for p in all_passages:
+        for q in p.get("items", []):
+            opts, ans = q.get("options") or [], q.get("answer")
+            if q.get("responseKind") == "choice" and isinstance(ans, int) and 0 <= ans < len(opts):
+                longest = all(len(opts[ans]) > len(o) for k, o in enumerate(opts) if k != ans)
+                by_grade.setdefault(p["grade"], []).append(longest)
+    for g, flags in sorted(by_grade.items()):
+        if sum(flags) > MAX_LONGEST_SHARE * len(flags):
+            block(f"{g}학년", f"정답이 혼자 가장 긴 선지 {sum(flags)}/{len(flags)} (40% 이하)")
     answers = Counter(q.get("answer") for p in all_passages for q in p.get("items", []) if q.get("responseKind") == "choice")
     print(f"파일 {len(files)}개, 글 {len(all_passages)}편, 문항 {sum(len(p.get('items', [])) for p in all_passages)}개, 선택형 정답 위치 {dict(sorted(answers.items()))}")
     for m in blocks + warns:

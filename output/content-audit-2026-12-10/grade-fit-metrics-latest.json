@@ -496,23 +496,21 @@
   "1": {
    "passages": 32,
    "chars": {
-    "min": 249,
-    "median": 276.0,
-    "max": 337,
+    "min": 287,
+    "median": 299.0,
+    "max": 329,
     "standardPolicy": [
      250,
      400
     ]
    },
-   "belowStandardPolicy": 1,
+   "belowStandardPolicy": 0,
    "subjects": {
-    "통합": 14,
-    "음악": 2,
-    "수학": 6,
-    "미술": 2,
-    "국어": 2,
-    "안전한": 4,
-    "즐거운": 2
+    "슬기로운": 13,
+    "즐거운": 6,
+    "수학": 7,
+    "바른": 2,
+    "안전한": 4
    },
    "itemKinds": {
     "choice": 96,
@@ -526,23 +524,84 @@
   "2": {
    "passages": 32,
    "chars": {
-    "min": 330,
-    "median": 356.0,
-    "max": 400,
+    "min": 437,
+    "median": 458.0,
+    "max": 488,
     "standardPolicy": [
      400,
      600
     ]
    },
-   "belowStandardPolicy": 31,
+   "belowStandardPolicy": 0,
    "subjects": {
-    "통합": 14,
-    "미술": 3,
-    "안전한": 3,
-    "음악": 2,
+    "슬기로운": 12,
+    "즐거운": 7,
+    "안전한": 5,
     "수학": 6,
+    "바른": 1,
+    "국어": 1
+   },
+   "itemKinds": {
+    "choice": 86,
+    "explanation": 22,
+    "writing": 10
+   },
+   "optionCounts": {
+    "3": 86
+   }
+  },
+  "3": {
+   "passages": 32,
+   "chars": {
+    "min": 649,
+    "median": 682.0,
+    "max": 705,
+    "standardPolicy": [
+     600,
+     850
+    ]
+   },
+   "belowStandardPolicy": 0,
+   "subjects": {
+    "과학": 12,
+    "체육": 3,
     "국어": 2,
-    "즐거운": 2
+    "수학": 4,
+    "사회": 6,
+    "음악": 1,
+    "미술": 3,
+    "도덕": 1
+   },
+   "itemKinds": {
+    "choice": 88,
+    "explanation": 22,
+    "writing": 10
+   },
+   "optionCounts": {
+    "4": 88
+   }
+  },
+  "4": {
+   "passages": 32,
+   "chars": {
+    "min": 834,
+    "median": 871.0,
+    "max": 929,
+    "standardPolicy": [
+     800,
+     1100
+    ]
+   },
+   "belowStandardPolicy": 0,
+   "subjects": {
+    "과학": 12,
+    "체육": 2,
+    "사회": 9,
+    "음악": 1,
+    "미술": 2,
+    "수학": 3,
+    "국어": 2,
+    "도덕": 1
    },
    "itemKinds": {
     "choice": 89,
@@ -550,92 +609,29 @@
     "writing": 10
    },
    "optionCounts": {
-    "3": 89
-   }
-  },
-  "3": {
-   "passages": 32,
-   "chars": {
-    "min": 584,
-    "median": 627.0,
-    "max": 728,
-    "standardPolicy": [
-     600,
-     850
-    ]
-   },
-   "belowStandardPolicy": 6,
-   "subjects": {
-    "과학": 10,
-    "체육": 3,
-    "국어": 4,
-    "수학": 4,
-    "사회": 6,
-    "음악": 1,
-    "미술": 2,
-    "도덕": 2
-   },
-   "itemKinds": {
-    "choice": 90,
-    "explanation": 22,
-    "writing": 10
-   },
-   "optionCounts": {
-    "4": 90
-   }
-  },
-  "4": {
-   "passages": 32,
-   "chars": {
-    "min": 760,
-    "median": 813.5,
-    "max": 879,
-    "standardPolicy": [
-     800,
-     1100
-    ]
-   },
-   "belowStandardPolicy": 11,
-   "subjects": {
-    "과학": 9,
-    "체육": 4,
-    "사회": 8,
-    "음악": 1,
-    "미술": 2,
-    "국어": 3,
-    "수학": 4,
-    "도덕": 1
-   },
-   "itemKinds": {
-    "choice": 95,
-    "explanation": 22,
-    "writing": 10
-   },
-   "optionCounts": {
-    "4": 95
+    "4": 89
    }
   },
   "5": {
    "passages": 32,
    "chars": {
-    "min": 1002,
-    "median": 1062.0,
-    "max": 1145,
+    "min": 1133,
+    "median": 1186.0,
+    "max": 1266,
     "standardPolicy": [
      1100,
      1500
     ]
    },
-   "belowStandardPolicy": 24,
+   "belowStandardPolicy": 0,
    "subjects": {
-    "과학": 8,
+    "과학": 7,
     "음악": 2,
-    "체육": 3,
+    "체육": 4,
     "수학": 2,
-    "사회": 6,
-    "국어": 2,
-    "실과": 4,
-    "보건": 1,
+    "사회": 7,
+    "국어": 1,
+    "실과": 5,
     "미술": 2,
     "도덕": 2
    },
@@ -651,33 +647,33 @@
   "6": {
    "passages": 32,
    "chars": {
-    "min": 1270,
-    "median": 1322.5,
-    "max": 1424,
+    "min": 1456,
+    "median": 1487.0,
+    "max": 1579,
     "standardPolicy": [
      1400,
      1800
     ]
    },
-   "belowStandardPolicy": 30,
+   "belowStandardPolicy": 0,
    "subjects": {
-    "과학": 9,
+    "과학": 11,
     "체육": 2,
     "음악": 1,
-    "사회": 9,
+    "사회": 8,
     "실과": 3,
-    "수학": 2,
+    "수학": 3,
     "미술": 2,
-    "국어": 3,
-    "보건": 1
+    "국어": 1,
+    "도덕": 1
    },
    "itemKinds": {
-    "choice": 94,
-    "explanation": 23,
-    "writing": 10
+    "choice": 88,
+    "explanation": 33,
+    "writing": 11
    },
    "optionCounts": {
-    "5": 94
+    "5": 88
    }
   }
  },
@@ -796,18 +792,19 @@
     "ordering": 17,
     "evidence_selection": 34,
     "revision": 84,
-    "explanation": 1345,
+    "explanation": 1028,
     "question_generation": 4,
     "classification": 11,
     "writing": 92,
     "matching": 48,
     "spoken_response": 33,
+    "short_answer": 317,
     "oral_reading": 12
    },
    "2": {
     "single_choice": 89,
     "ordering": 28,
-    "explanation": 1330,
+    "explanation": 1006,
     "evidence_selection": 34,
     "matching": 45,
     "revision": 81,
@@ -815,12 +812,13 @@
     "writing": 100,
     "question_generation": 6,
     "spoken_response": 33,
+    "short_answer": 324,
     "table_completion": 4
    },
    "3": {
     "single_choice": 87,
     "classification": 22,
-    "explanation": 1344,
+    "explanation": 1088,
     "matching": 41,
     "evidence_selection": 25,
     "revision": 91,
@@ -828,12 +826,13 @@
     "ordering": 8,
     "question_generation": 5,
     "spoken_response": 45,
+    "short_answer": 256,
     "table_completion": 9
    },
    "4": {
     "single_choice": 87,
     "matching": 44,
-    "explanation": 1348,
+    "explanation": 1060,
     "evidence_selection": 22,
     "revision": 86,
     "ordering": 6,
@@ -841,12 +840,13 @@
     "writing": 102,
     "table_completion": 14,
     "question_generation": 9,
-    "spoken_response": 33
+    "spoken_response": 33,
+    "short_answer": 288
    },
    "5": {
     "single_choice": 87,
     "classification": 24,
-    "explanation": 1337,
+    "explanation": 1129,
     "matching": 38,
     "revision": 96,
     "question_generation": 17,
@@ -854,12 +854,13 @@
     "writing": 102,
     "evidence_selection": 18,
     "spoken_response": 33,
-    "ordering": 5
+    "ordering": 5,
+    "short_answer": 208
    },
    "6": {
     "single_choice": 87,
     "classification": 22,
-    "explanation": 1338,
+    "explanation": 1126,
     "evidence_selection": 16,
     "ordering": 2,
     "matching": 38,
@@ -867,7 +868,8 @@
     "revision": 92,
     "writing": 92,
     "table_completion": 16,
-    "spoken_response": 45
+    "spoken_response": 45,
+    "short_answer": 212
    }
   }
  },
@@ -884,7 +886,7 @@
     ]
    },
    "belowStandardPolicy": 16,
-   "markedPublished": 16
+   "markedPublished": 0
   },
   "2": {
    "slots": 16,
@@ -898,7 +900,7 @@
     ]
    },
    "belowStandardPolicy": 16,
-   "markedPublished": 16
+   "markedPublished": 0
   },
   "3": {
    "slots": 16,
@@ -912,7 +914,7 @@
     ]
    },
    "belowStandardPolicy": 10,
-   "markedPublished": 16
+   "markedPublished": 0
   },
   "4": {
    "slots": 16,
@@ -926,7 +928,7 @@
     ]
    },
    "belowStandardPolicy": 16,
-   "markedPublished": 15
+   "markedPublished": 0
   },
   "5": {
    "slots": 16,
@@ -940,7 +942,7 @@
     ]
    },
    "belowStandardPolicy": 16,
-   "markedPublished": 15
+   "markedPublished": 0
   },
   "6": {
    "slots": 16,
@@ -954,7 +956,7 @@
     ]
    },
    "belowStandardPolicy": 16,
-   "markedPublished": 15
+   "markedPublished": 0
   }
  }
 }
