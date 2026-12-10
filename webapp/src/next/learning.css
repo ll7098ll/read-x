@@ -239,6 +239,9 @@
   font-size: var(--fs-small);
   line-height: 1.7;
 }
+.ln-review p {
+  white-space: pre-line;
+}
 .ln-review h3,
 .ln-review h4 {
   font-size: var(--fs-body);

@@ -1141,6 +1141,9 @@
   font-size: var(--fs-24);
   font-weight: 800;
 }
+.am-cur-paper__para span {
+  white-space: pre-line;
+}
 .am-cur-paper__para {
   display: flex;
   gap: var(--s-3);
