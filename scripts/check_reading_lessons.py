@@ -94,6 +94,11 @@ def check_lesson(lesson, std, out):
     if len(lesson.get("vocabulary", [])) < KEY_TERMS_MIN[g]:
         warn(f"어휘 풀이 {len(lesson.get('vocabulary', []))}개: {g}학년 하한 {KEY_TERMS_MIN[g]}개 미만")
 
+    for v in lesson.get("vocabulary", []):
+        stem = v["word"][:-2] if v["word"].endswith("다") and len(v["word"]) > 2 else v["word"]  # 활용형 허용
+        if not any(stem in t for t in body):
+            warn(f"어휘 '{v['word']}'이(가) 본문에 나오지 않음")
+
     # 문항
     qsets = [("기본", lesson["questions"], "supported")]
     for lv, qs in (lesson.get("levelQuestions") or {}).items():
@@ -134,8 +139,8 @@ def check_lesson(lesson, std, out):
         if not writing:
             err("쓰기 목표인데 쓰기 과제(taskKind: writing) 없음")
         for q in writing:
-            if q.get("responseKind") != "explanation" or not q.get("rubric"):
-                err(f"{q['id']} 쓰기 과제는 서술형 칸과 채점 기준이 있어야 함")
+            if q.get("responseKind") != "explanation" or len(q.get("rubric") or []) < 3:
+                err(f"{q['id']} 쓰기 과제는 서술형 칸과 채점 기준 3개(내용·구성·표현)가 있어야 함")
     if g <= 2:
         open_n = sum(1 for q in qs if q.get("responseKind") == "explanation")
         limit = 3 if is_writing_goal(lesson) else 2
@@ -160,6 +165,9 @@ def check_lesson(lesson, std, out):
             ans = (q.get("explanation") or "").strip()
             if len(ans) >= 12 and ans in m["thought"]:
                 err(f"시범이 {q['id']}의 예시 답을 그대로 말함")
+            key = q["options"][q["answer"]].strip(" .") if q.get("options") else ""
+            if len(key) >= 10 and key in m["thought"]:
+                err(f"시범이 {q['id']}의 정답 선지를 그대로 말함")
         for quoted, particle in re.findall(r"‘([^’]+)’([를을])", m["thought"]):
             last = quoted.strip()[-1]
             if "가" <= last <= "힣" and (((ord(last) - 0xAC00) % 28 != 0) != (particle == "을")):
