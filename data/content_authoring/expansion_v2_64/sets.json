@@ -12908,7 +12908,7 @@
         {
           "id": "PV2-G6-literature-05-S5-A-Q3",
           "kind": "explanation",
-          "prompt": "가율은 언제 먼저 시작하자고 했나요?",
+          "prompt": "가율은 무엇을 빼고 먼저 시작하라고 했나요?",
           "evidence": [
             {
               "materialId": "PV2-G6-literature-05-S5-A",
@@ -12921,14 +12921,14 @@
           ],
           "acceptableResponses": "예시와 말이 달라도 작품의 행동·표현과 답이 이어지면 수용한다. 직접 제시된 일과 짐작한 일은 구별한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "자기 대목을 건너뛰고 먼저 하라고 했어요.",
+          "expectedAnswer": "자기(가율) 대목을 빼고 먼저 시작하라고 했어요.",
           "rubric": [
             {
-              "criterion": "가율은 언제 먼저 시작하자고 했나요?",
+              "criterion": "가율은 무엇을 빼고 먼저 시작하라고 했나요?",
               "levels": {
                 "0": "가율이 돌아오기를 기다리라고 함",
                 "1": "시작하라고만 함",
-                "2": "자기 대목을 건너뛰고 먼저 하라고 했어요."
+                "2": "자기(가율) 대목을 빼고 먼저 시작하라고 했어요."
               }
             }
           ],

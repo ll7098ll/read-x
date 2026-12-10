@@ -32665,15 +32665,15 @@
       "paragraphs": [
         {
           "id": "PV2-G4-media-02-S6-A-p1",
-          "text": "자료 가, 창작 수거 기록: 가 모둠은 장바구니8개, 나 모둠은14개를 모았다. 학생 수는 적지 않았다.",
+          "text": "자료 가, 가상 수거 기록: 가 모둠은 장바구니8개, 나 모둠은14개를 모았다. 학생 수는 기록하지 않았다.",
           "sentences": [
             {
               "id": "PV2-G4-media-02-S6-A-p1-s1",
-              "text": "자료 가, 창작 수거 기록: 가 모둠은 장바구니8개, 나 모둠은14개를 모았다."
+              "text": "자료 가, 가상 수거 기록: 가 모둠은 장바구니8개, 나 모둠은14개를 모았다."
             },
             {
               "id": "PV2-G4-media-02-S6-A-p1-s2",
-              "text": "학생 수는 적지 않았다."
+              "text": "학생 수는 기록하지 않았다."
             }
           ]
         },
@@ -32708,8 +32708,8 @@
           ]
         }
       ],
-      "charCount": 209,
-      "contentHash": "0614f4ae2998a4bd651dddb0bffd589f0172aa3b759e419eb34e296789778f41",
+      "charCount": 211,
+      "contentHash": "e5e8c4f1cfaadb0b7b0496ed05321202906229ad406325b6cf6494569648b06b",
       "textDemand": {
         "format": "짧은 기능 집중 자료",
         "gradeCondition": "여러 문단·생략 관계·조건과 예외. 자료 대응과 범위 차이를 근거로 설명하고 수정.",
@@ -32871,7 +32871,7 @@
               "version": 1,
               "paragraphId": "PV2-G4-media-02-S6-A-p1",
               "sentenceId": "PV2-G4-media-02-S6-A-p1-s2",
-              "quote": "학생 수는 적지 않았다.",
+              "quote": "학생 수는 기록하지 않았다.",
               "start": 0
             }
           ],
@@ -32906,7 +32906,7 @@
               "version": 1,
               "paragraphId": "PV2-G4-media-02-S6-A-p1",
               "sentenceId": "PV2-G4-media-02-S6-A-p1-s2",
-              "quote": "학생 수는 적지 않았다.",
+              "quote": "학생 수는 기록하지 않았다.",
               "start": 0
             },
             {
@@ -32973,7 +32973,7 @@
               "version": 1,
               "paragraphId": "PV2-G4-media-02-S6-A-p1",
               "sentenceId": "PV2-G4-media-02-S6-A-p1-s2",
-              "quote": "학생 수는 적지 않았다.",
+              "quote": "학생 수는 기록하지 않았다.",
               "start": 0
             }
           ],
