@@ -5951,9 +5951,7 @@
       "changes": "휴대전화 결제 조건·가맹점·계좌 이야기를 빼고 ‘물물교환의 불편에서 돈이 생겨난 까닭’으로 중심을 하나로 모았다. 지시어 ‘이러한 불편’과 빠진 까닭을 묻는 문항, 학교 장터 사례를 넣었다.",
       "reviewer": "AI 집필·검토",
       "independentReviewer": false,
-      "factualSources": [
-        "https://www.federalreserve.gov/publications/january-2022-cbdc.htm"
-      ],
+      "factualSources": [],
       "teacherReview": "pending",
       "studentCalibration": "pending",
       "levelDesign": "도움글: 핵심 개념과 관계. 기준글: 사례·비교 보강. 도전글: 예외·조건·판단 범위 확장. 같은 문항에 대한 도움을 별도로 기록. 도전글 4번은 추가 사례의 근거 판단 문항으로 교체."
@@ -6341,10 +6339,7 @@
       "changes": "5~6학년군 내용인 증산·기공 실험을 빼고, 물을 준 화분과 주지 않은 화분의 키 기록과 꺾은선그래프를 함께 읽는 글로 소재를 바꾸었다. 그래프 추세와 원인을 이어 다음 변화를 짐작하는 문항과, 결론을 적지 않은 물 다시 주기 사례를 넣었다.",
       "reviewer": "AI 집필·검토",
       "independentReviewer": false,
-      "factualSources": [
-        "https://www.usgs.gov/media/images/evapotranspiration-sum-plant-transpiration-and-evaporation",
-        "https://www.usgs.gov/media/audio/eyes-earth-episode-67-ecostress-and-water-use"
-      ],
+      "factualSources": [],
       "teacherReview": "pending",
       "studentCalibration": "pending",
       "levelDesign": "도움글: 핵심 개념과 관계. 기준글: 사례·비교 보강. 도전글: 예외·조건·판단 범위 확장. 같은 문항에 대한 도움을 별도로 기록. 도전글 4번은 추가 사례의 근거 판단 문항으로 교체."
@@ -7655,7 +7650,7 @@
       "supported": [
         {
           "id": "passage:G4-EXP-V3-3:001:v2:p1",
-          "text": "문화유산은 조상이 남긴 것 가운데 후손에게 물려줄 만한 가치가 있는 것입니다. 문화유산에는 건물과 책뿐 아니라 과학 기구도 있습니다. 조선 시대에 비의 양을 재던 측우기도 그 가운데 하나입니다. 측우기에 대한 두 자료를 읽어 봅시다."
+          "text": "문화유산은 조상이 남긴 것 가운데 후손에게 물려줄 만한 가치가 있는 것입니다. 문화유산에는 건물과 책뿐 아니라 과학 기구도 있습니다. 조선 시대에 비의 양을 재던 측우기도 그 가운데 하나입니다. 측우기를 설명하려고 새로 꾸며 쓴 두 자료를 읽어 봅시다."
         },
         {
           "id": "passage:G4-EXP-V3-3:001:v2:p2",
@@ -8258,9 +8253,7 @@
       "changes": "화석(5~6학년군) 소재를 3~4학년군 ‘화산과 화산 활동으로 나오는 물질’로 바꾸었다. 주제 좁히기·독자·쓰는 까닭을 설명하고, 학생이 계획표를 직접 채우는 쓰기 과제와 고칠 곳이 있는 계획표 사례를 넣었다.",
       "reviewer": "AI 집필·검토",
       "independentReviewer": false,
-      "factualSources": [
-        "https://www.usgs.gov/educational-resources/find-a-feature-fossil"
-      ],
+      "factualSources": [],
       "teacherReview": "pending",
       "studentCalibration": "pending",
       "levelDesign": "도움글: 핵심 개념과 관계. 기준글: 사례·비교 보강. 도전글: 예외·조건·판단 범위 확장. 같은 문항에 대한 도움을 별도로 기록. 도전글 4번은 추가 사례의 근거 판단 문항으로 교체."
@@ -9427,10 +9420,7 @@
       "changes": "5~6학년군 내용인 뼈와 근육을 3~4학년군의 ‘소리가 나는 물체의 떨림’으로 바꾸고 본문에 섞인 편집 메모를 없앴다. 관찰 기록을 싣고, 학생이 중심 문장과 뒷받침 문장을 갖춘 문단을 쓰는 과제를 넣었다.",
       "reviewer": "AI 집필·검토",
       "independentReviewer": false,
-      "factualSources": [
-        "https://www.niams.nih.gov/health-topics/what-bone",
-        "https://www.niams.nih.gov/health-topics/sports-inju"
-      ],
+      "factualSources": [],
       "teacherReview": "pending",
       "studentCalibration": "pending",
       "levelDesign": "도움글: 핵심 개념과 관계. 기준글: 사례·비교 보강. 도전글: 예외·조건·판단 범위 확장. 같은 문항에 대한 도움을 별도로 기록. 도전글 4번은 추가 사례의 근거 판단 문항으로 교체."

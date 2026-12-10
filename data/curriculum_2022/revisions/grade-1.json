@@ -1890,9 +1890,7 @@
       "changes": "상위 개념(색 변화의 여러 원인, 변인 사고)을 걷어 내고 소재를 카멜레온에서 풀숲 메뚜기의 보호색으로 바꿈. 목표(낱말 뜻 짐작)를 묻는 문항을 넣고 단정어 오답을 없앰. 제목·개념 표기를 고치고 성취기준 코드를 붙임.",
       "reviewer": "AI 집필·검토",
       "independentReviewer": false,
-      "factualSources": [
-        "https://animals.sandiegozoo.org/animals/chameleon"
-      ],
+      "factualSources": [],
       "teacherReview": "pending",
       "studentCalibration": "pending",
       "levelDesign": "도움글: 핵심 개념과 관계. 기준글: 사례·비교 보강. 도전글: 예외·조건·판단 범위 확장. 같은 문항에 대한 도움을 별도로 기록."
