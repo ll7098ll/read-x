@@ -183,7 +183,7 @@ export function Landing() {
         <p>읽는 방법을 알면, 읽는 힘이 자랍니다.</p>
       </div>
       <nav aria-label="운영 및 자료 메뉴">
-        {!examDemo && !firebaseMode && <a href="#/legal">개인정보 처리방침·이용조건</a>}
+        {!examDemo && <a href="#/legal">개인정보 처리방침·이용조건</a>}
         <a href="#/features">전체 기능 · 수업 자료</a>
         <a href="#/brand">디자인 가이드</a>
         <button type="button" onClick={() => enter("director")}>학원 운영실</button>

@@ -31,7 +31,8 @@ const demoRoles = ["student", "parent", "teacher", "director", "admin"];
 /* 수업 하나를 여는 주소. 뒤에 수업 번호가 붙는다. */
 const slotModes = ["studio", "clinic", "common", "cbt_exam"];
 const plainModes = ["progressive", "journey", "assessment"];
-// 안내문은 로컬 계정 서버가 게시한 것을 불러오므로, 서버가 없는 체험판과 Firebase 빌드에서는 열지 않는다.
+// 이 안내문은 로컬 계정 서버가 게시한 것을 불러오므로 서버가 없는 체험판에서는 열지 않는다.
+// Firebase 빌드의 #/legal은 FirebaseAuthGate가 자체 문서 화면(next/CloudLegal)으로 연다.
 const atLegalNotice = () => !examDemo && !firebaseMode && window.location.hash === "#/legal";
 const routeOf = (hash: string) => {
   const [role = "", page = "", id = ""] = hash.replace(/^#\/?/, "").split("?")[0].split("/");

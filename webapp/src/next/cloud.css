@@ -227,3 +227,24 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
   gap: var(--s-2);
 }
+
+/* ── 개인정보 처리방침·이용조건 ── */
+.cl-doc {
+  max-width: var(--passage-measure);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+.cl-doc__part {
+  font-size: var(--fs-17);
+  font-weight: 800;
+}
+.cl-doc__empty {
+  color: var(--text-2);
+}
+/* 동의 문구 안의 문서 링크. 확인 칸을 누르지 않고도 링크만 누를 수 있게 한다. */
+.cl-doclink {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

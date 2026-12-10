@@ -10,13 +10,16 @@ import { startCloudSync, stopCloudSync, useCloudSyncStatus } from '../../service
 import { Busy, Button, Card, Checkbox, Field, Notice, PublicShell, Select, TextInput } from '../../ui';
 import { CloudAccountProvider, cloudPaths, cloudRoleLabels, type CloudAccount } from '../../next/cloudAccount';
 import { useRoute } from '../../next/shell';
+import { CloudLegal } from '../../next/CloudLegal';
 import '../../next/account.css';
 import '../../next/cloud.css';
 
 /** 계정이 있어야 여는 주소의 첫 마디. 그 밖의 주소(첫 화면, 전체 기능, 디자인 안내)는 로그인 없이 본다. */
 const accountAreas = ['login', 'student', 'parent', 'teacher', 'director', 'admin', 'academy', 'assignments', 'billing'];
 /** 로그인한 뒤에도 그대로 볼 수 있는 공개 화면. */
-const openPages = ['features', 'brand'];
+const openPages = ['features', 'brand', 'legal'];
+/** 개인정보 처리방침·이용조건. 동의를 받기 전에 읽는 문서라 계정이 어떤 상태든 연다. */
+const legalPath = '#/legal';
 
 const roleHints: Record<AccountRole, string> = {
   student: '읽기 수업을 듣고 기록을 남겨요.',
@@ -113,7 +116,8 @@ function ProfileScreen() {
           </Select></Field>
           <Checkbox name="guardian" required label="보호자(법정대리인)의 동의를 받았습니다."/>
         </>}
-        <Checkbox name="terms" required label="서비스 이용조건과 개인정보 처리방침에 동의합니다."/>
+        {/* 새 창으로 열어 적던 이름과 역할이 지워지지 않게 한다. */}
+        <Checkbox name="terms" required label={<>서비스 <a className="cl-doclink" href={legalPath} target="_blank" rel="noopener">이용조건과 개인정보 처리방침<span className="sr-only"> (새 창)</span></a>에 동의합니다.</>}/>
         <Button type="submit" block>{busy ? '저장 중…' : '시작하기'}</Button>
       </fieldset>
     </form>
@@ -134,6 +138,7 @@ export default function FirebaseAuthGate({ children }: { children: React.ReactNo
   const area = route.role;
   // The older exam screens need the local account server, so their links open the academy's exams instead.
   const assignmentsRoute = area === 'assignments' || readExamRoute(hash).active;
+  const legalRoute = area === 'legal';
   const academyRoute = area === 'academy' && !assignmentsRoute;
   const billingRoute = area === 'billing' && !assignmentsRoute;
   useEffect(() => {
@@ -155,8 +160,8 @@ export default function FirebaseAuthGate({ children }: { children: React.ReactNo
   const staff = profile?.role === 'teacher' || profile?.role === 'director';
   useEffect(() => {
     // Staff can do nothing useful until they have an academy, so start them there.
-    if (status === 'ready' && staff && academy.status === 'ready' && !academy.membership && window.location.hash !== cloudPaths.academy) window.location.hash = cloudPaths.academy;
-  }, [status, staff, academy.status, academy.membership]);
+    if (status === 'ready' && staff && academy.status === 'ready' && !academy.membership && !legalRoute && window.location.hash !== cloudPaths.academy) window.location.hash = cloudPaths.academy;
+  }, [status, staff, academy.status, academy.membership, legalRoute]);
   useEffect(() => {
     if (status !== 'ready' || profile?.role !== 'student' || !profile.grade || records !== 'ready') return;
     const s = useCoursewareStore.getState();
@@ -180,6 +185,8 @@ export default function FirebaseAuthGate({ children }: { children: React.ReactNo
     signOut: () => { void signOut(); },
   } : null, [ready, profile, academy.membership, academy.status, records, sync, signOut]);
 
+  if (legalRoute) return <CloudLegal back={status === 'needsProfile' ? { href: '#/', label: '프로필 만들기로' }
+    : ready ? { href: `#/${profile.role}`, label: '내 화면으로' } : undefined}/>;
   if (status === 'signedOut') return accountAreas.includes(area) || readExamRoute(hash).active ? <SignInScreen/> : <>{children}</>;
   if (status === 'needsProfile') return <ProfileScreen/>;
   if (!ready || !account) return <AuthCard>
