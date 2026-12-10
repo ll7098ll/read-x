@@ -10,6 +10,7 @@ import './curriculumIntegration.test';
 import './miniExam.test';
 import './annotationExperience.test';
 import './examIntegration.test';
+import './cloudLegal.test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import test from 'node:test';
 import assert from 'node:assert/strict';

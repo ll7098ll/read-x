@@ -47,7 +47,7 @@ flowchart TD
 | 로컬 계정 서버(기본) | `npm run build` | Node.js HTTP + SQLite |
 | Firebase 서비스 | `vite --mode firebase`(`npm run build:firebase`), 로컬은 `--mode firebase-emulator` | Firebase Authentication + Firestore |
 
-Firebase 모드에서는 `main.tsx`가 `FirebaseAuthGate`로 앱을 감싼다. 로그인하지 않은 방문자는 공개 화면(`#/`, `#/features`, `#/brand`)을 보고, 계정 화면 주소(`#/login`, 역할 화면, `#/academy`, `#/assignments`, `#/billing`)에서는 로그인 화면을 본다. 로그인한 계정은 프로필의 역할 화면으로만 들어가며, 다른 역할 주소는 자기 화면으로 돌려보낸다. 새 화면 틀(`next/shell.tsx`)은 `next/cloudAccount.tsx`의 컨텍스트로 계정 이름·역할·저장 상태만 받으며 Firebase SDK를 직접 부르지 않는다.
+Firebase 모드에서는 `main.tsx`가 `FirebaseAuthGate`로 앱을 감싼다. 로그인하지 않은 방문자는 공개 화면(`#/`, `#/features`, `#/brand`, `#/legal`)을 보고, 계정 화면 주소(`#/login`, 역할 화면, `#/academy`, `#/assignments`, `#/billing`)에서는 로그인 화면을 본다. 로그인한 계정은 프로필의 역할 화면으로만 들어가며, 다른 역할 주소는 자기 화면으로 돌려보낸다. 개인정보 처리방침·이용조건(`#/legal`, `next/CloudLegal.tsx`)은 계정 상태와 관계없이 열리며 본문은 `data/cloudLegal.ts`에 둔다. 새 화면 틀(`next/shell.tsx`)은 `next/cloudAccount.tsx`의 컨텍스트로 계정 이름·역할·저장 상태만 받으며 Firebase SDK를 직접 부르지 않는다.
 
 Firestore는 `users`(하위 `progress`), `subscriptions`, `invites`, `academies`(하위 `members`, `classes`, `assignments`, `attempts`)를 쓴다. 규칙이 없는 경로는 모두 거부한다. 서버 코드(Cloud Functions)가 없으므로 채점과 결과 비공개는 브라우저 처리이며, 이 한계는 [배포 안내](DEPLOYMENT.md#알려진-한계)에 적었다.
 
