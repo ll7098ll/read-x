@@ -1,0 +1,160 @@
+/* Read X 새 디자인 시스템의 값은 이 파일 하나에서만 정한다.
+   로고의 세 색(라임, 잉크, 파랑)에서 출발하고, 화면에서는 아래 "역할" 이름만 쓴다. */
+:root {
+  /* 원색: 부품에서 직접 쓰지 않는다 */
+  --ink-900: #141c2b;
+  --ink-800: #202d40;
+  --ink-700: #2c3a50;
+  --ink-600: #46536a;
+  --ink-500: #5b6678;
+  --ink-400: #8490a3;
+  --ink-300: #b4bdcb;
+  --ink-200: #d8dee8;
+  --ink-100: #e9edf3;
+  --ink-50: #f3f5fa;
+  --blue-700: #1e3a9f;
+  --blue-600: #2848bd;
+  --blue-500: #3157d5;
+  --blue-200: #c9d6ff;
+  --blue-100: #e3eaff;
+  --blue-50: #f0f4ff;
+  --lime-500: #c2e352;
+  --lime-300: #ddf58a;
+  --lime-100: #f2fbd0;
+
+  /* 역할: 바탕과 글자 */
+  --bg: var(--ink-50);
+  --surface: #ffffff;
+  --surface-sunk: #f6f8fc;
+  --text: var(--ink-800);
+  --text-2: var(--ink-500);
+  --text-3: var(--ink-400);
+  --line: var(--ink-200);
+  --line-soft: var(--ink-100);
+
+  /* 역할: 누르는 것은 파랑 하나 */
+  --action: var(--blue-500);
+  --action-hover: var(--blue-600);
+  --action-ledge: var(--blue-700);
+  --action-soft: var(--blue-100);
+  --action-softer: var(--blue-50);
+  --on-action: #ffffff;
+  --focus: var(--blue-500);
+
+  /* 역할: 오늘 할 일과 성취는 라임 */
+  --today: var(--lime-300);
+  --today-strong: var(--lime-500);
+  --today-soft: var(--lime-100);
+  --on-today: #26310a;
+
+  /* 역할: 교과 색(표지 타일과 작은 표시에만) */
+  --sub-science: #dcebff;
+  --on-sub-science: #2452a8;
+  --sub-social: #ffe3d3;
+  --on-sub-social: #96421f;
+  --sub-math: #d6f3e3;
+  --on-sub-math: #1c6846;
+  --sub-art: #e9e3ff;
+  --on-sub-art: #5440a8;
+  --sub-lang: #fff1b8;
+  --on-sub-lang: #735100;
+  --sub-integrated: #fbdcec;
+  --on-sub-integrated: #9b2c5c;
+
+  /* 역할: 상태 */
+  --ok: #1c7350;
+  --ok-soft: #dcf5e7;
+  --warn: #855600;
+  --warn-soft: #fff1cc;
+  --danger: #b0334a;
+  --danger-soft: #ffe8ec;
+
+  /* 역할: 지문 표시 */
+  --evidence: #fff1b8;
+  --evidence-strong: #ffd95a;
+  --model-mark: #e3eaff;
+
+  /* 글자 */
+  --font: "Read X Sans", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --fs-13: 0.8125rem;
+  --fs-15: 0.9375rem;
+  --fs-17: 1.0625rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-32: 2rem;
+  --fs-40: 2.5rem;
+  --fs-body: var(--fs-17);
+  --fs-small: var(--fs-15);
+  --fs-caption: var(--fs-13);
+
+  /* 지문: 학년군에 따라 아래에서 바뀐다 */
+  --passage-size: 18px;
+  --passage-leading: 1.75;
+  --passage-measure: 38em;
+  --passage-scale: 1;
+
+  /* 형태 */
+  --r-control: 14px;
+  --r-card: 20px;
+  --r-panel: 28px;
+  --r-pill: 999px;
+  --shadow-float: 0 12px 32px rgba(20, 28, 43, 0.14), 0 2px 6px rgba(20, 28, 43, 0.06);
+  --shadow-raise: 0 1px 2px rgba(20, 28, 43, 0.06);
+
+  /* 누르는 크기 */
+  --tap: 48px;
+  --tap-main: 56px;
+
+  /* 간격 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+
+  /* 움직임 */
+  --dur-1: 160ms;
+  --dur-2: 240ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 틀 */
+  --rail-w: 88px;
+  --side-w: 248px;
+  --bar-h: 56px;
+  --tabs-h: 68px;
+}
+
+/* 학년군: 1~2학년은 더 크게 */
+[data-band="12"] {
+  --tap-main: 64px;
+  --fs-body: var(--fs-20);
+  --fs-small: var(--fs-17);
+  --passage-size: 22px;
+  --passage-leading: 1.9;
+  --passage-measure: 28em;
+}
+[data-band="34"] {
+  --passage-size: 20px;
+  --passage-leading: 1.8;
+  --passage-measure: 34em;
+}
+
+/* 어른 화면: 같은 체계의 촘촘한 버전 */
+[data-tone="adult"] {
+  --fs-body: var(--fs-15);
+  --fs-small: var(--fs-13);
+  --tap-main: 48px;
+  --r-card: 16px;
+  --r-panel: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+  }
+}

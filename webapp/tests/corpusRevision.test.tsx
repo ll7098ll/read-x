@@ -117,7 +117,8 @@ test("432개 수준에서 선택한 문항과 본문을 렌더하고 응답 전 
     assert.ok(!html.includes(q.explanation),q.id);
     assert.ok(!html.includes('type="radio"'),q.id);
     assert.ok(!html.includes("NaN"));
-    assert.ok(html.includes(original.layers.supported[0].text));
+    // 낱말 풀이 버튼이 글 사이에 들어가므로 태그를 걷어낸 글자로 본문을 확인한다.
+    assert.ok(html.replace(/<[^>]*>/g,"").includes(original.layers.supported[0].text));
   }
   useReadingWorkspace.setState({sessions:{},lastSlotId:null});
 });

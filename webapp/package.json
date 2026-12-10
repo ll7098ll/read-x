@@ -11,27 +11,36 @@
     "test:exam": "node --test server/commissioning.test.mjs server/exam-catalog.test.mjs server/placement-fit.test.mjs server/operations.test.mjs server/health-monitor.test.mjs server/calibration-application.test.mjs server/access-archive.test.mjs server/pilot-service.test.mjs server/assessment-review.test.mjs server/rights-service.test.mjs server/live-erasure.test.mjs server/recovery.test.mjs server/private-artifacts.test.mjs server/processing-service.test.mjs server/access-log.test.mjs server/course-service.test.mjs server/placement-service.test.mjs server/exam-service.test.mjs server/http-exam-client.test.mjs server/learning-service.test.mjs server/organization.test.mjs server/toss-checkout.test.mjs server/overview-service.test.mjs server/production-readiness.test.mjs server/privacy.test.mjs server/encrypted-drafts.test.mjs server/mfa-security.test.mjs",
     "serve:exam": "node server/start.mjs",
     "preview": "vite preview",
+    "preview:next": "node scripts/preview-next-ui.mjs",
     "prepare:content": "node scripts/prepare-content.mjs",
     "check:readiness": "node scripts/check-production-readiness.mjs",
     "check:health": "node server/check-health.mjs",
     "monitor:health": "node server/health-monitor.mjs",
     "start:production": "node server/production-start.mjs",
     "prepare:production": "node server/commissioning-start.mjs",
-    "review:assessments": "node scripts/review-assessments.mjs"
+    "review:assessments": "node scripts/review-assessments.mjs",
+    "emulators": "firebase emulators:start --only auth,firestore",
+    "dev:firebase": "npm run prepare:content && vite --mode firebase-emulator",
+    "test:rules": "firebase emulators:exec --only firestore \"node --test tests/rules/firestore-rules.test.mjs\"",
+    "build:firebase": "npm run prepare:content && tsc -b && npm test && vite build --mode firebase && node scripts/verify-firebase-build.mjs",
+    "deploy:rules": "firebase deploy --only firestore",
+    "deploy:hosting": "npm run build:firebase && firebase deploy --only hosting"
   },
   "dependencies": {
+    "firebase": "^13.4.0",
     "lucide-react": "^0.577.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.7.1",
+    "firebase-tools": "^15.38.1",
     "postcss": "^8.5.34",
-    "tailwindcss": "^3.4.17",
     "typescript": "~5.9.3",
     "vite": "^6.0.3",
     "vite-plugin-singlefile": "^2.3.4"

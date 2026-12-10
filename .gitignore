@@ -122,3 +122,9 @@ output/expansion-v2-07/교사용_해설집.html
 # Downloaded, checksum-verified workbook delivery from GitHub Releases.
 webapp/public/workbooks/
 webapp/.workbook-release
+
+# Firebase CLI local state and emulator logs
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

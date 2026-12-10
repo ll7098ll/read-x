@@ -95,5 +95,5 @@
 - [시도와 기록 저장](../webapp/src/store/useLearningJourney.ts)
 - [학생 수업 화면](../webapp/src/components/student/LearningJourneyStudio.tsx)
 - [역할별 기록과 검토](../webapp/src/components/common/LearningEvidenceReport.tsx)
-- [학습 화면 스타일](../webapp/src/learning-journey.css)
+- 학습 화면 스타일(`learning-journey.css`, 2026-12 전면 개편 때 삭제)
 - [검증 코드](../webapp/tests/learningJourney.test.tsx)

@@ -64,7 +64,7 @@
 | 서버 기반 | `firebaseDbService.ts`는 로컬 데모이며 인증·클라우드 동기화가 미구현이라고 명시한다. 패키지에도 Firebase SDK가 없다. | 기관 간 회차 운영 전에 인증·권한·서버 채점·지속 저장을 구현해야 한다. |
 | 접근 통제 | `firestore.rules`는 학습자 기록을 인증 사용자에게 넓게 열어 두며, 아이템 은행 일부는 공개 읽기를 허용한다. | 기관·반·본인·연결 보호자 범위로 제한하고 시험 정답 키를 클라이언트용 문서와 분리한다. |
 
-직접 확인한 파일: [App](../webapp/src/App.tsx), [학생 홈](../webapp/src/components/student/StudentJourneyHub.tsx), [CBT](../webapp/src/components/student/CbtMockExamStudio.tsx), [저장소](../webapp/src/store/useCoursewareStore.ts), [타입](../webapp/src/types/courseware.ts), [수치 집계](../webapp/src/services/reportMetrics.ts), [수치 리포트](../webapp/src/components/common/QuantifiedReport.tsx), [과정 관찰](../webapp/src/services/processEvidence.ts), [콘텐츠 색인](../webapp/src/data/contentLibrary.ts), [지문 원장](../data/curriculum_2022/passage_corpus.json), [서버 연결](../webapp/src/services/firebaseDbService.ts), [접근 규칙](../firestore.rules).
+직접 확인한 파일: [App](../webapp/src/App.tsx), 학생 홈(`StudentJourneyHub.tsx`, 2026-12 전면 개편 때 삭제), [CBT](../webapp/src/components/student/CbtMockExamStudio.tsx), [저장소](../webapp/src/store/useCoursewareStore.ts), [타입](../webapp/src/types/courseware.ts), [수치 집계](../webapp/src/services/reportMetrics.ts), [수치 리포트](../webapp/src/components/common/QuantifiedReport.tsx), [과정 관찰](../webapp/src/services/processEvidence.ts), [콘텐츠 색인](../webapp/src/data/contentLibrary.ts), [지문 원장](../data/curriculum_2022/passage_corpus.json), [서버 연결](../webapp/src/services/firebaseDbService.ts), [접근 규칙](../firestore.rules).
 
 ## 기존 설계에서 이어갈 것과 정리할 것
 

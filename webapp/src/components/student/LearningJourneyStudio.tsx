@@ -1,20 +1,20 @@
-import { LearningIllustration } from "../brand/LearningIllustration";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
   Check,
-  ChevronRight,
   CircleHelp,
+  CloudAlert,
+  CloudCheck,
   Eye,
   Lightbulb,
-  MessageCircle,
   Link2,
+  MessageCircle,
   PenLine,
   RotateCcw,
-  SlidersHorizontal,
   Sparkles,
+  X,
 } from "lucide-react";
 import {
   journeyStages,
@@ -36,20 +36,42 @@ import {
 } from "../../store/useReadingWorkspace";
 import { useCoursewareStore } from "../../store/useCoursewareStore";
 import { LearningEvidenceReport } from "../common/LearningEvidenceReport";
-import { ReadXSymbol } from "../brand/ReadXBrand";
 import { AnnotationEditor, AnnotationNotes, MarkedSentence, AnnotationUndo, selectedTextAnchor } from "./ReadingAnnotations";
 import { assessPassage, readingLevels, readingLevelLabels } from "../../data/readingPolicy";
 import { journeyVocabulary } from "../../data/journeyTextExtensions";
 import { useModelScript } from "../../store/useThinkingScript";
+import { Busy, Button, Card, Checkbox, Chip, Disclosure, IconButton, Notice, Segmented, Stages, TextArea, type StageState } from "../../ui";
+import { Cover, SceneDone, coverFor } from "../../ui/art";
+import { usePrefs } from "../../next/shell";
+import "../../next/journey.css";
+
+/**
+ * 생각 과정 수업. 틀(나가기, 제목)은 StudioFrame이 그리고, 여기서는 그 아래 본문만 그린다.
+ * 단계 이동, 저장, 제출 기록은 기존 저장소(useLearningJourney)를 그대로 쓴다.
+ */
+
+/* 큰 세 단계(시범 → 같이 → 스스로)와 그 안의 과정들 */
+const phases: { label: string; stages: JourneyStage[] }[] = [
+  { label: "시범", stages: ["start", "model"] },
+  { label: "같이 해보기", stages: ["guided", "faded", "writing"] },
+  { label: "스스로 해보기", stages: ["independent", "transfer", "reflection"] },
+];
+const levelNotes = { supported: "짧은 설명 · 쉬운 예", standard: "비교 · 조건 함께 읽기", challenge: "반례 · 설명의 범위 살피기" } as const;
+const scales = [1, 1.15, 1.3];
+const introSteps = [
+  { Icon: Eye, title: "생각하는 방법을 보고", text: "선생님이 어디를 왜 읽는지 따라가요." },
+  { Icon: PenLine, title: "직접 찾고 설명하고", text: "내가 고른 근거가 나의 문장으로 이어져요." },
+  { Icon: Sparkles, title: "다른 글에도 사용해요", text: "과학에서 생활, 사회로 주제를 넓혀 봐요." },
+];
 
 export function LearningJourneyStudio() {
   const store = useLearningJourney();
   const modelScript = useModelScript();
   const attempt = store.attempts.find((a) => a.id === store.activeId);
   const failed = useReadingStorageStatus((s) => s.failed);
+  const grade = useCoursewareStore((s) => s.activeGradeIdx) + 1;
+  const [prefs, updatePrefs] = usePrefs();
   const [pane, setPane] = useState<"text" | "activity">("activity");
-  const [fontSize, setFontSize] = useState(22);
-  const [theme, setTheme] = useState("paper");
   const [preview, setPreview] = useState<string | null>(null);
   const [focusQuote, setFocusQuote] = useState("");
   const [annotating, setAnnotating] = useState("");
@@ -60,7 +82,7 @@ export function LearningJourneyStudio() {
   const selectedRange = useRef<TextAnchor | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
-  const quoteRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const quoteRefs = useRef<Record<string, HTMLElement | null>>({});
   useEffect(() => {
     if (!useLearningJourney.getState().activeId)
       useLearningJourney.getState().start();
@@ -80,12 +102,7 @@ export function LearningJourneyStudio() {
     const frame = requestAnimationFrame(() => quoteRefs.current[modelScript[attempt.modelStep].anchor]?.scrollIntoView({ block: "center", behavior: "auto" }));
     return () => cancelAnimationFrame(frame);
   }, [attempt?.stage, attempt?.modelStep]);
-  if (!attempt)
-    return (
-      <section className="lj-loading" role="status">
-        생각하는 수업을 준비하고 있어요.
-      </section>
-    );
+  if (!attempt) return <Busy label="생각하는 수업을 준비하고 있어요." />;
   const index = journeyStages.findIndex((s) => s.id === attempt.stage);
   const journeyPassages = getJourneyPassages(attempt);
   const step = journeyStages[index];
@@ -151,84 +168,107 @@ export function LearningJourneyStudio() {
   const evidenceChanged =
     previousRevision &&
     JSON.stringify(previousRevision.evidence) !== JSON.stringify(allEvidence);
+  const incomplete = !response.evidence.length || !response.answer.trim() || !response.reason.trim();
+  const traced = Object.entries(attempt.responses).filter(([, r]) => r.evidence.length || r.answer);
   const trace = (expanded = false) => (
-    <details className="lj-trace" open={expanded || undefined}>
-      <summary>
-        <Link2 size={16} /> 내 생각의 흔적 <span>근거에서 설명까지</span>
-      </summary>
-      {Object.entries(attempt.responses).filter(
-        ([, r]) => r.evidence.length || r.answer,
-      ).length ? (
-        Object.entries(attempt.responses)
-          .filter(([, r]) => r.evidence.length || r.answer)
-          .map(([id, r]) => (
-            <article key={id}>
-              <small>
-                {journeyStages.find((s) => s.id === id)?.label} · 내가 남긴 생각
-              </small>
-              {r.evidence.map((e) => (
-                <button className="lj-source" key={e} onClick={() => source(e)}>
-                  <Link2 size={14} />
-                  {getSentence(e, attempt)?.text}
+    <Disclosure
+      className="jn-trace"
+      open={expanded || undefined}
+      summary={<span className="jn-inline"><Link2 size={18} aria-hidden="true" />내 생각의 흔적</span>}
+      aside={<span className="jn-quiet">근거에서 설명까지</span>}
+    >
+      {traced.length ? (
+        traced.map(([id, r]) => (
+          <article className="jn-trace__item" key={id}>
+            <p className="jn-trace__when">
+              {journeyStages.find((s) => s.id === id)?.label} · 내가 남긴 생각
+            </p>
+            {r.evidence.map((e) => (
+              <button type="button" className="jn-source" key={e} onClick={() => source(e)}>
+                <Link2 size={16} aria-hidden="true" />
+                <span>{getSentence(e, attempt)?.text}</span>
+              </button>
+            ))}
+            <p>{r.answer || "아직 설명을 쓰지 않았어요."}</p>
+            {r.reason && <p className="jn-quiet">고른 이유 · {r.reason}</p>}
+            {(attempt.annotations || []).filter(a => a.passageId === journeyPassages[journeyTasks[id as keyof typeof journeyTasks].passage].id).map(a => (
+              <div className="jn-trace__note" key={a.id}>
+                <button type="button" className="jn-source" onClick={() => source(a.sentenceId)}>
+                  <PenLine size={16} aria-hidden="true" />
+                  <span>{a.quote}</span>
                 </button>
-              ))}
-              <p>{r.answer || "아직 설명을 쓰지 않았어요."}</p>
-              {r.reason && <p className="lj-muted">고른 이유 · {r.reason}</p>}
-              {(attempt.annotations || []).filter(a => a.passageId === journeyPassages[journeyTasks[id as keyof typeof journeyTasks].passage].id).map(a => <div className="lj-margin-note" key={a.id}><button className="lj-source" onClick={() => source(a.sentenceId)}>{a.quote}</button><p>{a.note}</p></div>)}
-            </article>
-          ))
+                <p>{a.note}</p>
+              </div>
+            ))}
+          </article>
+        ))
       ) : (
-        <p className="lj-muted">직접 고른 근거와 쓴 설명이 이곳에 이어져요.</p>
+        <p className="jn-quiet">직접 고른 근거와 쓴 설명이 이곳에 이어져요.</p>
       )}
-    </details>
+    </Disclosure>
   );
 
+  const phaseAt = phases.findIndex((p) => p.stages.includes(attempt.stage));
+  const phaseState = (i: number): StageState => (i < phaseAt ? "done" : i === phaseAt ? "now" : "todo");
+  const vocabulary = journeyVocabulary.filter(v => readingLevels.indexOf(v.level) <= readingLevels.indexOf(level) && passage.paragraphs.some(p => p.sentences.some(s => s.text.includes(v.word))));
+  const shelf = Object.entries(journeyPassages).map(([key, p]) => ({
+    key, p, cover: coverFor(`${p.subject} ${p.title}`, p.title),
+    when: journeyStages.filter(s => (s.id === "model" && key === "solution") || (isTaskStage(s.id) && journeyTasks[s.id].passage === key)).map(s => s.label).join(" · "),
+  }));
+
   return (
-    <div className="lj-studio">
-      <div className="lj-meta">
-        <span>
-          <span className="lj-dot" /> 생각을 배우는 읽기 <b>정의·세부 정보</b>
-        </span>
-        <span role="status" className={failed ? "lj-save-error" : ""}>
-          {failed
-            ? "기기 저장 실패 · 창을 닫기 전 내용을 복사해 주세요"
-            : "이 기기에 자동 저장"}
-        </span>
-      </div>
-      {attempt.version === 1 && <div className="lj-version-notice"><p>이전 분량으로 저장된 수업이에요. 더 긴 글과 수준 선택을 사용하려면 새 연습을 시작해요.</p><button className="rx-button" onClick={() => { store.start(); setPreview(null); }}>기록을 보관하고 새 지문 시작</button></div>}
-      <header className="lj-heading">
-        <div>
-          <p className="rx-eyebrow">TODAY’S READING GOAL</p>
+    <div className="jn">
+      <header className="jn-head">
+        <div className="jn-head__text">
+          <p className="jn-eyebrow">생각을 배우는 읽기 · 정의·세부 정보</p>
           <h1>{JOURNEY_GOAL}</h1>
         </div>
-        <span className="lj-unit">
-          01 <span>/ 사고 과정 수업</span>
-        </span>
+        <div className="jn-head__aside">
+          <span className="jn-save" data-failed={failed || undefined} role="status">
+            {failed ? <CloudAlert size={20} aria-hidden="true" /> : <CloudCheck size={20} aria-hidden="true" />}
+            {failed
+              ? "기기 저장 실패 · 창을 닫기 전 내용을 복사해 주세요"
+              : "이 기기에 자동 저장"}
+          </span>
+          <Stages label="세 단계 읽기" steps={phases.map((p, i) => ({
+            label: p.label, state: phaseState(i),
+            detail: i === phaseAt ? `${p.stages.indexOf(attempt.stage) + 1}/${p.stages.length}` : undefined,
+          }))} />
+        </div>
       </header>
-      <ol className="lj-grr" aria-label="세 단계 읽기">
-        {[{ label: "시범", detail: "표시하는 까닭 듣기", stages: ["start", "model"] }, { label: "같이 해보기", detail: "표시하고 생각 말하기", stages: ["guided", "faded", "writing"] }, { label: "스스로 해보기", detail: "새 글에 직접 적용하기", stages: ["independent", "transfer", "reflection"] }].map((phase, i) => <li key={phase.label} aria-current={phase.stages.includes(attempt.stage) ? "step" : undefined}><span>{i + 1}</span><div><b>{phase.label}</b><small>{phase.detail}</small></div></li>)}
-      </ol>
-      <details className="rx-course-outline"><summary>{step.label} · 전체 학습 과정 살펴보기</summary><nav className="lj-progress" aria-label="수업 과정">
-        {journeyStages.map((s, i) => (
-          <button
-            key={s.id}
-            disabled={i > attempt.reached}
-            aria-current={s.id === attempt.stage ? "step" : undefined}
-            onClick={() => go(s.id)}
-          >
-            <LearningIllustration kind={s.id} />
-            <span className="lj-stage-label">
-              <small>{String(i + 1).padStart(2, "0")}</small>
-              {s.label}
-            </span>
-          </button>
-        ))}
-      </nav></details>
-      <section className="lj-step-heading">
+
+      {attempt.version === 1 && (
+        <Notice tone="warn" title="이전 분량으로 저장된 수업이에요"
+          action={<Button variant="secondary" onClick={() => { store.start(); setPreview(null); }}>기록을 보관하고 새 지문 시작</Button>}>
+          더 긴 글과 수준 선택을 사용하려면 새 연습을 시작해요.
+        </Notice>
+      )}
+
+      <Disclosure className="jn-outline" summary="전체 과정 살펴보기"
+        aside={<span className="jn-quiet num">{String(index + 1).padStart(2, "0")} / 08 · {step.label}</span>}>
+        <nav aria-label="수업 과정">
+          <ol className="jn-steps">
+            {journeyStages.map((s, i) => (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  disabled={i > attempt.reached}
+                  aria-current={s.id === attempt.stage ? "step" : undefined}
+                  onClick={(e) => { e.currentTarget.closest("details")?.removeAttribute("open"); go(s.id); }}
+                >
+                  <i className="num" aria-hidden="true">{i + 1}</i>
+                  {s.label}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </Disclosure>
+
+      <section className="jn-step">
         <div>
-          <p className="lj-eyebrow">
-            {step.label}{" "}
-            <span>· {String(index + 1).padStart(2, "0")} / 08</span>
+          <p className="jn-eyebrow">
+            {step.label} <span className="num">· {String(index + 1).padStart(2, "0")} / 08</span>
           </p>
           <h2 ref={heading} tabIndex={-1}>
             {step.title}
@@ -236,180 +276,145 @@ export function LearningJourneyStudio() {
           <p>{step.description}</p>
         </div>
         {index > 0 && (
-          <button
-            className="lj-back"
-            onClick={() => go(journeyStages[index - 1].id)}
-          >
-            <ArrowLeft size={16} /> 이전 과정
-          </button>
+          <Button variant="ghost" onClick={() => go(journeyStages[index - 1].id)}>
+            <ArrowLeft size={18} aria-hidden="true" /> 이전 과정
+          </Button>
         )}
       </section>
 
       {attempt.stage === "start" ? (
-        <div className="lj-intro">
-          <section className="lj-intro-main">
-            <fieldset className="lj-level-picker"><legend>5학년 · 오늘 읽을 글</legend><p>읽기 목표는 같고, 분량과 추가 개념이 달라요.</p>
-              {readingLevels.map(l => <button key={l} type="button" aria-pressed={level === l && attempt.version === 2} onClick={() => { if (l !== level || attempt.version === 1) store.start(l); }}><b>{readingLevelLabels[l]}</b><small>{l === "supported" ? "짧은 설명 · 쉬운 예" : l === "standard" ? "비교 · 조건 함께 읽기" : "반례 · 설명의 범위 살피기"}</small></button>)}
-              <small>글을 바꾸면 새 연습 기록을 만들어요. 같은 소재를 다시 읽은 기록은 남아요.</small>
-            </fieldset>
-            <span className="lj-intro-symbol">
-              <ReadXSymbol />
-            </span>
-            <p className="lj-eyebrow">오늘 배울 읽기 방법</p>
-            <h2>
-              무엇을 설명하는 말인지
-              <br />
-              <em>정확히 연결해 봐요.</em>
-            </h2>
+        <div className="jn-intro">
+          <Card className="jn-intro__main">
+            <p className="jn-eyebrow">오늘 배울 읽기 방법</p>
+            <h3 className="jn-intro__title">
+              무엇을 설명하는 말인지 <em>정확히 연결해 봐요.</em>
+            </h3>
             <p>
-              뜻을 묻는 낱말을 확인하고, 글에서 설명을 찾고,
-              <br className="lj-desktop-break" /> 내 말이 원문과 맞는지
+              뜻을 묻는 낱말을 확인하고, 글에서 설명을 찾고, 내 말이 원문과 맞는지
               비교해요.
             </p>
-            <button
-              className="rx-button rx-button-primary rx-button-lg"
-              onClick={() => go("model")}
-            >
-              생각하는 방법부터 보기 <ArrowRight size={18} />
-            </button>
-            <button
-              className="lj-text-button"
-              onClick={() => go("independent")}
-            >
-              방법을 알고 있어요. 혼자 먼저 해볼래요 <ChevronRight size={16} />
-            </button>
-          </section>
-          <aside className="lj-intro-aside">
-            <p className="lj-eyebrow">작은 도움에서, 스스로 읽기까지</p>
-            {[
-              [
-                Eye,
-                "생각하는 방법을 보고",
-                "선생님이 어디를 왜 읽는지 따라가요.",
-              ],
-              [
-                PenLine,
-                "직접 찾고 설명하고",
-                "내가 고른 근거가 나의 문장으로 이어져요.",
-              ],
-              [
-                Sparkles,
-                "다른 글에도 사용해요",
-                "과학에서 생활, 사회로 주제를 넓혀 봐요.",
-              ],
-            ].map(([Icon, title, text]: any, i) => (
-              <div key={title}>
-                <span>{<Icon size={21} />}</span>
-                <div>
-                  <small>0{i + 1}</small>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
+
+            <div className="jn-block">
+              <p className="jn-block__title">이 수업에서 읽는 글 <span className="num">{shelf.length}편</span></p>
+              <ul className="jn-shelf">
+                {shelf.map(({ key, p, cover, when }) => (
+                  <li key={key}>
+                    <Cover text={`${p.subject} ${p.title}`} title={p.title} className="jn-shelf__cover" />
+                    <Chip tone={cover.subject}>{p.subject.split(" · ")[0]}</Chip>
+                    <b>{p.title}</b>
+                    <small>{when}</small>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <fieldset className="jn-block jn-levels">
+              <legend className="jn-block__title">5학년 · 오늘 읽을 글</legend>
+              <p className="jn-quiet">읽기 목표는 같고, 분량과 추가 개념이 달라요.</p>
+              {grade !== 5 && (
+                <Notice tone="info">
+                  이 수업은 5학년 글로 만들었어요. {grade < 5 ? "어렵게 느껴지면 도움글부터 읽어 봐요." : "더 깊이 읽고 싶으면 도전글을 골라 봐요."}
+                </Notice>
+              )}
+              <div className="jn-levels__list">
+                {readingLevels.map(l => (
+                  <button key={l} type="button" className="jn-level" aria-pressed={level === l && attempt.version === 2}
+                    onClick={() => { if (l !== level || attempt.version === 1) store.start(l); }}>
+                    <b>{readingLevelLabels[l]}</b>
+                    <small>{levelNotes[l]}</small>
+                  </button>
+                ))}
               </div>
-            ))}
-            <p className="lj-intro-note">
-              어려울 때는 도움을 펼쳐도 괜찮아요.
-              <br />
-              도움을 받은 부분도 소중한 학습 기록이에요.
+              <p className="jn-quiet">글을 바꾸면 새 연습 기록을 만들어요. 같은 소재를 다시 읽은 기록은 남아요.</p>
+            </fieldset>
+
+            <div className="jn-intro__actions">
+              <Button size="lg" onClick={() => go("model")}>
+                생각하는 방법부터 보기 <ArrowRight size={22} aria-hidden="true" />
+              </Button>
+              <Button variant="ghost" onClick={() => go("independent")}>
+                방법을 알고 있어요. 혼자 먼저 해볼래요
+              </Button>
+            </div>
+          </Card>
+          <aside className="jn-intro__aside">
+            <p className="jn-eyebrow">작은 도움에서, 스스로 읽기까지</p>
+            <ol className="jn-path">
+              {introSteps.map(({ Icon, title, text }, i) => (
+                <li key={title}>
+                  <span className="jn-path__icon" aria-hidden="true"><Icon size={22} /></span>
+                  <div>
+                    <small className="num">0{i + 1}</small>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="jn-quiet">
+              어려울 때는 도움을 펼쳐도 괜찮아요. 도움을 받은 부분도 소중한 학습
+              기록이에요.
             </p>
           </aside>
         </div>
       ) : (
         <>
           {showReader && (
-            <div className="lj-mobile-switch" aria-label="학습 화면 전환">
-              <button
-                aria-pressed={pane === "text"}
-                onClick={() => setPane("text")}
-              >
-                <BookOpen size={17} /> 글 읽기{" "}
-                {response.evidence.length > 0 &&
-                  `· 근거 ${response.evidence.length}`}
-              </button>
-              <button
-                aria-pressed={pane === "activity"}
-                onClick={() => setPane("activity")}
-              >
-                <PenLine size={17} /> {step.label}
-              </button>
-              {pane === "text" && task && (
-                <p className="lj-mobile-question">{task.prompt}</p>
-              )}
+            <div className="jn-switch">
+              <Segmented label="학습 화면 전환" value={pane} onChange={setPane} options={[
+                { value: "text", label: <span className="jn-inline"><BookOpen size={18} aria-hidden="true" />글 읽기{response.evidence.length > 0 && ` · 근거 ${response.evidence.length}`}</span> },
+                { value: "activity", label: <span className="jn-inline"><PenLine size={18} aria-hidden="true" />{step.label}</span> },
+              ]} />
+              {pane === "text" && task && <p className="jn-switch__q">{task.prompt}</p>}
             </div>
           )}
-          <div
-            className={`lj-workspace ${showReader ? "" : "lj-workspace-wide"}`}
-            data-pane={pane}
-          >
+          <div className="jn-work" data-reader={showReader ? "" : undefined} data-pane={pane}>
             {showReader && (
-              <section
-                className="lj-reader"
-                data-theme={theme}
-                aria-label="읽기 본문"
-              >
-                <div className="lj-reader-top">
-                  <span>
-                    <BookOpen size={16} /> {passage.subject}
-                  </span>
-                  <details className="lj-settings">
-                    <summary>
-                      <SlidersHorizontal size={16} /> 읽기 설정
-                    </summary>
-                    <div>
-                      <label>
-                        글자 크기{" "}
-                        <input
-                          aria-label="본문 글자 크기"
-                          type="range"
-                          min="18"
-                          max="28"
-                          value={fontSize}
-                          onChange={(e) => setFontSize(+e.target.value)}
-                        />
-                      </label>
-                      <label>
-                        배경{" "}
-                        <select
-                          value={theme}
-                          onChange={(e) => setTheme(e.target.value)}
-                        >
-                          <option value="paper">종이</option>
-                          <option value="sepia">따뜻하게</option>
-                          <option value="dark">어둡게</option>
-                        </select>
-                      </label>
-                    </div>
-                  </details>
+              <section className="jn-reader" aria-label="읽기 본문"
+                style={{ "--passage-scale": scales[prefs.scale] } as React.CSSProperties}>
+                <div className="jn-reader__top">
+                  <Chip>{passage.subject}</Chip>
+                  <Segmented label="글자 크기" value={String(prefs.scale)} onChange={v => updatePrefs({ scale: Number(v) as 0 | 1 | 2 })}
+                    options={[13, 16, 19].map((size, i) => ({ value: String(i), label: <span style={{ fontSize: size }} aria-label={["글자 보통", "글자 크게", "글자 아주 크게"][i]}>가</span> }))} />
                 </div>
-                <h2>{passage.title}</h2>
-                <p className="lj-reading-metrics">5학년 · {attempt.version === 1 ? "이전 짧은 글" : readingLevelLabels[level]} · {metrics.chars.toLocaleString()}자 · {metrics.words}어절 · {metrics.paragraphs}문단</p>
-                <div className="lj-annotation-legend"><b>{attempt.stage === "model" ? "선생님 시범" : "내 생각 표시"}</b><span>□ 대상</span><span>밑줄 · 근거</span><span>→ 연결</span></div>
-                {selectable && <AnnotationUndo available={!!attempt.annotationHistory?.length} onUndo={store.undoAnnotation}/>}
-                {selectable && <div className="lj-reader-modes"><button aria-pressed={!markMode} onClick={() => { setMarkMode(false); setAnnotating(""); }}>문장을 근거로 고르기</button><button aria-pressed={markMode} onClick={() => setMarkMode(true)}>구절에 생각 표시하기</button></div>}
-                <p className="lj-reader-caption">
+                <h2 className="jn-reader__title">{passage.title}</h2>
+                <p className="jn-quiet num">5학년 · {attempt.version === 1 ? "이전 짧은 글" : readingLevelLabels[level]} · {metrics.chars.toLocaleString()}자 · {metrics.words}어절 · {metrics.paragraphs}문단</p>
+                <p className="jn-legend"><b>{attempt.stage === "model" ? "선생님 시범" : "내 생각 표시"}</b><span>□ 대상</span><span>밑줄 · 근거</span><span>→ 연결</span></p>
+                {selectable && (
+                  <div className="jn-tools">
+                    <Segmented label="본문을 누르면 할 일" value={markMode ? "mark" : "pick"}
+                      onChange={v => { if (v === "pick") { setMarkMode(false); setAnnotating(""); } else setMarkMode(true); }}
+                      options={[{ value: "pick", label: "문장을 근거로 고르기" }, { value: "mark", label: "구절에 생각 표시하기" }]} />
+                    <AnnotationUndo available={!!attempt.annotationHistory?.length} onUndo={store.undoAnnotation} />
+                  </div>
+                )}
+                <p className="jn-quiet">
                   {selectable
                     ? markMode ? "구절을 드래그하거나 문장을 눌러 표시해요. 선택한 이유는 내 설명으로 가져올 수 있어요." : "근거로 쓸 문장을 눌러 선택해요. 다시 누르면 해제돼요."
                     : attempt.stage === "model"
                       ? "시범에서 살펴보는 구절을 본문과 함께 읽어요."
                       : "내가 고른 근거를 원문에서 다시 확인해요."}
                 </p>
-                <div className="lj-passage" style={{ fontSize }}>
+                <div className="jn-passage" data-pickable={selectable ? "" : undefined}>
                   {passage.paragraphs.map((p, i) => (
-                    <div className="lj-paragraph" key={p.id}>
-                      <span
-                        className="lj-para-number"
-                        aria-label={`${i + 1}문단`}
-                      >
-                        {String(i + 1).padStart(2, "0")}
+                    <div className="jn-para" key={p.id}>
+                      <span className="jn-para__no num" aria-label={`${i + 1}문단`}>
+                        {i + 1}
                       </span>
                       <p>
                         {p.sentences.map((s) => (
                           <React.Fragment key={s.id}>
-                            <button
+                            <span
+                              role="button"
+                              tabIndex={0}
                               ref={(el) => {
                                 quoteRefs.current[s.id] = el;
                               }}
-                              className={`lj-sentence ${response.evidence.includes(s.id) ? "is-selected" : ""} ${attempt.stage === "model" && model.anchor === s.id ? "is-model" : ""} ${focusQuote === s.id ? "is-focused" : ""}`}
+                              className="jn-sent"
+                              onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.currentTarget.click(); } }}
+                              data-picked={response.evidence.includes(s.id) ? "" : undefined}
+                              data-model={attempt.stage === "model" && model.anchor === s.id ? "" : undefined}
+                              data-focused={focusQuote === s.id ? "" : undefined}
                               aria-pressed={
                                 selectable && !markMode
                                   ? response.evidence.includes(s.id)
@@ -420,8 +425,8 @@ export function LearningJourneyStudio() {
                                   ? markMode ? `${s.text} 생각 표시` : `${s.text} 근거 ${response.evidence.includes(s.id) ? "해제" : "선택"}`
                                   : s.text
                               }
-                              onMouseUp={(e) => { const text = e.currentTarget.querySelector<HTMLElement>(".rx-selectable-text"); selectedRange.current = text && selectable ? selectedTextAnchor(text, s.id, s.text) : null; }}
-                              onTouchEnd={(e) => { const text = e.currentTarget.querySelector<HTMLElement>(".rx-selectable-text"); const range = text && selectable ? selectedTextAnchor(text, s.id, s.text) : null; if (range) { setMarkMode(true); openAnnotation(s.id, undefined, range); } }}
+                              onMouseUp={(e) => { const text = e.currentTarget.querySelector<HTMLElement>(".jn-sent__text"); selectedRange.current = text && selectable ? selectedTextAnchor(text, s.id, s.text) : null; }}
+                              onTouchEnd={(e) => { const text = e.currentTarget.querySelector<HTMLElement>(".jn-sent__text"); const range = text && selectable ? selectedTextAnchor(text, s.id, s.text) : null; if (range) { setMarkMode(true); openAnnotation(s.id, undefined, range); } }}
                               onClick={() => {
                                 if (selectable && (markMode || selectedRange.current)) openAnnotation(s.id, undefined, selectedRange.current || undefined);
                                 else if (taskId && selectable)
@@ -435,74 +440,74 @@ export function LearningJourneyStudio() {
                                 else setFocusQuote(s.id);
                               }}
                             >
-                              <span className="rx-selectable-text"><MarkedSentence text={s.text} marks={attempt.stage === "model" ? (modelTrail ? modelSteps.slice(0, attempt.modelStep + 1) : [model]).filter(m => m.anchor === s.id).map(m => m.marking) : annotations.filter(a => a.sentenceId === s.id)} /></span>
+                              <span className="jn-sent__text"><MarkedSentence text={s.text} marks={attempt.stage === "model" ? (modelTrail ? modelSteps.slice(0, attempt.modelStep + 1) : [model]).filter(m => m.anchor === s.id).map(m => m.marking) : annotations.filter(a => a.sentenceId === s.id)} /></span>
                               {response.evidence.includes(s.id) && (
-                                <Check size={14} aria-label="선택한 근거" />
+                                <Check size={16} strokeWidth={3} aria-label="선택한 근거" />
                               )}
-                            </button>{" "}
+                            </span>{" "}
                           </React.Fragment>
                         ))}
                       </p>
-                      {attempt.stage === "model" && p.sentences.some(s => s.id === model.anchor) && <aside className="lj-inline-model"><b>{model.marking.label} · 선생님 생각</b><p>“{model.thought}”</p>{attempt.modelStep === 2 && <p className="lj-model-relation">□ 용질 → 녹는 물질 → 예: 소금</p>}</aside>}
-                      <AnnotationNotes annotations={annotations.filter(a => p.sentences.some(s => s.id === a.sentenceId))} passage={passage} onRemove={selectable ? store.removeAnnotation : undefined} onEdit={selectable ? a => openAnnotation(a.sentenceId, a) : undefined} onUse={selectable ? useThought : undefined}/>
+                      {attempt.stage === "model" && p.sentences.some(s => s.id === model.anchor) && (
+                        <aside className="jn-think">
+                          <b>{model.marking.label} · 선생님 생각</b>
+                          <p>“{model.thought}”</p>
+                          {attempt.modelStep === 2 && <p className="jn-think__rel">□ 용질 → 녹는 물질 → 예: 소금</p>}
+                        </aside>
+                      )}
+                      <AnnotationNotes annotations={annotations.filter(a => p.sentences.some(s => s.id === a.sentenceId))} passage={passage} onRemove={selectable ? store.removeAnnotation : undefined} onEdit={selectable ? a => openAnnotation(a.sentenceId, a) : undefined} onUse={selectable ? useThought : undefined} />
                       {selectable && p.sentences.some(s => s.id === annotating) && <AnnotationEditor key={`${attempt.id}-${annotating}-${editingAnnotation?.id || initialAnchor?.start || "new"}`} passage={passage} sentenceId={annotating} annotation={editingAnnotation} initialAnchor={initialAnchor} guided={attempt.stage === "guided"} onSave={store.annotate} onClose={() => setAnnotating("")} />}
                     </div>
                   ))}
                 </div>
-                {!check && <details className="lj-vocabulary"><summary>읽기를 돕는 낱말</summary>{journeyVocabulary.filter(v => readingLevels.indexOf(v.level) <= readingLevels.indexOf(level) && passage.paragraphs.some(p => p.sentences.some(s => s.text.includes(v.word)))).map(v => <p key={v.word}><b>{v.word}</b> · {v.meaning}</p>)}</details>}
-                <div className="lj-reader-foot">
-                  <span>
-                    {attempt.stage === "model"
-                      ? "밑줄 · 선생님이 살펴보는 부분"
-                      : response.evidence.length
-                        ? `내가 고른 근거 ${response.evidence.length}개`
-                        : "글을 다시 읽어도 괜찮아요"}
-                  </span>
-                  <span>ReadX · 읽기의 발견</span>
-                </div>
+                {!check && !!vocabulary.length && (
+                  <Disclosure summary="읽기를 돕는 낱말">
+                    <dl className="jn-vocab">
+                      {vocabulary.map(v => <div key={v.word}><dt>{v.word}</dt><dd>{v.meaning}</dd></div>)}
+                    </dl>
+                  </Disclosure>
+                )}
+                <p className="jn-reader__foot">
+                  {attempt.stage === "model"
+                    ? "밑줄 · 선생님이 살펴보는 부분"
+                    : response.evidence.length
+                      ? `내가 고른 근거 ${response.evidence.length}개`
+                      : "글을 다시 읽어도 괜찮아요"}
+                </p>
                 {preview && (
-                  <button
-                    className="lj-text-button"
+                  <Button
+                    variant="soft"
                     onClick={() => {
                       setPreview(null);
                       setFocusQuote("");
                       setPane("activity");
                     }}
                   >
-                    내 작업으로 돌아가기 <ArrowRight size={15} />
-                  </button>
+                    내 작업으로 돌아가기 <ArrowRight size={18} aria-hidden="true" />
+                  </Button>
                 )}
               </section>
             )}
 
-            <div className="lj-activity">
+            <div className="jn-activity">
               {attempt.stage === "model" && (
-                <section className="lj-model-card">
-                  <div className="lj-card-kicker">
-                    <Lightbulb size={18} /> 선생님의 생각{" "}
-                    <span>시범 {attempt.modelStep + 1} / 3</span>
-                  </div>
+                <Card className="jn-model">
+                  <p className="jn-eyebrow">
+                    <Lightbulb size={18} aria-hidden="true" /> 선생님의 생각{" "}
+                    <span className="num">시범 {attempt.modelStep + 1} / 3</span>
+                  </p>
                   <h3>{model.label}</h3>
-                  <blockquote>“{model.quote}”</blockquote>
-                  <p className="lj-thought">본문 옆의 생각 말풍선을 읽고, 표시한 까닭을 자신의 말로 따라 해 봐요.</p>
-                  <div className="lj-model-dots" aria-label="시범 순서">
-                    {modelSteps.map((m, i) => (
-                      <button
-                        key={i}
-                        aria-label={`${i + 1}. ${m.label}`}
-                        aria-pressed={attempt.modelStep === i}
-                        onClick={() => store.model(i)}
-                      >
-                        {i + 1}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="lj-muted">
+                  <blockquote className="jn-quote">“{model.quote}”</blockquote>
+                  <p>본문 옆의 생각 말풍선을 읽고, 표시한 까닭을 자신의 말로 따라 해 봐요.</p>
+                  <Segmented label="시범 순서" value={String(attempt.modelStep)} onChange={v => store.model(Number(v))}
+                    options={modelSteps.map((m, i) => ({ value: String(i), label: <span aria-label={`${i + 1}. ${m.label}`}>{i + 1}</span> }))} />
+                  <p className="jn-quiet">
                     본문의 표시된 부분과 선생님의 생각을 비교해 봐요.
                   </p>
-                  <label className="rx-model-trail"><input type="checkbox" checked={modelTrail} onChange={e => setModelTrail(e.target.checked)}/> 앞에서 살핀 표시도 함께 보기</label>
-                  <button
-                    className="rx-button rx-button-primary"
+                  <Checkbox label="앞에서 살핀 표시도 함께 보기" checked={modelTrail} onChange={e => setModelTrail(e.target.checked)} />
+                  <Button
+                    size="lg"
+                    block
                     onClick={() =>
                       attempt.modelStep < 2
                         ? store.model(attempt.modelStep + 1)
@@ -512,26 +517,26 @@ export function LearningJourneyStudio() {
                     {attempt.modelStep < 2
                       ? "다음 생각 보기"
                       : "이제 같이 해보기"}{" "}
-                    <ArrowRight size={17} />
-                  </button>
-                </section>
+                    <ArrowRight size={22} aria-hidden="true" />
+                  </Button>
+                </Card>
               )}
 
               {taskId && task && (
-                <section className="lj-task-card">
-                  <div className="lj-card-kicker">
-                    <PenLine size={17} /> 내가 해볼 일{" "}
-                    <span>
+                <Card className="jn-task">
+                  <p className="jn-eyebrow">
+                    <PenLine size={18} aria-hidden="true" /> 내가 해볼 일{" "}
+                    <Chip>
                       {check
                         ? response.helpLevel
                           ? "도움과 함께 연습"
                           : "혼자 확인해요"
                         : step.label}
-                    </span>
-                  </div>
+                    </Chip>
+                  </p>
                   <h3>{task.prompt}</h3>
                   {check && (
-                    <p className="lj-check-note">
+                    <p className="jn-quiet">
                       {attempt.exposures[
                         `${journeyPassages[task.passage].id}@${journeyPassages[task.passage].version}`
                       ] === "practiced"
@@ -539,39 +544,42 @@ export function LearningJourneyStudio() {
                         : "설명은 선생님이 근거와 함께 확인해요. 도움을 펼치면 도움을 받은 연습으로 남아요."}
                     </p>
                   )}
-                  <div className="lj-evidence-input">
-                    <label>
-                      01 <b>글에서 고른 근거</b>
-                    </label>
+                  <div className="jn-field">
+                    <p className="jn-field__label"><i className="num">1</i>글에서 고른 근거</p>
                     {response.evidence.length ? (
-                      response.evidence.map((id) => (
-                        <div className="lj-selected-quote" key={id}>
-                          <button
-                            onClick={() => {
-                              setFocusQuote(id);
-                              setPane("text");
-                            }}
-                          >
-                            <Link2 size={14} />
-                            {getSentence(id, attempt)?.text}
-                          </button>
-                          <button
-                            aria-label={`근거 삭제: ${getSentence(id, attempt)?.text}`}
-                            onClick={() =>
-                              store.edit(taskId, {
-                                evidence: response.evidence.filter(
-                                  (x) => x !== id,
-                                ),
-                              })
-                            }
-                          >
-                            ×
-                          </button>
-                        </div>
-                      ))
+                      <ul className="jn-picked">
+                        {response.evidence.map((id) => (
+                          <li key={id}>
+                            <button
+                              type="button"
+                              className="jn-source"
+                              onClick={() => {
+                                setFocusQuote(id);
+                                setPane("text");
+                              }}
+                            >
+                              <Link2 size={16} aria-hidden="true" />
+                              <span>{getSentence(id, attempt)?.text}</span>
+                            </button>
+                            <IconButton
+                              label={`근거 삭제: ${getSentence(id, attempt)?.text}`}
+                              onClick={() =>
+                                store.edit(taskId, {
+                                  evidence: response.evidence.filter(
+                                    (x) => x !== id,
+                                  ),
+                                })
+                              }
+                            >
+                              <X size={20} />
+                            </IconButton>
+                          </li>
+                        ))}
+                      </ul>
                     ) : (
-                      <button
-                        className="lj-pick-prompt"
+                      <Button
+                        variant="soft"
+                        className="jn-wrapbtn"
                         onClick={() => {
                           setPane("text");
                           requestAnimationFrame(() =>
@@ -581,16 +589,14 @@ export function LearningJourneyStudio() {
                           );
                         }}
                       >
-                        <BookOpen size={18} /> 본문에서 설명하는 문장을 골라요{" "}
-                        <ArrowRight size={15} />
-                      </button>
+                        <BookOpen size={18} aria-hidden="true" /> 본문에서 설명하는 문장을 골라요{" "}
+                        <ArrowRight size={18} aria-hidden="true" />
+                      </Button>
                     )}
                   </div>
-                  <label className="lj-field">
-                    <span>
-                      02 <b>{task.target}의 뜻을 내 말로 설명해요</b>
-                    </span>
-                    <textarea
+                  <label className="jn-field">
+                    <span className="jn-field__label"><i className="num">2</i>{task.target}의 뜻을 내 말로 설명해요</span>
+                    <TextArea
                       rows={3}
                       value={response.answer}
                       onChange={(e) =>
@@ -598,13 +604,11 @@ export function LearningJourneyStudio() {
                       }
                       placeholder="고른 근거와 연결해 설명해 보세요."
                     />
+                    {attempt.version >= 2 && <span className="jn-quiet">뜻을 찾은 뒤에는 다른 문단의 예와 비교해 보세요. 정의를 뒷받침하는 사례도 근거로 함께 고를 수 있어요.</span>}
                   </label>
-                  {attempt.version >= 2 && <p className="lj-muted">뜻을 찾은 뒤에는 다른 문단의 예와 비교해 보세요. 정의를 뒷받침하는 사례도 근거로 함께 고를 수 있어요.</p>}
-                  <label className="lj-field">
-                    <span>
-                      03 <b>이 구절을 고른 이유는 무엇인가요?</b>
-                    </span>
-                    <textarea
+                  <label className="jn-field">
+                    <span className="jn-field__label"><i className="num">3</i>이 구절을 고른 이유는 무엇인가요?</span>
+                    <TextArea
                       rows={2}
                       value={response.reason}
                       onChange={(e) =>
@@ -613,10 +617,21 @@ export function LearningJourneyStudio() {
                       placeholder="이 구절이 내 설명의 근거가 되는 이유를 적어요."
                     />
                   </label>
-                  {!!taskAnnotations.length && <div className="rx-use-thought"><span>표시하며 남긴 이유를 가져와 다듬어요.</span>{taskAnnotations.map(a => <button type="button" key={a.id} onClick={() => useThought(a)}>“{a.quote}”의 생각 가져오기 <ArrowRight size={14}/></button>)}</div>}
-                  {taskId === "guided" && <p className="lj-say-aloud">먼저 소리 내어 말해 봐요. “나는 ___에 표시했어. 이 말이 ___을 설명하니까 ___라고 생각해.”</p>}
-                  <div className="lj-help">
-                    <button
+                  {!!taskAnnotations.length && (
+                    <div className="jn-bring">
+                      <p className="jn-quiet">표시하며 남긴 이유를 가져와 다듬어요.</p>
+                      {taskAnnotations.map(a => (
+                        <Button variant="soft" className="jn-wrapbtn" key={a.id} onClick={() => useThought(a)}>
+                          “{a.quote}”의 생각 가져오기 <ArrowRight size={18} aria-hidden="true" />
+                        </Button>
+                      ))}
+                    </div>
+                  )}
+                  {taskId === "guided" && <p className="jn-say">먼저 소리 내어 말해 봐요. “나는 ___에 표시했어. 이 말이 ___을 설명하니까 ___라고 생각해.”</p>}
+                  <div className="jn-help">
+                    <Button
+                      variant="soft"
+                      className="jn-wrapbtn"
                       onClick={() =>
                         store.edit(taskId, {
                           helpLevel: Math.min(3, response.helpLevel + 1),
@@ -624,7 +639,7 @@ export function LearningJourneyStudio() {
                       }
                       disabled={response.helpLevel === 3}
                     >
-                      <CircleHelp size={17} />
+                      <CircleHelp size={18} aria-hidden="true" />
                       {response.helpLevel === 0
                         ? check
                           ? "도움을 받고 연습하기"
@@ -632,24 +647,25 @@ export function LearningJourneyStudio() {
                         : response.helpLevel < 3
                           ? "조금 더 도움받기"
                           : "도움 질문을 모두 펼쳤어요"}
-                      <span>{response.helpLevel}/3</span>
-                    </button>
-                    {task.hints.slice(0, response.helpLevel).map((hint, i) => (
-                      <p key={hint}>
-                        <b>{i + 1}</b>
-                        {hint}
-                      </p>
-                    ))}
+                      <span className="num">{response.helpLevel}/3</span>
+                    </Button>
+                    {response.helpLevel > 0 && (
+                      <ol className="jn-hints" aria-live="polite" aria-label="생각을 돕는 질문">
+                        {task.hints.slice(0, response.helpLevel).map((hint, i) => (
+                          <li key={hint}>
+                            <i className="num">{i + 1}</i>
+                            {hint}
+                          </li>
+                        ))}
+                      </ol>
+                    )}
                   </div>
                   {dirty && (
-                    <button
-                      className="rx-button rx-button-primary lj-main-action"
-                      disabled={
-                        !response.evidence.length ||
-                        !response.answer.trim() ||
-                        !response.reason.trim() ||
-                        !dirty
-                      }
+                    <Button
+                      size="lg"
+                      block
+                      className="jn-wrapbtn"
+                      disabled={incomplete || !dirty}
                       onClick={() => {
                         store.submit(taskId);
                         requestAnimationFrame(() => feedback.current?.focus());
@@ -658,38 +674,43 @@ export function LearningJourneyStudio() {
                       {latest
                         ? "고친 설명으로 다시 확인하기"
                         : "근거와 설명 함께 확인하기"}{" "}
-                      <ArrowRight size={17} />
-                    </button>
+                      <ArrowRight size={22} aria-hidden="true" />
+                    </Button>
                   )}
-                  {(!response.evidence.length ||
-                    !response.answer.trim() ||
-                    !response.reason.trim()) && (
-                    <p className="lj-muted">
+                  {incomplete && (
+                    <p className="jn-quiet">
                       근거, 내 설명, 고른 이유를 남기면 함께 확인할 수 있어요.
                     </p>
                   )}
                   {latest && (
                     <div
-                      className="lj-feedback"
+                      className="jn-feedback"
+                      data-tone={latest.evidenceMatch ? "ok" : "retry"}
                       role="status"
                       ref={feedback}
                       tabIndex={-1}
                     >
-                      <span className="lj-eyebrow">원문과 비교하기</span>
+                      <p className="jn-eyebrow">원문과 비교하기</p>
                       <h4>
                         {latest.evidenceMatch
                           ? "뜻을 직접 설명하는 구절을 골랐어요."
                           : "고른 구절이 낱말의 뜻을 직접 설명하는지 살펴봐요."}
                       </h4>
-                      {latest.review && <div className="rx-feedback-note"><MessageCircle size={17}/><div><b>선생님이 남긴 다음 질문</b><p>{latest.review.note}</p></div></div>}
+                      {latest.review && (
+                        <div className="jn-teacher">
+                          <MessageCircle size={18} aria-hidden="true" />
+                          <div><b>선생님이 남긴 다음 질문</b><p>{latest.review.note}</p></div>
+                        </div>
+                      )}
                       <p>{task.feedback}</p>
-                      <p className="lj-muted">
+                      <p className="jn-quiet">
                         근거 위치를 비교한 안내예요. 내 설명과 이유는 교사
                         검토가 필요해요.
                         {dirty && " 수정 중인 내용은 다시 확인해 주세요."}
                       </p>
-                      <button
-                        className="rx-button rx-button-primary"
+                      <Button
+                        size="lg"
+                        className="jn-wrapbtn"
                         disabled={dirty}
                         onClick={next}
                       >
@@ -700,46 +721,44 @@ export function LearningJourneyStudio() {
                             : taskId === "independent"
                               ? "다른 주제에 사용해 보기"
                               : "내 학습 돌아보기"}{" "}
-                        <ArrowRight size={16} />
-                      </button>
+                        <ArrowRight size={22} aria-hidden="true" />
+                      </Button>
                     </div>
                   )}
-                </section>
+                </Card>
               )}
 
               {attempt.stage === "writing" && (
-                <section className="lj-writing-card">
-                  <div className="lj-card-kicker">
-                    <PenLine size={18} /> 내 생각을 잇는 작업 공간{" "}
-                    <span>읽기 → 쓰기</span>
-                  </div>
-                  <div className="lj-writing-grid">
+                <Card className="jn-writing">
+                  <p className="jn-eyebrow">
+                    <PenLine size={18} aria-hidden="true" /> 내 생각을 잇는 작업 공간{" "}
+                    <Chip>읽기 → 쓰기</Chip>
+                  </p>
+                  <div className="jn-writing__grid">
                     <div>{trace(true)}</div>
-                    <div>
+                    <div className="jn-writing__form">
                       <h3>용매와 증발을 처음 듣는 친구에게 설명해 볼까요?</h3>
                       <p>
                         앞에서 읽은 두 글을 떠올리며 각각의 뜻을 정리해요. 내가
                         고른 근거와 설명이 맞는지도 살펴봐요.
                       </p>
                       {evidenceChanged && (
-                        <p className="lj-change-note">
+                        <Notice tone="warn" role="status">
                           앞에서 고른 근거가 바뀌었어요. 저장한 설명도 맞는지
                           확인해 봐요.
-                        </p>
+                        </Notice>
                       )}
-                      <label className="lj-field">
-                        <span>
-                          <b>나의 설명</b>
-                        </span>
-                        <textarea
+                      <label className="jn-field">
+                        <span className="jn-field__label">나의 설명</span>
+                        <TextArea
                           rows={8}
                           value={attempt.writing}
                           onChange={(e) => store.write(e.target.value)}
                           placeholder="용매는 …&#10;증발은 …&#10;이렇게 설명한 근거는 …"
                         />
                       </label>
-                      <button
-                        className="rx-button"
+                      <Button
+                        variant="secondary"
                         disabled={
                           !attempt.writing.trim() ||
                           (previousRevision?.text === attempt.writing &&
@@ -747,57 +766,51 @@ export function LearningJourneyStudio() {
                         }
                         onClick={store.saveRevision}
                       >
-                        <Check size={16} />
+                        <Check size={18} aria-hidden="true" />
                         {attempt.revisions.length
                           ? "고친 문장 남기기"
                           : "첫 문장 남기기"}
-                      </button>
+                      </Button>
                       {attempt.revisions.length > 0 && (
-                        <details className="lj-revisions">
-                          <summary>
-                            처음 문장과 수정 기록 · {attempt.revisions.length}개
-                          </summary>
+                        <Disclosure summary={<>처음 문장과 수정 기록 · <span className="num">{attempt.revisions.length}개</span></>}>
                           {attempt.revisions.map((r, i) => (
-                            <blockquote key={`${i}-${r.at}`}>
+                            <blockquote className="jn-revision" key={`${i}-${r.at}`}>
                               <small>
                                 {i === 0 ? "처음 쓴 문장" : `${i}번째 수정`}
                               </small>
                               <p>{r.text}</p>
                             </blockquote>
                           ))}
-                        </details>
+                        </Disclosure>
                       )}
-                      <div className="lj-self-check">
+                      <div className="jn-selfcheck">
                         <h4>원문과 나란히 확인해요</h4>
-                        <p>
-                          낱말의 뜻을 바꾸지 않았나요?
-                          <br />
-                          예시만 쓰지 않고 뜻을 설명했나요?
-                          <br />
-                          내가 고른 구절이 설명을 뒷받침하나요?
-                        </p>
+                        <ul>
+                          <li>낱말의 뜻을 바꾸지 않았나요?</li>
+                          <li>예시만 쓰지 않고 뜻을 설명했나요?</li>
+                          <li>내가 고른 구절이 설명을 뒷받침하나요?</li>
+                        </ul>
                       </div>
-                      <button
-                        className="rx-button rx-button-primary"
+                      <Button
+                        size="lg"
+                        block
                         disabled={!attempt.writing.trim()}
                         onClick={() => {
                           store.saveRevision();
                           next();
                         }}
                       >
-                        이제 혼자 확인해 보기 <ArrowRight size={17} />
-                      </button>
+                        이제 혼자 확인해 보기 <ArrowRight size={22} aria-hidden="true" />
+                      </Button>
                     </div>
                   </div>
-                </section>
+                </Card>
               )}
 
               {attempt.stage === "reflection" && (
-                <section className="lj-reflection">
-                  <div className="lj-reflection-hero">
-                    <span>
-                      <Sparkles size={26} />
-                    </span>
+                <section className="jn-reflect">
+                  <div className="jn-done">
+                    <SceneDone />
                     <div>
                       <h3>고른 근거가, 나만의 설명으로 이어졌어요.</h3>
                       <p>
@@ -810,37 +823,37 @@ export function LearningJourneyStudio() {
                     audience="student"
                     attemptId={attempt.id}
                   />
-                  <label className="lj-field">
-                    <span>
-                      <b>다음 글에서도 기억하고 싶은 읽기 방법</b>
-                    </span>
-                    <textarea
-                      rows={2}
-                      value={attempt.reflection}
-                      onChange={(e) => store.reflect(e.target.value)}
-                      placeholder="다음에는 어떤 부분을 먼저 살펴볼까요?"
-                    />
-                  </label>
-                  <div className="lj-finish-actions">
-                    <button
-                      className="rx-button rx-button-primary"
-                      onClick={() =>
-                        useCoursewareStore.getState().setStudentMode("portal")
-                      }
-                    >
-                      배움터로 돌아가기 <ArrowRight size={17} />
-                    </button>
-                    <button
-                      className="rx-button"
+                  <Card>
+                    <label className="jn-field">
+                      <span className="jn-field__label">다음 글에서도 기억하고 싶은 읽기 방법</span>
+                      <TextArea
+                        rows={2}
+                        value={attempt.reflection}
+                        onChange={(e) => store.reflect(e.target.value)}
+                        placeholder="다음에는 어떤 부분을 먼저 살펴볼까요?"
+                      />
+                    </label>
+                  </Card>
+                  <div className="jn-finish">
+                    <Button
+                      variant="secondary"
                       onClick={() => {
                         store.start(level);
                         setPreview(null);
                       }}
                     >
-                      <RotateCcw size={16} /> 같은 수업 다시 연습
-                    </button>
+                      <RotateCcw size={18} aria-hidden="true" /> 같은 수업 다시 연습
+                    </Button>
+                    <Button
+                      size="lg"
+                      onClick={() =>
+                        useCoursewareStore.getState().setStudentMode("portal")
+                      }
+                    >
+                      배움터로 돌아가기 <ArrowRight size={22} aria-hidden="true" />
+                    </Button>
                   </div>
-                  <p className="lj-muted">
+                  <p className="jn-quiet">
                     이전 기록은 보존됩니다. 다시 열어본 글은 새 글 확인으로
                     계산하지 않아요.
                   </p>

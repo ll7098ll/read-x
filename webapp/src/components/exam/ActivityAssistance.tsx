@@ -1,7 +1,10 @@
 import React, {useEffect,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {LifeBuoy} from 'lucide-react';
 import {assistanceOptions} from '../../../shared/assistance-options.mjs';
 import {examApi} from '../../services/examApi';
-import {Dialog} from '../common/DesignSystem';
+import {Busy,Button,Chip,Dialog,Field,Notice,Select,TextArea} from '../../ui';
+import '../../next/exam.css';
 
 export type AssistanceKind='exam'|'reading';
 export type HelpItem={id:string;revision:number;kind:AssistanceKind;topic:string};
@@ -9,9 +12,14 @@ type Request = HelpItem & {status:'open'|'answered'|'cancelled';reply?:string;no
 type Activity = {canRequest:boolean;requests:Request[]};
 type Choices = {topics:Record<string,string>;replies:Record<string,string>};
 const statuses={open:'선생님 확인 대기',answered:'선생님 답변',cancelled:'취소됨'};
+const statusTones={open:'warn',answered:'ok',cancelled:undefined} as const;
 
-export function ActivityAssistance({kind,recordId,active,openOnLoad=false}: {
-  kind:AssistanceKind;recordId:string;active:boolean;openOnLoad?:boolean;
+/**
+ * 학생이 선생님에게 도움을 요청하는 버튼과 대화창.
+ * slot을 주면 버튼만 그 자리(집중 화면의 위 막대 등)에 그리고, 대화창의 상태는 이 부품이 계속 갖는다.
+ */
+export function ActivityAssistance({kind,recordId,active,openOnLoad=false,slot}: {
+  kind:AssistanceKind;recordId:string;active:boolean;openOnLoad?:boolean;slot?:HTMLElement|null;
 }){
   const options:Choices=assistanceOptions[kind];
   const [open,setOpen]=useState(openOnLoad),[data,setData]=useState<Activity|null>(null);
@@ -47,37 +55,37 @@ export function ActivityAssistance({kind,recordId,active,openOnLoad=false}: {
     finally{setBusy(false);}
   };
   const awaiting=data?.requests.find(request=>request.status==='open');
-  return <div className="no-print">
-    <button type="button" onClick={()=>setOpen(true)}>{active?'도움 요청':'도움 안내'}</button>
-    {open&&<Dialog title="선생님에게 도움 요청" onClose={()=>{if(!busy)setOpen(false);}}>
-      {error&&<p role="alert" className="ex-error">{error}</p>}
-      {message&&<p role="status">{message}</p>}
-      {!data&&!error&&<p>도움 요청을 확인하고 있어요.</p>}
+  const trigger=<Button variant="secondary" className="no-print" onClick={()=>setOpen(true)}><LifeBuoy size={18} aria-hidden="true"/>{active?'도움 요청':'도움 안내'}</Button>;
+  return <>
+    {slot===undefined?<div className="no-print">{trigger}</div>:slot?createPortal(trigger,slot):null}
+    <Dialog open={open} title="선생님에게 도움 요청" onClose={()=>{if(!busy)setOpen(false);}}>
+      {error&&<Notice tone="danger">{error}</Notice>}
+      {message&&<Notice tone="ok" role="status">{message}</Notice>}
+      {!data&&!error&&<Busy label="도움 요청을 확인하고 있어요."/>}
       {data?.canRequest&&!awaiting&&<form onSubmit={event=>{
         event.preventDefault();
         const topic=String(new FormData(event.currentTarget).get('topic')??'');
         if(pending.current?.topic!==topic)pending.current={topic,id:crypto.randomUUID()};
         void act('/assistance/request',{kind,recordId,topic,requestId:pending.current.id},'도움을 요청했어요.');
       }}>
-        <fieldset disabled={busy}>
-          <label>어떤 도움이 필요한가요?<select name="topic" required defaultValue="">
+        <fieldset className="xm-fieldset ui-form" disabled={busy}>
+          <Field label="어떤 도움이 필요한가요?"><Select name="topic" required defaultValue="">
             <option value="">도움 종류 선택</option>
             {Object.entries(options.topics).map(([key,label])=><option key={key} value={key}>{label}</option>)}
-          </select></label>
-          <button className="ex-primary">선생님에게 요청</button>
+          </Select></Field>
+          <div className="ui-form__actions"><Button type="submit">선생님에게 요청</Button></div>
         </fieldset>
       </form>}
-      {!!data?.requests.length&&<ul>{[...data.requests].reverse().map(request=><li key={request.id}>
-        <strong>{options.topics[request.topic]}</strong>
-        <p>{statuses[request.status]}</p>
+      {!!data?.requests.length&&<ul className="xm-help">{[...data.requests].reverse().map(request=><li key={request.id}>
+        <p><strong>{options.topics[request.topic]}</strong><Chip tone={statusTones[request.status]}>{statuses[request.status]}</Chip></p>
         {request.reply&&<p>{request.note??options.replies[request.reply]}</p>}
-        {request.status==='open'&&<button type="button" disabled={busy} onClick={()=>{
+        {request.status==='open'&&<Button variant="secondary" disabled={busy} onClick={()=>{
           void act('/assistance/cancel',{id:request.id,revision:request.revision},'도움 요청을 취소했어요.');
-        }}>요청 취소</button>}
+        }}>요청 취소</Button>}
       </li>)}</ul>}
-      {data&&!data.canRequest&&!data.requests.length&&<p>남아 있는 도움 요청이 없어요.</p>}
-    </Dialog>}
-  </div>;
+      {data&&!data.canRequest&&!data.requests.length&&<p className="xm-quiet">남아 있는 도움 요청이 없어요.</p>}
+    </Dialog>
+  </>;
 }
 
 export function TeacherAssistanceReply({item,title,studentName,onClose,onAnswered}: {
@@ -85,10 +93,9 @@ export function TeacherAssistanceReply({item,title,studentName,onClose,onAnswere
 }){
   const options:Choices=assistanceOptions[item.kind];
   const [reply,setReply]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
-  return <Dialog title="학생에게 도움 안내" onClose={()=>{if(!busy)onClose();}}>
-    <p>{studentName} · {title}</p>
-    <p>{options.topics[item.topic]}</p>
-    {error&&<p className="ex-error" role="alert">{error}</p>}
+  return <Dialog open title="학생에게 도움 안내" onClose={()=>{if(!busy)onClose();}}>
+    <div className="xm-help__who"><p><strong>{studentName}</strong> · {title}</p><p>{options.topics[item.topic]}</p></div>
+    {error&&<Notice tone="danger">{error}</Notice>}
     <form onSubmit={async event=>{
       event.preventDefault();
       const data=new FormData(event.currentTarget);
@@ -99,13 +106,13 @@ export function TeacherAssistanceReply({item,title,studentName,onClose,onAnswere
         await onAnswered();
       }catch(e){setError(e.message);}finally{setBusy(false);}
     }}>
-      <fieldset disabled={busy}>
-        <label>안내 선택<select value={reply} required onChange={event=>setReply(event.target.value)}>
+      <fieldset className="xm-fieldset ui-form" disabled={busy}>
+        <Field label="안내 선택"><Select value={reply} required onChange={event=>setReply(event.target.value)}>
           <option value="">선택</option>
           {Object.entries(options.replies).map(([key,label])=><option key={key} value={key}>{label}</option>)}
-        </select></label>
-        {reply==='guidance'&&<label>수업을 이어가는 데 필요한 안내<textarea name="note" rows={3} maxLength={400} required/></label>}
-        <button className="ex-primary">학생에게 안내 보내기</button>
+        </Select></Field>
+        {reply==='guidance'&&<Field label="수업을 이어가는 데 필요한 안내"><TextArea name="note" rows={3} maxLength={400} required/></Field>}
+        <div className="ui-form__actions"><Button type="submit">학생에게 안내 보내기</Button></div>
       </fieldset>
     </form>
   </Dialog>;

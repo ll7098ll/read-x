@@ -1,12 +1,20 @@
 import React, { useState, useEffect } from 'react';
+import { ArrowRight, BookOpen, Check, Clock3, Eye, EyeOff, Flag, ListChecks, RotateCcw, X } from 'lucide-react';
+import { Button, Card, Chip, Meter, Notice, PageHeader, Segmented, Stat, Tabs, useImmersive, withBold } from '../../ui';
 import { useCoursewareStore } from '../../store/useCoursewareStore';
 import type { GradeData, SlotLessonPackage } from '../../types/courseware';
+import { StartCheckLink } from './StudentAssessmentHub';
+import '../../next/assessment.css';
 
 interface CbtMockExamStudioProps {
   gradeData: GradeData;
   gradeSlots16: SlotLessonPackage[];
 }
 
+/**
+ * 1~4학년의 "혼자 풀어 보기". 도움말 없이 글을 읽고 문제를 푼 뒤 한 번에 채점한다.
+ * 문항 고르기, 채점, 기록(recordAttemptLog)은 그대로이고, 시작 전 안내 화면과 풀이 중 메뉴 숨김만 더했다.
+ */
 export const CbtMockExamStudio: React.FC<CbtMockExamStudioProps> = ({
   gradeData,
   gradeSlots16,
@@ -14,9 +22,6 @@ export const CbtMockExamStudio: React.FC<CbtMockExamStudioProps> = ({
   const {
     activeSlotId,
     selectGradeAndSlot,
-    boostSmartScore,
-    updateSubskillScore,
-    markSlotCompleted,
     recordAttemptLog,
     unlockVaccine,
   } = useCoursewareStore();
@@ -51,6 +56,8 @@ export const CbtMockExamStudio: React.FC<CbtMockExamStudioProps> = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [hideTimer, setHideTimer] = useState(false);
+  // 시작하기를 누르기 전에는 안내 화면을 보여 주고 시간을 재지 않는다.
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     setActivePassageIdx(0);
@@ -61,12 +68,17 @@ export const CbtMockExamStudio: React.FC<CbtMockExamStudioProps> = ({
   }, [gradeData.grade_num, activeSlotId, examScope]);
 
   useEffect(() => {
-    if (isSubmitted) return;
+    if (isSubmitted || !started) return;
     const timer = setInterval(() => {
       setElapsedSec((s) => s + 1);
     }, 1000);
     return () => clearInterval(timer);
-  }, [isSubmitted]);
+  }, [isSubmitted, started]);
+
+  useImmersive(started && !isSubmitted);
+  useEffect(() => {
+    document.getElementById('main-content')?.scrollTo?.({ top: 0 });
+  }, [started, isSubmitted, activePassageIdx]);
 
   // Flatten all questions across examPassages for the OMR sheet
   const allExamItems = examPassages.flatMap((slot, pIdx) =>
@@ -135,359 +147,217 @@ export const CbtMockExamStudio: React.FC<CbtMockExamStudioProps> = ({
 
   };
 
+  const retry = () => {
+    setOmrAnswers({});
+    setFlaggedKeys({});
+    setIsSubmitted(false);
+    setElapsedSec(0);
+  };
+
   const correctTotal = allExamItems.filter((item) => {
     const picked = omrAnswers[item.key];
     return item.question.options.find((o) => o.no === picked)?.is_correct;
   }).length;
   const finalScore = totalQuestions > 0 ? Math.round((correctTotal / totalQuestions) * 100) : 0;
 
-  return (
-    <div className="space-y-4 font-sans">
-      {/* Clean CBT Exam Control & OMR Bar */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs text-slate-800">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                KICE CBT 수능 실전 모의평가
-              </span>
-              <span className="text-xs text-slate-400 font-medium hidden md:inline">
-                단서 및 힌트 무보조 실전 전이 검증
-              </span>
-            </div>
-            <h2 className="text-lg sm:text-xl font-black text-slate-900 mt-1 tracking-tight">
-              {gradeData.grade} 실전 모의고사 · {activePassageSlot?.real_csat_test.passage_title}
-            </h2>
-          </div>
+  if (!activePassageSlot) {
+    return <>
+      <PageHeader title="평가" />
+      <Notice tone="info" title="지금 풀 수 있는 문제가 없어요">서재에서 글을 고른 다음 다시 와 주세요.</Notice>
+    </>;
+  }
 
-          {/* Scope Switcher + Timer + Submit CTA */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="bg-slate-100 p-1 rounded-xl border border-slate-200 flex items-center gap-1">
-              <button
-                onClick={() => setExamScope('single')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  examScope === 'single'
-                    ? 'bg-white text-blue-600 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                단일 지문 (2문항)
+  const test = activePassageSlot.real_csat_test;
+  const passageTabs = examPassages.length > 1 && (
+    <Tabs label="글 고르기" value={String(activePassageIdx)} onChange={(v) => setActivePassageIdx(Number(v))}
+      options={examPassages.map((p, idx) => ({ value: String(idx), label: `글 ${idx + 1}. ${p.real_csat_test.passage_title}` }))} />
+  );
+
+  /* ── 시작 전 안내 ── */
+  if (!started && !isSubmitted) {
+    return <>
+      <PageHeader title="평가" sub="도움말 없이 혼자 글을 읽고 문제를 풀어 봐요." />
+      <Card className="as-intro">
+        <Chip tone="action">혼자 풀어 보기</Chip>
+        <h2 className="as-intro__title">{currentSlot.real_csat_test.passage_title}</h2>
+        <p className="as-quiet">{gradeData.grade} · {currentSlot.curriculum_concept.subject}</p>
+        <Segmented label="문제 범위" value={examScope} onChange={setExamScope}
+          options={[{ value: 'single', label: '글 하나' }, { value: 'comprehensive', label: '글 셋 이어서' }]} />
+        <ul className="as-spec">
+          <li><BookOpen size={18} aria-hidden="true" /> 글 {examPassages.length}편</li>
+          <li><ListChecks size={18} aria-hidden="true" /> 문제 {totalQuestions}개</li>
+          <li><Clock3 size={18} aria-hidden="true" /> 걸린 시간만 재요</li>
+        </ul>
+        {examPassages.length > 1 && <ul className="as-topics">
+          {examPassages.map((p) => <li key={p.slot_id}><small>{p.curriculum_concept.subject}</small><b>{p.real_csat_test.passage_title}</b><span>{p.real_csat_test.questions.length}문제</span></li>)}
+        </ul>}
+        <ul className="as-rules">
+          <li>다 풀고 채점하면 정답과 풀이를 볼 수 있어요.</li>
+          <li>헷갈리는 문제는 깃발로 표시해 두고 다시 볼 수 있어요.</li>
+          <li>고른 답은 이 화면을 떠나면 지워져요. 채점한 결과만 이 기기의 연습 기록에 남아요.</li>
+        </ul>
+        <Button size="lg" disabled={totalQuestions === 0} onClick={() => setStarted(true)}>
+          {answeredCount > 0 || elapsedSec > 0 ? '이어서 풀기' : '시작하기'} <ArrowRight size={20} />
+        </Button>
+      </Card>
+      <StartCheckLink />
+      <Notice tone="sample">연습용 예시 문제예요. 점수는 수업 완료나 성적에 들어가지 않아요.</Notice>
+    </>;
+  }
+
+  /* 글과 문제(풀이 중과 채점 뒤가 함께 쓴다) */
+  const columns = (
+    <div className="as-cols">
+      <article className="as-passage">
+        <p className="as-passage__meta">{examPassages.length > 1 ? `글 ${activePassageIdx + 1} / ${examPassages.length} · ` : ''}{activePassageSlot.curriculum_concept.subject}</p>
+        <h2>{test.passage_title}</h2>
+        {test.paragraphs.map((para, pIdx) => (
+          <p className="as-para" key={pIdx}>
+            <span className="as-para__no num" aria-label={`${pIdx + 1}문단`}>{pIdx + 1}</span>
+            <span dangerouslySetInnerHTML={{ __html: para }} />
+          </p>
+        ))}
+        {test.visual_html && (
+          <>
+            <p className="as-passage__meta">함께 보는 자료</p>
+            <div className="as-figure" dangerouslySetInnerHTML={{ __html: test.visual_html }} />
+          </>
+        )}
+      </article>
+
+      <div className="as-questions">
+        <nav className="as-omr" aria-label="답안 현황">
+          {allExamItems.map((item) => {
+            const picked = omrAnswers[item.key];
+            const flagged = flaggedKeys[item.key];
+            const isCorrect = isSubmitted && item.question.options.find((o) => o.no === picked)?.is_correct;
+            return (
+              <button type="button" key={item.key} onClick={() => setActivePassageIdx(item.passageIdx)}
+                aria-label={`${item.globalNo}번 · ${picked ? `${picked}번 선택` : '아직 안 골랐어요'}${flagged ? ' · 다시 볼 문제' : ''}${isSubmitted ? (isCorrect ? ' · 맞았어요' : ' · 다시 살펴봐요') : ''}`}
+                data-answered={!isSubmitted && !!picked} data-here={item.passageIdx === activePassageIdx || undefined}
+                data-result={isSubmitted ? (isCorrect ? 'ok' : 'no') : undefined}>
+                {item.globalNo}
+                {isSubmitted ? (isCorrect ? <Check size={12} aria-hidden="true" /> : <X size={12} aria-hidden="true" />) : flagged && <Flag size={12} aria-hidden="true" />}
               </button>
-              <button
-                onClick={() => setExamScope('comprehensive')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  examScope === 'comprehensive'
-                    ? 'bg-white text-blue-600 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                3개 지문 종합 (6문항)
-              </button>
-            </div>
+            );
+          })}
+        </nav>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 flex items-center gap-2 text-xs">
-              <span className="text-slate-500 font-bold">⏱️ 응시 시간:</span>
-              {!hideTimer ? (
-                <span className="font-mono font-black text-slate-800 text-sm">
-                  {formatTime(elapsedSec)}
-                </span>
-              ) : (
-                <span className="text-slate-400">숨김</span>
-              )}
-              <button
-                onClick={() => setHideTimer(!hideTimer)}
-                className="text-[10px] text-slate-500 hover:text-slate-800 underline cursor-pointer"
-              >
-                {hideTimer ? '표시' : '숨김'}
-              </button>
-            </div>
+        {allExamItems
+          .filter((it) => it.passageIdx === activePassageIdx)
+          .map((item) => {
+            const q = item.question;
+            const pickedNo = omrAnswers[item.key];
+            const isFlagged = flaggedKeys[item.key];
 
-            {!isSubmitted ? (
-              <button
-                onClick={handleSubmitExam}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-xs transition cursor-pointer"
-              >
-                답안 제출 및 채점 ({answeredCount}/{totalQuestions})
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  setOmrAnswers({});
-                  setFlaggedKeys({});
-                  setIsSubmitted(false);
-                  setElapsedSec(0);
-                }}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-xs transition cursor-pointer"
-              >
-                🔄 재응시
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* OMR Palette Row */}
-        <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-bold text-slate-500">📋 OMR 마킹:</span>
-            {allExamItems.map((item) => {
-              const picked = omrAnswers[item.key];
-              const flagged = flaggedKeys[item.key];
-              const isCorrect =
-                isSubmitted &&
-                item.question.options.find((o) => o.no === picked)?.is_correct;
-
-              return (
-                <button
-                  key={item.key}
-                  onClick={() => setActivePassageIdx(item.passageIdx)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold border flex items-center gap-1 transition cursor-pointer ${
-                    isSubmitted
-                      ? isCorrect
-                        ? 'bg-emerald-50 border-emerald-400 text-emerald-800'
-                        : 'bg-rose-50 border-rose-400 text-rose-800'
-                      : picked
-                      ? 'bg-blue-600 border-blue-600 text-white shadow-xs'
-                      : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
-                  }`}
-                >
-                  <span>문항 {item.globalNo}</span>
-                  {picked && <span className="text-amber-300">({picked}번)</span>}
-                  {flagged && <span>🚩</span>}
-                  {isSubmitted && <span>{isCorrect ? '⭕' : '❌'}</span>}
-                </button>
-              );
-            })}
-          </div>
-
-          {examPassages.length > 1 && (
-            <div className="flex items-center gap-1.5">
-              {examPassages.map((p, idx) => (
-                <button
-                  key={p.slot_id}
-                  onClick={() => setActivePassageIdx(idx)}
-                  className={`px-3 py-1 rounded-lg text-xs font-extrabold border transition ${
-                    activePassageIdx === idx
-                      ? 'bg-amber-400 text-slate-950 border-amber-300'
-                      : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-white'
-                  }`}
-                >
-                  지문 {idx + 1}: {p.slot_id}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Post-Submission Score & Telemetry Summary Banner */}
-      {isSubmitted && (
-        <div className="bg-white rounded-2xl border-2 border-indigo-600 p-5 shadow-md">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-indigo-100 text-indigo-800">
-                KICE 평가원 기준 CBT 채점 리포트
-              </span>
-              <h3 className="text-lg font-black text-slate-900 mt-1">
-                총점 <span className="text-indigo-600">{finalScore}점</span> ({correctTotal} / {totalQuestions}문항 정답) · 총 소요시간 {formatTime(elapsedSec)}
-              </h3>
-              <p className="text-xs text-slate-600 mt-0.5">
-                {finalScore >= 80
-                  ? '🎉 스캐폴딩 없이도 핵심 명제와 오답 함정을 정확히 변별하여 목표 위계 전이(Transfer)에 성공했습니다!'
-                  : '💊 일부 매력적 오답 함정(D1~D6)에 흔들린 문항이 있습니다. 아래 전 선지 해부 해설을 확인하고 1:1 약점 처방 클리닉으로 즉시 보강하세요.'}
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() =>
-                  selectGradeAndSlot(
-                    gradeData.grade_num,
-                    activePassageSlot.slot_id,
-                    'clinic'
-                  )
-                }
-                className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow transition"
-              >
-                💊 이 차시 1:1 처방 클리닉으로 보강하기 ➔
-              </button>
-              <button
-                onClick={() =>
-                  selectGradeAndSlot(
-                    gradeData.grade_num,
-                    activePassageSlot.slot_id,
-                    'portal'
-                  )
-                }
-                className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-xs shadow transition"
-              >
-                📊 6차원 X-Ray 대시보드로 돌아가기
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Split-Screen CBT Layout: Left Unassisted Passage + Right OMR Questions */}
-      {activePassageSlot && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          {/* Left: Clean KICE Exam Paper Style Passage */}
-          <div className="lg:col-span-6 bg-[#FCFBF7] rounded-2xl border border-slate-300 p-5 shadow-sm lg:sticky lg:top-20 max-h-[82vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
-              <div>
-                <span className="text-[11px] font-black px-2 py-0.5 rounded bg-slate-800 text-white">
-                  {activePassageSlot.slot_id} · {activePassageSlot.curriculum_concept.subject}
-                </span>
-                <h3 className="text-base md:text-lg font-black text-slate-900 mt-1">
-                  {activePassageSlot.real_csat_test.passage_title}
-                </h3>
-              </div>
-              <span className="text-[11px] text-slate-500 font-bold">
-                {activePassageSlot.real_csat_test.passage_spec}
-              </span>
-            </div>
-
-            <div className="space-y-3.5 text-slate-900 leading-[1.95] text-[15.5px] font-serif">
-              {activePassageSlot.real_csat_test.paragraphs.map((para, pIdx) => (
-                <p key={pIdx} className="indent-3">
-                  <span className="inline-block font-sans text-[11px] font-black text-slate-400 mr-1.5 select-none">
-                    [{pIdx + 1}문단]
-                  </span>
-                  <span dangerouslySetInnerHTML={{ __html: para }} />
-                </p>
-              ))}
-            </div>
-
-            {activePassageSlot.real_csat_test.visual_html && (
-              <div className="mt-4 pt-4 border-t border-slate-200">
-                <div className="text-xs font-black text-slate-700 mb-2">
-                  📊 [참고 시각·도표 자료]
+            return (
+              <article key={item.key} className="as-q">
+                <div className="as-q__top">
+                  <span>문제 {item.globalNo}</span>
+                  {!isSubmitted && <Button variant="ghost" aria-pressed={!!isFlagged} onClick={() => toggleFlag(item.key)}>
+                    <Flag size={18} />{isFlagged ? '표시했어요' : '다시 볼래요'}
+                  </Button>}
                 </div>
-                <div
-                  className="text-xs bg-white p-3 rounded-xl border border-slate-200"
-                  dangerouslySetInnerHTML={{
-                    __html: activePassageSlot.real_csat_test.visual_html,
-                  }}
-                />
-              </div>
-            )}
-          </div>
 
-          {/* Right: Unassisted CBT Questions + Post-Submit Full D1~D6 Anatomy */}
-          <div className="lg:col-span-6 space-y-4">
-            {allExamItems
-              .filter((it) => it.passageIdx === activePassageIdx)
-              .map((item) => {
-                const q = item.question;
-                const pickedNo = omrAnswers[item.key];
-                const isFlagged = flaggedKeys[item.key];
+                <div className="as-q__stem" dangerouslySetInnerHTML={{ __html: `${item.globalNo}. ${q.stem}` }} />
 
-                return (
-                  <div
-                    key={item.key}
-                    className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3"
-                  >
-                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
-                      <span className="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
-                        문항 {item.globalNo} · {q.archetype}
-                      </span>
-                      <button
-                        onClick={() => toggleFlag(item.key)}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
-                          isFlagged
-                            ? 'bg-amber-100 border-amber-400 text-amber-900'
-                            : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100'
-                        }`}
-                      >
-                        🚩 {isFlagged ? '별표 체크됨' : '헷갈리는 문항 체크'}
-                      </button>
-                    </div>
-
-                    <div
-                      className="font-black text-sm md:text-base text-slate-900 leading-snug"
-                      dangerouslySetInnerHTML={{
-                        __html: `${item.globalNo}. ${q.stem}`,
-                      }}
-                    />
-
-                    {q.bogi && (
-                      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-300 text-xs text-slate-800 leading-relaxed">
-                        <div className="font-black text-slate-900 mb-1 text-center">
-                          &lt;보 기&gt;
-                        </div>
-                        <div dangerouslySetInnerHTML={{ __html: q.bogi }} />
-                      </div>
-                    )}
-
-                    <div className="space-y-2 pt-1">
-                      {q.options.map((opt) => {
-                        const isPicked = pickedNo === opt.no;
-                        let btnStyle =
-                          'bg-white border-slate-200 hover:border-blue-400 text-slate-800';
-                        if (!isSubmitted && isPicked) {
-                          btnStyle =
-                            'bg-blue-50 border-blue-600 ring-1 ring-blue-600 text-blue-950 font-bold';
-                        } else if (isSubmitted) {
-                          if (opt.is_correct) {
-                            btnStyle =
-                              'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-500 text-emerald-950 font-bold';
-                          } else if (isPicked && !opt.is_correct) {
-                            btnStyle =
-                              'bg-rose-50 border-rose-500 ring-1 ring-rose-500 text-rose-950';
-                          }
-                        }
-
-                        return (
-                          <div key={opt.no} className="space-y-1.5">
-                            <button
-                              onClick={() => handleSelectOption(item.key, opt.no)}
-                              className={`w-full text-left p-3 rounded-xl border text-xs md:text-sm transition flex items-start gap-2.5 ${btnStyle}`}
-                            >
-                              <span
-                                className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${
-                                  isPicked
-                                    ? 'bg-blue-600 text-white'
-                                    : 'bg-slate-200 text-slate-700'
-                                }`}
-                              >
-                                {opt.no}
-                              </span>
-                              <span className="flex-1 leading-relaxed">{opt.text}</span>
-                              {isSubmitted && opt.is_correct && (
-                                <span className="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black shrink-0">
-                                  정답
-                                </span>
-                              )}
-                              {isSubmitted && isPicked && !opt.is_correct && (
-                                <span className="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-black shrink-0">
-                                  내 오답
-                                </span>
-                              )}
-                            </button>
-
-                            {/* Post-Submission Full Distractor Anatomy */}
-                            {isSubmitted && (
-                              <div
-                                className={`ml-6 p-2.5 rounded-lg text-xs border ${
-                                  opt.is_correct
-                                    ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
-                                    : 'bg-slate-50 border-slate-200 text-slate-700'
-                                }`}
-                              >
-                                <div className="font-black mb-0.5">
-                                  [{opt.formula}]
-                                </div>
-                                <div className="leading-relaxed">{opt.explanation}</div>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
+                {q.bogi && (
+                  <div className="as-scenario">
+                    <b>보기</b>
+                    <div dangerouslySetInnerHTML={{ __html: q.bogi }} />
                   </div>
-                );
-              })}
-          </div>
+                )}
+
+                <div className="ui-options">
+                  {q.options.map((opt) => {
+                    const isPicked = pickedNo === opt.no;
+                    const mark = !isSubmitted ? undefined : opt.is_correct ? 'ok' : isPicked ? 'no' : undefined;
+                    return (
+                      <React.Fragment key={opt.no}>
+                        <button type="button" className="ui-option" disabled={isSubmitted} aria-pressed={isPicked}
+                          data-on={(!isSubmitted && isPicked) || undefined} data-mark={mark}
+                          onClick={() => handleSelectOption(item.key, opt.no)}>
+                          <span className="ui-option__no num">{opt.no}</span>
+                          <span className="ui-option__text">{opt.text}</span>
+                          {isSubmitted && opt.is_correct && <Chip tone="ok">정답</Chip>}
+                          {isSubmitted && isPicked && !opt.is_correct && <Chip tone="warn">내가 고른 답</Chip>}
+                        </button>
+                        {/* 채점 뒤: 선택지마다 풀이 */}
+                        {isSubmitted && (
+                          <div className="as-why">
+                            {/* 'D1', '정답'처럼 기호만 든 줄은 풀이 글과 표시가 이미 말해 주므로 따로 적지 않는다. */}
+                            {!/^(정답|D[1-6])$/.test((opt.formula || '').trim()) && <small>{opt.formula}</small>}
+                            <p>{withBold(opt.explanation)}</p>
+                          </div>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+              </article>
+            );
+          })}
+
+        {!isSubmitted && <div className="as-exam__nav">
+          <Button variant="secondary" disabled={activePassageIdx === 0} onClick={() => setActivePassageIdx(activePassageIdx - 1)}>이전 글</Button>
+          {activePassageIdx < examPassages.length - 1
+            ? <Button onClick={() => setActivePassageIdx(activePassageIdx + 1)}>다음 글 <ArrowRight size={18} /></Button>
+            : <Button onClick={handleSubmitExam}>다 풀었어요 · 채점하기</Button>}
+        </div>}
+      </div>
+    </div>
+  );
+
+  /* ── 채점 뒤 ── */
+  if (isSubmitted) {
+    const strong = finalScore >= 80;
+    return <>
+      <PageHeader title="채점 결과" sub={`${gradeData.grade} 혼자 풀어 보기 · ${examPassages.map((p) => p.real_csat_test.passage_title).join(', ')}`}
+        aside={<Button variant="secondary" onClick={retry}><RotateCcw size={18} /> 다시 풀기</Button>} />
+      <div className="ui-stats">
+        <Stat value={`${correctTotal}/${totalQuestions}`} label="맞힌 문제" hint={`100점으로 바꾸면 ${finalScore}점`} />
+        <Stat value={formatTime(elapsedSec)} label="걸린 시간" />
+      </div>
+      <Notice tone={strong ? 'ok' : 'info'} role="status"
+        title={strong ? '도움말 없이도 글에서 답을 잘 찾았어요' : '헷갈린 문제가 있어요'}>
+        {strong ? '아래 풀이에서 내가 고른 까닭이 맞는지 한 번 더 확인해 보세요.' : '아래 풀이를 읽고, 맞춤 보충 연습에서 한 번 더 살펴봐요.'}
+      </Notice>
+      <div className="as-actions">
+        <Button variant={strong ? 'secondary' : 'primary'} onClick={() => selectGradeAndSlot(gradeData.grade_num, activePassageSlot.slot_id, 'clinic')}>
+          이 글 맞춤 보충 연습 <ArrowRight size={18} />
+        </Button>
+        <Button variant={strong ? 'primary' : 'secondary'} onClick={() => selectGradeAndSlot(gradeData.grade_num, activePassageSlot.slot_id, 'portal')}>
+          학습 홈으로
+        </Button>
+      </div>
+      {passageTabs}
+      {columns}
+      <Notice tone="sample">연습용 예시 문제예요. 점수는 수업 완료나 성적에 들어가지 않아요.</Notice>
+    </>;
+  }
+
+  /* ── 푸는 중: 메뉴 없이 글과 문제만 ── */
+  return (
+    <div className="as-exam">
+      <header className="as-exam__bar"><div className="as-exam__barin">
+        <div className="as-exam__id">
+          <Button variant="ghost" onClick={() => setStarted(false)}><X size={20} /> 나가기</Button>
+          <div><h1>{test.passage_title}</h1><p>{gradeData.grade} · 혼자 풀어 보기</p></div>
         </div>
-      )}
+        <div className="as-exam__tools">
+          <strong className="as-exam__time num" role="timer" aria-label="푼 시간">
+            <Clock3 size={18} aria-hidden="true" />{hideTimer ? '숨김' : formatTime(elapsedSec)}
+          </strong>
+          <Button variant="ghost" aria-pressed={hideTimer} onClick={() => setHideTimer(!hideTimer)}>
+            {hideTimer ? <Eye size={18} /> : <EyeOff size={18} />}{hideTimer ? '시간 보기' : '시간 숨기기'}
+          </Button>
+          <span className="as-exam__count num">{answeredCount}/{totalQuestions} 풀었어요</span>
+          <Button variant="secondary" onClick={handleSubmitExam}>채점하기</Button>
+        </div>
+        <Meter value={answeredCount} max={totalQuestions} label={`푼 문제 ${answeredCount}/${totalQuestions}`} />
+      </div></header>
+      {passageTabs}
+      {columns}
     </div>
   );
 };

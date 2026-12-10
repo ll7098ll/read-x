@@ -1,0 +1,229 @@
+/* Firebase 계정 화면(프로필 만들기, 내 학원, 시험, 요금제). 머리말 cl- */
+
+/* ── 프로필: 역할 고르기 ── */
+.cl-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--s-2);
+}
+.cl-roles label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: var(--tap);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  cursor: pointer;
+}
+.cl-roles label[data-selected="true"] {
+  background: var(--action-softer);
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+.cl-roles label:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-roles input {
+  position: absolute;
+  opacity: 0;
+}
+.cl-roles strong {
+  font-weight: 800;
+}
+.cl-roles span {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+/* ── 초대 코드 ── */
+.cl-code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.cl-rowactions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-2);
+}
+
+/* ── 시험 풀기 ── */
+.cl-exam {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  min-width: 0;
+}
+.cl-exam__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+}
+.cl-passages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.cl-exam__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+}
+@container page (min-width: 900px) {
+  .cl-exam__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+.cl-passage p {
+  max-width: var(--passage-measure);
+  font-size: var(--fs-17);
+  line-height: 1.85;
+}
+.cl-questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.cl-question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cl-question > legend {
+  float: left;
+  width: 100%;
+  padding: 0 0 var(--s-2);
+  font-size: var(--fs-17);
+  font-weight: 800;
+}
+.cl-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  min-height: var(--tap);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  line-height: 1.6;
+  cursor: pointer;
+}
+.cl-option:has(input:checked) {
+  background: var(--action-softer);
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+.cl-option:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-option input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--action);
+}
+
+/* ── 결과 ── */
+.cl-result,
+.cl-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.cl-score {
+  font-size: var(--fs-17);
+}
+.cl-score strong {
+  font-size: var(--fs-32);
+  font-weight: 800;
+}
+.cl-result ol {
+  display: flex;
+  flex-direction: column;
+}
+.cl-result li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--line-soft);
+}
+.cl-result li small {
+  color: var(--text-2);
+}
+.cl-result__prompt {
+  font-weight: 700;
+}
+.cl-feedback {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 260px;
+}
+.cl-rates {
+  display: flex;
+  flex-direction: column;
+}
+.cl-rates li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-small);
+}
+.cl-rates li:last-child {
+  border-bottom: 0;
+}
+.cl-rates strong {
+  flex: none;
+  font-weight: 800;
+}
+
+/* ── 요금제 ── */
+.cl-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--s-4);
+  align-items: stretch;
+}
+.cl-plan[data-current="true"] {
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+.cl-price strong {
+  font-size: var(--fs-32);
+  font-weight: 800;
+}
+.cl-price span {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.cl-features {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-left: var(--s-5);
+  list-style: disc;
+  font-size: var(--fs-small);
+}
+.cl-methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--s-2);
+}

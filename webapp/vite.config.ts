@@ -4,9 +4,15 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 import { examApiPlugin } from './server/vite-exam-plugin.mjs';
 
 export default defineConfig(({ mode }) => {
-  const demo = loadEnv(mode, process.cwd(), "VITE_").VITE_EXAM_MODE === "demo";
+  // The firebase modes are set here rather than in .env files, which this repository does not publish.
+  const firebaseEnv: Record<string, string> = mode === "firebase" ? { VITE_EXAM_MODE: "firebase" }
+    : mode === "firebase-emulator" ? { VITE_EXAM_MODE: "firebase", VITE_FIREBASE_EMULATOR: "1" } : {};
+  const examMode = firebaseEnv.VITE_EXAM_MODE ?? loadEnv(mode, process.cwd(), "VITE_").VITE_EXAM_MODE;
+  const demo = examMode === "demo";
+  // The firebase build talks to Firebase, not to the local account server.
+  const localApi = !demo && examMode !== "firebase";
   return {
-  plugins: [react(), ...(demo ? [] : [examApiPlugin()]), {
+  plugins: [react(), ...(localApi ? [examApiPlugin()] : []), {
     name: 'private-exam-content-boundary',
     generateBundle(_options, bundle) {
       if (demo) return;
@@ -19,6 +25,7 @@ export default defineConfig(({ mode }) => {
       }
     },
   }, viteSingleFile()],
+  define: Object.fromEntries(Object.entries(firebaseEnv).map(([key, value]) => ['import.meta.env.' + key, JSON.stringify(value)])),
   base: './',
   server: {
     fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/server/**', '**/.exam-data/**'] },

@@ -22,7 +22,7 @@
 
 - 컬러 SVG: [readx-symbol.svg](../webapp/public/brand/readx-symbol.svg)
 - 단색 SVG: [readx-symbol-mono.svg](../webapp/public/brand/readx-symbol-mono.svg)
-- 앱 컴포넌트: [ReadXBrand.tsx](../webapp/src/components/brand/ReadXBrand.tsx)
+- 앱 컴포넌트: ReadXBrand.tsx(2026-12 전면 개편 때 삭제)
 - 화면 하단 ‘ReadX 디자인 가이드’에서 시각 규칙 확인과 SVG 다운로드 가능.
 - 전체 표기는 ReadX-Ray Pro, 작은 화면의 제품 내 표기는 ReadX.
 - 64 × 64 viewBox, 모서리 17, 주획 5.5, 교차 분리획 9, 골드 + 획 3.
@@ -115,7 +115,7 @@
 - [학생 배움터 캡처](../output/design-v2/student-desktop.jpg)
 - [학부모 태블릿 캡처](../output/design-v2/parent-tablet.jpg)
 - [브랜드 가이드 캡처](../output/design-v2/brand-guide.jpg)
-- 구현 스타일: [brand.css](../webapp/src/brand.css)
+- 구현 스타일: brand.css(2026-12 전면 개편 때 삭제)
 - 연습 복구 저장소: [useReadingWorkspace.ts](../webapp/src/store/useReadingWorkspace.ts)
 
 실행: webapp 폴더에서 npm run dev. 검증: npm run build.
