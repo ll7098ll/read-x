@@ -18,6 +18,7 @@ import { Busy, Button, Card, Checkbox, Chip, Disclosure, EmptyState, Field, Filt
 import { Cover, SceneShelf } from '../../ui/art';
 import { Fail, Group, Sub, toTop } from '../../next/learningParts';
 import '../../next/learning.css';
+import { LessonFigures } from '../common/LessonFigures';
 
 const levelNames = { supported: '도움글', standard: '기준글', challenge: '도전글' };
 const when = (at: number) => new Date(at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
@@ -333,7 +334,7 @@ function TeacherLesson({preview,user,approved,paused,students,busy,onApprove,onA
     <Disclosure summary="전체 지문과 문항·해설 검토">
       <div className="ln-review">
         <h3>{lesson.title}</h3>
-        {ps.map(p => <p key={p.id}>{p.text}</p>)}
+        {ps.map(p => <div key={p.id}><p>{p.text}</p><LessonFigures text={p.text}/></div>)}
         {(lesson.levelQuestions?.[level] || lesson.questions).map(q => <article key={q.id} className="ln-review__q">
           <h4>{q.prompt}</h4>{q.scenario && <p>{q.scenario}</p>}
           <ol>{q.options.map((o,i) => <li key={i} data-answer={i === q.answer || undefined}>{o}{i === q.answer ? ' · 정답' : ''}<p>{q.optionReasons[i]}</p></li>)}</ol>

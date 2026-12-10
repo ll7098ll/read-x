@@ -7,6 +7,7 @@ import { AssessmentGuide } from '../common/AssessmentGuide';
 import { Busy, Button, Card, Checkbox, Chip, Disclosure, Field, Notice, Select, TextArea, type ChipTone } from '../../ui';
 import { Choice, Fail, Group, Passage, Sub } from '../../next/learningParts';
 import '../../next/learning.css';
+import { LessonFigures } from '../common/LessonFigures';
 const purposes={independent:'새 글 독립 확인',transfer:'새 상황 적용',maintenance:'유지 확인'};
 const names={words:'뜻 익히기',evidence:'단서 짚기',connect:'관계 엮기',interpret:'의미 풀기',evaluate:'근거 따지기',integrate:'새롭게 엮기'};
 const levelNames={supported:'도움글',standard:'기준글',challenge:'도전글'};
@@ -46,7 +47,7 @@ export function CourseJourney({user,studentId,onStart,onChanged,onReady,onOpenRu
    <CalibrationContextSummary context={preview.bundle.calibrationContext}/><CheckSelectionComparison comparisons={preview.bundle.selectionComparison}/>
    <Disclosure summary="학습 수업 3개와 수준별 본문·문항"><div className="ln-review">{preview.bundle.training.map(l=><article key={l.id}>
     <h4>{l.title}</h4>
-    {Object.entries(l.layers).map(([level,paragraphs]:any)=><div key={level}><h5>{levelNames[level]||level}</h5>{paragraphs.map(p=><p key={p.id}>{p.text}</p>)}</div>)}
+    {Object.entries(l.layers).map(([level,paragraphs]:any)=><div key={level}><h5>{levelNames[level]||level}</h5>{paragraphs.map(p=><div key={p.id}><p>{p.text}</p><LessonFigures text={p.text}/></div>)}</div>)}
     {l.model.map((m,i)=><p key={i}>시범: {m.thought}</p>)}
     {Object.entries({standard:l.questions,...(l.levelQuestions||{})}).map(([level,qs]:any)=><div key={level}><h5>{levelNames[level]||level} 문항</h5>{qs.map(q=><p key={q.id}>{q.prompt} · {q.options.join(' / ')} · 정답: {q.options[q.answer]||'설명 검토'} · {q.explanation}</p>)}</div>)}
    </article>)}</div></Disclosure>

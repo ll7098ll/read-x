@@ -21,6 +21,7 @@ import type { JourneyAnnotation } from "../../services/learningJourney";
 import type { JourneyPassage } from "../../data/learningJourney";
 import { createProgressiveRun, blankProgressiveResponse, editProgressiveResponse, submitProgressiveResponse, progressiveResponseChanged, advanceProgressive, canAdvanceProgressive, restartProgressive, type ProgressiveRun } from "../../services/progressiveReading";
 import "../../next/reading.css";
+import { LessonFigures } from '../common/LessonFigures';
 
 /**
  * 읽기 수업. 글과 질문을 한 화면에 함께 둔다(시범 보기 → 같이 해보기 → 스스로).
@@ -440,6 +441,7 @@ export function ProgressiveLessonView({sourceLesson,level,run,setRun,serverManag
                     onWord={w=>setWord(current=>current?.word===w.word?null:w)}/>
                 </span>
               </p>
+              <LessonFigures text={s.text}/>
               {isKey && <span className="rd-para__key">풀이에 필요한 근거</span>}
               {isModel && <aside className="rd-para__think"><b>선생님의 생각 · <span className="num">{modelStep+1}/{lesson.model.length}</span></b><p>“{model.thought}”</p></aside>}
               <AnnotationNotes annotations={notes} passage={passage} onRemove={!modelPhase?id=>setRun(s=>rememberAnnotations(s,s.annotations.filter(a=>a.id!==id))):undefined} onEdit={!modelPhase?a=>openNote(a.sentenceId,a):undefined} onUse={!modelPhase?bringNote:undefined}/>

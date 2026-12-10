@@ -1,0 +1,34 @@
+/* 수업 본문 아래에 붙는 표·그래프·그림. 두 계열 색은 색각 이상 구별 검사를 통과한 조합이고 점 모양도 다르다. */
+.lf-set { --lf-1: var(--blue-500); --lf-2: #c2571a; display: flex; flex-wrap: wrap; gap: var(--s-4); margin: 12px 0 8px; }
+.lf { flex: 0 1 auto; max-width: 100%; min-width: 0; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.lf figcaption { margin-bottom: 8px; font-size: var(--fs-small); font-weight: 700; color: var(--ink-800); }
+.lf svg { display: block; width: 340px; max-width: 100%; height: auto; }
+.lf-grid { stroke: var(--line); stroke-width: 1; }
+.lf-base { stroke: var(--ink-500); stroke-width: 1.5; }
+.lf-tick { font-size: 13px; fill: var(--ink-600); }
+.lf-name { font-size: 14px; fill: var(--ink-800); }
+.lf-bar { fill: var(--lf-1); }
+.lf-line { fill: none; stroke: var(--lf-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lf-dot { fill: var(--lf-1); stroke: var(--surface); stroke-width: 2; }
+[data-series="2"] .lf-line { stroke: var(--lf-2); }
+[data-series="2"] .lf-dot { fill: var(--lf-2); }
+.lf-point { fill: var(--lf-1); stroke: var(--lf-1); stroke-width: 2; }
+.lf-point[data-open] { fill: var(--surface); }
+.lf-path { stroke: var(--ink-400); stroke-width: 8; stroke-linecap: round; }
+.lf-roomname { font-size: 18px; font-weight: 600; fill: var(--ink-800); }
+.lf-room { fill: var(--blue-50); stroke: var(--blue-500); stroke-width: 2; }
+.lf-legend { display: flex; gap: 16px; margin-top: 6px; font-size: var(--fs-small); color: var(--ink-800); }
+.lf-legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; background: var(--lf-1); }
+.lf-legend span[data-series="2"]::before { border-radius: 0; background: var(--lf-2); }
+.lf .ui-table th, .lf .ui-table td { white-space: normal; word-break: keep-all; overflow-wrap: normal; }
+.lf-picto i { display: inline-block; width: 1.3em; font-style: normal; text-align: center; color: var(--ink-800); }
+.lf-note { margin-top: 6px; font-size: var(--fs-small); color: var(--ink-600); }
+@media print { .lf { break-inside: avoid; } }
+/* 좁은 화면에서는 문단 번호 자리까지 넓혀 글자와 표를 크게 보여 준다. */
+@media (max-width: 600px) {
+  .rd-para__body > .lf-set { margin-left: -44px; }
+  .lf { width: 100%; padding: 12px 10px; }
+  .lf svg { width: 100%; }
+  .lf .ui-table { min-width: 0; width: 100%; }
+  .lf .ui-table th, .lf .ui-table td { padding: 8px 6px; }
+}

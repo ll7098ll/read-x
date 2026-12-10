@@ -10,6 +10,8 @@ import { createProgressiveRun, editProgressiveResponse, submitProgressiveRespons
 import { ProgressiveLessonPlayer, ProgressiveLessonView, ProgressiveReadingStudio } from "../src/components/student/ProgressiveReadingStudio";
 import { CorpusReadingStudio } from "../src/components/student/CorpusReadingStudio";
 import { useReadingWorkspace } from "../src/store/useReadingWorkspace";
+import { lessonFigures } from '../src/data/lessonFigures';
+import figureLessons from '../src/data/corpusLessons.generated.json';
 
 test("분실물 안내 표지는 해당 판본의 첫 시범에만 표시한다", () => {
   const target = corpusLessons.find(lesson => lesson.sourcePassageId === "P22-G3-S1-02")!;
@@ -156,4 +158,17 @@ test("사고구술은 사례 소개 문장 대신 실제 수치·조건에 표�
   let run=editProgressiveResponse({...createProgressiveRun(),phase:"questions",index:0,reached:0},q.id,{reason:"뼈와 이빨, 껍데기는 단단해서 잘 썩지 않습니다.",evidence:q.evidence});
   run=submitProgressiveResponse(run,fossil,"standard",q.id,"direct","now");
   assert.ok(canAdvanceProgressive(run,fossil));
+});
+
+test('본문의 표·그래프는 한 문단에만 붙고 값이 그 수업의 글과 같다', () => {
+  const lessons = figureLessons as unknown as { id: string; layers: Record<string, { text: string }[]> }[];
+  for (const f of lessonFigures) {
+    const hits = lessons.flatMap(l => Object.values(l.layers).flat().filter(p => p.text.includes(f.match)).map(p => ({ l, p })));
+    assert.equal(hits.length, 1, f.match);
+    const whole = Object.values(hits[0].l.layers).flat().map(p => p.text).join('\n');
+    if (f.kind === 'table') for (const cell of f.rows.flat()) assert.ok(hits[0].p.text.includes(cell), `${f.caption}: ${cell}`);
+    if (f.kind === 'picto') for (const [name, n] of f.rows) assert.match(hits[0].p.text, new RegExp(`${name} ${f.icon}{${n}}(?!${f.icon})`));
+    if (f.kind === 'line') for (const v of f.series.flatMap(s => s.values)) assert.match(whole, new RegExp(`(?<!\\d)${v}(센티미터|마리)`));
+    if (f.kind === 'bars') for (const [name, v] of f.rows) assert.match(whole, new RegExp(`${name} ${v}${f.unit}`));
+  }
 });

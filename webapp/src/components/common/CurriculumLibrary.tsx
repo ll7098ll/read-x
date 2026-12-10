@@ -12,6 +12,7 @@ import {
 } from "../../store/useReadingWorkspace";
 import "../../next/admin.css";
 import { goalDisplayName } from "../../data/goalNames";
+import { LessonFigures } from "./LessonFigures";
 
 export interface CatalogPassage {
   id: string;
@@ -132,10 +133,13 @@ function PassageView({
           </p>
           <h2>{p.title}</h2>
           {p.paragraphs.map((text, i) => (
-            <p className="am-cur-paper__para" key={i}>
-              <small className="num">{String(i + 1).padStart(2, "0")}</small>
-              <span>{text.replace(/<[^>]*>/g, "")}</span>
-            </p>
+            <div key={i}>
+              <p className="am-cur-paper__para">
+                <small className="num">{String(i + 1).padStart(2, "0")}</small>
+                <span>{text.replace(/<[^>]*>/g, "")}</span>
+              </p>
+              <LessonFigures text={text} />
+            </div>
           ))}
           {p.table && (
             <TableWrap label={p.table.caption}>
