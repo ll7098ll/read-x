@@ -1,0 +1,66 @@
+.fa-account { display: flex; justify-content: flex-end; align-items: center; gap: 14px; padding: 6px 20px; font-size: 13px; background: #f4f6ef; border-bottom: 1px solid #d9dfd3; color: #3f4f37; }
+.fa-account button, .fa-account a { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; font-size: 13px; background: white; border: 1px solid #c9d1c1; border-radius: 6px; cursor: pointer; color: inherit; text-decoration: none; }
+.rx-app .ex-app button.fa-google { width: 100%; margin-top: 12px; border: 1px solid #c9d1c1; }
+.ex-app .garden-account form > fieldset > .ex-primary { width: 100%; margin-top: 16px; }
+.fa-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+.fa-roles label { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid #d9dfd3; border-radius: 8px; cursor: pointer; }
+.fa-roles label[data-selected="true"] { border-color: var(--readx-action, #2f5d3a); box-shadow: inset 0 0 0 1px var(--readx-action, #2f5d3a); }
+.fa-roles label:focus-within { outline: 2px solid var(--readx-action, #2f5d3a); outline-offset: 2px; }
+.fa-roles input { position: absolute; opacity: 0; }
+.fa-roles span { font-size: 13px; color: #58694e; line-height: 1.5; }
+.ex-app .fa-check { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 14px; font-weight: 500; }
+.ex-app .fa-check input { width: auto; }
+@media (max-width: 720px) { .fa-roles { grid-template-columns: 1fr; } }
+.fa-academy { max-width: 980px; margin: 0 auto; }
+.fa-academy > h1 { margin: 18px 0 14px; }
+.fa-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 18px; }
+.fa-table th, .fa-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e3e7dd; vertical-align: middle; }
+.fa-table th { font-size: 13px; color: #58694e; font-weight: 600; }
+.fa-table code { font-size: 14px; letter-spacing: .5px; }
+.ex-app .fa-table button { padding: 6px 12px; font-size: 13px; }
+.fa-row-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.fa-inline fieldset { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; border: 0; padding: 0; }
+.ex-app .fa-inline label { margin-bottom: 0; flex: 1 1 160px; }
+.fa-issued strong { font-size: 18px; letter-spacing: 1px; margin: 0 6px; }
+.fa-facts { display: grid; grid-template-columns: 80px 1fr; gap: 8px 16px; font-size: 15px; }
+.fa-facts dt { color: #58694e; }
+@media (max-width: 720px) { .fa-table { display: block; overflow-x: auto; } }
+.fa-sync { font-size: 12px; color: #58694e; }
+.fa-sync[data-state="error"] { color: #8c3825; font-weight: 600; }
+.fa-exam-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.fa-exam-bar .ex-actions { margin-top: 0; }
+.fa-passages { display: flex; gap: 8px; margin-bottom: 16px; }
+.ex-app .fa-passages button[aria-current="true"] { background: #ecf0e3; border-color: #8fa67f; }
+.fa-exam-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
+.ex-app .fa-option { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #e3e7dd; border-radius: 8px; font-size: 15px; font-weight: 400; line-height: 1.6; cursor: pointer; }
+.ex-app .fa-option:has(input:checked) { border-color: var(--readx-action, #2f5d3a); background: #f4f6ef; }
+.ex-app .fa-option input { margin-top: 4px; }
+.fa-exam .ex-question legend { padding: 0; }
+.fa-score { font-size: 17px; margin: 14px 0; }
+.fa-score strong { font-size: 26px; }
+.fa-result ol { padding-left: 20px; }
+.fa-result li { padding: 12px 0; border-top: 1px solid #e3e7dd; }
+.fa-result li p { margin: 4px 0; line-height: 1.6; }
+.fa-mark { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #fff0ea; color: #8c3825; }
+.fa-result li[data-correct="true"] .fa-mark { background: #e1f2e9; color: #25603c; }
+.fa-results { margin-top: 18px; }
+.fa-results h3 { margin: 18px 0 8px; font-size: 16px; }
+.fa-feedback { display: flex; gap: 6px; }
+.ex-app .fa-feedback input { min-height: 34px; padding: 6px 10px; }
+.fa-rates { padding-left: 20px; font-size: 14px; }
+.fa-rates li { padding: 6px 0; }
+.fa-rates li strong { margin-left: 10px; }
+@media (max-width: 860px) { .fa-exam-grid { grid-template-columns: 1fr; } }
+.ex-app .fa-confirm { border-color: #c48e2c; background: #fffaf0; }
+.fa-sample-note { padding: 12px 16px; border: 1px dashed #c48e2c; border-radius: 8px; background: #fffaf0; font-size: 14px; margin-bottom: 18px; }
+.fa-sample-note strong { margin-right: 8px; }
+.fa-badge { margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #fff1c7; color: #7a5a12; vertical-align: middle; }
+.fa-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+.fa-plans .ex-card { display: flex; flex-direction: column; margin-bottom: 0; }
+.fa-plans .ex-card[data-current="true"] { border-color: var(--readx-action, #2f5d3a); }
+.fa-plans ul { padding-left: 18px; margin: 12px 0 20px; font-size: 14px; line-height: 1.9; flex: 1; }
+.fa-price strong { font-size: 26px; }
+.fa-price span { font-size: 13px; color: #58694e; }
+.ex-app .fa-academy fieldset { border: 0; padding: 0; }
+.ex-app .fa-academy legend { font-weight: 650; margin: 16px 0 8px; padding: 0; }
+@media (max-width: 860px) { .fa-plans { grid-template-columns: 1fr; } }

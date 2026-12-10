@@ -1,309 +1,217 @@
 rules_version = '2';
+// Read X (read-x) access rules. Anything not matched below is denied.
+//
+// Data lives in two places:
+//   users/{uid}                    a person's own profile, learning records and sample subscription
+//   academies/{academyId}/...      everything shared inside one academy, readable only by its members
+// People join an academy with an invite code (invites/{code}); there is no server code, so every
+// trust decision is made here. Scores are computed in the browser and are not tamper-proof.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function profile() { return get(/databases/$(database)/documents/users/$(uid())).data; }
+    function memberPath(academyId, who) { return /databases/$(database)/documents/academies/$(academyId)/members/$(who); }
+    function classPath(academyId, classId) { return /databases/$(database)/documents/academies/$(academyId)/classes/$(classId); }
+    function isMember(academyId) { return signedIn() && exists(memberPath(academyId, uid())); }
+    function me(academyId) { return get(memberPath(academyId, uid())).data; }
+    function isStaff(academyId) { return isMember(academyId) && me(academyId).role in ['teacher', 'director']; }
+    function isOwner(academyId) {
+      return signedIn() && get(/databases/$(database)/documents/academies/$(academyId)).data.ownerUid == uid();
+    }
+    function text(value, max) { return value is string && value.size() >= 1 && value.size() <= max; }
+    function hasExactly(data, keys) { return data.keys().hasOnly(keys) && data.keys().hasAll(keys); }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+    function unchanged(keys) { return !request.resource.data.diff(resource.data).affectedKeys().hasAny(keys); }
 
-    // ===============================================================
-    // Assumed Data Model
-    // ===============================================================
-    //
-    // Collection: item_bank_expository
-    // Document ID: slotId (e.g., 'G5-EXP-V3-2')
-    // Fields:
-    //   - slot_id: string (required, matches document ID, 1..50 chars)
-    //   - grade_num: int (required, 1..6)
-    //   - subskill_code: string (required, 1..50 chars)
-    //   - domain: string (required, 1..100 chars)
-    //   - status: string (optional, 'draft' | 'reviewed' | 'published')
-    //   - (additional SlotLessonPackage structured fields, max 40 top-level keys)
-    //
-    // Collection: item_bank_common
-    // Document ID: code (e.g., 'G5-COM-A1')
-    // Fields:
-    //   - code: string (required, matches document ID, 1..50 chars)
-    //   - grade_num: int (required, 1..6)
-    //   - title: string (required, 1..200 chars)
-    //   - status: string (optional, 'draft' | 'reviewed' | 'published')
-    //   - (additional CommonRemedialSlot structured fields, max 40 top-level keys)
-    //
-    // Collection: curriculum_goals
-    // Document ID: goalCode (or bundle key such as 'expository_96' / 'common_36')
-    // Fields:
-    //   - taxonomy goal metadata (max 30 top-level keys)
-    //
-    // Collection: student_profiles
-    // Document ID: studentId (matches Firebase Auth UID of the student)
-    // Fields (no privilege/role fields allowed):
-    //   - studentId: string (optional, immutable, must equal document ID)
-    //   - uid: string (optional, immutable, must equal document ID)
-    //   - name: string (optional, 1..100 chars)
-    //   - grade: string (optional, <= 50 chars)
-    //   - grade_num: int (optional, 1..6)
-    //   - smartScores, dynamicSubskillScores, completedSlots, clueNotesByGrade,
-    //     completedStepsByGrade, reading_habit, xray_overview: map (optional, bounded)
-    //   - streakDays: int (optional, 0..10000)
-    //   - unlockedVaccines, savedVocab, weak_skills, scores_16: list (optional, bounded)
-    //   - triage, triage_label, top_trap: string (optional, bounded)
-    //   - kread, kread_target: number (optional, 0..3000)
-    //   - createdAt: timestamp | string (optional, immutable, <= 64 chars)
-    //   - updatedAt: timestamp | string (optional, <= 64 chars)
-    //
-    // Collection: question_attempts
-    // Document ID: attemptId
-    // Fields (immutable telemetry):
-    //   - id: string (optional, <= 128 chars)
-    //   - studentId: string (required, immutable, matches auth.uid on create, 1..128 chars)
-    //   - slot_id: string (required, 1..50 chars)
-    //   - grade_num: int (required, 1..6)
-    //   - subskill_code: string (optional, <= 50 chars)
-    //   - q_no: int (required, 1..100)
-    //   - selected_option: int (required, 0..20)
-    //   - is_correct: bool (required)
-    //   - trap_code: string (optional, <= 50 chars)
-    //   - reading_time_sec: number (optional, 0..7200)
-    //   - scaffolding_used: int (optional, 0..20)
-    //   - timestamp: timestamp | string (required, <= 64 chars)
-    //
-    // Collection: clinic_assignments
-    // Document ID: assignmentId
-    // Fields:
-    //   - id: string (optional, <= 128 chars)
-    //   - studentId: string (required, immutable, 1..128 chars)
-    //   - teacherId: string (optional, 1..128 chars)
-    //   - title: string (required, 1..200 chars)
-    //   - slotId: string (required, 1..50 chars)
-    //   - type: string (required, 'reading' | 'clinic' | 'vocab' | 'cat')
-    //   - assignedBy: string (required, 1..100 chars)
-    //   - dueDate: string (optional, <= 64 chars)
-    //   - status: string (required, 'pending' | 'completed')
-    //   - score: number (optional, 0..100)
-    //   - completedAt: timestamp | string (optional, <= 64 chars)
-    //   - trapWarning: string (optional, <= 300 chars)
-    //   - createdAt: timestamp | string (optional, immutable, <= 64 chars)
-    //   - updatedAt: timestamp | string (optional, <= 64 chars)
-    //
-    // ===============================================================
+    // Account profiles. The role and consent records are fixed at creation; only the name can change.
+    match /users/{userId} {
+      function validName(d) { return text(d.name, 40); }
+      allow get: if signedIn() && uid() == userId;
+      allow create: if signedIn() && uid() == userId
+        && request.resource.data.keys().hasOnly(['name', 'role', 'grade', 'guardianConsentAt', 'termsAgreedAt', 'createdAt'])
+        && validName(request.resource.data)
+        && request.resource.data.role in ['student', 'parent', 'teacher', 'director']
+        && request.resource.data.termsAgreedAt == request.time
+        && request.resource.data.createdAt == request.time
+        && (request.resource.data.role == 'student'
+          ? request.resource.data.grade is int && request.resource.data.grade >= 1 && request.resource.data.grade <= 6
+            && request.resource.data.guardianConsentAt == request.time
+          : request.resource.data.grade == null && !('guardianConsentAt' in request.resource.data));
+      allow update: if signedIn() && uid() == userId && onlyChanges(['name']) && validName(request.resource.data);
 
-    // ===============================================================
-    // Helper Functions
-    // ===============================================================
-
-    function isAuthenticated() {
-      return request.auth != null;
+      // Personal learning records (one saved store per document). While the learner belongs to an
+      // academy the record names it, which lets that academy's staff and the learner's guardian read it.
+      match /progress/{key} {
+        allow read: if signedIn() && (uid() == userId
+          || (resource.data.academyId != null
+            && (isStaff(resource.data.academyId)
+              || (isMember(resource.data.academyId) && userId in me(resource.data.academyId).childUids))));
+        allow create, update: if signedIn() && uid() == userId && key.size() <= 60
+          && hasExactly(request.resource.data, ['academyId', 'body', 'updatedAt'])
+          && request.resource.data.body is string && request.resource.data.body.size() <= 500000
+          && request.resource.data.updatedAt == request.time
+          && (request.resource.data.academyId == null || isMember(request.resource.data.academyId));
+        allow delete: if signedIn() && uid() == userId;
+      }
     }
 
-    function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
+    // Sample checkout result. No payment is taken, so the only status that can be stored is 'sample'.
+    match /subscriptions/{userId} {
+      allow get: if signedIn() && uid() == userId;
+      allow create, update: if signedIn() && uid() == userId
+        && hasExactly(request.resource.data, ['plan', 'status', 'updatedAt'])
+        && request.resource.data.plan in ['free', 'basic', 'academy']
+        && request.resource.data.status == 'sample'
+        && request.resource.data.updatedAt == request.time;
     }
 
-    function isAdmin() {
-      return isAuthenticated() && request.auth.token.role == 'admin';
+    // Invite codes. The document id is the secret: anyone signed in can open a code they were given,
+    // but nobody can list codes they did not create. A code works for every recipient until it
+    // expires or staff turn it off.
+    match /invites/{code} {
+      function validInvite(d) {
+        return hasExactly(d, ['academyId', 'academyName', 'className', 'role', 'classIds', 'childUids', 'createdBy', 'createdAt', 'expiresAt', 'active'])
+          && code.size() >= 10 && code.size() <= 40
+          && isStaff(d.academyId)
+          && text(d.academyName, 60) && (d.className == null || text(d.className, 60))
+          && d.createdBy == uid() && d.createdAt == request.time && d.active == true
+          && d.expiresAt is timestamp && d.expiresAt > request.time && d.expiresAt < request.time + duration.value(31, 'd')
+          && d.classIds is list && d.childUids is list
+          && ((d.role == 'student' && d.classIds.size() == 1 && d.childUids.size() == 0
+              && exists(classPath(d.academyId, d.classIds[0])))
+            || (d.role == 'parent' && d.classIds.size() == 1 && d.childUids.size() == 1
+              && exists(classPath(d.academyId, d.classIds[0]))
+              && get(memberPath(d.academyId, d.childUids[0])).data.role == 'student')
+            || (d.role == 'teacher' && d.classIds.size() == 0 && d.childUids.size() == 0
+              && isOwner(d.academyId)));
+      }
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.createdBy == uid();
+      allow create: if validInvite(request.resource.data);
+      allow update: if isStaff(resource.data.academyId) && onlyChanges(['active']) && request.resource.data.active is bool;
+      allow delete: if isStaff(resource.data.academyId);
     }
 
-    function isTeacherOrAdmin() {
-      return isAuthenticated() && request.auth.token.role in ['teacher', 'admin'];
+    // Lets a person find the academies they belong to with a collection-group query on their own uid.
+    match /{path=**}/members/{memberId} {
+      allow read: if signedIn() && resource.data.uid == uid();
     }
 
-    function hasRequiredFields(data, fields) {
-      return data.keys().hasAll(fields);
-    }
+    match /academies/{academyId} {
+      allow get: if isMember(academyId) || (signedIn() && resource.data.ownerUid == uid());
+      allow list: if signedIn() && resource.data.ownerUid == uid();
+      allow create: if signedIn() && profile().role in ['teacher', 'director']
+        && hasExactly(request.resource.data, ['name', 'ownerUid', 'createdAt'])
+        && text(request.resource.data.name, 60)
+        && request.resource.data.ownerUid == uid()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(academyId) && onlyChanges(['name']) && text(request.resource.data.name, 60);
 
-    function hasOnlyAllowedFields(data, fields) {
-      return data.keys().hasOnly(fields);
-    }
+      // Membership. The document id is the member's uid. A member's role and grade are copied from
+      // their own profile; what they may see (classIds, childUids) is copied from the invite they used.
+      match /members/{memberId} {
+        function invite(inviteCode) { return get(/databases/$(database)/documents/invites/$(inviteCode)).data; }
+        function validMember(d) {
+          return hasExactly(d, ['uid', 'name', 'role', 'grade', 'classIds', 'childUids', 'inviteCode', 'joinedAt'])
+            && d.uid == memberId && text(d.name, 40)
+            && d.role == profile().role && d.grade == profile().grade
+            && d.classIds is list && d.childUids is list
+            && d.joinedAt == request.time;
+        }
+        // The academy's creator adds themself in the same batch that creates the academy.
+        function founding(d) {
+          return d.inviteCode == null && d.role in ['teacher', 'director']
+            && d.classIds.size() == 0 && d.childUids.size() == 0
+            && getAfter(/databases/$(database)/documents/academies/$(academyId)).data.ownerUid == uid();
+        }
+        function invited(d) {
+          return d.inviteCode is string
+            && invite(d.inviteCode).academyId == academyId
+            && invite(d.inviteCode).active == true
+            && invite(d.inviteCode).expiresAt > request.time
+            && invite(d.inviteCode).role == d.role
+            && invite(d.inviteCode).classIds == d.classIds
+            && invite(d.inviteCode).childUids == d.childUids;
+        }
+        allow get: if signedIn() && (memberId == uid() || isStaff(academyId)
+          || (isMember(academyId) && memberId in me(academyId).childUids));
+        allow list: if isStaff(academyId);
+        allow create: if signedIn() && memberId == uid() && validMember(request.resource.data)
+          && (founding(request.resource.data) || invited(request.resource.data));
+        allow update: if (signedIn() && memberId == uid() && onlyChanges(['name']) && text(request.resource.data.name, 40))
+          || (isStaff(academyId) && resource.data.role in ['student', 'parent'] && onlyChanges(['classIds'])
+            && request.resource.data.classIds is list && request.resource.data.classIds.size() <= 20);
+        // Anyone but the owner may leave; staff remove learners and guardians; only the owner removes staff.
+        allow delete: if (signedIn() && memberId == uid() && !isOwner(academyId))
+          || (isStaff(academyId) && resource.data.role in ['student', 'parent'])
+          || (isOwner(academyId) && memberId != uid());
+      }
 
-    function areImmutableFieldsUnchanged(fields) {
-      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
-    }
+      match /classes/{classId} {
+        function validClass(d) {
+          return text(d.name, 60) && d.grade is int && d.grade >= 1 && d.grade <= 6 && d.teacherUid is string;
+        }
+        allow read: if isMember(academyId);
+        allow create: if isStaff(academyId)
+          && hasExactly(request.resource.data, ['name', 'grade', 'teacherUid', 'createdAt'])
+          && validClass(request.resource.data)
+          && request.resource.data.teacherUid == uid()
+          && request.resource.data.createdAt == request.time;
+        allow update: if isStaff(academyId) && onlyChanges(['name', 'grade', 'teacherUid']) && validClass(request.resource.data);
+        allow delete: if isStaff(academyId);
+      }
 
-    function isTimestampOrShortString(val) {
-      return val is timestamp || (val is string && val.size() > 0 && val.size() <= 64);
-    }
+      // Work a teacher gives to one class: an exam or a lesson, identified by its bundled content id.
+      match /assignments/{assignmentId} {
+        function validAssignment(d) {
+          return text(d.title, 100) && (d.dueAt == null || d.dueAt is timestamp) && d.resultsReleased is bool;
+        }
+        allow read: if isStaff(academyId) || (isMember(academyId) && resource.data.classId in me(academyId).classIds);
+        allow create: if isStaff(academyId)
+          && hasExactly(request.resource.data, ['classId', 'kind', 'contentId', 'title', 'dueAt', 'createdBy', 'createdAt', 'resultsReleased'])
+          && exists(classPath(academyId, request.resource.data.classId))
+          && request.resource.data.kind in ['exam', 'lesson']
+          && text(request.resource.data.contentId, 100)
+          && validAssignment(request.resource.data)
+          && request.resource.data.createdBy == uid()
+          && request.resource.data.createdAt == request.time;
+        allow update: if isStaff(academyId) && onlyChanges(['title', 'dueAt', 'resultsReleased']) && validAssignment(request.resource.data);
+        allow delete: if isStaff(academyId);
+      }
 
-    // ===============================================================
-    // Domain Validators (Used in BOTH create and update)
-    // ===============================================================
-
-    function isValidExpositorySlot(data, slotId) {
-      return data.keys().size() <= 40 &&
-             hasRequiredFields(data, ['slot_id', 'grade_num', 'subskill_code', 'domain']) &&
-             data.slot_id is string && data.slot_id == slotId && data.slot_id.size() <= 50 &&
-             data.grade_num is int && data.grade_num >= 1 && data.grade_num <= 6 &&
-             data.subskill_code is string && data.subskill_code.size() > 0 && data.subskill_code.size() <= 50 &&
-             data.domain is string && data.domain.size() > 0 && data.domain.size() <= 100 &&
-             (!('status' in data) || data.status in ['draft', 'reviewed', 'published']);
-    }
-
-    function isValidCommonSlot(data, code) {
-      return data.keys().size() <= 40 &&
-             hasRequiredFields(data, ['code', 'grade_num', 'title']) &&
-             data.code is string && data.code == code && data.code.size() <= 50 &&
-             data.grade_num is int && data.grade_num >= 1 && data.grade_num <= 6 &&
-             data.title is string && data.title.size() > 0 && data.title.size() <= 200 &&
-             (!('status' in data) || data.status in ['draft', 'reviewed', 'published']);
-    }
-
-    function isValidCurriculumGoal(data) {
-      return data.keys().size() > 0 && data.keys().size() <= 30 &&
-             (!('code' in data) || (data.code is string && data.code.size() <= 50)) &&
-             (!('grade' in data) || (data.grade is string && data.grade.size() <= 50)) &&
-             (!('sub_skill_name' in data) || (data.sub_skill_name is string && data.sub_skill_name.size() <= 200));
-    }
-
-    function isValidStudentProfile(data, studentId) {
-      return hasOnlyAllowedFields(data, [
-               'studentId', 'uid', 'name', 'grade', 'grade_num',
-               'smartScores', 'dynamicSubskillScores', 'completedSlots',
-               'streakDays', 'unlockedVaccines', 'savedVocab',
-               'clueNotesByGrade', 'completedStepsByGrade',
-               'reading_habit', 'xray_overview',
-               'triage', 'triage_label', 'kread', 'kread_target',
-               'weak_skills', 'top_trap', 'scores_16',
-               'createdAt', 'updatedAt'
-             ]) &&
-             (!('studentId' in data) || (data.studentId is string && data.studentId == studentId && data.studentId.size() <= 128)) &&
-             (!('uid' in data) || (data.uid is string && data.uid == studentId && data.uid.size() <= 128)) &&
-             (!('name' in data) || (data.name is string && data.name.size() > 0 && data.name.size() <= 100)) &&
-             (!('grade' in data) || (data.grade is string && data.grade.size() <= 50)) &&
-             (!('grade_num' in data) || (data.grade_num is int && data.grade_num >= 1 && data.grade_num <= 6)) &&
-             (!('smartScores' in data) || (data.smartScores is map && data.smartScores.keys().size() <= 10)) &&
-             (!('dynamicSubskillScores' in data) || (data.dynamicSubskillScores is map && data.dynamicSubskillScores.keys().size() <= 150)) &&
-             (!('completedSlots' in data) || (data.completedSlots is map && data.completedSlots.keys().size() <= 200)) &&
-             (!('streakDays' in data) || (data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 10000)) &&
-             (!('unlockedVaccines' in data) || (data.unlockedVaccines is list && data.unlockedVaccines.size() <= 50)) &&
-             (!('savedVocab' in data) || (data.savedVocab is list && data.savedVocab.size() <= 500)) &&
-             (!('clueNotesByGrade' in data) || (data.clueNotesByGrade is map && data.clueNotesByGrade.keys().size() <= 10)) &&
-             (!('completedStepsByGrade' in data) || (data.completedStepsByGrade is map && data.completedStepsByGrade.keys().size() <= 10)) &&
-             (!('reading_habit' in data) || (data.reading_habit is map && data.reading_habit.keys().size() <= 15)) &&
-             (!('xray_overview' in data) || (data.xray_overview is map && data.xray_overview.keys().size() <= 15)) &&
-             (!('triage' in data) || data.triage in ['critical', 'fragile', 'guessing', 'mastered']) &&
-             (!('triage_label' in data) || (data.triage_label is string && data.triage_label.size() <= 100)) &&
-             (!('kread' in data) || (data.kread is number && data.kread >= 0 && data.kread <= 3000)) &&
-             (!('kread_target' in data) || (data.kread_target is number && data.kread_target >= 0 && data.kread_target <= 3000)) &&
-             (!('weak_skills' in data) || (data.weak_skills is list && data.weak_skills.size() <= 50)) &&
-             (!('top_trap' in data) || (data.top_trap is string && data.top_trap.size() <= 100)) &&
-             (!('scores_16' in data) || (data.scores_16 is list && data.scores_16.size() <= 32)) &&
-             (!('createdAt' in data) || isTimestampOrShortString(data.createdAt)) &&
-             (!('updatedAt' in data) || isTimestampOrShortString(data.updatedAt));
-    }
-
-    function isValidQuestionAttempt(data) {
-      return hasRequiredFields(data, ['studentId', 'slot_id', 'grade_num', 'q_no', 'selected_option', 'is_correct', 'timestamp']) &&
-             hasOnlyAllowedFields(data, [
-               'id', 'studentId', 'slot_id', 'grade_num', 'subskill_code',
-               'q_no', 'selected_option', 'is_correct', 'trap_code',
-               'reading_time_sec', 'scaffolding_used', 'timestamp'
-             ]) &&
-             (!('id' in data) || (data.id is string && data.id.size() > 0 && data.id.size() <= 128)) &&
-             data.studentId is string && data.studentId.size() > 0 && data.studentId.size() <= 128 &&
-             data.slot_id is string && data.slot_id.size() > 0 && data.slot_id.size() <= 50 &&
-             data.grade_num is int && data.grade_num >= 1 && data.grade_num <= 6 &&
-             (!('subskill_code' in data) || (data.subskill_code is string && data.subskill_code.size() <= 50)) &&
-             data.q_no is int && data.q_no >= 1 && data.q_no <= 100 &&
-             data.selected_option is int && data.selected_option >= 0 && data.selected_option <= 20 &&
-             data.is_correct is bool &&
-             (!('trap_code' in data) || (data.trap_code is string && data.trap_code.size() <= 50)) &&
-             (!('reading_time_sec' in data) || (data.reading_time_sec is number && data.reading_time_sec >= 0 && data.reading_time_sec <= 7200)) &&
-             (!('scaffolding_used' in data) || (data.scaffolding_used is int && data.scaffolding_used >= 0 && data.scaffolding_used <= 20)) &&
-             isTimestampOrShortString(data.timestamp);
-    }
-
-    function isValidClinicAssignment(data) {
-      return hasRequiredFields(data, ['studentId', 'slotId', 'title', 'type', 'assignedBy', 'status']) &&
-             hasOnlyAllowedFields(data, [
-               'id', 'studentId', 'teacherId', 'title', 'slotId', 'type',
-               'assignedBy', 'dueDate', 'status', 'score', 'completedAt',
-               'trapWarning', 'createdAt', 'updatedAt'
-             ]) &&
-             (!('id' in data) || (data.id is string && data.id.size() > 0 && data.id.size() <= 128)) &&
-             data.studentId is string && data.studentId.size() > 0 && data.studentId.size() <= 128 &&
-             (!('teacherId' in data) || (data.teacherId is string && data.teacherId.size() > 0 && data.teacherId.size() <= 128)) &&
-             data.title is string && data.title.size() > 0 && data.title.size() <= 200 &&
-             data.slotId is string && data.slotId.size() > 0 && data.slotId.size() <= 50 &&
-             data.type in ['reading', 'clinic', 'vocab', 'cat'] &&
-             data.assignedBy is string && data.assignedBy.size() > 0 && data.assignedBy.size() <= 100 &&
-             (!('dueDate' in data) || (data.dueDate is string && data.dueDate.size() <= 64)) &&
-             data.status in ['pending', 'completed'] &&
-             (!('score' in data) || (data.score is number && data.score >= 0 && data.score <= 100)) &&
-             (!('completedAt' in data) || isTimestampOrShortString(data.completedAt)) &&
-             (!('trapWarning' in data) || (data.trapWarning is string && data.trapWarning.size() <= 300)) &&
-             (!('createdAt' in data) || isTimestampOrShortString(data.createdAt)) &&
-             (!('updatedAt' in data) || isTimestampOrShortString(data.updatedAt));
-    }
-
-    // ===============================================================
-    // Collection Rules
-    // ===============================================================
-
-    // 1. Item Bank Collections (96 Expository + 36 Common Foundation + Master Taxonomy)
-    // Non-PII public educational content; writable only by teachers/admins
-    match /item_bank_expository/{slotId} {
-      allow read: if true;
-      allow create, update: if isTeacherOrAdmin() && isValidExpositorySlot(request.resource.data, slotId);
-      allow delete: if isTeacherOrAdmin();
-    }
-
-    match /item_bank_common/{code} {
-      allow read: if true;
-      allow create, update: if isTeacherOrAdmin() && isValidCommonSlot(request.resource.data, code);
-      allow delete: if isTeacherOrAdmin();
-    }
-
-    match /curriculum_goals/{goalCode} {
-      allow read: if true;
-      allow create, update: if isAdmin() && isValidCurriculumGoal(request.resource.data);
-      allow delete: if isAdmin();
-    }
-
-    // 2. Learner Profiles & 6D X-Ray Mastery State
-    // Restricted to owning student or teacher/admin
-    match /student_profiles/{studentId} {
-      allow read: if isOwner(studentId) || isTeacherOrAdmin();
-      allow create: if (isOwner(studentId) || isTeacherOrAdmin()) &&
-                       isValidStudentProfile(request.resource.data, studentId);
-      allow update: if (isOwner(studentId) || isTeacherOrAdmin()) &&
-                       isValidStudentProfile(request.resource.data, studentId) &&
-                       areImmutableFieldsUnchanged(['studentId', 'uid', 'createdAt']);
-      allow delete: if isAdmin();
-    }
-
-    // 3. Question Attempt Telemetry
-    // Readable only by owning student or teacher/admin; immutable once logged by the student
-    match /question_attempts/{attemptId} {
-      allow read: if isAuthenticated() &&
-                     (resource.data.studentId == request.auth.uid || isTeacherOrAdmin());
-      allow create: if isAuthenticated() &&
-                       request.resource.data.studentId == request.auth.uid &&
-                       isValidQuestionAttempt(request.resource.data);
-      allow update: if false;
-      allow delete: if isAdmin();
-    }
-
-    // 4. Clinic Assignments
-    // Teachers/admins manage assignments; students can read their own and mark pending -> completed
-    match /clinic_assignments/{assignmentId} {
-      allow read: if isAuthenticated() &&
-                     (resource.data.studentId == request.auth.uid || isTeacherOrAdmin());
-      allow create: if isTeacherOrAdmin() &&
-                       isValidClinicAssignment(request.resource.data) &&
-                       request.resource.data.status == 'pending' &&
-                       (!('teacherId' in request.resource.data) ||
-                        request.resource.data.teacherId == request.auth.uid ||
-                        isAdmin());
-      allow update: if (isTeacherOrAdmin() &&
-                        isValidClinicAssignment(request.resource.data) &&
-                        areImmutableFieldsUnchanged(['studentId', 'createdAt'])) ||
-                       (isAuthenticated() &&
-                        resource.data.studentId == request.auth.uid &&
-                        isValidClinicAssignment(request.resource.data) &&
-                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'score', 'completedAt', 'updatedAt']) &&
-                        resource.data.status == 'pending' &&
-                        request.resource.data.status == 'completed');
-      allow delete: if isTeacherOrAdmin();
-    }
-
-    // Explicit top-level default deny for all unmatched paths
-    match /{document=**} {
-      allow read, write: if false;
+      // One attempt per learner per assignment; the id is `${assignmentId}_${studentUid}`.
+      // The learner edits it until they submit. Afterwards only staff feedback can change.
+      match /attempts/{attemptId} {
+        function attemptKeys() {
+          return ['studentUid', 'assignmentId', 'classId', 'status', 'answers', 'score', 'maxScore', 'startedAt', 'submittedAt', 'feedback', 'updatedAt'];
+        }
+        function validWork(d) {
+          return d.answers is map && d.answers.size() <= 300 && d.updatedAt == request.time
+            && (d.status == 'submitted'
+              ? d.submittedAt == request.time && d.score is number && d.maxScore is number
+              : d.status == 'in_progress' && d.submittedAt == null && d.score == null && d.maxScore == null);
+        }
+        allow read: if isStaff(academyId)
+          || (isMember(academyId) && (resource.data.studentUid == uid() || resource.data.studentUid in me(academyId).childUids));
+        allow create: if isMember(academyId) && me(academyId).role == 'student'
+          && hasExactly(request.resource.data, attemptKeys())
+          && request.resource.data.studentUid == uid()
+          && attemptId == request.resource.data.assignmentId + '_' + uid()
+          && get(/databases/$(database)/documents/academies/$(academyId)/assignments/$(request.resource.data.assignmentId)).data.classId == request.resource.data.classId
+          && request.resource.data.classId in me(academyId).classIds
+          && request.resource.data.status == 'in_progress'
+          && request.resource.data.startedAt == request.time
+          && request.resource.data.feedback == null
+          && validWork(request.resource.data);
+        allow update: if (isMember(academyId) && resource.data.studentUid == uid() && resource.data.status == 'in_progress'
+            && hasExactly(request.resource.data, attemptKeys())
+            && unchanged(['studentUid', 'assignmentId', 'classId', 'startedAt', 'feedback'])
+            && validWork(request.resource.data))
+          || (isStaff(academyId) && onlyChanges(['feedback', 'updatedAt'])
+            && (request.resource.data.feedback == null || text(request.resource.data.feedback, 2000))
+            && request.resource.data.updatedAt == request.time);
+      }
     }
   }
 }
