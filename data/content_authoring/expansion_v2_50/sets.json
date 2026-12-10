@@ -152,7 +152,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 다솜이는 무엇을 눌렀나요?",
           "evidence": [
             {
@@ -186,7 +186,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종이 다리의 기둥에 풀을 바른 사람은 누구인가요?",
           "evidence": [
             {
@@ -467,7 +467,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "손수레에 무엇을 담았나요?",
           "evidence": [
             {
@@ -746,7 +746,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림자가 움직인 곳은 어디인가요?",
           "evidence": [
             {
@@ -1070,7 +1070,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "물은 어디에서 흘러 들어왔나요?",
           "evidence": [
             {
@@ -1873,7 +1873,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다음 장의 그림에서 볼 곳은 어디인가요?",
           "evidence": [
             {
@@ -2265,7 +2265,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 셔츠의 어디를 바람이 들었나요?",
           "evidence": [
             {
@@ -2604,7 +2604,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 번째 호두는 어디에서 떨어져 나왔나요?",
           "evidence": [
             {
@@ -2638,7 +2638,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 알이 맞닿고 마지막 소리가 난 뒤 부엌은 어떤가요?",
           "evidence": [
             {
@@ -2950,7 +2950,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "화자와 동생은 어느 밭을 지나갔나요?",
           "evidence": [
             {
@@ -2984,7 +2984,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "누가 나를 따라 둑을 올랐나요?",
           "evidence": [
             {
@@ -3346,7 +3346,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나와 언니가 함께 먹은 음식은 무엇인가요?",
           "evidence": [
             {
@@ -3380,7 +3380,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막에 누가 국수를 먹나요?",
           "evidence": [
             {
@@ -3732,7 +3732,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "친구는 처음 소리를 듣고 무엇을 했나요?",
           "evidence": [
             {
@@ -3766,7 +3766,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 사람은 어느 쪽을 손으로 가리켰나요?",
           "evidence": [
             {
@@ -4155,7 +4155,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 구슬을 내민 사람은 누구인가요?",
           "evidence": [
             {
@@ -4189,7 +4189,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "“딸랑” 소리는 처음에 어느 그릇에서 났나요?",
           "evidence": [
             {
@@ -4223,7 +4223,7 @@
         },
         {
           "id": "PV2-G2-literature-07-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 번째 구슬은 누가 주었나요?",
           "evidence": [
             {
@@ -4618,7 +4618,7 @@
         },
         {
           "id": "PV2-G3-literature-08-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소정은 무엇을 가지러 돌아왔나요?",
           "evidence": [
             {
@@ -5010,7 +5010,7 @@
         },
         {
           "id": "PV2-G3-literature-08-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "햇살이 놓인 자리는 몇 곳으로 그렸나요?",
           "evidence": [
             {
@@ -5754,7 +5754,7 @@
         },
         {
           "id": "PV2-G3-literature-08-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "형이 들고 온 것은 무엇인가요?",
           "evidence": [
             {
@@ -6119,7 +6119,7 @@
         },
         {
           "id": "PV2-G3-literature-08-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "무엇이 벽을 쳤나요?",
           "evidence": [
             {
@@ -6685,7 +6685,7 @@
         },
         {
           "id": "PV2-G3-literature-08-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "둘이 쉬어 가기로 한 곳을 찾아요.",
           "evidence": [
             {
@@ -6985,7 +6985,7 @@
         },
         {
           "id": "PV2-G4-literature-02-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "미성은 부르러 나온 친구에게 어떻게 했나요?",
           "evidence": [
             {
@@ -7019,7 +7019,7 @@
         },
         {
           "id": "PV2-G4-literature-02-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "규리는 바닥에 있는 옷을 줍기 전에 상자를 어떻게 했나요?",
           "evidence": [
             {
@@ -7676,7 +7676,7 @@
         },
         {
           "id": "PV2-G4-literature-02-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "원래 하람이 실을 당기면 어디에서 방울이 울렸나요?",
           "evidence": [
             {
@@ -8047,7 +8047,7 @@
         },
         {
           "id": "PV2-G4-literature-02-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "사람들은 무엇을 보러 왔나요?",
           "evidence": [
             {
@@ -8115,7 +8115,7 @@
         },
         {
           "id": "PV2-G4-literature-02-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "인우에게 화살표 앞에 생긴 일을 말한 사람은 누구인가요?",
           "evidence": [
             {
@@ -8462,7 +8462,7 @@
         },
         {
           "id": "PV2-G4-literature-02-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "건이 잎을 들어 올릴 때 쓴 도구는 무엇인가요?",
           "evidence": [
             {
@@ -8840,7 +8840,7 @@
         },
         {
           "id": "PV2-G4-literature-02-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어느 때에 그림 속 손님이 나타나나요?",
           "evidence": [
             {
@@ -8874,7 +8874,7 @@
         },
         {
           "id": "PV2-G4-literature-02-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 공연에서 배우는 무엇을 막으려고 창을 닫았나요?",
           "evidence": [
             {
@@ -10018,7 +10018,7 @@
         },
         {
           "id": "PV2-G5-literature-05-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "밤하늘을 칠한 색은 무엇인가요?",
           "evidence": [
             {
@@ -12535,7 +12535,7 @@
         },
         {
           "id": "PV2-G6-literature-07-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "신발의 발꿈치에는 무엇이 붙어 있었나요?",
           "evidence": [
             {
@@ -13263,7 +13263,7 @@
         },
         {
           "id": "PV2-G6-literature-07-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 벽에 못은 몇 개 박혀 있었나요?",
           "evidence": [
             {

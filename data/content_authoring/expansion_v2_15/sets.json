@@ -507,7 +507,7 @@
         },
         {
           "id": "PV2-G1-literature-02-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "흙길을 찾았을 때 다은이는 지호에게 어떻게 알렸나요?",
           "evidence": [
             {
@@ -857,7 +857,7 @@
         },
         {
           "id": "PV2-G1-literature-02-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "콩알을 꺼낼 때 보람이가 바닥에 깐 것은 무엇인가요?",
           "evidence": [
             {
@@ -3920,7 +3920,7 @@
         },
         {
           "id": "PV2-G4-literature-08-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막에 지윤이 악보를 내려놓은 뒤 어떤 모습을 보였나요?",
           "evidence": [
             {
@@ -4102,7 +4102,7 @@
       "paragraphs": [
         {
           "id": "PV2-G4-literature-08-S6-A-p1",
-          "text": "저녁 작은 마당에 흰 천이 걸렸다. 다인은 영사기로 비출 첫 그림이 담긴 판를 들고 왔다. 전등이 꺼지자 마당 건너의 바스락 소리가 유난히 크게 들렸다. 아이가 무릎을 앞으로 당기자 앞자리 의자가 끼익 소리를 냈다.",
+          "text": "저녁 작은 마당에 흰 천이 걸렸다. 다인은 영사기로 비출 첫 그림이 담긴 판을 들고 왔다. 전등이 꺼지자 마당 건너의 바스락 소리가 유난히 크게 들렸다. 아이가 무릎을 앞으로 당기자 앞자리 의자가 끼익 소리를 냈다.",
           "sentences": [
             {
               "id": "PV2-G4-literature-08-S6-A-p1-s1",
@@ -4110,7 +4110,7 @@
             },
             {
               "id": "PV2-G4-literature-08-S6-A-p1-s2",
-              "text": "다인은 영사기로 비출 첫 그림이 담긴 판를 들고 왔다."
+              "text": "다인은 영사기로 비출 첫 그림이 담긴 판을 들고 왔다."
             },
             {
               "id": "PV2-G4-literature-08-S6-A-p1-s3",
@@ -4164,7 +4164,7 @@
         }
       ],
       "charCount": 325,
-      "contentHash": "7713756139a452be6ac952029d36aaf7e3f0063c990a9f6e9f6ce678802cc357",
+      "contentHash": "3ecc6a5c5f5e2e917af4e46092024ada2b8d0ae43d7d607635f24b5f10791321",
       "textDemand": {
         "format": "자체 창작 이야기",
         "gradeCondition": "여러 문단·생략 관계·조건과 예외. 자료 대응과 범위 차이를 근거로 설명하고 수정.",

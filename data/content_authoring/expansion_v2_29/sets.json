@@ -2599,7 +2599,7 @@
         },
         {
           "id": "PV2-G2-writing-06-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "온이가 처음 있던 곳은 어디인가요?",
           "evidence": [
             {
@@ -4738,7 +4738,7 @@
         },
         {
           "id": "PV2-G3-writing-06-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "입구에 크게 붙는 것은 무엇인가요?",
           "evidence": [
             {
@@ -5833,7 +5833,7 @@
         },
         {
           "id": "PV2-G3-writing-06-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "색종이의 얼굴 모양은 어떤 팀이 만드나요?",
           "evidence": [
             {

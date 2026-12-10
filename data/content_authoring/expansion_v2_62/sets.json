@@ -443,7 +443,7 @@
         },
         {
           "id": "PV2-G1-media-07-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소개하는 종이에서 빵이 무슨 모양이라고 하나요?",
           "evidence": [
             {
@@ -732,7 +732,7 @@
         },
         {
           "id": "PV2-G1-media-07-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "북 체험을 하는 때는 언제인가요?",
           "evidence": [
             {
@@ -766,7 +766,7 @@
         },
         {
           "id": "PV2-G1-media-07-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이름을 쓸 종이는 어디에 있나요?",
           "evidence": [
             {
@@ -1067,7 +1067,7 @@
         },
         {
           "id": "PV2-G1-media-07-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "포스터에 무슨 물건의 그림이 있나요?",
           "evidence": [
             {
@@ -1135,7 +1135,7 @@
         },
         {
           "id": "PV2-G1-media-07-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연을 접을 때 가는 곳은 어디인가요?",
           "evidence": [
             {
@@ -1400,7 +1400,7 @@
         },
         {
           "id": "PV2-G1-media-07-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "포스터에서 꽃을 그리는 곳은 어디인가요?",
           "evidence": [
             {
@@ -1834,7 +1834,7 @@
         },
         {
           "id": "PV2-G1-media-07-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "알림에서 오늘 전시는 어디로 가라고 하나요?",
           "evidence": [
             {
@@ -2793,7 +2793,7 @@
         },
         {
           "id": "PV2-G2-media-04-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림표가 쓰는 그림 모양은 무엇인가요?",
           "evidence": [
             {
@@ -3125,7 +3125,7 @@
         },
         {
           "id": "PV2-G2-media-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "고래반의 동그라미와 물새반의 동그라미에는 모양 차이가 있나요?",
           "evidence": [
             {
@@ -3522,7 +3522,7 @@
         },
         {
           "id": "PV2-G2-media-04-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "초록 상자의 네모 하나는 단추 몇 개를 나타내나요?",
           "evidence": [
             {
@@ -3902,7 +3902,7 @@
         },
         {
           "id": "PV2-G2-media-04-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 기록의 동그라미 하나가 나타내는 병 수는 얼마인가요?",
           "evidence": [
             {
@@ -5075,7 +5075,7 @@
         },
         {
           "id": "PV2-G3-media-08-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "카드에서 적용한다고 적은 시작 시각은 몇 시인가요?",
           "evidence": [
             {
@@ -6200,7 +6200,7 @@
         },
         {
           "id": "PV2-G3-media-08-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "상자 쪽지가 가리키는 모임은 무슨 요일인가요?",
           "evidence": [
             {
@@ -6234,7 +6234,7 @@
         },
         {
           "id": "PV2-G3-media-08-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 종이에 공통으로 나온 모이는 시각은 무엇인가요?",
           "evidence": [
             {
@@ -6627,7 +6627,7 @@
         },
         {
           "id": "PV2-G4-media-05-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 막대 끝이 4라면 몇 권으로 읽어야 하나요?",
           "evidence": [
             {
@@ -7319,7 +7319,7 @@
         },
         {
           "id": "PV2-G4-media-05-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "앞 전시대에 흰 물고기는 몇 마리인가요?",
           "evidence": [
             {
@@ -8036,7 +8036,7 @@
         },
         {
           "id": "PV2-G4-media-05-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "미리 신청한 사람 중 몇 명이 실제로 왔나요?",
           "evidence": [
             {
@@ -8070,7 +8070,7 @@
         },
         {
           "id": "PV2-G4-media-05-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "사전 신청을 하지 않고 당일에 온 사람은 몇 명인가요?",
           "evidence": [
             {
@@ -8494,7 +8494,7 @@
         },
         {
           "id": "PV2-G4-media-05-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "월요일의 막대는 몇 권에서 끝나요?",
           "evidence": [
             {
@@ -10280,7 +10280,7 @@
         },
         {
           "id": "PV2-G5-media-08-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "옛 소식에서 깃발을 볼 수 있었던 곳은 어디인가요?",
           "evidence": [
             {
@@ -10710,7 +10710,7 @@
         },
         {
           "id": "PV2-G5-media-08-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오늘 사진을 보는 곳은 어느 층 어디인가요?",
           "evidence": [
             {
@@ -11185,7 +11185,7 @@
         },
         {
           "id": "PV2-G6-media-01-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 표가 공통으로 센 물건은 무엇인가요?",
           "evidence": [
             {
@@ -11817,7 +11817,7 @@
         },
         {
           "id": "PV2-G6-media-01-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 시험에만 기록이 있는 모둠은 어느 곳인가요?",
           "evidence": [
             {
@@ -12622,7 +12622,7 @@
         },
         {
           "id": "PV2-G6-media-01-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "낮 동안 노래 마루에 들어온 사람은 몇 명인가요?",
           "evidence": [
             {
@@ -13117,7 +13117,7 @@
         },
         {
           "id": "PV2-G6-media-01-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "토요일 옆문 방문 기록 12명 중 몇 명에게 물어봤나요?",
           "evidence": [
             {

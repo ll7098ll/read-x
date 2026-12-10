@@ -776,7 +776,7 @@
         },
         {
           "id": "PV2-G1-writing-03-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "예서가 본 작은 표시는 어떤 모양인가요?",
           "evidence": [
             {
@@ -1866,7 +1866,7 @@
         },
         {
           "id": "PV2-G1-writing-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "곧은 손잡이에 달린 끈은 무슨 색인가요?",
           "evidence": [
             {
@@ -6461,7 +6461,7 @@
         },
         {
           "id": "PV2-G3-writing-04-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "긴 칸은 어디에 있나요?",
           "evidence": [
             {

@@ -176,7 +176,7 @@
         },
         {
           "id": "PV2-G1-language-06-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "봄이는 콩알을 먼저 어디에 올렸나요?",
           "evidence": [
             {
@@ -397,7 +397,7 @@
         },
         {
           "id": "PV2-G1-language-06-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나루는 무슨 길을 걸었나요?",
           "evidence": [
             {
@@ -700,7 +700,7 @@
         },
         {
           "id": "PV2-G1-language-06-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가은은 어느 색종이를 먼저 폈나요?",
           "evidence": [
             {
@@ -768,7 +768,7 @@
         },
         {
           "id": "PV2-G1-language-06-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "위에서 바로 보이는 종이는 무슨 색인가요?",
           "evidence": [
             {
@@ -1293,7 +1293,7 @@
         },
         {
           "id": "PV2-G1-language-06-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "수아는 창에 달린 무엇을 올렸나요?",
           "evidence": [
             {
@@ -1327,7 +1327,7 @@
         },
         {
           "id": "PV2-G1-language-06-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빛이 들어가기 전 상자 밑바닥은 어땠나요?",
           "evidence": [
             {
@@ -1361,7 +1361,7 @@
         },
         {
           "id": "PV2-G1-language-06-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "주원은 상자에 무엇이 들어왔다고 생각했나요?",
           "evidence": [
             {
@@ -1684,7 +1684,7 @@
         },
         {
           "id": "PV2-G1-language-06-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지율은 손을 어떻게 움직였나요?",
           "evidence": [
             {
@@ -2046,7 +2046,7 @@
         },
         {
           "id": "PV2-G2-language-09-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 유나가 굴린 것은 무엇인가요?",
           "evidence": [
             {
@@ -2080,7 +2080,7 @@
         },
         {
           "id": "PV2-G2-language-09-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "“다솔이 종이배를 밀었어요.”에서 다솔 뒤에는 어떤 말이 붙었나요?",
           "evidence": [
             {
@@ -2290,7 +2290,7 @@
         },
         {
           "id": "PV2-G2-language-09-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마루에서 본 것은 무엇인가요?",
           "evidence": [
             {
@@ -2324,7 +2324,7 @@
         },
         {
           "id": "PV2-G2-language-09-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "준서가 걸어간 곳은 어디인가요?",
           "evidence": [
             {
@@ -2588,7 +2588,7 @@
         },
         {
           "id": "PV2-G2-language-09-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 받은 끈은 몇 개였나요?",
           "evidence": [
             {
@@ -3246,7 +3246,7 @@
         },
         {
           "id": "PV2-G2-language-09-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나의 첫 문장에는 어떤 인형을 가져가도 된다고 했나요?",
           "evidence": [
             {
@@ -3569,7 +3569,7 @@
         },
         {
           "id": "PV2-G2-language-09-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모아가 초대장을 처음 받은 곳은 어디인가요?",
           "evidence": [
             {
@@ -3637,7 +3637,7 @@
         },
         {
           "id": "PV2-G2-language-09-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나무방에서 초대장을 돌려받는 사람은 누구인가요?",
           "evidence": [
             {
@@ -4279,7 +4279,7 @@
         },
         {
           "id": "PV2-G3-language-02-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빗자루와 같은 묶음에 있는 물건은 무엇인가요?",
           "evidence": [
             {
@@ -4578,7 +4578,7 @@
         },
         {
           "id": "PV2-G3-language-02-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "참새와 함께 새 이름표 아래 있는 것은 무엇인가요?",
           "evidence": [
             {
@@ -4646,7 +4646,7 @@
         },
         {
           "id": "PV2-G3-language-02-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "참새와 개미를 이 전시에서 같이 부를 수 있는 가장 넓은 말은 무엇인가요?",
           "evidence": [
             {
@@ -4904,7 +4904,7 @@
         },
         {
           "id": "PV2-G3-language-02-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소품은 공연장의 어느 쪽에 있어요?",
           "evidence": [
             {
@@ -4938,7 +4938,7 @@
         },
         {
           "id": "PV2-G3-language-02-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빈 장바구니에 한 번에 담을 수 있는 물건은 몇 개인가요?",
           "evidence": [
             {
@@ -5238,7 +5238,7 @@
         },
         {
           "id": "PV2-G3-language-02-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오늘 올려 둔 필기구는 몇 가지인가요?",
           "evidence": [
             {
@@ -5694,7 +5694,7 @@
         },
         {
           "id": "PV2-G3-language-02-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 나무 받침과 큰 종이 상자는 언제 들어왔나요?",
           "evidence": [
             {
@@ -6069,7 +6069,7 @@
         },
         {
           "id": "PV2-G4-language-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 조명을 켠 사람은 누구인가요?",
           "evidence": [
             {
@@ -6103,7 +6103,7 @@
         },
         {
           "id": "PV2-G4-language-07-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새 메모에서 문이 어떻게 달라졌나요?",
           "evidence": [
             {
@@ -6363,7 +6363,7 @@
         },
         {
           "id": "PV2-G4-language-07-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "안내 초고는 누가 와서 문을 여는 일을 알려 주려 했나요?",
           "evidence": [
             {
@@ -6697,7 +6697,7 @@
         },
         {
           "id": "PV2-G4-language-07-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "보미는 다시 적은 종이를 어디에 넣었나요?",
           "evidence": [
             {
@@ -6731,7 +6731,7 @@
         },
         {
           "id": "PV2-G4-language-07-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "담당에게 종이를 건네 준 사람은 누구인가요?",
           "evidence": [
             {
@@ -7368,7 +7368,7 @@
         },
         {
           "id": "PV2-G4-language-07-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "유빈이 실제로 떼어 낸 물건은 무엇인가요?",
           "evidence": [
             {
@@ -7436,7 +7436,7 @@
         },
         {
           "id": "PV2-G4-language-07-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가의 문장에 바꾸는 행동을 하는 사람은 누구인가요?",
           "evidence": [
             {
@@ -7786,7 +7786,7 @@
         },
         {
           "id": "PV2-G4-language-07-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "물건을 잃은 사람이 먼저 확인할 곳은 어디인가요?",
           "evidence": [
             {
@@ -8800,7 +8800,7 @@
         },
         {
           "id": "PV2-G5-language-05-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 대화에서 지은이 급하게 내려놓은 물건은 무엇인가요?",
           "evidence": [
             {
@@ -10189,7 +10189,7 @@
         },
         {
           "id": "PV2-G6-language-12-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 첫날 한 자리가 남았다고 말한 사람은 누구인가요?",
           "evidence": [
             {
@@ -11089,7 +11089,7 @@
         },
         {
           "id": "PV2-G6-language-12-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "서쪽 쉼터에서 작업대까지를 물은 사람은 누구인가요?",
           "evidence": [
             {

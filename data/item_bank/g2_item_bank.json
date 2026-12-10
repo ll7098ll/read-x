@@ -248,7 +248,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -507,7 +507,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -759,7 +759,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1008,7 +1008,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1258,7 +1258,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1509,7 +1509,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1761,7 +1761,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2012,7 +2012,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2260,7 +2260,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2513,7 +2513,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2761,7 +2761,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3010,7 +3010,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3258,7 +3258,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3510,7 +3510,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3761,7 +3761,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4011,7 +4011,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     }
   ],
@@ -4053,7 +4053,7 @@
           "reason": "받침이 뒤로 이어져 소리 나도 '물' 모양을 밝혀 적습니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G2-COM-A2",
@@ -4092,7 +4092,7 @@
           "reason": "앞뒤 문장을 자세히 읽으면 뜻을 유추할 수 있습니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G2-COM-A3",
@@ -4131,7 +4131,7 @@
           "reason": "문장의 의미를 바르게 전달하는 기본 규칙입니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G2-COM-A4",
@@ -4170,7 +4170,7 @@
           "reason": "가리키는 대상을 알아야 글의 내용이 연결됩니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G2-COM-A5",
@@ -4209,7 +4209,7 @@
           "reason": "이유를 설명할 때 쓰는 올바른 접속 표현입니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G2-COM-A6",
@@ -4248,7 +4248,7 @@
           "reason": "글에 담긴 사실과 주장을 바탕으로 요약해야 합니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     }
   ]
 }

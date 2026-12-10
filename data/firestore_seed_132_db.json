@@ -371,7 +371,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-V1-2": {
@@ -749,7 +749,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-V1-3": {
@@ -1121,7 +1121,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-V1-4": {
@@ -1499,7 +1499,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-V2-1": {
@@ -1871,7 +1871,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-V2-2": {
@@ -2243,7 +2243,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-V2-3": {
@@ -2615,7 +2615,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-V2-4": {
@@ -2993,7 +2993,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-V3-1": {
@@ -3246,7 +3246,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-V3-2": {
@@ -3500,7 +3500,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-V3-3": {
@@ -3756,7 +3756,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-W1": {
@@ -4008,7 +4008,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-W2": {
@@ -4266,7 +4266,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-W3": {
@@ -4516,7 +4516,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-W4": {
@@ -4766,7 +4766,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G1-EXP-W5": {
@@ -5016,7 +5016,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V1-1": {
@@ -5266,7 +5266,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V1-2": {
@@ -5525,7 +5525,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V1-3": {
@@ -5777,7 +5777,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V1-4": {
@@ -6026,7 +6026,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V2-1": {
@@ -6276,7 +6276,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V2-2": {
@@ -6527,7 +6527,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V2-3": {
@@ -6779,7 +6779,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V2-4": {
@@ -7030,7 +7030,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V3-1": {
@@ -7278,7 +7278,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V3-2": {
@@ -7531,7 +7531,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-V3-3": {
@@ -7779,7 +7779,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-W1": {
@@ -8028,7 +8028,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-W2": {
@@ -8276,7 +8276,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-W3": {
@@ -8528,7 +8528,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-W4": {
@@ -8779,7 +8779,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G2-EXP-W5": {
@@ -9029,7 +9029,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V1-1": {
@@ -9441,7 +9441,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V1-2": {
@@ -9852,7 +9852,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V1-3": {
@@ -10264,7 +10264,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V1-4": {
@@ -10676,7 +10676,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V2-1": {
@@ -11087,7 +11087,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V2-2": {
@@ -11498,7 +11498,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V2-3": {
@@ -11909,7 +11909,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V2-4": {
@@ -12320,7 +12320,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V3-1": {
@@ -12600,7 +12600,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V3-2": {
@@ -12882,7 +12882,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-V3-3": {
@@ -13155,7 +13155,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-W1": {
@@ -13429,7 +13429,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-W2": {
@@ -13702,7 +13702,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-W3": {
@@ -13977,7 +13977,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-W4": {
@@ -14262,7 +14262,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G3-EXP-W5": {
@@ -14535,7 +14535,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-V1-1": {
@@ -14811,7 +14811,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-V1-2": {
@@ -15093,7 +15093,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-V1-3": {
@@ -15368,7 +15368,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-V1-4": {
@@ -15644,7 +15644,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-V2-1": {
@@ -15919,7 +15919,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-V2-2": {
@@ -16203,7 +16203,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-V2-3": {
@@ -17156,7 +17156,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-V3-1": {
@@ -17431,7 +17431,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-V3-2": {
@@ -17712,7 +17712,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-V3-3": {
@@ -17985,7 +17985,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-W1": {
@@ -18259,7 +18259,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-W2": {
@@ -18542,7 +18542,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-W3": {
@@ -18818,7 +18818,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-W4": {
@@ -19094,7 +19094,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G4-EXP-W5": {
@@ -19367,7 +19367,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-V1-1": {
@@ -19666,7 +19666,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-V1-2": {
@@ -19970,7 +19970,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-V1-3": {
@@ -20279,7 +20279,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-V1-4": {
@@ -20587,7 +20587,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-V2-1": {
@@ -20884,7 +20884,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-V2-2": {
@@ -21182,7 +21182,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-V2-3": {
@@ -21482,7 +21482,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-V2-4": {
@@ -21782,7 +21782,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-V3-1": {
@@ -22079,7 +22079,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-V3-2": {
@@ -23142,7 +23142,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-W1": {
@@ -23439,7 +23439,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-W2": {
@@ -23740,7 +23740,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-W3": {
@@ -24041,7 +24041,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-W4": {
@@ -24342,7 +24342,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G5-EXP-W5": {
@@ -24639,7 +24639,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V1-1": {
@@ -24940,7 +24940,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V1-2": {
@@ -25245,7 +25245,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V1-3": {
@@ -25553,7 +25553,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V1-4": {
@@ -25854,7 +25854,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V2-1": {
@@ -26162,7 +26162,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V2-2": {
@@ -26462,7 +26462,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V2-3": {
@@ -26765,7 +26765,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V2-4": {
@@ -27068,7 +27068,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V3-1": {
@@ -27373,7 +27373,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V3-2": {
@@ -27678,7 +27678,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-V3-3": {
@@ -27982,7 +27982,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-W1": {
@@ -28282,7 +28282,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-W2": {
@@ -28590,7 +28590,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-W3": {
@@ -28891,7 +28891,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-W4": {
@@ -29198,7 +29198,7 @@
             }
           ]
         },
-        "status": "published",
+        "status": "archived",
         "version": 1
       },
       "G6-EXP-W5": {
@@ -29967,7 +29967,7 @@
             "reason": "삐뽀! 연필과 지우개는 탈것이 아니라 공부할 때 쓰는 ‘학용품’이에요."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G1-COM-A2": {
         "code": "G1-COM-A2",
@@ -30006,7 +30006,7 @@
             "reason": "거북이가 느리게 기어가는 모양은 ‘깡충깡충’이 아니라 ‘엉금엉금’이라고 표현해요!"
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G1-COM-A3": {
         "code": "G1-COM-A3",
@@ -30045,7 +30045,7 @@
             "reason": "뒤에 ‘피었습니다’나 ‘예쁩니다’처럼 ‘어찌하다/어떠하다’ 말이 와야 온전한 문장이 돼요!"
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G1-COM-A4": {
         "code": "G1-COM-A4",
@@ -30084,7 +30084,7 @@
             "reason": "‘여기, 거기, 저기’는 사람이 아니라 ‘장소(곳)’를 가리킬 때 쓰는 말이에요!"
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G1-COM-A5": {
         "code": "G1-COM-A5",
@@ -30123,7 +30123,7 @@
             "reason": "까닭과 결과가 뒤바뀌었어요! 비가 내렸기 때문에(까닭) 우산을 편 것(결과)이에요."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G1-COM-A6": {
         "code": "G1-COM-A6",
@@ -30162,7 +30162,7 @@
             "reason": "물놀이 이야기는 전혀 없고 ‘해바라기’의 특징을 설명하는 글이에요."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G2-COM-A1": {
         "code": "G2-COM-A1",
@@ -30201,7 +30201,7 @@
             "reason": "받침이 뒤로 이어져 소리 나도 '물' 모양을 밝혀 적습니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G2-COM-A2": {
         "code": "G2-COM-A2",
@@ -30240,7 +30240,7 @@
             "reason": "앞뒤 문장을 자세히 읽으면 뜻을 유추할 수 있습니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G2-COM-A3": {
         "code": "G2-COM-A3",
@@ -30279,7 +30279,7 @@
             "reason": "문장의 의미를 바르게 전달하는 기본 규칙입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G2-COM-A4": {
         "code": "G2-COM-A4",
@@ -30318,7 +30318,7 @@
             "reason": "가리키는 대상을 알아야 글의 내용이 연결됩니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G2-COM-A5": {
         "code": "G2-COM-A5",
@@ -30357,7 +30357,7 @@
             "reason": "이유를 설명할 때 쓰는 올바른 접속 표현입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G2-COM-A6": {
         "code": "G2-COM-A6",
@@ -30396,7 +30396,7 @@
             "reason": "글에 담긴 사실과 주장을 바탕으로 요약해야 합니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G3-COM-A1": {
         "code": "G3-COM-A1",
@@ -30436,7 +30436,7 @@
             "reason": "사과, 배, 포도를 하나로 묶어 주는 상위어는 ‘과일’입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G3-COM-A2": {
         "code": "G3-COM-A2",
@@ -30476,7 +30476,7 @@
             "reason": "문맥 속 주어·서술어 호응을 확인해야 다의어 함정(D4)을 피할 수 있습니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G3-COM-A3": {
         "code": "G3-COM-A3",
@@ -30516,7 +30516,7 @@
             "reason": "주어와 서술어는 문장의 필수 뼈대 성분이므로 생략하면 핵심 명제가 무너집니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G3-COM-A4": {
         "code": "G3-COM-A4",
@@ -30556,7 +30556,7 @@
             "reason": "‘이러한’은 바로 앞에 이미 설명한 이유나 사실을 다시 가리키는 지시 표현입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G3-COM-A5": {
         "code": "G3-COM-A5",
@@ -30596,7 +30596,7 @@
             "reason": "인과 방향(`원인➔결과`)을 화살표로 표시하며 읽으면 D2 함정을 완벽히 방어할 수 있습니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G3-COM-A6": {
         "code": "G3-COM-A6",
@@ -30636,7 +30636,7 @@
             "reason": "문단의 통일성을 해치는 문장을 삭제하는 것이 W5 퇴고의 핵심입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G4-COM-A1": {
         "code": "G4-COM-A1",
@@ -30676,7 +30676,7 @@
             "reason": "어근과 접사를 분석하면 모르는 낱말의 뜻을 정확히 유추할 수 있습니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G4-COM-A2": {
         "code": "G4-COM-A2",
@@ -30716,7 +30716,7 @@
             "reason": "씀씀이가 너그럽다는 관용적 의미로 널리 쓰입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G4-COM-A3": {
         "code": "G4-COM-A3",
@@ -30756,7 +30756,7 @@
             "reason": "주어-서술어 관계가 두 번 이상 나타납니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G4-COM-A4": {
         "code": "G4-COM-A4",
@@ -30796,7 +30796,7 @@
             "reason": "글의 응집성과 논리적 흐름을 결정하는 중요한 장치입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G4-COM-A5": {
         "code": "G4-COM-A5",
@@ -30836,7 +30836,7 @@
             "reason": "다중 원인 분석 독해의 기본 원칙입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G4-COM-A6": {
         "code": "G4-COM-A6",
@@ -30876,7 +30876,7 @@
             "reason": "사소한 세부 사항은 삭제하고 핵심 개념 중심으로 간추립니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G5-COM-A1": {
         "code": "G5-COM-A1",
@@ -30917,7 +30917,7 @@
             "reason": "뫼 산(山)과 낳을 산(産)은 서로 다른 형태소입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G5-COM-A2": {
         "code": "G5-COM-A2",
@@ -30958,7 +30958,7 @@
             "reason": "문맥에 따라 비유적·추상적 의미로 확장됩니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G5-COM-A3": {
         "code": "G5-COM-A3",
@@ -30999,7 +30999,7 @@
             "reason": "주어 '점은'과 서술어 '사실이다'가 잘 호응합니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G5-COM-A4": {
         "code": "G5-COM-A4",
@@ -31040,7 +31040,7 @@
             "reason": "문단 전체의 사태를 포괄하기도 합니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G5-COM-A5": {
         "code": "G5-COM-A5",
@@ -31081,7 +31081,7 @@
             "reason": "수확량이 감소하여 가격이 급등합니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G5-COM-A6": {
         "code": "G5-COM-A6",
@@ -31122,7 +31122,7 @@
             "reason": "사례 나열형 문단도 내재된 거시적 중심 생각을 지닙니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G6-COM-A1": {
         "code": "G6-COM-A1",
@@ -31163,7 +31163,7 @@
             "reason": "일정한 평형을 유지하려는 성질입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G6-COM-A2": {
         "code": "G6-COM-A2",
@@ -31204,7 +31204,7 @@
             "reason": "논리적 전제와 함의를 추론하는 것이 고급 독해입니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G6-COM-A3": {
         "code": "G6-COM-A3",
@@ -31245,7 +31245,7 @@
             "reason": "남용된 피동은 문장의 주체를 모호하게 만듭니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G6-COM-A4": {
         "code": "G6-COM-A4",
@@ -31286,7 +31286,7 @@
             "reason": "앞서 실제로 언급된 내용이 있을 때만 써야 합니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G6-COM-A5": {
         "code": "G6-COM-A5",
@@ -31327,7 +31327,7 @@
             "reason": "합리적 근거와 비례하는 결론이어야 설득력이 있습니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       },
       "G6-COM-A6": {
         "code": "G6-COM-A6",
@@ -31368,7 +31368,7 @@
             "reason": "핵심 실증 수치는 요약의 신뢰성을 높여 줍니다."
           }
         ],
-        "status": "published"
+        "status": "archived"
       }
     },
     "subskill_meta": {

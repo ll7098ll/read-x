@@ -164,7 +164,7 @@
         },
         {
           "id": "PV2-G1-writing-10-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "깃발을 만든 것은 무슨 재료였나요?",
           "evidence": [
             {
@@ -1162,7 +1162,7 @@
         },
         {
           "id": "PV2-G1-writing-10-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "잎을 펼쳐 둔 곳이 어디였나요?",
           "evidence": [
             {
@@ -2340,7 +2340,7 @@
         },
         {
           "id": "PV2-G2-writing-09-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 우산을 찾는 곳은 어디인가요?",
           "evidence": [
             {
@@ -2968,7 +2968,7 @@
         },
         {
           "id": "PV2-G2-writing-09-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "흰 상자에 넣을 것은 무엇인가요?",
           "evidence": [
             {
@@ -3590,7 +3590,7 @@
         },
         {
           "id": "PV2-G2-writing-09-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나무 조각을 올리는 받침은 무슨 모양인가요?",
           "evidence": [
             {
@@ -4019,7 +4019,7 @@
         },
         {
           "id": "PV2-G2-writing-09-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새로 빌리는 책이 놓인 곳은 어디인가요?",
           "evidence": [
             {
@@ -6635,7 +6635,7 @@
         },
         {
           "id": "PV2-G4-writing-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 그림책을 나누는 기준은 무엇인가요?",
           "evidence": [
             {
@@ -6669,7 +6669,7 @@
         },
         {
           "id": "PV2-G4-writing-07-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아직 쓰지 않은 관찰표는 어느 칸에 있나요?",
           "evidence": [
             {
@@ -6993,7 +6993,7 @@
         },
         {
           "id": "PV2-G4-writing-07-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새 병에 붙은 것은 무슨 모양이고 어떤 색인가요?",
           "evidence": [
             {
@@ -8929,7 +8929,7 @@
         },
         {
           "id": "PV2-G5-writing-10-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공구를 놓을 바구니는 어느 쪽에 있나요?",
           "evidence": [
             {
@@ -9211,7 +9211,7 @@
         },
         {
           "id": "PV2-G5-writing-10-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 문에는 어떤 모양의 손잡이가 있나요?",
           "evidence": [
             {
@@ -9245,7 +9245,7 @@
         },
         {
           "id": "PV2-G5-writing-10-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가족이 처음에 도착하는 곳은 건물 기준으로 어디인가요?",
           "evidence": [
             {
@@ -10336,7 +10336,7 @@
         },
         {
           "id": "PV2-G5-writing-10-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "창 옆 바구니는 어떤 색인가요?",
           "evidence": [
             {
@@ -10738,7 +10738,7 @@
         },
         {
           "id": "PV2-G5-writing-10-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바뀌기 전 시연을 하려던 시각은 몇 시였나요?",
           "evidence": [
             {
@@ -11890,7 +11890,7 @@
         },
         {
           "id": "PV2-G6-writing-09-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "앞에는 자리가 모두 몇 개 있나요?",
           "evidence": [
             {
@@ -13043,7 +13043,7 @@
         },
         {
           "id": "PV2-G6-writing-09-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "운영안에서 실제로 이용할 수 있는 칸막이는 몇 개인가요?",
           "evidence": [
             {

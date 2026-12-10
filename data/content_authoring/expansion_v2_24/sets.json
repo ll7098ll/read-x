@@ -738,7 +738,7 @@
         },
         {
           "id": "PV2-G1-information-14-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가에 나오는 그림은 어떤 모양인가요?",
           "evidence": [
             {
@@ -5029,7 +5029,7 @@
         },
         {
           "id": "PV2-G6-information-12-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "운영실 공지에는 오후 1시에 연다고 적힌 곳이 어디인가요?",
           "evidence": [
             {
@@ -5355,7 +5355,7 @@
         },
         {
           "id": "PV2-G6-information-12-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "자료 가에서 알려 주는 기준 기간을 찾으세요.",
           "evidence": [
             {

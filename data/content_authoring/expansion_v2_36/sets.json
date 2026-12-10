@@ -142,7 +142,7 @@
         },
         {
           "id": "PV2-G1-language-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 깎아서 먹은 것은 어떤 배인가요?",
           "evidence": [
             {
@@ -176,7 +176,7 @@
         },
         {
           "id": "PV2-G1-language-07-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도윤이는 먹기 전에 구운 간식에 어떤 일을 했나요?",
           "evidence": [
             {
@@ -443,7 +443,7 @@
         },
         {
           "id": "PV2-G1-language-07-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "하람이가 배꼽 옆을 문지르기 전에 무엇을 먹었나요?",
           "evidence": [
             {
@@ -2115,7 +2115,7 @@
         },
         {
           "id": "PV2-G2-language-11-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "온이는 손으로 무엇을 집으면서 자기 것이라고 했나요?",
           "evidence": [
             {
@@ -2386,7 +2386,7 @@
         },
         {
           "id": "PV2-G2-language-11-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "해솔이 손에 올라간 물건은 어떤 모양인가요?",
           "evidence": [
             {
@@ -2454,7 +2454,7 @@
         },
         {
           "id": "PV2-G2-language-11-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "해솔이 손에 든 원반 외에 두 사람이 정리할 물건은 무엇인가요?",
           "evidence": [
             {
@@ -2730,7 +2730,7 @@
         },
         {
           "id": "PV2-G2-language-11-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "물병을 채우는 수도는 무엇 옆에 있나요?",
           "evidence": [
             {
@@ -2764,7 +2764,7 @@
         },
         {
           "id": "PV2-G2-language-11-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "앞 문단에서 쉼터를 찾는 데 도움이 되는 겉모습을 하나 말해요.",
           "evidence": [
             {
@@ -3719,7 +3719,7 @@
         },
         {
           "id": "PV2-G2-language-11-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "표를 옮기기 전에는 어디에 놓아 두었나요?",
           "evidence": [
             {
@@ -4364,7 +4364,7 @@
         },
         {
           "id": "PV2-G3-language-08-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "편지를 다 읽고 나서 상상이가 손으로 한 일은 무엇인가요?",
           "evidence": [
             {
@@ -4662,7 +4662,7 @@
         },
         {
           "id": "PV2-G3-language-08-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "세아가 두른 돌의 색은 무엇이었나요?",
           "evidence": [
             {
@@ -5673,7 +5673,7 @@
         },
         {
           "id": "PV2-G3-language-08-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그 자리에 놓인 큰 상자는 어떤 색인가요?",
           "evidence": [
             {
@@ -6063,7 +6063,7 @@
         },
         {
           "id": "PV2-G4-language-11-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 준우가 꺼낸 물건은 무엇이었나요?",
           "evidence": [
             {
@@ -6097,7 +6097,7 @@
         },
         {
           "id": "PV2-G4-language-11-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소율이 필통 안에서 찾아 가운데에 놓은 것은 무엇인가요?",
           "evidence": [
             {
@@ -6357,7 +6357,7 @@
         },
         {
           "id": "PV2-G4-language-11-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "닦았다고 말한 곳에서 없애려 한 것은 무엇인가요?",
           "evidence": [
             {
@@ -6705,7 +6705,7 @@
         },
         {
           "id": "PV2-G4-language-11-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공연 날 다혜가 무대에 서지 않은 까닭은 무엇인가요?",
           "evidence": [
             {
@@ -7303,7 +7303,7 @@
         },
         {
           "id": "PV2-G4-language-11-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "은정과 함께 설명 쪽지를 이미 쓴 사람은 누구인가요?",
           "evidence": [
             {
@@ -8363,7 +8363,7 @@
         },
         {
           "id": "PV2-G5-language-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다인이는 시각을 어느 곳에 남겼나요?",
           "evidence": [
             {
@@ -10099,7 +10099,7 @@
         },
         {
           "id": "PV2-G6-language-10-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새 장면에서 방문객이 돌아간 문은 어느 방향에 있었나요?",
           "evidence": [
             {
@@ -10664,7 +10664,7 @@
         },
         {
           "id": "PV2-G6-language-10-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "대여할 때부터 부러져 있던 물건의 어느 부분이 부러졌나요?",
           "evidence": [
             {

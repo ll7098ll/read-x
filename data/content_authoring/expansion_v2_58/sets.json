@@ -474,7 +474,7 @@
         },
         {
           "id": "PV2-G1-language-11-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다래가 여운이에게 보라고 한 곳은 잎의 어느 자리인가요?",
           "evidence": [
             {
@@ -3706,7 +3706,7 @@
         },
         {
           "id": "PV2-G2-language-08-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "여분 천을 두었던 곳이 어디인가요?",
           "evidence": [
             {
@@ -12241,7 +12241,7 @@
         },
         {
           "id": "PV2-G6-language-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도예가 새로 읽어 낸 것은 무엇인가요?",
           "evidence": [
             {

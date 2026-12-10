@@ -5,11 +5,11 @@
 | 자산 | 기준 경로 | 의미 |
 | --- | --- | --- |
 | 목표 위계 | `textbook_reference/`와 루트 마스터 JSON | 기존 교과서 516개 하위기능 목표 기반 |
-| 초기 슬롯 | `data/item_bank/`, `webapp/src/data/commercialMasterData.json` | 설명문 96 + 공통 기초 36 = 132슬롯 |
+| 초기 슬롯 | `data/item_bank/`, `webapp/src/data/commercialMasterData.json` | 설명문 96 + 공통 기초 36 = 132슬롯. 보관 자료(`archived`)이며 새 수업의 기준으로 쓰지 않는다 |
 | 교육과정 | `data/curriculum_2022/` | 성취기준·교과 개념·배치 원장·개정 지문 |
 | 개정 읽기 | `data/curriculum_2022/revisions/` | 144지문·432개 수준별 변형·720개 기본 연습 문항 |
 | 확인용 새 글 | `data/curriculum_2022/check_passages/` | 1~6학년 정규 목표 96개 × 독립 확인 B·전이 확인 C = 192편. 모두 초안, 미게시 |
-| 확장 원고 | `data/content_authoring/` | 제작분별 원고·편집 이력·README |
+| 확장 원고 | `data/content_authoring/` | 제작분별 원고·편집 이력·README. 낱말·문장·짧은 글 중심의 **짧은 연습**이며 학년 수준 읽기 자료로 소개하지 않는다 |
 | 표지·상황 그림 | `webapp/src/ui/art.tsx`, `art-extra.tsx` | 직접 그린 SVG. 검수용 `docs/design/art-gallery/index.html` |
 | 교재 전달본 | `output/pilot-v2/`, `output/expansion-v2-*/` | 학생/교사 HTML·활동지·검증 결과 |
 | 자료실 입력 | `outputs/01a138a0-43ff-7451-bf36-fcef9c677ac6/curriculum-library.html` | 앱 빌드가 읽는 HTML 입력 |

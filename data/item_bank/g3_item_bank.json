@@ -410,7 +410,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -821,7 +821,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1233,7 +1233,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1645,7 +1645,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2056,7 +2056,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2467,7 +2467,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2878,7 +2878,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3289,7 +3289,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3569,7 +3569,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3851,7 +3851,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4124,7 +4124,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4398,7 +4398,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4671,7 +4671,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4946,7 +4946,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -5231,7 +5231,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -5504,7 +5504,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     }
   ],
@@ -5547,7 +5547,7 @@
           "reason": "사과, 배, 포도를 하나로 묶어 주는 상위어는 ‘과일’입니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G3-COM-A2",
@@ -5587,7 +5587,7 @@
           "reason": "문맥 속 주어·서술어 호응을 확인해야 다의어 함정(D4)을 피할 수 있습니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G3-COM-A3",
@@ -5627,7 +5627,7 @@
           "reason": "주어와 서술어는 문장의 필수 뼈대 성분이므로 생략하면 핵심 명제가 무너집니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G3-COM-A4",
@@ -5667,7 +5667,7 @@
           "reason": "‘이러한’은 바로 앞에 이미 설명한 이유나 사실을 다시 가리키는 지시 표현입니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G3-COM-A5",
@@ -5707,7 +5707,7 @@
           "reason": "인과 방향(`원인➔결과`)을 화살표로 표시하며 읽으면 D2 함정을 완벽히 방어할 수 있습니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G3-COM-A6",
@@ -5747,7 +5747,7 @@
           "reason": "문단의 통일성을 해치는 문장을 삭제하는 것이 W5 퇴고의 핵심입니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     }
   ]
 }

@@ -146,7 +146,7 @@
         },
         {
           "id": "PV2-G1-information-02-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 동그랗다고 한 곳은 찻잔의 어느 부분인가요?",
           "evidence": [
             {
@@ -180,7 +180,7 @@
         },
         {
           "id": "PV2-G1-information-02-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종의 소리를 들으려면 무엇을 해요?",
           "evidence": [
             {
@@ -405,7 +405,7 @@
         },
         {
           "id": "PV2-G1-information-02-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "은서는 돌을 처음 어디에서 보았나요?",
           "evidence": [
             {
@@ -694,7 +694,7 @@
         },
         {
           "id": "PV2-G1-information-02-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이 배 모형을 만드는 데 쓴 것은 무엇인가요?",
           "evidence": [
             {
@@ -728,7 +728,7 @@
         },
         {
           "id": "PV2-G1-information-02-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "검은 줄을 그린 곳은 배의 어느 쪽인가요?",
           "evidence": [
             {
@@ -762,7 +762,7 @@
         },
         {
           "id": "PV2-G1-information-02-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "배 위의 둥근 부분은 무엇이에요?",
           "evidence": [
             {
@@ -1340,7 +1340,7 @@
         },
         {
           "id": "PV2-G1-information-02-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "별 연에서 꼬리가 달린 곳은 어디인가요?",
           "evidence": [
             {
@@ -3687,7 +3687,7 @@
         },
         {
           "id": "PV2-G2-information-04-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "느티나무 아래에 있는 의자는 짧은가요, 긴가요?",
           "evidence": [
             {
@@ -3721,7 +3721,7 @@
         },
         {
           "id": "PV2-G2-information-04-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "낮 한 시에 느티나무 아래에서 무엇을 하나요?",
           "evidence": [
             {
@@ -5271,7 +5271,7 @@
         },
         {
           "id": "PV2-G3-information-05-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "흙이 말랐을 때 물은 얼마나 주나요?",
           "evidence": [
             {
@@ -5681,7 +5681,7 @@
         },
         {
           "id": "PV2-G3-information-05-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "특별 안내가 없을 때 푸른 표 손님은 어느 문으로 가나요?",
           "evidence": [
             {
@@ -5715,7 +5715,7 @@
         },
         {
           "id": "PV2-G3-information-05-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어느 문을 낮 한 시까지 고치나요?",
           "evidence": [
             {
@@ -6410,7 +6410,7 @@
         },
         {
           "id": "PV2-G4-information-13-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "제목이 크다고 말한 사람은 몇 명인가요?",
           "evidence": [
             {
@@ -6714,7 +6714,7 @@
         },
         {
           "id": "PV2-G4-information-13-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "시험한 기록이 있는 기간은 얼마인가요?",
           "evidence": [
             {
@@ -7351,7 +7351,7 @@
         },
         {
           "id": "PV2-G4-information-13-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "사용 뒤에 질문을 받고 실제로 답한 수는 몇 명인가요?",
           "evidence": [
             {
@@ -9382,7 +9382,7 @@
         },
         {
           "id": "PV2-G5-information-13-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "관찰한 종이 작품은 몇 장이 바람에 들렸나요?",
           "evidence": [
             {

@@ -150,7 +150,7 @@
         },
         {
           "id": "PV2-G1-information-01-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기의 밤송이 겉에는 무엇이 있나요?",
           "evidence": [
             {
@@ -813,7 +813,7 @@
         },
         {
           "id": "PV2-G1-information-01-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새끼가 모래 위로 나온 다음 향하는 곳은 어디인가요?",
           "evidence": [
             {
@@ -1400,7 +1400,7 @@
         },
         {
           "id": "PV2-G1-information-01-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "A의 긴 손잡이는 어디에 있나요?",
           "evidence": [
             {
@@ -1773,7 +1773,7 @@
         },
         {
           "id": "PV2-G1-information-01-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "체험대의 다른 물건은 무엇인가요?",
           "evidence": [
             {
@@ -1807,7 +1807,7 @@
         },
         {
           "id": "PV2-G1-information-01-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나무 판은 어떻게 소리 내나요?",
           "evidence": [
             {
@@ -1841,7 +1841,7 @@
         },
         {
           "id": "PV2-G1-information-01-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "통 안에서 서로 부딪친 것은 무엇인가요?",
           "evidence": [
             {
@@ -2569,7 +2569,7 @@
         },
         {
           "id": "PV2-G2-information-06-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이 설명에서 공기로 물이 나오는 곳은 식물의 어디인가요?",
           "evidence": [
             {
@@ -2840,7 +2840,7 @@
         },
         {
           "id": "PV2-G2-information-06-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 빵을 구울 때 틀은 어떤 점이 같았나요?",
           "evidence": [
             {
@@ -3157,7 +3157,7 @@
         },
         {
           "id": "PV2-G2-information-06-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지난번 친구들이 기다린 곳은 어땠나요?",
           "evidence": [
             {
@@ -3191,7 +3191,7 @@
         },
         {
           "id": "PV2-G2-information-06-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오늘 띠에는 어떤 그림이 있나요?",
           "evidence": [
             {
@@ -3225,7 +3225,7 @@
         },
         {
           "id": "PV2-G2-information-06-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오늘 그늘에서 기다린 친구는 몇 명인가요?",
           "evidence": [
             {
@@ -3486,7 +3486,7 @@
         },
         {
           "id": "PV2-G2-information-06-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "세 통을 무엇으로 채웠나요?",
           "evidence": [
             {
@@ -3872,7 +3872,7 @@
         },
         {
           "id": "PV2-G2-information-06-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "인형을 넣어 가져온 가방은 무슨 색인가요?",
           "evidence": [
             {
@@ -3906,7 +3906,7 @@
         },
         {
           "id": "PV2-G2-information-06-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "안내에 따르면 가방을 열고 무엇부터 꺼내나요?",
           "evidence": [
             {
@@ -3940,7 +3940,7 @@
         },
         {
           "id": "PV2-G2-information-06-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "천의 꽃은 어느 부분에 있나요?",
           "evidence": [
             {
@@ -4910,7 +4910,7 @@
         },
         {
           "id": "PV2-G3-information-09-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도장의 그림은 무슨 모양인가요?",
           "evidence": [
             {
@@ -4944,7 +4944,7 @@
         },
         {
           "id": "PV2-G3-information-09-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빈 종이에서 자국이 나온 곳은 위와 아래 중 어느 쪽인가요?",
           "evidence": [
             {
@@ -5247,7 +5247,7 @@
         },
         {
           "id": "PV2-G3-information-09-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연우는 잔 안에 어떤 물을 담았나요?",
           "evidence": [
             {
@@ -5281,7 +5281,7 @@
         },
         {
           "id": "PV2-G3-information-09-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연우가 잔을 놓기 전 책상 상태는 어땠나요?",
           "evidence": [
             {
@@ -6469,7 +6469,7 @@
         },
         {
           "id": "PV2-G4-information-06-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "혼자 읽기에서 책을 찍을 때 사용한 것은 무엇인가요?",
           "evidence": [
             {
@@ -6745,7 +6745,7 @@
         },
         {
           "id": "PV2-G4-information-06-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 문단에서 활자를 소장한 곳으로 나온 곳은 어디인가요?",
           "evidence": [
             {
@@ -8278,7 +8278,7 @@
         },
         {
           "id": "PV2-G4-information-06-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "막대와 방울의 거리는 고치기 전에 어땠나요?",
           "evidence": [
             {
@@ -8312,7 +8312,7 @@
         },
         {
           "id": "PV2-G4-information-06-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "받침을 잡아 둔 물건은 무엇인가요?",
           "evidence": [
             {
@@ -8717,7 +8717,7 @@
         },
         {
           "id": "PV2-G5-information-12-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "2024년 인구 자료를 작성한 곳은 어디인가요?",
           "evidence": [
             {
@@ -9017,7 +9017,7 @@
         },
         {
           "id": "PV2-G5-information-12-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "기상청 안내의 평년값을 만들 때 살핀 기간은 얼마인가요?",
           "evidence": [
             {
@@ -9098,7 +9098,7 @@
         },
         {
           "id": "PV2-G5-information-12-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "안내의 평년값 설명에는 기온 말고 어떤 예가 있나요?",
           "evidence": [
             {
@@ -9411,7 +9411,7 @@
         },
         {
           "id": "PV2-G5-information-12-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "일지에 날짜가 빠진 구간은 어느 쪽인가요?",
           "evidence": [
             {
@@ -9479,7 +9479,7 @@
         },
         {
           "id": "PV2-G5-information-12-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "주민이 서쪽 구간을 확인했다고 말한 날은 언제인가요?",
           "evidence": [
             {
@@ -9744,7 +9744,7 @@
         },
         {
           "id": "PV2-G5-information-12-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "월요일에 적은 천 조각은 모두 몇 장인가요?",
           "evidence": [
             {
@@ -11660,7 +11660,7 @@
         },
         {
           "id": "PV2-G6-information-08-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "관찰에서 나뭇잎이 움직인 방향은 어디인가요?",
           "evidence": [
             {
@@ -11985,7 +11985,7 @@
         },
         {
           "id": "PV2-G6-information-08-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "북쪽 길의 계단은 어디에 있나요?",
           "evidence": [
             {
@@ -12742,7 +12742,7 @@
         },
         {
           "id": "PV2-G6-information-08-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "자료 A 원본의 글씨 크기는 어떠한가요?",
           "evidence": [
             {
@@ -12844,7 +12844,7 @@
         },
         {
           "id": "PV2-G6-information-08-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "교실에 보낼 수 있는 자료는 무엇인가요?",
           "evidence": [
             {

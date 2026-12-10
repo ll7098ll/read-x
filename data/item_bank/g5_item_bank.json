@@ -297,7 +297,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -601,7 +601,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -910,7 +910,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1218,7 +1218,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1515,7 +1515,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1813,7 +1813,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2113,7 +2113,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2413,7 +2413,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2710,7 +2710,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3773,7 +3773,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4070,7 +4070,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4371,7 +4371,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4672,7 +4672,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4973,7 +4973,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -5270,7 +5270,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     }
   ],
@@ -5314,7 +5314,7 @@
           "reason": "뫼 산(山)과 낳을 산(産)은 서로 다른 형태소입니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G5-COM-A2",
@@ -5355,7 +5355,7 @@
           "reason": "문맥에 따라 비유적·추상적 의미로 확장됩니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G5-COM-A3",
@@ -5396,7 +5396,7 @@
           "reason": "주어 '점은'과 서술어 '사실이다'가 잘 호응합니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G5-COM-A4",
@@ -5437,7 +5437,7 @@
           "reason": "문단 전체의 사태를 포괄하기도 합니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G5-COM-A5",
@@ -5478,7 +5478,7 @@
           "reason": "수확량이 감소하여 가격이 급등합니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G5-COM-A6",
@@ -5519,7 +5519,7 @@
           "reason": "사례 나열형 문단도 내재된 거시적 중심 생각을 지닙니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     }
   ]
 }

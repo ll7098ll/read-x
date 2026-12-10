@@ -770,7 +770,7 @@
         },
         {
           "id": "PV2-G1-language-06-S3-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "민이는 좁은 자리에 어떻게 몸을 돌렸나요?",
           "evidence": [
             {
@@ -2160,7 +2160,7 @@
         },
         {
           "id": "PV2-G2-language-09-S1-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새 장면의 문장에서 사람보다 먼저 나온 낱말은 무엇인가요?",
           "evidence": [
             {
@@ -2385,7 +2385,7 @@
         },
         {
           "id": "PV2-G2-language-09-S2-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모자를 닦을 때 손에 든 것은 무엇인가요?",
           "evidence": [
             {
@@ -2683,7 +2683,7 @@
         },
         {
           "id": "PV2-G2-language-09-S3-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 공을 굴린 사람은 누구인가요?",
           "evidence": [
             {
@@ -2717,7 +2717,7 @@
         },
         {
           "id": "PV2-G2-language-09-S3-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 번째 이동에서 공이 가는 쪽을 말한 것은 무엇인가요?",
           "evidence": [
             {
@@ -3304,7 +3304,7 @@
         },
         {
           "id": "PV2-G2-language-09-S5-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "관찰할 풀잎은 언제 살피나요?",
           "evidence": [
             {
@@ -3665,7 +3665,7 @@
         },
         {
           "id": "PV2-G2-language-09-S6-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "리안이 처음에 다온에게 주는 것은 무엇인가요?",
           "evidence": [
             {
@@ -3699,7 +3699,7 @@
         },
         {
           "id": "PV2-G2-language-09-S6-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이름표가 처음에 다온에게 가는 곳은 어디인가요?",
           "evidence": [
             {
@@ -3733,7 +3733,7 @@
         },
         {
           "id": "PV2-G2-language-09-S6-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "큰 나무 옆에서는 누가 이름표를 꽂나요?",
           "evidence": [
             {
@@ -5063,7 +5063,7 @@
         },
         {
           "id": "PV2-G3-language-02-S4-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "목록에서 나무의 예로 나온 것 한 가지가 무엇인가요?",
           "evidence": [
             {
@@ -5458,7 +5458,7 @@
         },
         {
           "id": "PV2-G3-language-02-S5-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가방에서 꺼낸 색종이의 상태는 어땠나요?",
           "evidence": [
             {
@@ -5492,7 +5492,7 @@
         },
         {
           "id": "PV2-G3-language-02-S5-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오늘 확인한 신문지에는 무엇이 묻어 있었나요?",
           "evidence": [
             {
@@ -5858,7 +5858,7 @@
         },
         {
           "id": "PV2-G3-language-02-S6-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "목도리와 눈썰매가 처음 들어온 때는 언제인가요?",
           "evidence": [
             {
@@ -6251,7 +6251,7 @@
         },
         {
           "id": "PV2-G4-language-07-S1-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 두꺼워진 대상은 무엇인가요?",
           "evidence": [
             {
@@ -6285,7 +6285,7 @@
         },
         {
           "id": "PV2-G4-language-07-S1-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 두 문장 뒤에 잠시 움직이지 않은 것은 무엇인가요?",
           "evidence": [
             {
@@ -6899,7 +6899,7 @@
         },
         {
           "id": "PV2-G4-language-07-S3-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "초롱이는 문을 몸의 어느 부분으로 긁었나요?",
           "evidence": [
             {
@@ -6967,7 +6967,7 @@
         },
         {
           "id": "PV2-G4-language-07-S3-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "집 안 깔개로 가기 직전 초롱이는 어디에 있었나요?",
           "evidence": [
             {
@@ -7244,7 +7244,7 @@
         },
         {
           "id": "PV2-G4-language-07-S4-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "운동장의 어느 곳에 돗자리를 펴려 하나요?",
           "evidence": [
             {
@@ -7597,7 +7597,7 @@
         },
         {
           "id": "PV2-G4-language-07-S5-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 초안에서 ‘저’라는 말은 누구를 가리키나요?",
           "evidence": [
             {
@@ -7985,7 +7985,7 @@
         },
         {
           "id": "PV2-G4-language-07-S6-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막 관람객이 나갔을 때 문을 닫은 사람은 누구인가요?",
           "evidence": [
             {
@@ -8019,7 +8019,7 @@
         },
         {
           "id": "PV2-G4-language-07-S6-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어느 문에 관해 적은 메모인가요?",
           "evidence": [
             {
@@ -10434,7 +10434,7 @@
         },
         {
           "id": "PV2-G6-language-12-S1-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 통로에 물기가 있었다는 내용은 누구의 기록에 나왔나요?",
           "evidence": [
             {
@@ -11065,7 +11065,7 @@
         },
         {
           "id": "PV2-G6-language-12-S3-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아홉 명의 표시는 어떤 활동에 있었나요?",
           "evidence": [
             {

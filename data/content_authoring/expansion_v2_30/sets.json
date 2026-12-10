@@ -458,7 +458,7 @@
         },
         {
           "id": "PV2-G1-writing-02-S2-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림을 그린 사람은 누구인가요?",
           "evidence": [
             {
@@ -492,7 +492,7 @@
         },
         {
           "id": "PV2-G1-writing-02-S2-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "네가 옮긴 그림의 새는 어떤 색인가요?",
           "evidence": [
             {
@@ -1929,7 +1929,7 @@
         },
         {
           "id": "PV2-G1-writing-02-S6-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 소리가 잘 들리지 않는다고 말한 친구는 누구인가요?",
           "evidence": [
             {
@@ -8572,7 +8572,7 @@
         },
         {
           "id": "PV2-G4-writing-09-S6-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이미 작은 방에 놓인 낮은 의자는 몇 개인가요?",
           "evidence": [
             {

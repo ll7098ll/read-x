@@ -244,7 +244,7 @@ def build_expository_slot(
             "writing_workbench": writing_workbench,
             "question_scaffolding": scaffolds,
         },
-        "status": "published",
+        "status": "archived",
         "version": 1,
     }
 
@@ -288,5 +288,5 @@ def build_common_slot(
         "correct": correct,
         "feedback": feedback,
         "ox_items": ox_items,
-        "status": "published",
+        "status": "archived",
     }

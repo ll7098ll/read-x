@@ -370,7 +370,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -748,7 +748,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1120,7 +1120,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1498,7 +1498,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1870,7 +1870,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2242,7 +2242,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2614,7 +2614,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2992,7 +2992,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3245,7 +3245,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3499,7 +3499,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3755,7 +3755,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4007,7 +4007,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4265,7 +4265,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4515,7 +4515,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4765,7 +4765,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -5015,7 +5015,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     }
   ],
@@ -5057,7 +5057,7 @@
           "reason": "삐뽀! 연필과 지우개는 탈것이 아니라 공부할 때 쓰는 ‘학용품’이에요."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G1-COM-A2",
@@ -5096,7 +5096,7 @@
           "reason": "거북이가 느리게 기어가는 모양은 ‘깡충깡충’이 아니라 ‘엉금엉금’이라고 표현해요!"
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G1-COM-A3",
@@ -5135,7 +5135,7 @@
           "reason": "뒤에 ‘피었습니다’나 ‘예쁩니다’처럼 ‘어찌하다/어떠하다’ 말이 와야 온전한 문장이 돼요!"
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G1-COM-A4",
@@ -5174,7 +5174,7 @@
           "reason": "‘여기, 거기, 저기’는 사람이 아니라 ‘장소(곳)’를 가리킬 때 쓰는 말이에요!"
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G1-COM-A5",
@@ -5213,7 +5213,7 @@
           "reason": "까닭과 결과가 뒤바뀌었어요! 비가 내렸기 때문에(까닭) 우산을 편 것(결과)이에요."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G1-COM-A6",
@@ -5252,7 +5252,7 @@
           "reason": "물놀이 이야기는 전혀 없고 ‘해바라기’의 특징을 설명하는 글이에요."
         }
       ],
-      "status": "published"
+      "status": "archived"
     }
   ]
 }

@@ -182,7 +182,7 @@
         },
         {
           "id": "PV2-G1-literature-08-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 잎을 밟는 듯한 소리를 나타낸 말은 무엇인가요?",
           "evidence": [
             {
@@ -546,7 +546,7 @@
         },
         {
           "id": "PV2-G1-literature-08-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "문 아래에서 고개를 내민 아저씨는 신발로 무엇을 신었나요?",
           "evidence": [
             {
@@ -1581,7 +1581,7 @@
         },
         {
           "id": "PV2-G1-literature-08-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지오가 밖에 나올 때 발에 신은 것은 무엇인가요?",
           "evidence": [
             {
@@ -1997,7 +1997,7 @@
         },
         {
           "id": "PV2-G1-literature-08-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "발이 돌에 닿을 때의 소리를 흉내 낸 말은 무엇인가요?",
           "evidence": [
             {
@@ -2428,7 +2428,7 @@
         },
         {
           "id": "PV2-G2-literature-05-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "해솔이의 질문에 형은 말 대신 무엇을 했나요?",
           "evidence": [
             {
@@ -5273,7 +5273,7 @@
         },
         {
           "id": "PV2-G3-literature-02-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "하나에게 돌아가는 좁은 길을 보여 준 사람은 누구예요?",
           "evidence": [
             {
@@ -6818,7 +6818,7 @@
         },
         {
           "id": "PV2-G4-literature-01-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막에 건너편에서 한 번 들린 소리는 무엇인가요?",
           "evidence": [
             {
@@ -7452,7 +7452,7 @@
         },
         {
           "id": "PV2-G4-literature-01-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "편지의 주소는 기태가 어디에서 받아 두었나요?",
           "evidence": [
             {
@@ -8242,7 +8242,7 @@
         },
         {
           "id": "PV2-G4-literature-01-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "화자가 교실 앞에서 연필을 둔 곳은 어디인가요?",
           "evidence": [
             {
@@ -8742,7 +8742,7 @@
         },
         {
           "id": "PV2-G4-literature-01-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "평상의 지도를 손으로 먼저 집은 이는 누구인가요?",
           "evidence": [
             {
@@ -9583,7 +9583,7 @@
         },
         {
           "id": "PV2-G5-literature-08-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빗방울은 어디에서 떨어지기 시작하나요?",
           "evidence": [
             {
@@ -10772,7 +10772,7 @@
         },
         {
           "id": "PV2-G5-literature-08-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "복도로 짐이 지나갈 때 무엇에 두 번 걸렸나요?",
           "evidence": [
             {
@@ -12031,7 +12031,7 @@
         },
         {
           "id": "PV2-G6-literature-02-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "서아가 북 대신 소리를 낼 물건으로 고른 것은 무엇인가요?",
           "evidence": [
             {
@@ -13455,7 +13455,7 @@
         },
         {
           "id": "PV2-G6-literature-02-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "판의 어느 쪽에 먼저 종이별이 붙었나요?",
           "evidence": [
             {
@@ -13523,7 +13523,7 @@
         },
         {
           "id": "PV2-G6-literature-02-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "밖을 지나던 동생은 모양을 알아보기 어렵다고 한 곳이 판의 어느 부분인가요?",
           "evidence": [
             {

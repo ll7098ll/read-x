@@ -134,7 +134,7 @@
         },
         {
           "id": "PV2-G1-information-09-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 물이 흐르기 바로 전에 어떤 일이 생겼나요?",
           "evidence": [
             {
@@ -168,7 +168,7 @@
         },
         {
           "id": "PV2-G1-information-09-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "혼자 읽기에서 물방울은 어디에서 왔나요?",
           "evidence": [
             {
@@ -466,7 +466,7 @@
         },
         {
           "id": "PV2-G1-information-09-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종에서 어떤 소리가 났나요?",
           "evidence": [
             {
@@ -1368,7 +1368,7 @@
         },
         {
           "id": "PV2-G1-information-09-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그릇 밑 바닥은 어땠나요?",
           "evidence": [
             {
@@ -1731,7 +1731,7 @@
         },
         {
           "id": "PV2-G1-information-09-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "구름을 그리려고 받은 종이는 무슨 색인가요?",
           "evidence": [
             {
@@ -2048,7 +2048,7 @@
         },
         {
           "id": "PV2-G2-information-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 납작하게 만들 수 있는 컵은 무엇인가요?",
           "evidence": [
             {
@@ -2082,7 +2082,7 @@
         },
         {
           "id": "PV2-G2-information-03-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기의 걸이 컵에서 고리는 어디에 있나요?",
           "evidence": [
             {
@@ -2604,7 +2604,7 @@
         },
         {
           "id": "PV2-G2-information-03-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "표지 가의 검은 점은 어디에 있나요?",
           "evidence": [
             {
@@ -2680,7 +2680,7 @@
         },
         {
           "id": "PV2-G2-information-03-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 표지에서 뒤에 끼울 수 있는 것은 무엇인가요?",
           "evidence": [
             {
@@ -2920,7 +2920,7 @@
         },
         {
           "id": "PV2-G2-information-03-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 삽은 무슨 색인가요?",
           "evidence": [
             {
@@ -2988,7 +2988,7 @@
         },
         {
           "id": "PV2-G2-information-03-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 두 물건이 함께 있었던 곳은 어디인가요?",
           "evidence": [
             {
@@ -3254,7 +3254,7 @@
         },
         {
           "id": "PV2-G2-information-03-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 상영관의 계단은 몇 칸인가요?",
           "evidence": [
             {
@@ -3322,7 +3322,7 @@
         },
         {
           "id": "PV2-G2-information-03-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 방에서 나비 표지가 붙은 곳은 어디예요?",
           "evidence": [
             {
@@ -3364,7 +3364,7 @@
         },
         {
           "id": "PV2-G2-information-03-S5-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "보리가 보지 않아도 된다고 생각한 것은 무엇인가요?",
           "evidence": [
             {
@@ -3651,7 +3651,7 @@
         },
         {
           "id": "PV2-G2-information-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "돌 도장의 밑에는 세로줄이 몇 개예요?",
           "evidence": [
             {
@@ -3685,7 +3685,7 @@
         },
         {
           "id": "PV2-G2-information-03-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "솔이가 가져와 달라고 한 것은 어떤 도장인가요?",
           "evidence": [
             {
@@ -4977,7 +4977,7 @@
         },
         {
           "id": "PV2-G3-information-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "사진에서 날짜가 적혀 있는 곳은 어디인가요?",
           "evidence": [
             {
@@ -5336,7 +5336,7 @@
         },
         {
           "id": "PV2-G3-information-04-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음에 바구니의 어느 부분이 떨어졌나요?",
           "evidence": [
             {
@@ -5404,7 +5404,7 @@
         },
         {
           "id": "PV2-G3-information-04-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 바구니는 어디에 두었나요?",
           "evidence": [
             {
@@ -5712,7 +5712,7 @@
         },
         {
           "id": "PV2-G3-information-04-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "목요일 연습에는 누가 오나요?",
           "evidence": [
             {
@@ -5822,7 +5822,7 @@
         },
         {
           "id": "PV2-G3-information-04-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빨간 줄에서는 누가 무엇을 하나요?",
           "evidence": [
             {
@@ -6456,7 +6456,7 @@
         },
         {
           "id": "PV2-G4-information-09-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 작은 무대가 있던 곳은 어디인가요?",
           "evidence": [
             {
@@ -6756,7 +6756,7 @@
         },
         {
           "id": "PV2-G4-information-09-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "누른 쪽의 무늬는 어떻게 나타났나요?",
           "evidence": [
             {
@@ -6790,7 +6790,7 @@
         },
         {
           "id": "PV2-G4-information-09-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "깔개를 넣은 곳은 어디인가요?",
           "evidence": [
             {
@@ -7406,7 +7406,7 @@
         },
         {
           "id": "PV2-G4-information-09-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음에는 시의 어느 부분이 잘 들리지 않았나요?",
           "evidence": [
             {
@@ -8928,7 +8928,7 @@
         },
         {
           "id": "PV2-G5-information-14-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공연팀이 보여 주려는 것은 무엇인가요?",
           "evidence": [
             {
@@ -10153,7 +10153,7 @@
         },
         {
           "id": "PV2-G5-information-14-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소리 전시는 몇 층인가요?",
           "evidence": [
             {
@@ -11296,7 +11296,7 @@
         },
         {
           "id": "PV2-G6-information-03-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모형 나에서 어두워진 물체는 무엇인가요?",
           "evidence": [
             {
@@ -12031,7 +12031,7 @@
         },
         {
           "id": "PV2-G6-information-03-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가의 기록에서 손뼉을 친 횟수는 몇 번인가요?",
           "evidence": [
             {
@@ -12065,7 +12065,7 @@
         },
         {
           "id": "PV2-G6-information-03-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나에서 먼저 한 말은 무엇인가요?",
           "evidence": [
             {
@@ -12416,7 +12416,7 @@
         },
         {
           "id": "PV2-G6-information-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 기록을 만든 곳은 어디인가요?",
           "evidence": [
             {

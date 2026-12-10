@@ -183,7 +183,7 @@
         },
         {
           "id": "PV2-G1-information-10-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아직 물방울이 남은 잎은 누구 것인가요?",
           "evidence": [
             {
@@ -487,7 +487,7 @@
         },
         {
           "id": "PV2-G1-information-10-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 아이가 모두 손에 들고 있는 물건은?",
           "evidence": [
             {
@@ -711,7 +711,7 @@
         },
         {
           "id": "PV2-G1-information-10-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "서랍에 둘 물건은 무엇인가요?",
           "evidence": [
             {
@@ -1011,7 +1011,7 @@
         },
         {
           "id": "PV2-G1-information-10-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공을 받는 물건은?",
           "evidence": [
             {
@@ -1371,7 +1371,7 @@
         },
         {
           "id": "PV2-G1-information-10-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가온이 천의 도장은 어느 쪽에 있나요?",
           "evidence": [
             {
@@ -1405,7 +1405,7 @@
         },
         {
           "id": "PV2-G1-information-10-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "상자가 놓인 곳은?",
           "evidence": [
             {
@@ -1690,7 +1690,7 @@
         },
         {
           "id": "PV2-G1-information-10-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지안의 표에 적힌 것은?",
           "evidence": [
             {
@@ -1724,7 +1724,7 @@
         },
         {
           "id": "PV2-G1-information-10-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "해인의 별은 표 어디에 있나요?",
           "evidence": [
             {
@@ -1758,7 +1758,7 @@
         },
         {
           "id": "PV2-G1-information-10-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "문 밖에서 볼 발자국 색은?",
           "evidence": [
             {
@@ -1792,7 +1792,7 @@
         },
         {
           "id": "PV2-G1-information-10-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "문 안에 있는 탁자는 무엇을 놓는 곳인가요?",
           "evidence": [
             {
@@ -2087,7 +2087,7 @@
         },
         {
           "id": "PV2-G2-information-10-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "성우의 반납 카드는 무슨 요일인가요?",
           "evidence": [
             {
@@ -2121,7 +2121,7 @@
         },
         {
           "id": "PV2-G2-information-10-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 사람의 책은 서로 다른가요?",
           "evidence": [
             {
@@ -2661,7 +2661,7 @@
         },
         {
           "id": "PV2-G2-information-10-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "옛 사진에 붙은 다른 것은?",
           "evidence": [
             {
@@ -2695,7 +2695,7 @@
         },
         {
           "id": "PV2-G2-information-10-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "흙으로 만든 작품은 무엇인가요?",
           "evidence": [
             {
@@ -3019,7 +3019,7 @@
         },
         {
           "id": "PV2-G2-information-10-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어진이 보여 준 정보는?",
           "evidence": [
             {
@@ -3291,7 +3291,7 @@
         },
         {
           "id": "PV2-G2-information-10-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 사람이 쓰려는 것은 무엇인가요?",
           "evidence": [
             {
@@ -3359,7 +3359,7 @@
         },
         {
           "id": "PV2-G2-information-10-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "민아가 빌리려는 수는?",
           "evidence": [
             {
@@ -3686,7 +3686,7 @@
         },
         {
           "id": "PV2-G2-information-10-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "여진은 책을 몇 권 읽었나요?",
           "evidence": [
             {
@@ -4095,7 +4095,7 @@
         },
         {
           "id": "PV2-G3-information-11-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "고리가 끊어지면 어느 상자를 써요?",
           "evidence": [
             {
@@ -4365,7 +4365,7 @@
         },
         {
           "id": "PV2-G3-information-11-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "서진이 손에 들고 있지 않은 것은?",
           "evidence": [
             {
@@ -4399,7 +4399,7 @@
         },
         {
           "id": "PV2-G3-information-11-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "하겸은 오늘 언제 지도를 받았나요?",
           "evidence": [
             {
@@ -5019,7 +5019,7 @@
         },
         {
           "id": "PV2-G3-information-11-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "분실물에 적힌 무엇을 볼 수 있어야 하나요?",
           "evidence": [
             {
@@ -5259,7 +5259,7 @@
         },
         {
           "id": "PV2-G3-information-11-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "평소 허락하는 재료는?",
           "evidence": [
             {
@@ -5327,7 +5327,7 @@
         },
         {
           "id": "PV2-G3-information-11-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모둠이 만든 나무 배는?",
           "evidence": [
             {
@@ -5612,7 +5612,7 @@
         },
         {
           "id": "PV2-G3-information-11-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 아이 모두 무엇을 가져왔나요?",
           "evidence": [
             {
@@ -5688,7 +5688,7 @@
         },
         {
           "id": "PV2-G3-information-11-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "평소에 바깥 창구에서 받는 것은?",
           "evidence": [
             {
@@ -5722,7 +5722,7 @@
         },
         {
           "id": "PV2-G3-information-11-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "안내실에서 먼저 말할 것은 무엇인가요?",
           "evidence": [
             {
@@ -5997,7 +5997,7 @@
         },
         {
           "id": "PV2-G4-information-14-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이 기록을 남긴 때는?",
           "evidence": [
             {
@@ -6031,7 +6031,7 @@
         },
         {
           "id": "PV2-G4-information-14-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "풀을 세는 데 쓴 말은?",
           "evidence": [
             {
@@ -6585,7 +6585,7 @@
         },
         {
           "id": "PV2-G4-information-14-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종이 새를 놓은 곳은?",
           "evidence": [
             {
@@ -6889,7 +6889,7 @@
         },
         {
           "id": "PV2-G4-information-14-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "먼저 나온 바닥 상태는?",
           "evidence": [
             {
@@ -7231,7 +7231,7 @@
         },
         {
           "id": "PV2-G4-information-14-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "보지 못한 구역은?",
           "evidence": [
             {
@@ -7265,7 +7265,7 @@
         },
         {
           "id": "PV2-G4-information-14-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "밝기를 재는 기구가 있었나요?",
           "evidence": [
             {
@@ -7588,7 +7588,7 @@
         },
         {
           "id": "PV2-G4-information-14-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "화요일 소리를 들었다고 한 수는?",
           "evidence": [
             {
@@ -7973,7 +7973,7 @@
         },
         {
           "id": "PV2-G5-information-06-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "언제 안내판을 읽기 어려웠나요?",
           "evidence": [
             {
@@ -8291,7 +8291,7 @@
         },
         {
           "id": "PV2-G5-information-06-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "천 모형은 무엇에 기대게 했나요?",
           "evidence": [
             {
@@ -8325,7 +8325,7 @@
         },
         {
           "id": "PV2-G5-information-06-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나무 받침의 폭은?",
           "evidence": [
             {
@@ -8609,7 +8609,7 @@
         },
         {
           "id": "PV2-G5-information-06-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새로 붙인 그림 두 가지는?",
           "evidence": [
             {
@@ -9253,7 +9253,7 @@
         },
         {
           "id": "PV2-G5-information-06-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 이름 옆에 추가한 것은?",
           "evidence": [
             {
@@ -9287,7 +9287,7 @@
         },
         {
           "id": "PV2-G5-information-06-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빨리 찾았다고 답한 이는?",
           "evidence": [
             {
@@ -9678,7 +9678,7 @@
         },
         {
           "id": "PV2-G5-information-06-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바꾼 뒤 글에서 확인한 모둠 수는?",
           "evidence": [
             {
@@ -9712,7 +9712,7 @@
         },
         {
           "id": "PV2-G5-information-06-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아직 살피지 않은 때는?",
           "evidence": [
             {
@@ -10023,7 +10023,7 @@
         },
         {
           "id": "PV2-G6-information-10-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어느 팀이 먼저 왔나요?",
           "evidence": [
             {
@@ -10057,7 +10057,7 @@
         },
         {
           "id": "PV2-G6-information-10-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빨간 표가 붙은 문은?",
           "evidence": [
             {
@@ -10343,7 +10343,7 @@
         },
         {
           "id": "PV2-G6-information-10-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가람의 표에는 어떤 숫자가 있나요?",
           "evidence": [
             {
@@ -10377,7 +10377,7 @@
         },
         {
           "id": "PV2-G6-information-10-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "둘 다 확인을 받은 사람은?",
           "evidence": [
             {
@@ -10639,7 +10639,7 @@
         },
         {
           "id": "PV2-G6-information-10-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어느 팀의 남은 시간이 10분인가요?",
           "evidence": [
             {
@@ -10985,7 +10985,7 @@
         },
         {
           "id": "PV2-G6-information-10-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지금 창 아래의 상태는?",
           "evidence": [
             {
@@ -11019,7 +11019,7 @@
         },
         {
           "id": "PV2-G6-information-10-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "벽 쪽에는 빈 의자가 몇 개예요?",
           "evidence": [
             {
@@ -11363,7 +11363,7 @@
         },
         {
           "id": "PV2-G6-information-10-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "재하가 신청한 시각은?",
           "evidence": [
             {
@@ -11824,7 +11824,7 @@
         },
         {
           "id": "PV2-G6-information-10-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "라희의 차례표 번호는?",
           "evidence": [
             {

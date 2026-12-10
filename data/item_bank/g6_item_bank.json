@@ -299,7 +299,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -604,7 +604,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -912,7 +912,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1213,7 +1213,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1521,7 +1521,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -1821,7 +1821,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2124,7 +2124,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2427,7 +2427,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -2732,7 +2732,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3037,7 +3037,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3341,7 +3341,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3641,7 +3641,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -3949,7 +3949,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4250,7 +4250,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -4557,7 +4557,7 @@
           }
         ]
       },
-      "status": "published",
+      "status": "archived",
       "version": 1
     },
     {
@@ -5328,7 +5328,7 @@
           "reason": "일정한 평형을 유지하려는 성질입니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G6-COM-A2",
@@ -5369,7 +5369,7 @@
           "reason": "논리적 전제와 함의를 추론하는 것이 고급 독해입니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G6-COM-A3",
@@ -5410,7 +5410,7 @@
           "reason": "남용된 피동은 문장의 주체를 모호하게 만듭니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G6-COM-A4",
@@ -5451,7 +5451,7 @@
           "reason": "앞서 실제로 언급된 내용이 있을 때만 써야 합니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G6-COM-A5",
@@ -5492,7 +5492,7 @@
           "reason": "합리적 근거와 비례하는 결론이어야 설득력이 있습니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     },
     {
       "code": "G6-COM-A6",
@@ -5533,7 +5533,7 @@
           "reason": "핵심 실증 수치는 요약의 신뢰성을 높여 줍니다."
         }
       ],
-      "status": "published"
+      "status": "archived"
     }
   ]
 }

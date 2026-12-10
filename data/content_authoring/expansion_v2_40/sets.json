@@ -369,7 +369,7 @@
         },
         {
           "id": "PV2-G1-media-02-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "민호는 어디에서 돌아왔나요?",
           "evidence": [
             {
@@ -2084,7 +2084,7 @@
         },
         {
           "id": "PV2-G2-media-06-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 종이를 모을 때 고르는 칸은 무엇인가요?",
           "evidence": [
             {
@@ -2363,7 +2363,7 @@
         },
         {
           "id": "PV2-G2-media-06-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "화면 위에 지금 크기가 어떻다고 나왔나요?",
           "evidence": [
             {
@@ -3432,7 +3432,7 @@
         },
         {
           "id": "PV2-G2-media-06-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림을 넣지 않고 그만두려면 어느 버튼이에요?",
           "evidence": [
             {
@@ -3800,7 +3800,7 @@
         },
         {
           "id": "PV2-G2-media-06-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지금 그림을 받을 친구 이름은 무엇인가요?",
           "evidence": [
             {
@@ -6288,7 +6288,7 @@
         },
         {
           "id": "PV2-G4-media-06-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 실제 전시를 여는 날은 언제인가요?",
           "evidence": [
             {
@@ -6322,7 +6322,7 @@
         },
         {
           "id": "PV2-G4-media-06-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새 안내에서 공연 이름은 무엇인가요?",
           "evidence": [
             {
@@ -6568,7 +6568,7 @@
         },
         {
           "id": "PV2-G4-media-06-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가 글을 처음 올린 날은 며칠인가요?",
           "evidence": [
             {
@@ -6921,7 +6921,7 @@
         },
         {
           "id": "PV2-G4-media-06-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 공지를 올린 때는 며칠인가요?",
           "evidence": [
             {
@@ -7274,7 +7274,7 @@
         },
         {
           "id": "PV2-G4-media-06-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "수요일 공지에는 2층의 어느 곳으로 표시되었나요?",
           "evidence": [
             {
@@ -8010,7 +8010,7 @@
         },
         {
           "id": "PV2-G4-media-06-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "고친 소식을 화면에 올린 날은 언제인가요?",
           "evidence": [
             {
@@ -8044,7 +8044,7 @@
         },
         {
           "id": "PV2-G4-media-06-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "남쪽 문을 쓰는 날 중에 3일 다음에는 며칠이 있나요?",
           "evidence": [
             {
@@ -8417,7 +8417,7 @@
         },
         {
           "id": "PV2-G5-media-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 작은 글씨로 쓴 것은 무엇인가요?",
           "evidence": [
             {
@@ -9099,7 +9099,7 @@
         },
         {
           "id": "PV2-G5-media-03-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "접수 메모에서 책을 가져온 사람의 수가 몇인가요?",
           "evidence": [
             {
@@ -9787,7 +9787,7 @@
         },
         {
           "id": "PV2-G5-media-03-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "색 물감을 산 첫 모둠이 얼마를 낸다고 되어 있나요?",
           "evidence": [
             {
@@ -10248,7 +10248,7 @@
         },
         {
           "id": "PV2-G5-media-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "한 학생에게 한꺼번에 몇 개까지 빌려준다고 되어 있나요?",
           "evidence": [
             {
@@ -10316,7 +10316,7 @@
         },
         {
           "id": "PV2-G5-media-03-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다 떨어졌음을 알았을 때 어느 곳에서 다음 일을 확인하나요?",
           "evidence": [
             {
@@ -11301,7 +11301,7 @@
         },
         {
           "id": "PV2-G6-media-08-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마감에 수를 센 뒤 작품을 갖다 놓을 곳은 어디인가요?",
           "evidence": [
             {
@@ -11964,7 +11964,7 @@
         },
         {
           "id": "PV2-G6-media-08-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "3층에서 하는 작업은 무엇인가요?",
           "evidence": [
             {
@@ -12367,7 +12367,7 @@
         },
         {
           "id": "PV2-G6-media-08-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 장소를 바꾼 날씨의 이유가 무엇인가요?",
           "evidence": [
             {
@@ -12401,7 +12401,7 @@
         },
         {
           "id": "PV2-G6-media-08-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 공지에서 계획했던 음악회 장소는 어디였나요?",
           "evidence": [
             {
