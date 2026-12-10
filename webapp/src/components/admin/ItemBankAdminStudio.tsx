@@ -12,6 +12,7 @@ import type {
   CommonRemedialSlot,
 } from '../../types/courseware';
 import '../../next/admin.css';
+import { goalDisplayName } from '../../data/goalNames';
 
 interface ItemBankAdminStudioProps {
   data: CommercialMasterData;
@@ -52,7 +53,7 @@ export const ItemBankAdminStudio: React.FC<ItemBankAdminStudioProps> = ({ data }
     if (domainFilter !== 'ALL' && !s.subskill_code.startsWith(domainFilter)) return false;
     if (searchQuery.trim()) {
       const q = searchQuery.trim().toLowerCase();
-      const hay = `${s.slot_id} ${s.sub_skill_name} ${s.real_csat_test?.passage_title || ''} ${s.curriculum_concept?.concept || ''} ${s.curriculum_concept?.subject || ''}`.toLowerCase();
+      const hay = `${s.slot_id} ${s.sub_skill_name} ${goalDisplayName(s.slot_id, s.sub_skill_name)} ${s.real_csat_test?.passage_title || ''} ${s.curriculum_concept?.concept || ''} ${s.curriculum_concept?.subject || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -172,7 +173,7 @@ export const ItemBankAdminStudio: React.FC<ItemBankAdminStudioProps> = ({ data }
                         <span className="am-item__level num">읽기 지수 {slot.complexity_metrics.current_kread}</span>
                       </span>
                       <b>{slot.real_csat_test?.passage_title}</b>
-                      <small>{slot.curriculum_concept?.subject} · {slot.sub_skill_name}</small>
+                      <small>{slot.curriculum_concept?.subject} · {goalDisplayName(slot.slot_id, slot.sub_skill_name)}</small>
                     </button>
                   </li>
                 ))
@@ -243,7 +244,8 @@ export const ItemBankAdminStudio: React.FC<ItemBankAdminStudioProps> = ({ data }
                 <>
                   <section className="am-block">
                     <h3 className="am-h">수업 목표</h3>
-                    <p>{withBold(activeExpSlot.mager_goal)}</p>
+                    <p>{goalDisplayName(activeExpSlot.slot_id, activeExpSlot.sub_skill_name)}</p>
+                    <p className="am-fine">초기 제작 목표문(기록): {withBold(activeExpSlot.mager_goal)}</p>
                     <ol className="am-steps">
                       <li><b>1단계 · 단서 찾기</b>{withBold(activeExpSlot.prototype_step1_2.step1_mission)}</li>
                       <li><b>2단계 · 구조 잇기</b>{withBold(activeExpSlot.prototype_step1_2.step2_mission)}</li>

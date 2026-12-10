@@ -11,6 +11,7 @@ import {
   useReadingStorageStatus,
 } from "../../store/useReadingWorkspace";
 import "../../next/admin.css";
+import { goalDisplayName } from "../../data/goalNames";
 
 export interface CatalogPassage {
   id: string;
@@ -163,7 +164,7 @@ function PassageView({
         <aside className="am-cur-side">
           <div>
             <p className="am-h">이 글에서 연습할 읽기</p>
-            <h3>{p.goalName || "본문의 근거를 찾아 설명하기"}</h3>
+            <h3>{goalDisplayName(p.goalIds[0], p.goalName || "본문의 근거를 찾아 설명하기")}</h3>
             <p className="am-fine">{p.goalIds.join(" · ")}</p>
           </div>
           {p.diagnostic ? (

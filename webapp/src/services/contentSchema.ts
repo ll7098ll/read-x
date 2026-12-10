@@ -1,5 +1,6 @@
 import type { SlotLessonPackage, CommonRemedialSlot, ReferenceNode } from '../types/courseware';
 import { organizerLabels } from './organizerLabels';
+import { goalDisplayName } from '../data/goalNames';
 
 type ObjectValue = Record<string, unknown>;
 const object = (v: unknown): ObjectValue => v && typeof v === 'object' && !Array.isArray(v) ? v as ObjectValue : {};
@@ -164,7 +165,7 @@ export function normalizeSlotPackage(input: unknown): SlotLessonPackage {
       questions: list(test.questions).map(q => ({ ...object(q), options: normalizeOptions(object(q).options) })),
     },
     prescription_clinic: {
-      ...rx, rx_title: rx.rx_title || `${s.sub_skill_name} 연습`, rx_reason: rx.rx_reason || s.mager_goal,
+      ...rx, rx_title: rx.rx_title || `${goalDisplayName(String(s.slot_id), String(s.sub_skill_name))} 연습`, rx_reason: rx.rx_reason || '글에서 근거를 찾아 차근차근 연습해요.',
       step0_remedial: { ...step0, activityType: 'rule' in step0 ? 'rule' : 'choice' },
       step1_2_drill: { ...drill, activityType: 'task' in drill ? 'guided_response' : 'cloze' },
       step3_vaccine: { ...vaccine, badge: vaccine.badge || '생각 확인', desc: vaccine.desc || '글의 근거와 맞는지 확인해 보세요.', items: vaccine.items || vaccine.ox_quiz },

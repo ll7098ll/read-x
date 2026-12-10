@@ -5,6 +5,7 @@ import {
   filterCatalog,
   type CatalogPassage,
 } from "../src/components/common/CurriculumLibrary";
+import { goalDisplayName } from "../src/data/goalNames";
 
 const corpus = JSON.parse(
   readFileSync("public/curriculum/passages.json", "utf8"),
@@ -54,4 +55,15 @@ test("교과 필터는 복합 교과를 포함하고 학년·활동·본문 검�
     filterCatalog(passages, "no-such-readx-passage", "", "", "all").length,
     0,
   );
+});
+test("정규 목표 96개는 전문 용어나 성취기준 코드 없이 학년군에 맞는 이름으로 보인다", () => {
+  const codes = ["V1-1","V1-2","V1-3","V1-4","V2-1","V2-2","V2-3","V2-4","V3-1","V3-2","V3-3","W1","W2","W3","W4","W5"];
+  for (let grade = 1; grade <= 6; grade++) {
+    const shown = codes.map(code => goalDisplayName(`G${grade}-EXP-${code}`, ""));
+    assert.equal(new Set(shown.filter(Boolean)).size, 16);
+    assert.ok(shown.every(name => !/\[|도해|응집성|형태소|교차 검증/.test(name)));
+  }
+  assert.notEqual(goalDisplayName("G1-EXP-W5", ""), goalDisplayName("G6-EXP-W5", ""));
+  assert.equal(goalDisplayName("COM-01", "원래 이름"), "원래 이름");
+  assert.ok(passages.every(p => !p.goalIds.length || goalDisplayName(p.goalIds[0], "")));
 });
