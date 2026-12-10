@@ -102,8 +102,8 @@ def revised_lessons():
 
 
 def assessment_tasks():
-    """시작 진단 172 + 성취 확인 288 (output/assessment-review-2026-11-17/item-ledger.json)."""
-    ledger = load("output/assessment-review-2026-11-17/item-ledger.json")
+    """시작 진단 172 + 성취 확인 288 (output/assessment-review-2026-12-10/item-ledger.json)."""
+    ledger = load("output/assessment-review-2026-12-10/item-ledger.json")
     result = {}
     for grade in range(1, 7):
         items = [i for i in ledger if i["grade"] == grade]

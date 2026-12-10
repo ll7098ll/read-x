@@ -28,9 +28,11 @@ const evidenceOverrides={
  '5:connect:4':[0], '5:interpret:6':[1], '6:connect:4':[0], '6:interpret:6':[1]
 };
 function setChoices(q,choices){const position=q.answer;q.options=choices.map((_,i)=>choices[(i-position+choices.length)%choices.length]);q.answer=position;}
-function difficulty(grade,skill,paragraphs,prompt,evidence){
+// 옛 판본의 분량 기준. 문단 글로 바뀐 판본은 도움글 상한을 넘을 때만 '도전'으로 본다.
+const shortLimits=[0,100,160,240,300,380,460];
+function difficulty(grade,skill,paragraphs,prompt,evidence,limits=shortLimits){
  const chars=paragraphs.join('').length,conditions=(paragraphs.join(' ').match(/다만|이상|이하|경우|조건|않으면|없으면|때만|하지만|제외/g)||[]).length;
- const long=chars>[0,100,160,240,300,380,460][grade],multi=evidence.length>1;
+ const long=chars>limits[grade],multi=evidence.length>1;
  const band=long||conditions>=3?'도전':multi||['interpret','evaluate','integrate'].includes(skill)?'기본':'입문';
  return {band,basis:'편집상 요구 분석 · 학생 정답률로 보정하기 전',chars,paragraphs:paragraphs.length,conditions,requiredParagraphs:evidence.length,
   process:skillNames[skill]||'자기 설명',cautions:[...(long?['분량 부담을 수업에서 확인']:[]),...(/\d/.test(paragraphs.join(''))&&/몇|수량|수는|칸|더 준비|추가로/.test(prompt)?['간단한 계산 부담과 읽기 수행을 구별']:[]),...(grade<=2?['긴 문장·맞춤법보다 단서와 판단 연결을 확인']:[])]};
@@ -45,6 +47,15 @@ function addGuide(q,grade,skill,paragraphs,reason,evidence,{open=false,sample=re
  q.difficulty=difficulty(grade,skill,paragraphs,q.prompt,evidence);
  q.scoringGuide={full:`${partial[skill]||'본문의 단서 두 가지를 판단과 연결했는지 확인한다.'} 정답 문구를 그대로 쓰지 않아도 같은 뜻이면 인정한다.`,partial:'관련 정보는 찾았지만 관계·조건·범위가 빠지면 추가 질문 후 새 자료에서 확인한다.',doNotRequire:grade<=2?'긴 문장, 동일한 표현, 정확한 맞춤법을 통과 조건으로 삼지 않는다.':'해설과 똑같은 문장이나 분량을 통과 조건으로 삼지 않는다.',evidencePolicy:open?'참고 근거 범위이며 전부 선택할 의무는 없다. 실제 설명에 사용한 충분한 근거를 교사가 확인한다.':'필요 근거를 포함하면 관련 문단을 더 선택했다는 이유만으로 오답 처리하지 않는다. 근거를 실제로 연결했는지는 교사가 설명에서 확인한다.'};
  q.editorialReview={version:editorialReviewVersion,method:'AI 편집 검토 + 본문·선지 대조 + 자동 참조 검증',status:'교사 수업 검토 대상',empiricalDifficulty:'미보정'};
+ return q;
+}
+// 2026-12-10 개정 원고: 해설과 오답 이유를 문항마다 직접 쓴다.
+export const authoredReviewVersion='assessment-editorial-2026-12-10-v1';
+export function guideAuthored(q,grade,skill,paragraphs,source,limits,{open=false}={}){
+ addGuide(q,grade,skill,paragraphs,source.explanation,q.evidence,{open,sample:source.sample||source.explanation});
+ if(!open)q.optionReasons=q.options.map((_,i)=>i===q.answer?source.explanation:source.reasons[i]);
+ q.difficulty=difficulty(grade,skill,paragraphs,q.prompt,q.evidence,limits);
+ q.editorialReview.version=authoredReviewVersion;q.corrections=[];
  return q;
 }
 export function reviewCourseCheck(grade,course,original,index){

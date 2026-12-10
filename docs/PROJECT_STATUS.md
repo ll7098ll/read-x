@@ -5,7 +5,7 @@
 | 영역 | 현재 내용 | 근거 |
 | --- | --- | --- |
 | 학습 | 진단→배치→첫 수업→4주 8회 계획→성취 확인→교사 다음 단계 검토 | [전 학년 학습](ALL_GRADE_LEARNING_IMPLEMENTATION_2026-11-17.md) |
-| 평가 | 진단 172개·성취 확인 288개 과제 편집 검수, 교사/학생 자료 | [편집 검수](ASSESSMENT_EDITORIAL_REVIEW_2026-11-17.md) |
+| 평가 | 진단 172개·성취 확인 288개 과제 전면 개정(AI 집필·검토, 교사 검토 전), 교사/학생 자료 | [개정 기록](ASSESSMENT_EDITORIAL_REVIEW_2026-12-10.md) |
 | 파일럿 | 교사 검수·관찰·문항 분석과 승인 보정의 반별 적용 | [파일럿](CLASSROOM_PILOT_IMPLEMENTATION_2026-11-18.md), [보정 적용](CALIBRATION_APPLICATION_2026-11-18.md) |
 | 서버 | Node.js HTTP + SQLite, 계정·반·배정·제출·결과 공개 | [구조](ARCHITECTURE.md) |
 | 운영 | MFA·초안 보호·접속기록·권리 요청·처리정지·삭제·보존·복구 | [운영 이력](README.md#운영-구현-이력) |

@@ -12,7 +12,7 @@ function fixture(t){
  const state={users:[teacher,...students],classes:[{id:'class',name:'가상 반',tenantId:'academy',active:true,revision:0}],audit:[]};
  const call=(user,path,body)=>service.route({user,state,path,method:body===undefined?'GET':'POST',body:body||{},at:at++});
  const catalog=call(teacher,'/learning/pilot').catalog,words=catalog.filter(i=>i.grade===1&&i.branch==='common'&&i.skill==='words').map(i=>i.key),evidence=catalog.find(i=>i.grade===1&&i.branch==='common'&&i.skill==='evidence').key;
- const check='check:g1:words:4',keys=[...words,evidence,check];
+ const check='check:g1:words:3',keys=[...words,evidence,check];
  const inspect=key=>call(teacher,'/learning/pilot/item',{itemKey:key});
  const seed=()=>{
   for(const key of keys){const d=inspect(key);call(teacher,'/learning/pilot/review',{itemKey:key,contentHash:d.item.contentHash,revision:0,status:'approved',checks,note:'가상 검수: 본문과 정답·근거·해설을 확인했습니다.'});}
@@ -55,10 +55,10 @@ test('bounded difficulty offsets can change the actual recommended course withou
 });
 test('sufficient calibration changes real check selection and survives class disable in an approved plan',t=>{
  const f=fixture(t);f.seed();f.configure();const s=f.students[20];f.place(s);const preview=f.call(f.teacher,'/learning/course/preview',{studentId:s.id});
- assert.equal(preview.bundle.selectionComparison.independent.baseline[0],'g1-words-check-0');assert.equal(preview.bundle.selectionComparison.independent.applied[0],'g1-words-check-4');
+ assert.equal(preview.bundle.selectionComparison.independent.baseline[0],'g1-words-c4-0');assert.equal(preview.bundle.selectionComparison.independent.applied[0],'g1-words-c4-3');
  const c=f.activate(s),digest=c.plan.calibrationContext.digest;f.configure(false);f.train(s,c.plan);
- const opened=f.call(s,'/learning/course/check/start',{planId:c.plan.id,purpose:'independent'});assert.equal(opened.check.content.id,'g1-words-check-4');assert.equal('selectionComparison'in opened.check,false);assert.equal('pilotCalibration'in opened.check.content,false);assert.equal('calibrationContext'in opened.course.plan,false);
- const teacher=f.call(f.teacher,'/learning/course').courses.find(c=>c.studentId===s.id);assert.equal(teacher.plan.calibrationContext.digest,digest);assert.equal(teacher.plan.checks[0].selectionComparison.baselineSelected,'g1-words-check-0');assert.equal(teacher.plan.checks[0].selectionComparison.selected,'g1-words-check-4');
+ const opened=f.call(s,'/learning/course/check/start',{planId:c.plan.id,purpose:'independent'});assert.equal(opened.check.content.id,'g1-words-c4-3');assert.equal('selectionComparison'in opened.check,false);assert.equal('pilotCalibration'in opened.check.content,false);assert.equal('calibrationContext'in opened.course.plan,false);
+ const teacher=f.call(f.teacher,'/learning/course').courses.find(c=>c.studentId===s.id);assert.equal(teacher.plan.calibrationContext.digest,digest);assert.equal(teacher.plan.checks[0].selectionComparison.baselineSelected,'g1-words-c4-0');assert.equal(teacher.plan.checks[0].selectionComparison.selected,'g1-words-c4-3');
 });
 test('19 current independent samples retain the original criteria even when the saved approval says 20',t=>{
  const f=fixture(t);f.seed();f.configure();f.students[0].active=false;const s=f.students[20],p=f.call(f.teacher,'/learning/calibration/preview',{studentId:s.id,grade:1});
@@ -74,11 +74,11 @@ test('source-data changes invalidate unapproved previews, so activation must use
  const f=fixture(t),runs=f.seed();f.configure();const s=f.students[20];f.place(s);const preview=f.call(f.teacher,'/learning/course/preview',{studentId:s.id});
  const run=f.call(f.teacher,'/learning/pilot/run',{runId:runs[0].runId}).run;f.call(f.teacher,'/learning/pilot/observe',{runId:run.id,itemKey:f.check,revision:run.revision,assistance:'independent',priorExposure:'new',rubric:'success',observedMs:12000,note:'관찰 시간 보완'});
  assert.throws(()=>f.call(f.teacher,'/learning/course/activate',{studentId:s.id,revision:preview.revision,contentHash:preview.bundle.hash,approved:true,note:'이전 미리보기 승인 시도'}),/검토하고 승인/);
- const next=f.call(f.teacher,'/learning/course/preview',{studentId:s.id});assert.equal(next.bundle.selectionComparison.independent.applied[0],'g1-words-check-0');assert.ok(next.bundle.calibrationContext.fallback.some(i=>i.key===f.check&&i.reason==='stale_data'));
+ const next=f.call(f.teacher,'/learning/course/preview',{studentId:s.id});assert.equal(next.bundle.selectionComparison.independent.applied[0],'g1-words-c4-0');assert.ok(next.bundle.calibrationContext.fallback.some(i=>i.key===f.check&&i.reason==='stale_data'));
 });
 test('existing diagnostics and already approved plans are not retroactively calibrated',t=>{
  const f=fixture(t);f.seed();const s=f.students[20];f.place(s,true);assert.equal(f.teacherPlacement(s).applicationComparison,undefined);const c=f.activate(s);f.configure();f.train(s,c.plan);
- assert.equal(f.call(s,'/learning/course/check/start',{planId:c.plan.id,purpose:'independent'}).check.content.id,'g1-words-check-0');
+ assert.equal(f.call(s,'/learning/course/check/start',{planId:c.plan.id,purpose:'independent'}).check.content.id,'g1-words-c4-0');
 });
 test('scope changes require current revisions and reject students, parents, other classrooms and competing sources',t=>{
  const f=fixture(t);f.configure();assert.throws(()=>f.call(f.teacher,'/learning/calibration/configure',{classId:'class',revision:0,enabled:false,note:'이전 설정 덮어쓰기'}),/최신 설정/);

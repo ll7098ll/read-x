@@ -4,12 +4,18 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {placementForm,placementFormAtVersion,publicForm} from '../server/placement-content.mjs';
 import {courseBundle,courseOrder,courseNames} from '../server/course-content.mjs';
-import {matchesAssessmentEvidence,editorialReviewVersion} from '../server/assessment-review.mjs';
-const root=fileURLToPath(new URL('../..',import.meta.url)),out=resolve(root,'output','assessment-review-2026-11-17');
+import {matchesAssessmentEvidence,authoredReviewVersion as editorialReviewVersion} from '../server/assessment-review.mjs';
+import {authoredGrades} from '../server/assessment-2026-12/index.mjs';
+import {auditAuthoredGrade,checkPassageRange,charCount,courseGoalsFor} from '../server/assessment-authoring-rules.mjs';
+import {courseLessonIds} from '../shared/learning-config.mjs';
+const root=fileURLToPath(new URL('../..',import.meta.url)),out=resolve(root,'output','assessment-review-2026-12-10');
 mkdirSync(out,{recursive:true});
 const lessons=JSON.parse(readFileSync(new URL('../src/data/corpusLessons.generated.json',import.meta.url)));
-const ledger=[],forms=[],issues=[];
-const diff=(q,old,paragraphs,previous)=>({
+const standards=JSON.parse(readFileSync(new URL('../../data/curriculum_2022/achievement_standards.json',import.meta.url)));
+const ledger=[],forms=[],issues=[],notes=[],audit={};
+// 바로 앞 판본(g16-placement-4, g16-course-3)과 견준다. 새 글은 같은 ID가 없으므로 전부 새 원고로 센다.
+const diff=(q,old,paragraphs,previous)=>!old?{newText:true,contentChanged:true,evidenceChanged:true,orderChanged:true}:({
+ newText:JSON.stringify(paragraphs)!==JSON.stringify(previous),
  contentChanged:JSON.stringify([q.prompt,paragraphs,[...q.options].sort(),q.options[q.answer]])!==JSON.stringify([old.prompt,previous,[...old.options].sort(),old.options[old.answer]]),
  evidenceChanged:JSON.stringify(q.evidence)!==JSON.stringify(old.evidence),
  orderChanged:!q.options.every((o,i)=>o===old.options[i])
@@ -26,8 +32,10 @@ function verify(row){
 }
 for(let grade=1;grade<=6;grade++){
  const known=new Set();
+ audit[grade]=auditAuthoredGrade(authoredGrades[grade],grade,{standards,courseGoals:courseGoalsFor(grade,lessons,courseLessonIds)});
+ issues.push(...audit[grade].issues.map(message=>({grade,message})));notes.push(...audit[grade].warnings.map(message=>({grade,message})));
  for(const branch of [null,'support','extend']){
-  const form=placementForm(grade,branch),old=placementFormAtVersion(grade,branch,'g16-placement-2');
+  const form=placementForm(grade,branch),old=placementFormAtVersion(grade,branch,'g16-placement-4');
   forms.push(form);
   for(const pub of publicForm(form).questions)for(const k of ['answer','evidence','explanation','optionReasons','sampleResponse','scoringGuide','editorialReview'])assert.equal(k in pub,false,`${grade}/${k}`);
   const mc=form.questions.filter(q=>q.options.length),counts=Array.from({length:mc[0].options.length},(_,i)=>mc.filter(q=>q.answer===i).length);
@@ -35,20 +43,20 @@ for(let grade=1;grade<=6;grade++){
   for(const q of form.questions){
    const phase=q.options.length?(form.passages.slice(0,grade<=2?2:3).some(p=>p.id===q.passageId)?'common':branch):branch;
    const key=`diagnostic:g${grade}:${phase}:${q.id}`;if(known.has(key))continue;known.add(key);
-   const p=form.passages.find(p=>p.id===q.passageId),prior=old.questions.find(x=>x.id===q.id),op=old.passages.find(x=>x.id===q.passageId);
-   verify({key,kind:'diagnostic',grade,branch:phase,skill:q.skill,title:p.title,paragraphs:p.paragraphs,question:q,changes:diff(q,prior,p.paragraphs,op.paragraphs)});
+   const p=form.passages.find(p=>p.id===q.passageId),prior=old.questions.find(x=>x.id===q.id&&x.passageId===q.passageId),op=prior&&old.passages.find(x=>x.id===q.passageId);
+   verify({key,kind:'diagnostic',grade,branch:phase,skill:q.skill,title:p.title,paragraphs:p.paragraphs,question:q,changes:diff(q,prior,p.paragraphs,op?.paragraphs)});
   }
  }
  for(const course of courseOrder){
-  const current=courseBundle(grade,course,lessons),old=courseBundle(grade,course,lessons,{reviewed:false});
+  const current=courseBundle(grade,course,lessons),old=courseBundle(grade,course,lessons,{version:'g16-course-3'});
   current.checks.forEach((q,i)=>verify({key:`check:g${grade}:${course}:${i}`,kind:'check',grade,skill:course,title:q.title,paragraphs:q.paragraphs,question:q,changes:diff(q,old.checks[i],q.paragraphs,old.checks[i].paragraphs)}));
  }
 }
 assert.equal(ledger.filter(r=>r.kind==='diagnostic').length,172);assert.equal(ledger.filter(r=>r.kind==='check').length,288);assert.equal(ledger.length,460);
-const byGrade=Array.from({length:6},(_,i)=>{const rows=ledger.filter(r=>r.grade===i+1);return {grade:i+1,items:rows.length,diagnostic:rows.filter(r=>r.kind==='diagnostic').length,checks:48,difficulty:Object.fromEntries(['입문','기본','도전'].map(b=>[b,rows.filter(r=>r.question.difficulty.band===b).length])),longestPassageChars:Math.max(...rows.map(r=>r.question.difficulty.chars))};});
-const summary={reviewVersion:editorialReviewVersion,method:'AI 문항별 편집 검토·본문 대조 + 자동 무결성 검사',humanTeacherApproval:false,empiricalDifficultyCalibrated:false,reviewed:ledger.length,diagnostic:172,checks:288,
+const byGrade=Array.from({length:6},(_,i)=>{const rows=ledger.filter(r=>r.grade===i+1);return {grade:i+1,items:rows.length,diagnostic:rows.filter(r=>r.kind==='diagnostic').length,checks:48,newTexts:rows.filter(r=>r.changes.newText).length,paragraphChecks:rows.filter(r=>r.kind==='check'&&r.paragraphs.length>=2&&charCount(r.paragraphs)>=checkPassageRange[i+1][0]).length,paragraphCheckRange:checkPassageRange[i+1],choices:rows.find(r=>r.question.options.length).question.options.length,longestCorrect:audit[i+1].stats.longestCorrect,multipleChoice:audit[i+1].stats.mc,checkAnswerPositions:rows.find(r=>r.question.options.length).question.options.map((_,n)=>rows.filter(r=>r.kind==='check'&&r.question.answer===n).length),difficulty:Object.fromEntries(['입문','기본','도전'].map(b=>[b,rows.filter(r=>r.question.difficulty.band===b).length])),longestPassageChars:Math.max(...rows.map(r=>r.question.difficulty.chars))};});
+const summary={reviewVersion:editorialReviewVersion,versions:{diagnostic:forms[0].version,checks:courseBundle(1,'words',lessons).policyVersion,comparedWith:['g16-placement-4','g16-course-3']},method:'AI 문항별 편집 검토·본문 대조 + 자동 무결성 검사',humanTeacherApproval:false,empiricalDifficultyCalibrated:false,reviewed:ledger.length,diagnostic:172,checks:288,
  contentRevised:ledger.filter(r=>r.changes.contentChanged).length,evidenceRevised:ledger.filter(r=>r.changes.evidenceChanged).length,positionRebalanced:ledger.filter(r=>r.kind==='diagnostic'&&r.changes.orderChanged).length,
- explanationsAdded:460,byGrade,openIssues:issues,passed:true};
+ explanationsAdded:460,byGrade,openIssues:issues,notes,passed:issues.length===0};
 writeFileSync(resolve(out,'review-summary.json'),JSON.stringify(summary,null,2));
 writeFileSync(resolve(out,'item-ledger.json'),JSON.stringify(ledger,null,2));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -73,3 +81,4 @@ const index=`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="vi
 writeFileSync(resolve(out,'index.html'),index);
 
 console.log(JSON.stringify(summary));
+if(!summary.passed)process.exitCode=1;

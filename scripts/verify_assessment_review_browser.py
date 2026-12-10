@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 root=Path(__file__).resolve().parents[1]
-out=root/'output'/'assessment-review-2026-11-17'
+out=root/'output'/'assessment-review-2026-12-10'
 ledger=json.loads((out/'item-ledger.json').read_text(encoding='utf-8'))
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='msedge',headless=True)
@@ -22,7 +22,7 @@ with sync_playwright() as p:
     page.locator('#kind').select_option('check')
     page.locator('#skill').select_option('integrate')
     expect(page.locator('main > article:not(.hidden)')).to_have_count(8)
-    page.locator('#search').fill('소개글 원문')
+    page.locator('#search').fill('송편 소개글')
     expect(page.locator('main > article:not(.hidden)')).to_have_count(1)
     page.screenshot(path=str(out/'teacher-guide-desktop.png'),full_page=True)
     page.emulate_media(media='print')

@@ -2,7 +2,8 @@
 import { firstCourseLessons } from '../shared/learning-config.mjs';
 import { makeDiagnostic } from './diagnostic-forms.mjs';
 import { reviewDiagnostic, publicAssessmentQuestion } from './assessment-review.mjs';
-export const placementVersion = 'g16-placement-4';
+import { authoredDiagnostic } from './assessment-2026-12/index.mjs';
+export const placementVersion = 'g16-placement-5';
 export const skills = { words: '어휘·문장', evidence: '정보 확인', connect: '관계 연결',interpret:'추론·해석',evaluate:'근거 평가',integrate:'자료 통합' };
 export const courseLessons = firstCourseLessons;
 const passage = (id, title, paragraphs, rows) => ({ id, title, paragraphs, questions: rows.map((r, i) => {
@@ -77,6 +78,8 @@ export function legacyPlacementForm(grade, branch = null) {
 export function placementFormAtVersion(grade,branch=null,version=placementVersion){
  if(![1,2,3,4,5,6].includes(grade)||branch!==null&&!['support','extend'].includes(branch))throw new Error('학년과 진단 분기를 확인해 주세요.');
  if(version==='g34-pilot-1')return legacyPlacementForm(grade,branch);
+ if(version==='g16-placement-5')return authoredDiagnostic(grade,branch);
+ // 저장된 판본이 없는 옛 응시와 분기 전 응시는 당시 글·선지·정답 위치를 그대로 다시 만든다.
  const raw=makeDiagnostic(grade,branch,legacyPlacementForm);
  return version==='g16-placement-2'?raw:reviewDiagnostic(raw,version);
 }

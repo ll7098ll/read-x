@@ -113,7 +113,7 @@ test('lower-grade oral answers need actual teacher transcription before joining 
 
 test('legacy placement answers without a stored form still exclude a previously read passage from new pilot samples',t=>{
  const f=fixture(t),key=f.call(f.teacher).catalog.find(i=>i.grade===1&&i.branch==='common').key,i=f.inspect(key).item;f.approve(key);
- f.db.prepare('INSERT INTO learning_placements VALUES(?,?,?)').run('academy:'+f.students[0].id,'academy',JSON.stringify({id:f.students[0].id,studentId:f.students[0].id,grade:1,version:'g16-placement-2',branch:null,answers:{[i.question.id]:{choice:0}}}));
+ f.db.prepare('INSERT INTO learning_placements VALUES(?,?,?)').run('academy:'+f.students[0].id,'academy',JSON.stringify({id:f.students[0].id,studentId:f.students[0].id,grade:1,version:'g16-placement-5',branch:null,answers:{[i.question.id]:{choice:0}}}));
  const row=f.create([f.students[0].id],[key])[0],r=f.complete(f.students[0],row.runId,key);f.observe(r,key);assert.equal(f.inspect(key).statistics.independentN,0);assert.equal(f.inspect(key).statistics.repeat,1);
 });
 

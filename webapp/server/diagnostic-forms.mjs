@@ -1,4 +1,4 @@
-import { gradeProfiles } from '../shared/learning-config.mjs';
+import { legacyGradeProfiles as gradeProfiles } from '../shared/learning-config.mjs';
 const p=(id,title,paragraphs,questions)=>({id,title,paragraphs,questions});
 // Each question row: observed skill, prompt, correct choice, distractors, evidence paragraphs.
 const low={

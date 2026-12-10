@@ -416,9 +416,9 @@
   "1": {
    "tasks": 70,
    "stimulusChars": {
-    "min": 18,
-    "median": 31.5,
-    "max": 51
+    "min": 88,
+    "median": 179.0,
+    "max": 213
    },
    "optionCounts": {
     "3": 66,
@@ -429,9 +429,9 @@
   "2": {
    "tasks": 70,
    "stimulusChars": {
-    "min": 22,
-    "median": 45.0,
-    "max": 64
+    "min": 159,
+    "median": 287.0,
+    "max": 333
    },
    "optionCounts": {
     "3": 66,
@@ -442,9 +442,9 @@
   "3": {
    "tasks": 80,
    "stimulusChars": {
-    "min": 36,
-    "median": 61.5,
-    "max": 151
+    "min": 253,
+    "median": 411.5,
+    "max": 449
    },
    "optionCounts": {
     "4": 76,
@@ -455,9 +455,9 @@
   "4": {
    "tasks": 80,
    "stimulusChars": {
-    "min": 36,
-    "median": 69.5,
-    "max": 198
+    "min": 297,
+    "median": 507.5,
+    "max": 579
    },
    "optionCounts": {
     "4": 76,
@@ -468,12 +468,12 @@
   "5": {
    "tasks": 80,
    "stimulusChars": {
-    "min": 45,
-    "median": 74.0,
-    "max": 133
+    "min": 403,
+    "median": 661.0,
+    "max": 762
    },
    "optionCounts": {
-    "4": 76,
+    "5": 76,
     "0": 4
    },
    "policyOptions": 5
@@ -481,12 +481,12 @@
   "6": {
    "tasks": 80,
    "stimulusChars": {
-    "min": 53,
-    "median": 91.0,
-    "max": 160
+    "min": 487,
+    "median": 777.0,
+    "max": 850
    },
    "optionCounts": {
-    "4": 76,
+    "5": 76,
     "0": 4
    },
    "policyOptions": 5
