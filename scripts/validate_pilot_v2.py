@@ -238,19 +238,19 @@ def validate(source=None,out=None,skill_ids=None,variants_per_stage=2,comparison
     def table(s):return s['tables'][0]['rows']
     if 'PV2-G3-information-08-S2-A' in by_set:
         s=by_set['PV2-G3-information-08-S2-A']
-        pairs_source=[list(map(int,m)) for m in re.findall(r'담는 양(\d+)mL, 빈 무게(\d+)g',body(s))]
+        pairs_source=[list(map(int,m)) for m in re.findall(r'담는 양 ?(\d+)mL, 빈 무게 ?(\d+)g',body(s))]
         numeric_checks['G3_S2A_source_table']=pairs_source==[r[1:] for r in table(s)]
         numeric_checks['G3_S2A_differences']=table(s)[0][1]-table(s)[1][1]==100 and table(s)[0][2]-table(s)[1][2]==50
         s=by_set['PV2-G3-information-08-S3-A']
-        numeric_checks['G3_S3A_inside_dimensions']=[list(map(int,m)) for m in re.findall(r'길이(\d+)cm, 너비(\d+)cm',body(s))]==[r[1:3] for r in table(s)]
+        numeric_checks['G3_S3A_inside_dimensions']=[list(map(int,m)) for m in re.findall(r'길이 ?(\d+)cm, 너비 ?(\d+)cm',body(s))]==[r[1:3] for r in table(s)]
         numeric_checks['G3_S3A_fit']=table(s)[0][1]>=28>table(s)[1][1]
         s=by_set['PV2-G3-information-08-S3-B'];b=body(s)
-        pages=[int(re.search(r'가 연습장은(\d+)쪽',b)[1]),int(re.search(r'나 연습장은(\d+)쪽',b)[1])]
-        prices=list(map(int,re.search(r'가격은 가(\d+)원, 나(\d+)원',b).groups()))
+        pages=[int(re.search(r'가 연습장은 ?(\d+)쪽',b)[1]),int(re.search(r'나 연습장은 ?(\d+)쪽',b)[1])]
+        prices=list(map(int,re.search(r'가격은 가 ?(\d+)원, 나 ?(\d+)원',b).groups()))
         numeric_checks['G3_S3B_pages_prices']=pages==[r[1] for r in table(s)] and prices==[r[3] for r in table(s)]
         s=by_set['PV2-G3-information-08-S5-A'];b=body(s)
-        expected=[[int(re.search(r'담는 양(\d+)mL',b)[1]),int(re.search(r'가의 빈 무게가(\d+)g',b)[1])],
-                  [int(re.search(r'나의 담는 양이(\d+)mL',b)[1]),int(re.search(r'빈 무게(\d+)g',b)[1])]]
+        expected=[[int(re.search(r'담는 양 ?(\d+)mL',b)[1]),int(re.search(r'가의 빈 무게가 ?(\d+)g',b)[1])],
+                  [int(re.search(r'나의 담는 양이 ?(\d+)mL',b)[1]),int(re.search(r'빈 무게 ?(\d+)g',b)[1])]]
         numeric_checks['G3_S5A_units_source_table']=expected==[r[1:] for r in table(s)]
         s=by_set['PV2-G3-information-08-S6-A'];b=body(s)
         expected=[list(map(int,re.search(name+r' 꾸러미에는.*?(\d+)세트.*?(\d+)원',b).groups())) for name in ['가','나']]
@@ -258,32 +258,32 @@ def validate(source=None,out=None,skill_ids=None,variants_per_stage=2,comparison
         numeric_checks['G3_S6A_selection']=table(s)[0][1]<8<=table(s)[1][1] and table(s)[0][2]<=5500 and table(s)[1][2]<=5500
     if 'PV2-G5-writing-09-S5-B' in by_set:
         s=by_set['PV2-G5-writing-09-S5-B'];b=body(s);rows=table(s)
-        found=[int(re.search(r'전체 학생은(\d+)명',b)[1]),int(re.search(r'의견을 남긴 학생은(\d+)명',b)[1]),int(re.search(r'그중(\d+)명이 찬성',b)[1]),int(re.search(r'나머지(\d+)명에게',b)[1])]
+        found=[int(re.search(r'전체 학생은 ?(\d+)명',b)[1]),int(re.search(r'의견을 남긴 학생은 ?(\d+)명',b)[1]),int(re.search(r'그중 ?(\d+)명이 찬성',b)[1]),int(re.search(r'나머지 ?(\d+)명에게',b)[1])]
         numeric_checks['G5_S5B_source_table']=found==[r[1] for r in rows]
         numeric_checks['G5_S5B_denominators']=rows[2][1]/rows[1][1]*100==75 and rows[2][1]/rows[0][1]*100==25 and rows[1][1]+rows[3][1]==rows[0][1]
         s=by_set['PV2-G6-media-07-S2-B'];b=body(s)
-        found=[int(re.search(r'가위(\d+)개가 등록',b)[1]),int(re.search(r'그중(\d+)개를 수리',b)[1]),int(re.search(r'나머지(\d+)개는 바로',b)[1])]
+        found=[int(re.search(r'가위 ?(\d+)개가 등록',b)[1]),int(re.search(r'그중 ?(\d+)개를 수리',b)[1]),int(re.search(r'나머지 ?(\d+)개는 바로',b)[1])]
         numeric_checks['G6_S2B_source_table']=found==[r[1] for r in table(s)] and found[1]+found[2]==found[0]
         s=by_set['PV2-G6-media-07-S3-A'];b=body(s)
-        found=[int(re.search(p,b)[1]) for p in [r'4월 대출은(\d+)권',r'이야기책 대출은(\d+)권',r'정보책 대출은(\d+)권',r'추천책은(\d+)권']]
+        found=[int(re.search(p,b)[1]) for p in [r'4월 대출은 ?(\d+)권',r'이야기책 대출은 ?(\d+)권',r'정보책 대출은 ?(\d+)권',r'추천책은 ?(\d+)권']]
         numeric_checks['G6_S3A_source_table']=found==[r[1] for r in table(s)] and found[1]+found[2]==found[0]
         s=by_set['PV2-G6-media-07-S3-B'];b=body(s)
-        found=[int(re.search(p,b)[1]) for p in [r'발표 명단에는(\d+)명',r'해설 명단에는(\d+)명',r'같은 학생(\d+)명']]
+        found=[int(re.search(p,b)[1]) for p in [r'발표 명단에는 ?(\d+)명',r'해설 명단에는 ?(\d+)명',r'같은 학생 ?(\d+)명']]
         numeric_checks['G6_S3B_source_table']=found==[r[1] for r in table(s)[:3]] and sum(found[:2])==table(s)[3][1]
         numeric_checks['G6_S3B_unique_students']=found[0]+found[1]-found[2]==17
         key=next(q['expectedAnswer'] for q in s['questions'] if q['kind']=='table_completion')
-        numeric_checks['G6_S3B_answer_key']=int(re.search(r'학생(\d+)',key)[1])==found[0]+found[1]-found[2]
+        numeric_checks['G6_S3B_answer_key']=int(re.search(r'학생 ?(\d+)',key)[1])==found[0]+found[1]-found[2]
         s=by_set['PV2-G6-media-07-S4-A'];b=body(s)
-        numeric_checks['G6_S4A_measurement_scopes']=[int(v) for v in re.findall(r'시간이(\d+)분',b)]==[r[2] for r in table(s)] and [int(v) for v in re.findall(r'모둠원은(\d+)명',b)]==[r[3] for r in table(s)]
+        numeric_checks['G6_S4A_measurement_scopes']=[int(v) for v in re.findall(r'시간이 ?(\d+)분',b)]==[r[2] for r in table(s)] and [int(v) for v in re.findall(r'모둠원은 ?(\d+)명',b)]==[r[3] for r in table(s)]
         s=by_set['PV2-G6-media-07-S4-B'];b=body(s)
-        found=[list(map(int,p)) for p in re.findall(r'참가자(\d+)명 중(\d+)명',b)]
+        found=[list(map(int,p)) for p in re.findall(r'참가자 ?(\d+)명 중 ?(\d+)명',b)]
         numeric_checks['G6_S4B_source_table']=found==[[r[1],r[3]] for r in table(s)]
         lower=max(0,found[0][1]+found[1][1]-found[0][0]);upper=min(found[0][1],found[1][1])
         numeric_checks['G6_S4B_overlap_bounds']=lower==8 and upper==20
         key=next(q['expectedAnswer'] for q in s['questions'] if q['prompt'].startswith('두 응답 집단이 전혀'))
-        numeric_checks['G6_S4B_answer_key']=int(re.search(r'적어도(\d+)명',key)[1])==lower
+        numeric_checks['G6_S4B_answer_key']=int(re.search(r'적어도 ?(\d+)명',key)[1])==lower
         s=by_set['PV2-G6-media-07-S6-A'];b=body(s)
-        found=[int(re.search(p,b)[1]) for p in [r'등록 도구는(\d+)개',r'선반의 도구는(\d+)개',r'대출 중(\d+)개',r'수리 중(\d+)개',r'분실 신고(\d+)개']]
+        found=[int(re.search(p,b)[1]) for p in [r'등록 도구는 ?(\d+)개',r'선반의 도구는 ?(\d+)개',r'대출 중 ?(\d+)개',r'수리 중 ?(\d+)개',r'분실 신고 ?(\d+)개']]
         numeric_checks['G6_S6A_states_source_table']=found==[r[1] for r in table(s)] and sum(found[1:])==found[0]
         numeric_checks['G6_S6A_same_time_nonoverlap']='같은 금요일 마감 시각' in b and '같은 시각 선반' in b and '이 세 상태는 서로 겹치지 않는다.' in b
         key=next(q['expectedAnswer'] for q in s['questions'] if q['kind']=='table_completion')
@@ -309,16 +309,16 @@ def validate(source=None,out=None,skill_ids=None,variants_per_stage=2,comparison
         numeric_checks['G4_S2B_axis_and_answer']=graph('S2-B')['axisStep']==5 and mc('S2-B')=='서른 개' and graph('S2-B')['values']==[int(n) for n in re.findall(r'\d+',answer('S2-B','table_completion'))]
         numeric_checks['G4_S3A_same_data_different_symbols']=graph('S3-A')['values']==graph('S3-A',1)['values']==[8,12] and [g['symbolValue'] for g in gs('S3-A')['graphs']]==[2,4]
         numeric_checks['G4_S3A_answer_table']=[int(n) for n in re.findall(r'\d+',answer('S3-A','table_completion'))]==[8,8,12,12]
-        numeric_checks['G4_S3B_names_and_source']={k:v for k,v in re.findall(r'(가|나|다) 모둠(\d+)명',body(gs('S3-B')))}=={k:str(v) for k,v in zip(graph('S3-B')['labels'],graph('S3-B')['values'])}
-        numeric_checks['G4_S4A_source_and_hidden_legend']=[int(n) for n in re.findall(r'모둠(\d+)권',body(gs('S4-A')))]==graph('S4-A')['values'] and graph('S4-A')['hiddenLegend'] and graph('S4-A')['symbolValue']==4 and mc('S4-A')=='네 권'
+        numeric_checks['G4_S3B_names_and_source']={k:v for k,v in re.findall(r'(가|나|다) 모둠 ?(\d+)명',body(gs('S3-B')))}=={k:str(v) for k,v in zip(graph('S3-B')['labels'],graph('S3-B')['values'])}
+        numeric_checks['G4_S4A_source_and_hidden_legend']=[int(n) for n in re.findall(r'모둠 ?(\d+)권',body(gs('S4-A')))]==graph('S4-A')['values'] and graph('S4-A')['hiddenLegend'] and graph('S4-A')['symbolValue']==4 and mc('S4-A')=='네 권'
         numeric_checks['G4_S4B_equal_spacing_and_key']=graph('S4-B')['hiddenTicks']==[2] and graph('S4-B')['axisStep']==2 and mc('S4-B')=='2'
-        numeric_checks['G4_S5A_source_same_data']=[int(n) for n in re.findall(r'(?:월요일|화요일)(\d+)권',body(gs('S5-A')))]==graph('S5-A')['values']==graph('S5-A',1)['values']
+        numeric_checks['G4_S5A_source_same_data']=[int(n) for n in re.findall(r'(?:월요일|화요일) ?(\d+)권',body(gs('S5-A')))]==graph('S5-A')['values']==graph('S5-A',1)['values']
         a,b=gs('S5-A')['graphs']
         numeric_checks['G4_S5A_visible_ratio_actual_difference']=a['axisMin']==0 and b['axisMin']==6 and (b['values'][1]-6)==2*(b['values'][0]-6) and a['values'][1]-a['values'][0]==2 and '두 권 많고 두 배는 아니다' in mc('S5-A')
-        numeric_checks['G4_S5B_book_units_and_review_draft']=graph('S5-B')['values']==[int(n) for n in re.findall(r'(?:오전|오후)(\d+)권',body(gs('S5-B')))] and graph('S5-B')['unit']=='권' and graph('S5-B')['legendOverride']=='별 1개 = 5명' and mc('S5-B')=='별 한 개의5명이라는 단위를5권으로'
-        numeric_checks['G4_S6A_fresh_transfer_values']=graph('S6-A')['values']==[int(n) for n in re.findall(r'(?:장바구니|나 모둠은)(\d+)개',body(gs('S6-A')))]==[8,14] and graph('S6-A')['symbolValue']==2 and '14개로 가8개보다6개' in mc('S6-A')
+        numeric_checks['G4_S5B_book_units_and_review_draft']=graph('S5-B')['values']==[int(n) for n in re.findall(r'(?:오전|오후) ?(\d+)권',body(gs('S5-B')))] and graph('S5-B')['unit']=='권' and graph('S5-B')['legendOverride']=='별 1개 = 5명' and mc('S5-B')=='별 한 개의 5명이라는 단위를 5권으로'
+        numeric_checks['G4_S6A_fresh_transfer_values']=graph('S6-A')['values']==[int(n) for n in re.findall(r'(?:장바구니|나 모둠은) ?(\d+)개',body(gs('S6-A')))]==[8,14] and graph('S6-A')['symbolValue']==2 and '14개로 가 8개보다 6개' in mc('S6-A')
         numeric_checks['G4_S6A_symbol_key']=[int(n) for n in re.findall(r'\d+',answer('S6-A','matching'))]==[4,8,7,14]
-        numeric_checks['G4_S6B_distinct_units_source']=[g['unit'] for g in gs('S6-B')['graphs']]==['권','명'] and graph('S6-B')['values']==[int(n) for n in re.findall(r'(?:오전|오후)(\d+)권',body(gs('S6-B')))] and graph('S6-B',1)['values']==[int(n) for n in re.findall(r'(?:오전|오후)(\d+)명',body(gs('S6-B')))]
+        numeric_checks['G4_S6B_distinct_units_source']=[g['unit'] for g in gs('S6-B')['graphs']]==['권','명'] and graph('S6-B')['values']==[int(n) for n in re.findall(r'(?:오전|오후) ?(\d+)권',body(gs('S6-B')))] and graph('S6-B',1)['values']==[int(n) for n in re.findall(r'(?:오전|오후) ?(\d+)명',body(gs('S6-B')))]
         numeric_checks['G4_S6B_table_key']=[int(n) for n in re.findall(r'\d+',answer('S6-B','table_completion'))]==[12,6,18,9]
         writing_questions=[q for s in sets if s['microSkillId']=='plan-G2-writing-11' for q in s['questions'] if q['kind']=='writing']
         ck(len(writing_questions)==10 and all(len(q['rubric'])==2 for q in writing_questions),'G2 completion analytic criteria')

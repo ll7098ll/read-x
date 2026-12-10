@@ -2,7 +2,7 @@
   "reportName": "oral-synthesis-result",
   "purpose": "국어 듣기·말하기 창작 대화의 합성 음성 초안. 발음·쉼·속도 청취와 실제 학생·교사 검토 대기.",
   "sourcePath": "data/content_authoring/expansion_v2_07/sets.json",
-  "sourceSnapshotHash": "1fa6fdabf883fdd521b815b0ce7ef0b7bdf76f36ced94d67beed2b115c317c49",
+  "sourceSnapshotHash": "465d3e794c2472c4ce1fc057cca6643ebeb0504dc587423ad744308e00128460",
   "requests": [
     {
       "id": "PV2-G1-oral-02-S2-A-A1",

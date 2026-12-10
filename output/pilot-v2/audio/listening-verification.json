@@ -1,7 +1,7 @@
 {
   "passed": true,
   "requestFile": "data/content_authoring/pilot_v2/listening_requests.json",
-  "requestHash": "bf11ef80ce126caf29cd1cfd86f1d334465d32a91d1866f651d58c63d693e6c9",
+  "requestHash": "13d9bfbd62a77a83fb606797460a2a3aa9e0de785d07ddf3a066df3b2a7e7700",
   "assets": [
     {
       "id": "PV2-G3-oral-02-S1-A-A1",
@@ -659,7 +659,7 @@
   "authoredAudioSets": 36,
   "authoredListeningSets": 24,
   "authoredReadingModelSets": 12,
-  "contentSnapshotHash": "e928db7c2fac0ccc2ad7af03689d236031f27b735cf66c8c7437f6b591c2dfbd",
+  "contentSnapshotHash": "f1337b9bccea43a93cfcc5da71e5422fa725bc84ec48f4ee9cf1c99da0244e9d",
   "limits": [
     "WAV 구조·길이·무음 여부를 확인했다. 발음·쉼·속도의 청취 확인과 수업 적합성은 검토 대기다."
   ]

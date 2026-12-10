@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-11-18",
-  "contentSnapshotHash": "c17c4260043cc35a7ae891aa53341a3b7cbb0d3d79091e7b0e0e7c1c8b7864e0",
-  "mediaAssetsHash": "ee9ff49895d9e35394e8c265abb6611e5aac67cbecd69d09ab5468c8364b2d0e",
+  "asOf": "2026-12-10",
+  "contentSnapshotHash": "1713500f7adb25e70a9d048f0e37eb49cd1ff3ce24a9508171a72e1a909bc9e5",
+  "mediaAssetsHash": "d0e12f001ad8d3462a89d572783c1f80634aaa427608be946e33d28a34887b6f",
   "reviewType": "AI 정지 이미지 편집 검토. 교사 승인·브라우저 동작·학생 시각 반응 검증과 구별.",
   "reviewer": "AI_editorial_review",
   "status": "reviewed_with_bounded_scope",
@@ -9,15 +9,15 @@
   "inspectedArtifacts": [
     {
       "path": "output/expansion-v2-06/media-preview-1.png",
-      "sha256": "8c853542af76802e8f29568e26357874336ac96d09c96a58ee4a09ba47044e47"
+      "sha256": "73c373b7513bc44996532f4baba4f9a04ee925e3ae868d30dcbe70d2eff87ad2"
     },
     {
       "path": "output/expansion-v2-06/media-preview-2.png",
-      "sha256": "9b8a580463b7a7bc747f0069f1e8d4b41d4204093760c9bbb962742c58e7f06c"
+      "sha256": "d843484836e575b9954d74ee4b402913ca36cda2757a924708f38ee512b5f1b8"
     },
     {
       "path": "output/expansion-v2-06/media-preview-3.png",
-      "sha256": "f4ea2776f8d828ceef80336cefea779bb6aefe8718fbf389ca9671bd59974e15"
+      "sha256": "a609cd9a143c613e360bc112e8910bec66f0a88dccccf9a316105c1049e10157"
     }
   ],
   "findings": [
@@ -28,6 +28,10 @@
     {
       "issue": "포스터 제목이 무료 강조·비용 범위라는 해석을 사전 제공",
       "resolution": "포스터 가·나로 중립화한 자료v2 및 이미지 재확인"
+    },
+    {
+      "issue": "그림 속 숫자와 앞말이 붙어 있음(예: 11월21일)",
+      "resolution": "띄어쓰기를 고쳐 다시 그리고 미리보기 3장에서 26이미지 재확인"
     }
   ],
   "limits": [
