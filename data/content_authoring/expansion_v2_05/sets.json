@@ -1787,7 +1787,7 @@
         },
         {
           "id": "PV2-G2-language-10-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "상자 안의 물건이 색연필로 바뀌었다면 마지막 대답을 어떻게 쓰면 될까요?",
           "evidence": [
             {

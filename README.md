@@ -151,10 +151,10 @@ python -X utf8 -m unittest discover -s tests -v
 `webapp`의 `npm run build`는 콘텐츠 준비, TypeScript, UI/도메인·서버 검사, 번들 빌드, 외부 자동 리소스·비공개 파일 경계 검사를 포함합니다. Firebase 모드는 `npm run test:rules`(보안 규칙)와 `npm run build:firebase`(번들 검증)로 따로 확인합니다. GitHub Actions에서도 핵심 검사를 실행합니다.
 
 ### 공개 교재 설치
-새 체크아웃에서 앱을 빌드하려면 [교재 릴리스](https://github.com/ll7098ll/read-x/releases/tag/workbooks-2026-12-02)의 ZIP을 내려받으세요. ZIP의 SHA-256은 `9d9597b996e3b9e09581bbbfea004d664f4273ec34a4e8d97876980977dadb68`입니다. 아래 명령은 저장소 루트에서 실행합니다.
+새 체크아웃에서 앱을 빌드하려면 [교재 릴리스](https://github.com/ll7098ll/read-x/releases/tag/workbooks-2026-12-10)의 ZIP을 내려받으세요. ZIP의 SHA-256은 `c7b2f46f76d28c83265fb04e335ff98a037e7a4a32c371af7e9878717bc4b724`입니다. 아래 명령은 저장소 루트에서 실행합니다.
 
 ```bash
-python -m zipfile -e readx-workbooks-2026-12-02.zip webapp/public/workbooks
+python -m zipfile -e readx-workbooks-2026-12-10.zip webapp/public/workbooks
 python -c "from pathlib import Path; Path('webapp/.workbook-release').touch()"
 ```
 

@@ -9,9 +9,9 @@
 | 교육과정 | `data/curriculum_2022/` | 성취기준·교과 개념·배치 원장·개정 지문 |
 | 개정 읽기 | `data/curriculum_2022/revisions/` | 144지문·432개 수준별 변형·720개 기본 연습 문항 |
 | 확인용 새 글 | `data/curriculum_2022/check_passages/` | 1~6학년 정규 목표 96개 × 독립 확인 B·전이 확인 C = 192편. 모두 초안, 미게시 |
-| 확장 원고 | `data/content_authoring/` | 제작분별 원고·편집 이력·README. 낱말·문장·짧은 글 중심의 **짧은 연습**이며 학년 수준 읽기 자료로 소개하지 않는다 |
+| 확장 원고 | `data/content_authoring/` | 제작분별 원고·편집 이력·README. 낱말·문장·짧은 글 중심의 **짧은 연습**이며 학년 수준 읽기 자료로 소개하지 않는다. 이 가운데 109세트를 `short_practice/selection.json`으로 골라 학생 서재의 "국어 짧은 연습"에 싣는다. 원고나 목록을 고치면 `python -X utf8 scripts/build_short_practice.py`를 다시 실행한다 |
 | 표지·상황 그림 | `webapp/src/ui/art.tsx`, `art-extra.tsx` | 직접 그린 SVG. 검수용 `docs/design/art-gallery/index.html` |
-| 교재 전달본 | `output/pilot-v2/`, `output/expansion-v2-*/` | 학생/교사 HTML·활동지·검증 결과 |
+| 교재 전달본 | `output/pilot-v2/`, `output/expansion-v2-*/` | 학생/교사 HTML·활동지·검증 결과. 공개 ZIP은 `scripts/build_workbook_release.py`로 직전 릴리스에 고친 원고를 옮겨 만든다 |
 | 자료실 입력 | `outputs/01a138a0-43ff-7451-bf36-fcef9c677ac6/curriculum-library.html` | 앱 빌드가 읽는 HTML 입력 |
 
 2026-11-18 공급 보고서 기준 국어 V2는 대표 제작분과 확장 01~10를 합해 **342자료·1,478문항·72기능**이다. 승인 자료 0, 학생 보정 자료 0이며 기존 batch03·계획·버전 이력은 이 합계에서 제외한다.

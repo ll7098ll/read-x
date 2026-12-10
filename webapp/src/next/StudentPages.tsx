@@ -13,6 +13,7 @@ import { useReadingWorkspace } from "../store/useReadingWorkspace";
 import type { CommonRemedialSlot, SlotLessonPackage, VocabNote } from "../types/courseware";
 import { openSlot, slotTitle, useAssignedWork, useGradeLessons, useMyDrafts, useMyRecord, type AssignedTask, type LessonCard, type LessonState } from "./data";
 import { AnswerList, BookTile, LessonTile, TaskRows, stateChip } from "./parts";
+import { ShortPractice } from "./ShortPractice";
 import { go } from "./shell";
 import "./student.css";
 import { goalDisplayName } from "../data/goalNames";
@@ -146,6 +147,8 @@ function LibraryPractice({ grade, commons }: { grade: number; commons: CommonRem
         </li>)}
       </ul>
     </section>}
+
+    <ShortPractice grade={grade} />
 
     <section aria-labelledby="practice-more">
       <div className="sp-head"><h2 id="practice-more" className="ui-section-title">더 해 보기</h2></div>
