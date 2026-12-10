@@ -1,6 +1,9 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {ExternalLink} from 'lucide-react';
 import {examApi} from '../../services/examApi';
 import {TuitionReceiptList,type TuitionReceipt} from './TuitionReceiptList';
+import {Busy,Button,Card,Chip,KeyValues,Notice} from '../../ui';
+import {Fold,Messages} from './manageParts';
 
 type OnlinePayment={revision:number;canStart:boolean;status?:'preparing'|'open'|'closing'|'review';url?:string};
 type Invoice={id:string;studentName:string;period:string;amount:number;balance:number;paid:number;refunded:number;waived:number;
@@ -13,10 +16,10 @@ const paymentStatus={preparing:'결제창을 준비하고 있습니다.',open:'�
 
 export function GuardianTuitionPanel(){
   const [open,setOpen]=useState(false);
-  return <details className="ex-card no-print" onToggle={event=>setOpen(event.currentTarget.open)}>
-    <summary>보호자 수강료 확인</summary>
-    {open&&<GuardianTuitionRecords/>}
-  </details>;
+  return <Card className="no-print" title="보호자 수강료 확인"
+    aside={<Button variant="soft" size="sm" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>{open?'수강료 내역 닫기':'수강료 내역 열기'}</Button>}>
+    {open?<GuardianTuitionRecords/>:<p className="mg-note">학원이 공개한 월 수강료와 영수증 발급 내역을 확인합니다. 내역은 열 때마다 새로 불러옵니다.</p>}
+  </Card>;
 }
 
 function GuardianTuitionRecords(){
@@ -70,35 +73,37 @@ function GuardianTuitionRecords(){
     const timer=window.setTimeout(()=>{if(!document.hidden&&!changing.current)void load(cursor.current,true);},5000);
     return ()=>window.clearTimeout(timer);
   },[page,busy]);
-  return <div aria-busy={busy}>
-    <button type="button" onClick={()=>void load()} disabled={busy}>수강료 새로고침</button>
-    {busy&&<p role="status">수강료 내역을 확인하고 있습니다.</p>}
-    {error&&<p className="ex-error" role="alert">{error}</p>}
-    {page&&!page.enabled&&<p>학원이 온라인 수강료 조회를 열기 전에는 학원에 문의해 주세요.</p>}
+  return <div className="mg-col" aria-busy={busy}>
+    <div className="mg-actions"><Button variant="soft" size="sm" onClick={()=>void load()} disabled={busy}>수강료 새로고침</Button></div>
+    {busy&&<Busy label="수강료 내역을 확인하고 있습니다."/>}
+    <Messages error={error}/>
+    {page&&!page.enabled&&<Notice>학원이 온라인 수강료 조회를 열기 전에는 학원에 문의해 주세요.</Notice>}
     {page?.enabled&&<>
-      {!page.invoices.length&&<p>현재 확인할 수 있는 수강료가 없습니다.</p>}
-      {page.invoices.map(invoice=><article key={invoice.id} className="ex-followup-row">
-        <div><h3>{invoice.studentName} · {invoice.period} 수강료</h3>
-          <dl className="ex-meta">
-            <div><dt>청구액</dt><dd>{won(invoice.amount)}</dd></div>
-            <div><dt>미납액</dt><dd>{won(invoice.balance)}</dd></div>
-            <div><dt>수납 합계</dt><dd>{won(invoice.paid)}</dd></div>
-            {invoice.refunded>0&&<div><dt>반환 합계</dt><dd>{won(invoice.refunded)}</dd></div>}
-            {invoice.waived>0&&<div><dt>청구 취소액</dt><dd>{won(invoice.waived)}</dd></div>}
-          </dl>
-          {!!invoice.receiptCount&&<GuardianReceiptDetails invoiceId={invoice.id} count={invoice.receiptCount}/>}
-          {invoice.onlinePayment&&<div className="ex-actions">
-            {invoice.onlinePayment.status&&<p role="status">{paymentStatus[invoice.onlinePayment.status]}</p>}
-            {invoice.onlinePayment.canStart&&<button type="button" disabled={busy}
-              onClick={()=>void update(invoice,invoice.onlinePayment!)}>온라인 납부</button>}
-            {!busy&&invoice.onlinePayment.url&&<a className="ex-primary" href={invoice.onlinePayment.url}
-              target="_blank" rel="noopener noreferrer">결제사 결제창 열기</a>}
-            {['open','preparing'].includes(invoice.onlinePayment.status??'')&&<button type="button" disabled={busy}
-              onClick={()=>void update(invoice,invoice.onlinePayment!,true)}>결제창 닫기 요청</button>}
-          </div>}
-        </div>
+      {!page.invoices.length&&<Notice>현재 확인할 수 있는 수강료가 없습니다.</Notice>}
+      {page.invoices.map(invoice=><article key={invoice.id} className="mg-item">
+        <div className="mg-item__head"><h3 className="mg-h">{invoice.studentName} · {invoice.period} 수강료</h3>
+          {invoice.balance>0?<Chip tone="warn">미납 {won(invoice.balance)}</Chip>:<Chip tone="ok">미납 없음</Chip>}</div>
+        <KeyValues className="num" items={[
+          {k:'청구액',v:won(invoice.amount)},
+          {k:'미납액',v:won(invoice.balance)},
+          {k:'수납 합계',v:won(invoice.paid)},
+          ...(invoice.refunded>0?[{k:'반환 합계',v:won(invoice.refunded)}]:[]),
+          ...(invoice.waived>0?[{k:'청구 취소액',v:won(invoice.waived)}]:[]),
+        ]}/>
+        {!!invoice.receiptCount&&<GuardianReceiptDetails invoiceId={invoice.id} count={invoice.receiptCount}/>}
+        {invoice.onlinePayment&&<>
+          {invoice.onlinePayment.status&&<Notice tone={invoice.onlinePayment.status==='review'?'warn':'info'} role="status">{paymentStatus[invoice.onlinePayment.status]}</Notice>}
+          <div className="mg-actions">
+            {invoice.onlinePayment.canStart&&<Button variant="secondary" disabled={busy}
+              onClick={()=>void update(invoice,invoice.onlinePayment!)}>온라인 납부</Button>}
+            {!busy&&invoice.onlinePayment.url&&<a className="ui-btn ui-btn--primary" href={invoice.onlinePayment.url}
+              target="_blank" rel="noopener noreferrer">결제사 결제창 열기<ExternalLink size={18} aria-hidden="true"/></a>}
+            {['open','preparing'].includes(invoice.onlinePayment.status??'')&&<Button variant="ghost" disabled={busy}
+              onClick={()=>void update(invoice,invoice.onlinePayment!,true)}>결제창 닫기 요청</Button>}
+          </div>
+        </>}
       </article>)}
-      {page.next&&<button type="button" onClick={()=>void load(page.next!)}>이전 월 내역</button>}
+      {page.next&&<div className="mg-actions"><Button variant="soft" size="sm" onClick={()=>void load(page.next!)}>이전 월 내역</Button></div>}
     </>}
   </div>;
 }
@@ -114,9 +119,8 @@ function GuardianReceiptDetails({invoiceId,count}:{invoiceId:string;count:number
       .catch(error=>{if(current)setError(error.message);});
     return ()=>{current=false;};
   },[open,invoiceId,count]);
-  return <details onToggle={event=>setOpen(event.currentTarget.open)}>
-    <summary>영수증 발급 내역 {count}건</summary>
-    {open&&(error?<p className="ex-error" role="alert">{error}</p>:items?
-      <TuitionReceiptList items={items}/>:<p role="status">발급 내역을 확인하고 있습니다.</p>)}
-  </details>;
+  return <Fold title={<>영수증 발급 내역 {count}건</>} onToggle={event=>setOpen(event.currentTarget.open)}>
+    {open&&(error?<Notice tone="danger">{error}</Notice>:items?
+      <TuitionReceiptList items={items}/>:<p className="mg-note" role="status">발급 내역을 확인하고 있습니다.</p>)}
+  </Fold>;
 }

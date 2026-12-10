@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { RotateCcw, Volume2 } from 'lucide-react';
+import { Button, Chip, Meter, Notice } from '../../ui';
 import { useCoursewareStore } from '../../store/useCoursewareStore';
 import { speakKoreanText } from '../../utils/ttsEngine';
 import type { VocabNote } from '../../types/courseware';
+import '../../next/play.css';
 
 interface VocabDuelArenaProps {
   vocabList: VocabNote[];
@@ -16,6 +19,18 @@ interface DuelQuestion {
   correctOption: string;
 }
 
+/* 낱말 종류의 내부 이름을 학생이 읽는 말로 바꾼다. */
+/* 낱말 끝 글자의 받침에 맞춰 '이에요/예요'를 고른다. 괄호 속 한자나 영어는 빼고 본다. */
+const copula = (word: string) => {
+  const code = word.replace(/\s*\(.*?\)\s*$/, '').slice(-1).charCodeAt(0);
+  return code >= 0xac00 && code <= 0xd7a3 && (code - 0xac00) % 28 === 0 ? '예요' : '이에요';
+};
+const tierLabel = (tier: string) => (tier.includes('교과개념') ? '교과 낱말' : tier.includes('사고어휘') ? '생각 낱말' : '');
+
+/**
+ * 낱말 맞히기: 뜻을 보고 낱말을 고르는 혼자 하는 연습. 문제 다섯 개, 한 문제에 10초.
+ * 화면에는 내가 맞힌 낱말과 다시 볼 낱말만 보여 준다. 누구와 점수를 겨루지 않는다.
+ */
 export const VocabDuelArena: React.FC<VocabDuelArenaProps> = ({
   vocabList,
   onClose,
@@ -32,6 +47,8 @@ export const VocabDuelArena: React.FC<VocabDuelArenaProps> = ({
   const [combo, setCombo] = useState<number>(0);
   const [isGameOver, setIsGameOver] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ isCorrect: boolean; text: string } | null>(null);
+  // 화면에 보여 줄 문제별 결과(맞힌 낱말, 다시 볼 낱말)
+  const [results, setResults] = useState<{ word: string; definition: string; isCorrect: boolean }[]>([]);
 
   // Fallback vocabulary pool if list is small
   const defaultPool: VocabNote[] = [
@@ -72,6 +89,7 @@ export const VocabDuelArena: React.FC<VocabDuelArenaProps> = ({
     setAiScore(0);
     setCombo(0);
     setIsGameOver(false);
+    setResults([]);
   }, [vocabList]);
 
   // 10s Timer Loop
@@ -93,7 +111,8 @@ export const VocabDuelArena: React.FC<VocabDuelArenaProps> = ({
   const currentQ = questions[currentQIdx];
 
   const handleAnswer = (pickedWord: string) => {
-    if (!currentQ || isGameOver) return;
+    // 답을 확인하는 동안에는 같은 문제에 두 번 답하지 않게 한다(시간이 0이 되어도 한 번만 센다).
+    if (!currentQ || isGameOver || feedback) return;
 
     const isCorrect = pickedWord === currentQ.correctOption;
     // AI has 75% random chance to be correct
@@ -103,11 +122,12 @@ export const VocabDuelArena: React.FC<VocabDuelArenaProps> = ({
       const addedPoints = 100 + combo * 20;
       setStudentScore((prev) => prev + addedPoints);
       setCombo((prev) => prev + 1);
-      setFeedback({ isCorrect: true, text: `🎉 정답! +${addedPoints}점 (콤보 x${combo + 1})` });
+      setFeedback({ isCorrect: true, text: `맞았어요. ‘${currentQ.correctOption}’의 뜻이에요.` });
     } else {
       setCombo(0);
-      setFeedback({ isCorrect: false, text: `⚠️ 땡! 정답은 [${currentQ.correctOption}] 입니다.` });
+      setFeedback({ isCorrect: false, text: `${pickedWord ? '' : '시간이 다 됐어요. '}이 뜻의 낱말은 ‘${currentQ.correctOption}’${copula(currentQ.correctOption)}.` });
     }
+    setResults((prev) => [...prev, { word: currentQ.word, definition: currentQ.definition, isCorrect }]);
 
     if (aiCorrect) {
       setAiScore((prev) => prev + 90);
@@ -128,161 +148,79 @@ export const VocabDuelArena: React.FC<VocabDuelArenaProps> = ({
     }, 1200);
   };
 
+  const restart = () => {
+    setCurrentQIdx(0);
+    setTimeLeft(10);
+    setStudentScore(0);
+    setAiScore(0);
+    setCombo(0);
+    setIsGameOver(false);
+    setResults([]);
+  };
+
+  if (isGameOver) {
+    const right = results.filter((r) => r.isCorrect).length;
+    return (
+      <section className="pl-game" aria-label="낱말 맞히기 결과">
+        <div className="pl-done" role="status">
+          <Chip tone="ink">연습 끝</Chip>
+          <h2>낱말 {results.length}개 가운데 {right}개를 맞혔어요</h2>
+          <p>{right === results.length ? '뜻을 모두 떠올렸어요.' : '다시 볼 낱말은 뜻을 한 번 더 읽어 보세요.'}</p>
+        </div>
+        <ul className="pl-results">
+          {results.map((r) => (
+            <li key={r.word}>
+              <div><strong>{r.word}</strong><p>{r.definition}</p></div>
+              <Chip tone={r.isCorrect ? 'ok' : 'warn'}>{r.isCorrect ? '맞힘' : '다시 볼 낱말'}</Chip>
+            </li>
+          ))}
+        </ul>
+        <div className="pl-actions">
+          <Button variant="secondary" onClick={onClose}>끝내기</Button>
+          <Button size="lg" onClick={restart}><RotateCcw size={20} aria-hidden="true" />한 번 더 하기</Button>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
-      <div className="bg-slate-900 border-2 border-amber-500 rounded-3xl max-w-xl w-full p-6 text-white shadow-2xl relative overflow-hidden">
-        {/* Top Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-          <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black text-sm">
-              ⚡
+    <section className="pl-game" aria-label="낱말 맞히기">
+      {currentQ && (
+        <>
+          <div className="pl-game__top">
+            <b>문제 <span className="num">{currentQIdx + 1} / {questions.length}</span></b>
+            <span className="pl-game__time" role="timer" aria-label="남은 시간" data-low={timeLeft <= 3 || undefined}>
+              남은 시간 <b className="num">{Math.max(0, timeLeft)}</b>초
             </span>
-            <div>
-              <h3 className="font-black text-base text-amber-300">
-                온디바이스 10초 어휘 듀얼 (Vocab Duel Arena)
-              </h3>
-              <p className="text-[11px] text-slate-400">
-                AI 라이벌 '리디봇'과 펼치는 10초 스피드 교과 개념어 배틀
-              </p>
-            </div>
           </div>
-          <button
-            onClick={onClose}
-            className="text-slate-400 hover:text-white text-lg font-bold p-1 cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
+          <Meter value={Math.max(0, timeLeft)} max={10} label="남은 시간" />
 
-        {/* Score Board vs AI */}
-        <div className="grid grid-cols-2 gap-3 my-4">
-          <div className="p-3 rounded-2xl bg-blue-950/70 border border-blue-500/50 text-center">
-            <div className="text-xs font-bold text-blue-300">👦 나 (도전자)</div>
-            <div className="text-2xl font-black font-mono text-blue-400">{studentScore}점</div>
-            {combo > 1 && (
-              <span className="text-[10px] bg-amber-500 text-slate-950 font-black px-1.5 py-0.5 rounded-full">
-                🔥 {combo} COMBO
-              </span>
-            )}
+          <div className="pl-game__prompt">
+            {tierLabel(currentQ.tier) && <Chip>{tierLabel(currentQ.tier)}</Chip>}
+            <p>{currentQ.definition}</p>
+            <Button variant="ghost" onClick={() => speakKoreanText(currentQ.definition, 1.0)}>
+              <Volume2 size={18} aria-hidden="true" />뜻 듣기
+            </Button>
           </div>
 
-          <div className="p-3 rounded-2xl bg-rose-950/70 border border-rose-500/50 text-center">
-            <div className="text-xs font-bold text-rose-300">🤖 AI 라이벌 (리디봇)</div>
-            <div className="text-2xl font-black font-mono text-rose-400">{aiScore}점</div>
-            <span className="text-[10px] text-slate-400 font-bold">정답률 75% 인공지능</span>
-          </div>
-        </div>
-
-        {!isGameOver ? (
-          currentQ && (
-            <div className="space-y-4">
-              {/* Question & Timer Bar */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold">
-                  <span className="text-amber-400">
-                    라운드 {currentQIdx + 1} / {questions.length}
-                  </span>
-                  <span
-                    className={`font-mono text-sm font-black px-2 py-0.5 rounded-md ${
-                      timeLeft <= 3 ? 'bg-rose-600 text-white animate-ping' : 'bg-slate-800 text-amber-300'
-                    }`}
-                  >
-                    ⏱️ {timeLeft}초
-                  </span>
-                </div>
-                {/* Timer Progress Bar */}
-                <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full transition-all duration-1000 ${
-                      timeLeft <= 3 ? 'bg-rose-500' : 'bg-amber-400'
-                    }`}
-                    style={{ width: `${(timeLeft / 10) * 100}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* Definition Prompt Box */}
-              <div className="p-4 rounded-2xl bg-slate-800/90 border border-slate-700 text-center space-y-1">
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-900/60 text-blue-300">
-                  {currentQ.tier}
-                </span>
-                <p className="text-sm font-bold text-slate-100 pt-2 leading-relaxed">
-                  "{currentQ.definition}"
-                </p>
-                <button
-                  onClick={() => speakKoreanText(currentQ.definition, 1.0)}
-                  className="text-[11px] text-amber-300 underline pt-1"
-                >
-                  🔊 문제 음성 듣기
-                </button>
-              </div>
-
-              {/* Options 4 Grid */}
-              <div className="grid grid-cols-2 gap-2.5">
-                {currentQ.options.map((opt, oIdx) => (
-                  <button
-                    key={oIdx}
-                    onClick={() => handleAnswer(opt)}
-                    className="p-3.5 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-sm font-black transition-all active:scale-95 cursor-pointer shadow-sm"
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-
-              {/* Instant Feedback Pill */}
-              {feedback && (
-                <div
-                  className={`p-2.5 rounded-xl text-center text-xs font-bold animate-in fade-in ${
-                    feedback.isCorrect
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500'
-                      : 'bg-rose-500/20 text-rose-300 border border-rose-500'
-                  }`}
-                >
-                  {feedback.text}
-                </div>
-              )}
-            </div>
-          )
-        ) : (
-          /* Game Over Result Screen */
-          <div className="text-center py-6 space-y-4 animate-in zoom-in-95">
-            <div className="text-4xl">
-              {studentScore >= aiScore ? '🏆' : '💪'}
-            </div>
-            <h4 className="text-xl font-black text-amber-300">
-              {studentScore >= aiScore
-                ? '축하합니다! AI 라이벌에게 승리했습니다!'
-                : '아쉽네요! 다음 번엔 반드시 이겨보세요!'}
-            </h4>
-            <p className="text-xs text-slate-300">
-              최종 스코어: <b>{studentScore}점</b> vs AI <b>{aiScore}점</b>
-              {studentScore >= aiScore && ' (보상: SmartScore +10점 획득 🎉)'}
-            </p>
-            <div className="flex justify-center gap-3 pt-2">
-              <button
-                onClick={() => {
-                  setCurrentQIdx(0);
-                  setTimeLeft(10);
-                  setStudentScore(0);
-                  setAiScore(0);
-                  setCombo(0);
-                  setIsGameOver(false);
-                }}
-                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer shadow-md"
-              >
-                다시 대결하기 🔄
+          <p className="pl-game__ask">이 뜻을 가진 낱말은 무엇일까요?</p>
+          <div className="pl-game__options">
+            {currentQ.options.map((opt, oIdx) => (
+              <button key={oIdx} type="button" className="pl-option" disabled={!!feedback}
+                data-answer={feedback && opt === currentQ.correctOption ? '' : undefined}
+                onClick={() => handleAnswer(opt)}>
+                {opt}
               </button>
-              <button
-                onClick={onClose}
-                className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer"
-              >
-                닫기 ✕
-              </button>
-            </div>
+            ))}
           </div>
-        )}
-      </div>
-    </div>
+
+          <div className="pl-game__foot">
+            {feedback
+              ? <Notice tone={feedback.isCorrect ? 'ok' : 'warn'} role="status" title={feedback.text} />
+              : <Button variant="ghost" onClick={onClose}>그만하기</Button>}
+          </div>
+        </>
+      )}
+    </section>
   );
 };

@@ -1,0 +1,164 @@
+/* 여러 화면이 함께 쓰는 조각: 글 표지 카드, 내가 쓴 답 목록. 머리말 nx- */
+
+.nx-quiet {
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+
+.nx-book {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
+}
+.nx-book__cover {
+  aspect-ratio: 5 / 4;
+  border-radius: 14px;
+}
+.nx-book__cover svg {
+  width: 62%;
+}
+.nx-book__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 6px 8px;
+}
+.nx-book strong {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.nx-book small {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+.nx-book:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nx-book:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-float);
+  }
+}
+
+.nx-answers {
+  display: flex;
+  flex-direction: column;
+}
+.nx-answers li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--line-soft);
+}
+.nx-answers li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.nx-answers li:last-child {
+  padding-bottom: 0;
+}
+.nx-answers__q {
+  display: flex;
+  gap: var(--s-2);
+  font-weight: 700;
+}
+.nx-answers__q .num {
+  color: var(--text-3);
+}
+.nx-answers__pick {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.nx-answers blockquote {
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+  white-space: pre-wrap;
+}
+.nx-answers__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.nx-answers__teacher {
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  background: var(--action-softer);
+  font-size: var(--fs-small);
+}
+.nx-answers__teacher b {
+  display: block;
+  font-size: var(--fs-13);
+  color: var(--action);
+}
+.nx-book {
+  position: relative;
+  width: 100%;
+  text-align: left;
+}
+.nx-book__state {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+}
+.nx-book__state .ui-chip {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* 선생님이 내 준 수업 한 줄 */
+.nx-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.nx-task {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  text-align: left;
+  transition: background-color var(--dur-1) var(--ease);
+}
+.nx-task__cover {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+.nx-task__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.nx-task__text strong {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.nx-task__text small {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+.nx-task__arrow {
+  flex: none;
+  color: var(--text-3);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nx-task:hover {
+    background: var(--action-softer);
+  }
+}

@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
+import { Check, Lightbulb, RotateCcw } from 'lucide-react';
+import { Button, Chip } from '../../ui';
 import type { ClozeBlank } from '../../types/courseware';
+import '../../next/studio.css';
 
 interface InlineClozeBuilderProps {
   promptTitle: string;
@@ -8,6 +11,7 @@ interface InlineClozeBuilderProps {
   onComplete?: (allCorrect: boolean, summaryText: string) => void;
 }
 
+/** 문장 속 빈칸에 알맞은 낱말을 골라 넣는 활동. 맞는 낱말만 들어가고, 틀리면 잠깐 알려 준다. */
 export const InlineClozeBuilder: React.FC<InlineClozeBuilderProps> = ({
   promptTitle,
   sentences,
@@ -48,40 +52,26 @@ export const InlineClozeBuilder: React.FC<InlineClozeBuilderProps> = ({
     setIsCompleted(false);
   };
 
+  const blankNo = (id: string) => blanks.findIndex((b) => b.id === id) + 1;
+  const words = blanks.flatMap((b) => b.options).filter((val, idx, self) => self.indexOf(val) === idx);
+
   return (
-    <div className="inline-cloze-builder bg-white rounded-2xl border border-blue-200 shadow-sm p-4 space-y-4">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-blue-100">
-        <div className="flex items-center gap-2">
-          <span className="px-2 py-0.5 bg-blue-700 text-white rounded-md text-[11px] font-black uppercase tracking-wider">
-            TEI-3 • Think-Aloud
-          </span>
-          <h4 className="font-bold text-sm text-slate-900">
-            사고구술(Think-Aloud) 인라인 조립 빌더
-          </h4>
-        </div>
-        {isCompleted && (
-          <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold">
-            ✓ 조립 완료
-          </span>
-        )}
-      </div>
+    <section className="st-widget">
+      <header className="st-widget__head">
+        <h3 className="st-widget__title">빈칸을 채워 생각 완성하기</h3>
+        {isCompleted && <Chip tone="ok"><Check size={14} strokeWidth={3} />다 채웠어요</Chip>}
+      </header>
 
-      <div className="text-xs text-slate-600 bg-blue-50/60 p-2.5 rounded-xl border border-blue-100 font-semibold">
-        💡 {promptTitle}
-      </div>
+      <p className="st-hint"><Lightbulb size={20} aria-hidden="true" /><span>{promptTitle}</span></p>
 
-      {/* Sentences with Inlined Blank Selectors */}
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm leading-loose text-slate-800 space-y-2">
+      <div className="st-cloze">
         {sentences.map((sent, sIdx) => {
           const parts = sent.split(/(\{[^}]+\})/g);
           return (
-            <div key={sIdx} className="flex flex-wrap items-center gap-1.5">
+            <p key={sIdx} className="st-cloze__line">
               {parts.map((part, pIdx) => {
                 const match = part.match(/^\{([^}]+)\}$/);
-                if (!match) {
-                  return <span key={pIdx}>{part}</span>;
-                }
+                if (!match) return <span key={pIdx}>{part}</span>;
 
                 const blankId = match[1];
                 const blank = blanks.find((b) => b.id === blankId);
@@ -90,76 +80,43 @@ export const InlineClozeBuilder: React.FC<InlineClozeBuilderProps> = ({
                 const filledValue = selectedValues[blankId];
                 const isError = errorBlankId === blankId;
 
-                return (
-                  <span key={pIdx} className="inline-flex items-center">
-                    {filledValue ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100 border border-emerald-400 text-emerald-950 font-bold text-xs shadow-xs animate-in fade-in">
-                        <span>{filledValue}</span>
-                        <span className="text-[10px] text-emerald-700">✓</span>
-                      </span>
-                    ) : (
-                      <span
-                        className={`inline-flex items-center p-0.5 rounded-lg border transition-all ${
-                          isError
-                            ? 'border-rose-500 bg-rose-50 ring-2 ring-rose-300 animate-bounce'
-                            : 'border-blue-400 bg-white ring-2 ring-blue-100'
-                        }`}
-                      >
-                        <select
-                          value=""
-                          onChange={(e) => handleSelectBlank(blankId, e.target.value)}
-                          className="bg-transparent text-xs font-bold text-blue-900 cursor-pointer outline-none px-2 py-1"
-                        >
-                          <option value="" disabled>
-                            [빈칸 {blankId} 선택]
-                          </option>
-                          {blank.options.map((opt, oIdx) => (
-                            <option key={oIdx} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                      </span>
-                    )}
-                  </span>
+                return filledValue ? (
+                  <span key={pIdx} className="st-cloze__filled"><Check size={16} strokeWidth={3} aria-hidden="true" />{filledValue}</span>
+                ) : (
+                  <select
+                    key={pIdx}
+                    className="st-cloze__select"
+                    data-error={isError ? '' : undefined}
+                    aria-label={`빈칸 ${blankNo(blankId)}에 들어갈 말 고르기`}
+                    aria-invalid={isError || undefined}
+                    value=""
+                    onChange={(e) => handleSelectBlank(blankId, e.target.value)}
+                  >
+                    <option value="" disabled>빈칸 {blankNo(blankId)} 고르기</option>
+                    {blank.options.map((opt, oIdx) => (
+                      <option key={oIdx} value={opt}>{opt}</option>
+                    ))}
+                  </select>
                 );
               })}
-            </div>
+            </p>
           );
         })}
       </div>
+      <p className="st-cloze__msg" role="status">{errorBlankId ? '그 낱말은 맞지 않아요. 글을 다시 보고 다른 낱말을 골라 보세요.' : isCompleted ? '빈칸을 모두 알맞게 채웠어요.' : ''}</p>
 
-      {/* Word Bank Chips Dock */}
-      <div className="p-3 bg-slate-100/80 rounded-xl border border-slate-200 space-y-2">
-        <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-          <span>🧩 단어 보관함 (Word Bank)</span>
-          {isCompleted && (
-            <button
-              onClick={handleReset}
-              className="text-[11px] text-slate-500 underline hover:text-slate-700"
-            >
-              다시 조립하기 ↺
-            </button>
-          )}
+      <div className="st-bank">
+        <div className="st-bank__head">
+          <b>고를 수 있는 낱말</b>
+          {isCompleted && <Button variant="ghost" onClick={handleReset}><RotateCcw size={16} />다시 하기</Button>}
         </div>
-        <div className="flex flex-wrap gap-2">
-          {blanks.flatMap((b) => b.options).filter((val, idx, self) => self.indexOf(val) === idx).map((word, wIdx) => {
+        <ul className="st-bank__words">
+          {words.map((word, wIdx) => {
             const isUsed = Object.values(selectedValues).includes(word);
-            return (
-              <span
-                key={wIdx}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all ${
-                  isUsed
-                    ? 'bg-slate-200/80 text-slate-400 border-slate-300 line-through'
-                    : 'bg-white text-slate-800 border-slate-300 shadow-xs hover:border-blue-400'
-                }`}
-              >
-                {word}
-              </span>
-            );
+            return <li key={wIdx} className="st-word" data-used={isUsed ? '' : undefined}>{word}{isUsed && <span className="sr-only"> (넣었어요)</span>}</li>;
           })}
-        </div>
+        </ul>
       </div>
-    </div>
+    </section>
   );
 };

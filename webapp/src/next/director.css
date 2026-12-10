@@ -1,0 +1,305 @@
+/* 원장 체험 화면: 학원 현황, 반·학생, 리포트, 학습 분석, 상담. 머리말 dr- */
+
+.dr-h {
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.dr-quiet {
+  color: var(--text-2);
+}
+.dr-fine {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+  line-height: 1.6;
+}
+.dr-two {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dr-two b {
+  font-weight: 700;
+}
+.dr-two small {
+  font-size: var(--fs-13);
+  font-weight: 400;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+/* 오늘 할 일 */
+.dr-today {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-6);
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-card);
+  background: var(--today);
+  color: var(--on-today);
+}
+.dr-today h2 {
+  font-size: var(--fs-20);
+  font-weight: 800;
+}
+.dr-today p {
+  margin-top: 4px;
+}
+
+.dr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+@container page (min-width: 900px) {
+  .dr-grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  }
+}
+.dr-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+/* 표 */
+.dr-timetable,
+.dr-roster {
+  container: drtable / inline-size;
+}
+.dr-timetable .ui-table th[scope="row"],
+.dr-roster .ui-table th[scope="row"] {
+  font-weight: 400;
+}
+.dr-timetable .ui-tablewrap .ui-table,
+.dr-roster .ui-tablewrap .ui-table {
+  min-width: 440px;
+}
+@container drtable (max-width: 620px) {
+  .dr-col-goal {
+    display: none;
+  }
+}
+.dr-col-open {
+  width: 48px;
+  padding-right: 0 !important;
+}
+.dr-student {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  text-align: left;
+}
+.dr-student > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dr-student b {
+  font-weight: 700;
+}
+.dr-student small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.dr-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 88px;
+}
+.dr-meter small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.dr-roster .ui-filters {
+  margin-bottom: var(--s-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dr-student:hover,
+  .dr-consult__item:hover:not([aria-pressed="true"]) {
+    background: var(--ink-50);
+  }
+  .dr-class:hover:not([aria-pressed="true"]) {
+    box-shadow: inset 0 0 0 2px var(--line);
+  }
+}
+
+/* 상담 목록(현황 화면) */
+.dr-upcoming {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.dr-upcoming li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+}
+.dr-upcoming time {
+  flex: none;
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.dr-upcoming span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dr-upcoming b {
+  font-weight: 700;
+}
+.dr-upcoming small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+/* 반 카드 */
+.dr-classes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+@container page (min-width: 900px) {
+  .dr-classes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.dr-class {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  text-align: left;
+  transition: box-shadow var(--dur-1) var(--ease);
+}
+.dr-class[aria-pressed="true"] {
+  background: var(--action-softer);
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+.dr-class__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px var(--s-2);
+}
+.dr-class__head b {
+  font-size: var(--fs-17);
+  font-weight: 800;
+}
+.dr-class small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.dr-class strong {
+  margin-top: var(--s-2);
+  font-size: var(--fs-24);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.dr-class strong small {
+  font-weight: 600;
+}
+
+/* 학생 서랍 */
+.dr-who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.dr-who p {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-17);
+}
+.dr-who b {
+  font-weight: 800;
+}
+.dr-who small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.dr-note {
+  padding: var(--s-4);
+  border-radius: 6px var(--r-card) var(--r-card) var(--r-card);
+  background: var(--action-softer);
+  line-height: 1.7;
+}
+
+/* 상담 */
+.dr-consult {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+@container page (min-width: 860px) {
+  .dr-consult {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+}
+.dr-consult__list {
+  padding: var(--s-4) var(--s-2) var(--s-2);
+}
+.dr-consult__list .ui-card__head {
+  padding: 0 var(--s-3);
+}
+.dr-consult__list ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dr-consult__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px var(--s-3);
+  border-radius: 12px;
+  text-align: left;
+  transition: background-color var(--dur-1) var(--ease);
+}
+.dr-consult__item[aria-pressed="true"] {
+  background: var(--action-soft);
+}
+.dr-consult__when {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.dr-consult__item b {
+  font-weight: 700;
+}
+.dr-consult__item small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.dr-consult__note {
+  gap: var(--s-4);
+}
+.dr-topic {
+  padding: 12px var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+  font-weight: 700;
+}

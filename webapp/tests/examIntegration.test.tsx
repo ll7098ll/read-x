@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readExamRoute, examPath, learningHomePath, learningPath, isLearningRoute, homePath, isHomeRoute } from '../src/services/examNavigation';
-import { BrandHeader } from '../src/components/layout/BrandHeader';
+import { AccountShell } from '../src/next/shell';
 import { AccountForm } from '../src/components/exam/AccountForms';
 import { PolicyNotice } from '../src/components/admin/PrivacyPanel';
 import { ExamEntryCard } from '../src/components/exam/ExamEntryCard';
@@ -55,8 +55,8 @@ test('그림 문항은 시험실과 문항 근거에 같은 그림과 대체 설
     assert.match(markup,/<figcaption>길 안내<\/figcaption>/);
     assert.match(markup,/<summary>그림을 글로 보기<\/summary>/);
   }
-  assert.match(evidence,/class="ex-illustration ex-evidence"/);
-  assert.doesNotMatch(reading,/class="ex-illustration ex-evidence"/);
+  assert.match(evidence,/class="xm-figure xm-evidence"/);
+  assert.doesNotMatch(reading,/class="xm-figure xm-evidence"/);
 });
 
 test('여러 자료를 읽는 문항은 응시와 문항 근거에 같은 자료 제목을 표시한다', () => {
@@ -90,7 +90,7 @@ test('표 문항의 근거에도 같은 열·행 제목과 값을 표로 표시�
 
 test('경로의 요청 역할보다 로그인한 역할을 사용하고 실제 역할의 배움터로 돌아간다', () => {
   const user: ExamUser = { id: 'teacher-a', name: '담당 교사', username: 'teacher_a', role: 'teacher', tenantId: 'class-a', className: '초5', childIds: [] };
-  const html = renderToStaticMarkup(<BrandHeader exam={{ user, role: 'student', reading: false, busy: false, onLogout() {}, onOverview() {} }}/>);
+  const html = renderToStaticMarkup(<AccountShell user={user} role="student" busy={false} onLogout={() => {}} onOverview={() => {}}><p/></AccountShell>);
   assert.ok(html.includes('선생님 수업실'));
   assert.ok(html.includes('href="#/teacher/classes"'));
   assert.ok(!html.includes('href="#/student/portal"'));

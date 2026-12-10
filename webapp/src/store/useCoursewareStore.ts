@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { findLesson, masterData } from '../data/lessonCatalog';
+import { corpusLessons } from '../data/corpusReading';
 import { normalizeSlotPackage } from '../services/contentSchema';
 
 export const DEMO_STORAGE_KEY = 'readxray_demo_store_v1';
@@ -377,6 +378,13 @@ export const useCoursewareStore = create<CoursewareState>()(
         }),
 
       assignTaskToStudent: (task) => {
+        // 옛 수업 번호가 없는 새 읽기 글은 글 번호 그대로 과제함에 넣는다(읽기 과제만).
+        const corpus = task.type === 'reading' && !get().customSlotsById[task.slotId] && !findLesson(task.slotId)
+          ? corpusLessons.find(l => l.id === task.slotId) : undefined;
+        if (corpus) {
+          set(state => ({ assignments: [{ ...task, title: corpus.title, id: `DEMO-TASK-${crypto.randomUUID()}`, status: 'pending' }, ...state.assignments] }));
+          return true;
+        }
         const lesson = get().customSlotsById[task.slotId] || findLesson(task.slotId);
         if (!lesson || lesson.status !== 'published') return false;
         if ('real_csat_test' in lesson) {

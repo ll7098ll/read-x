@@ -1,0 +1,500 @@
+/* 학생 서재·낱말·기록 화면. */
+
+.sp-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+@container page (min-width: 620px) {
+  .sp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container page (min-width: 900px) {
+  .sp-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+}
+
+/* 낱말 */
+.sp-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sp-wordbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.sp-tip {
+  padding: 12px var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--today-soft);
+  color: var(--on-today);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.sp-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--s-4);
+}
+.sp-word {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  width: 100%;
+  height: 100%;
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  text-align: left;
+}
+.sp-word strong {
+  font-size: var(--fs-24);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.sp-word__meaning {
+  font-size: var(--fs-body);
+}
+.sp-word__hidden {
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--action-soft);
+  color: var(--action);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.sp-word__sentence {
+  padding: 10px 12px;
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-600);
+}
+.sp-word__sentence mark {
+  background: var(--evidence);
+  color: var(--ink-900);
+  font-weight: 700;
+  padding: 1px 2px;
+  border-radius: 4px;
+}
+.sp-word small {
+  margin-top: auto;
+  padding-top: var(--s-1);
+  font-size: var(--fs-13);
+  color: var(--text-3);
+}
+button.sp-word {
+  box-shadow: 0 4px 0 var(--ink-100);
+  transition: transform var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
+}
+button.sp-word:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink-100);
+}
+
+/* 기록 */
+.sp-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: start;
+}
+@container page (min-width: 900px) {
+  .sp-record {
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  }
+}
+.sp-record .ui-section-title {
+  margin-bottom: var(--s-3);
+}
+.sp-reads {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.sp-reads details {
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.sp-reads summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 72px;
+  padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3);
+  border-radius: var(--r-card);
+  list-style: none;
+  cursor: pointer;
+}
+.sp-reads summary::-webkit-details-marker {
+  display: none;
+}
+.sp-reads__cover {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+.sp-reads__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.sp-reads__text strong {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.sp-reads__text small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.sp-reads__arrow {
+  flex: none;
+  color: var(--text-3);
+  transition: transform var(--dur-2) var(--ease);
+}
+.sp-reads details[open] .sp-reads__arrow {
+  transform: rotate(180deg);
+}
+.sp-reads__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+  padding: var(--s-2) var(--s-5) var(--s-5);
+}
+.sp-reads__body .nx-answers {
+  width: 100%;
+}
+.sp-reads__body a {
+  text-decoration: none;
+}
+.sp-ladder ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  margin-top: var(--s-2);
+}
+.sp-ladder li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sp-ladder li p {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-small);
+}
+.sp-ladder li p b {
+  flex: 1;
+  font-weight: 700;
+}
+.sp-ladder li p > .num:last-child {
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.sp-ladder__no {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink-100);
+  color: var(--ink-600);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ══ 탭 안 묶음의 머리줄 ══ */
+.sp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.sp-blank {
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+/* ══ 서재 › 연습 ══ */
+.sp-ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+}
+@container page (min-width: 900px) {
+  .sp-ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.sp-way {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-5);
+  padding: var(--s-6);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+}
+.sp-way__art {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  aspect-ratio: 1;
+  border-radius: var(--r-card);
+  background: var(--sub-lang);
+}
+.sp-way__art[data-subject="science"] {
+  background: var(--sub-science);
+}
+.sp-way__art svg {
+  width: 72%;
+}
+.sp-way__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.sp-way__text h2 {
+  font-size: var(--fs-24);
+  font-weight: 800;
+}
+.sp-way__text p {
+  color: var(--text-2);
+}
+.sp-way__text p b {
+  color: var(--text);
+  font-weight: 700;
+}
+.sp-way__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.sp-way .ui-stages {
+  flex-wrap: wrap;
+}
+.sp-way .ui-btn {
+  margin-top: var(--s-1);
+}
+@container page (max-width: 560px) {
+  .sp-way {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--s-5);
+  }
+  .sp-way__art {
+    width: 72px;
+  }
+}
+
+.sp-basics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--s-2);
+}
+.sp-basic {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  height: 100%;
+  min-height: 64px;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  text-align: left;
+  transition: background-color var(--dur-1) var(--ease);
+}
+.sp-basic strong {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.sp-basic > svg {
+  flex: none;
+  color: var(--text-3);
+}
+.sp-basic__no {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ink-100);
+  color: var(--ink-600);
+  font-size: var(--fs-15);
+  font-weight: 800;
+}
+
+.sp-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--s-3);
+}
+.sp-link {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  height: 100%;
+  min-height: 72px;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--dur-1) var(--ease);
+}
+.sp-link > svg {
+  flex: none;
+  color: var(--action);
+}
+.sp-link > svg:last-child {
+  color: var(--text-3);
+}
+.sp-link span {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.sp-link strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  font-weight: 700;
+}
+.sp-link small {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sp-basic:hover,
+  .sp-link:hover {
+    background: var(--action-softer);
+  }
+}
+
+/* ══ 낱말 › 내 단어장 ══ */
+.sp-word__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.sp-word__done {
+  margin-top: auto;
+  min-height: var(--tap);
+}
+
+/* ══ 기록 ══ */
+.sp-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  min-width: 0;
+}
+.sp-jump ul {
+  display: flex;
+  flex-direction: column;
+}
+.sp-jump li + li {
+  border-top: 1px solid var(--line-soft);
+}
+.sp-jump a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: var(--tap);
+  color: var(--action);
+  font-weight: 700;
+  text-decoration: none;
+}
+.sp-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.sp-fb,
+.sp-draft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.sp-fb__from,
+.sp-draft__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  width: 100%;
+}
+.sp-fb__from > svg {
+  flex: none;
+  color: var(--action);
+}
+.sp-fb__from b,
+.sp-draft__top b {
+  font-weight: 800;
+}
+.sp-fb__from span:not(.ui-chip) {
+  flex: 1;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+.sp-draft__top b {
+  flex: 1;
+  min-width: 0;
+}
+.sp-fb__q {
+  font-weight: 700;
+}
+.sp-fb blockquote,
+.sp-draft blockquote {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sp-fb__note {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  background: var(--action-softer);
+}
+.sp-fb__note b {
+  display: block;
+  font-size: var(--fs-13);
+  color: var(--action);
+}

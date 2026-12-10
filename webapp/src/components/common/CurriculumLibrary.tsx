@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Search, ExternalLink } from "lucide-react";
-import { LearningIllustration } from "../brand/LearningIllustration";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { Busy, Button, Chip, EmptyState, Field, FilterChips, Notice, PageHeader, SearchField, Select, Stat, TableWrap, TextArea } from "../../ui";
+import { Cover, SceneShelf, coverFor } from "../../ui/art";
 import { ReadingLevelReview } from "./ReadingLevelReview";
 import { CorpusReadingStudio } from "../student/CorpusReadingStudio";
-import { EditorialLessonCover } from "../student/EditorialLessonCover";
 import { corpusLessonByPassage } from "../../data/corpusReading";
 import { assessPassage, readingLevelLabels, type ReadingLevel } from "../../data/readingPolicy";
 import {
   usePracticeState,
   useReadingStorageStatus,
 } from "../../store/useReadingWorkspace";
+import "../../next/admin.css";
 
 export interface CatalogPassage {
   id: string;
@@ -82,7 +83,9 @@ function PassageView({
   onBack,
   onPair,
   onWorkshop,
+  pageTitle,
 }: {
+  pageTitle?: string;
   passage: CatalogPassage;
   pair?: CatalogPassage;
   onBack: () => void;
@@ -111,35 +114,36 @@ function PassageView({
   );
   const failed = useReadingStorageStatus((s) => s.failed);
   return (
-    <section>
-      <div className="rx-catalog-toolbar">
-        <button className="rx-button" onClick={onBack}>
-          <ArrowLeft size={17} /> 지문 목록
-        </button>
-        <span className="rx-badge">
+    <section className="am-cur">
+      {pageTitle && <PageHeader title={pageTitle} />}
+      <div className="am-cur__toolbar">
+        <Button variant="ghost" onClick={onBack}>
+          <ArrowLeft size={18} aria-hidden="true" />지문 목록
+        </Button>
+        <Chip>
           검토용 초안 · {p.grade}학년 {p.semester ? `${p.semester}학기` : ""}
-        </span>
+        </Chip>
       </div>
-      <div className="rx-catalog-reading">
-        <article className="rx-catalog-paper">
-          <p className="rx-eyebrow">
+      <div className="am-cur-read">
+        <article className="am-cur-paper">
+          <p className="am-h">
             {p.subject} · {p.conceptNames.join(" · ")}
           </p>
           <h2>{p.title}</h2>
           {p.paragraphs.map((text, i) => (
-            <p className="rx-catalog-paragraph" key={i}>
-              <small>{String(i + 1).padStart(2, "0")}</small>
-              {text.replace(/<[^>]*>/g, "")}
+            <p className="am-cur-paper__para" key={i}>
+              <small className="num">{String(i + 1).padStart(2, "0")}</small>
+              <span>{text.replace(/<[^>]*>/g, "")}</span>
             </p>
           ))}
           {p.table && (
-            <div className="rx-table-scroll">
-              <table>
+            <TableWrap label={p.table.caption}>
+              <table className="ui-table">
                 <caption>{p.table.caption}</caption>
                 <thead>
                   <tr>
                     {p.table.headers.map((h, i) => (
-                      <th key={i}>{h}</th>
+                      <th scope="col" key={i}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -153,17 +157,14 @@ function PassageView({
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableWrap>
           )}
         </article>
-        <aside className="rx-catalog-activities">
-          <div className="rx-catalog-goal">
-            <LearningIllustration kind="target" />
-            <div>
-              <p className="rx-eyebrow">이 글에서 연습할 읽기</p>
-              <h3>{p.goalName || "본문의 근거를 찾아 설명하기"}</h3>
-              <p>{p.goalIds.join(" · ")}</p>
-            </div>
+        <aside className="am-cur-side">
+          <div>
+            <p className="am-h">이 글에서 연습할 읽기</p>
+            <h3>{p.goalName || "본문의 근거를 찾아 설명하기"}</h3>
+            <p className="am-fine">{p.goalIds.join(" · ")}</p>
           </div>
           {p.diagnostic ? (
             <>
@@ -172,62 +173,59 @@ function PassageView({
                 혼자 쓴 답과 근거를 먼저 남기고, 생각 시범과 단계별 힌트를
                 살펴보세요. 짝 지문에서 새로 적용한 기록도 구분해 보관합니다.
               </p>
-              <button
-                className="rx-button rx-button-primary"
-                onClick={onWorkshop}
-              >
-                진단·사고 과정 활동 열기 <ArrowRight size={17} />
-              </button>
-              <p className="rx-fine-print">
+              <Button onClick={onWorkshop}>
+                진단·사고 과정 활동 열기<ArrowRight size={18} aria-hidden="true" />
+              </Button>
+              <p className="am-fine">
                 {p.diagnostic.items.length}개 관찰 문항 · 교사 검토용 체험
               </p>
             </>
           ) : p.independentCheck ? (
             <>
               <h3>{p.independentCheck.prompt}</h3>
-              <label className="rx-field">
-                내가 생각한 답
-                <textarea
+              <Field label="내가 생각한 답">
+                <TextArea
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
                   rows={3}
                 />
-              </label>
-              <label className="rx-field">
-                본문에서 찾은 근거
-                <textarea
+              </Field>
+              <Field label="본문에서 찾은 근거">
+                <TextArea
                   value={evidence}
                   onChange={(e) => setEvidence(e.target.value)}
                   rows={3}
                 />
-              </label>
+              </Field>
               {p.teacherThinkingModel && (
                 <details
+                  className="ui-disc"
                   onToggle={(e) => {
                     if (e.currentTarget.open) setModelSeen(true);
                   }}
                 >
-                  <summary>생각하는 방법 살펴보기</summary>
-                  <blockquote>
-                    {p.teacherThinkingModel.evidenceQuote}
-                  </blockquote>
-                  <p>{p.teacherThinkingModel.reasoning}</p>
-                  <p className="rx-fine-print">
-                    시범을 열어 본 이후의 연습입니다.
-                  </p>
+                  <summary><span className="ui-disc__title">생각하는 방법 살펴보기</span></summary>
+                  <div className="ui-disc__body">
+                    <blockquote>
+                      {p.teacherThinkingModel.evidenceQuote}
+                    </blockquote>
+                    <p>{p.teacherThinkingModel.reasoning}</p>
+                    <p className="am-fine">
+                      시범을 열어 본 이후의 연습입니다.
+                    </p>
+                  </div>
                 </details>
               )}
               <h3>내 말로 정리하기</h3>
               <p>{p.writingPrompt}</p>
-              <label className="rx-field">
-                나의 설명
-                <textarea
+              <Field label="나의 설명">
+                <TextArea
                   value={writing}
                   onChange={(e) => setWriting(e.target.value)}
                   rows={4}
                 />
-              </label>
-              <p className="rx-fine-print" role="status">
+              </Field>
+              <p className="am-fine" role="status">
                 {failed
                   ? "이 브라우저에서 저장할 수 없습니다. 작성한 내용을 따로 복사해 주세요."
                   : "응답은 이 브라우저에 자동 보관됩니다."}{" "}
@@ -243,13 +241,12 @@ function PassageView({
             </p>
           )}
           {pair && (
-            <button className="rx-button rx-catalog-pair" onClick={onPair}>
-              <LearningIllustration kind="transfer" />
+            <button type="button" className="am-cur-pair" onClick={onPair}>
               <span>
-                같은 목표, 다른 글<br />
+                같은 목표, 다른 글
                 <b>{pair.title}</b>
               </span>
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </button>
           )}
         </aside>
@@ -258,7 +255,8 @@ function PassageView({
   );
 }
 
-export function CurriculumLibrary() {
+/** 교과 글 자료실. pageTitle을 주면 화면 제목(h1)까지 그린다. 다른 화면의 탭 안에 넣을 때는 주지 않는다. */
+export function CurriculumLibrary({ pageTitle }: { pageTitle?: string } = {}) {
   const [passages, setPassages] = useState<CatalogPassage[]>([]),
     [error, setError] = useState("");
   const [query, setQuery] = useState(""),
@@ -297,27 +295,29 @@ export function CurriculumLibrary() {
   if (p && revisedLesson && !frame) return <CorpusReadingStudio key={p.id} lesson={revisedLesson} initialLevel={readingLevel} onBack={()=>setSelected(null)}/>;
   if (frame)
     return (
-      <section className="rx-catalog-embedded">
-        <div className="rx-catalog-toolbar">
-          <button className="rx-button" onClick={() => setFrame(null)}>
-            <ArrowLeft size={17} /> 자료실로 돌아가기
-          </button>
+      <section className="am-cur">
+        {pageTitle && <PageHeader title={pageTitle} sub={frame.title} />}
+        <div className="am-cur__toolbar">
+          <Button variant="ghost" onClick={() => setFrame(null)}>
+            <ArrowLeft size={18} aria-hidden="true" />자료실로 돌아가기
+          </Button>
           <a
-            className="rx-text-link"
+            className="ui-btn ui-btn--ghost"
             href={frame.url}
             target="_blank"
             rel="noreferrer"
           >
-            새 창에서 보기 <ExternalLink size={16} />
+            새 창에서 보기<ExternalLink size={18} aria-hidden="true" />
           </a>
         </div>
-        <iframe title={frame.title} src={frame.url} />
+        <iframe className="am-cur-frame" title={frame.title} src={frame.url} />
       </section>
     );
   if (p)
     return (
       <PassageView
         key={p.id}
+        pageTitle={pageTitle}
         passage={p}
         pair={pair}
         onBack={() => setSelected(null)}
@@ -330,154 +330,129 @@ export function CurriculumLibrary() {
         }
       />
     );
+  const subjects = [...new Set(passages.flatMap((p) => subjectLabels(p.subject)))].sort();
+  const resetFilters = () => { setQuery(""); setGrade(""); setSubject(""); setCollection("all"); };
+  const ledgerButton = (
+    <Button
+      variant="secondary"
+      onClick={() =>
+        setFrame({
+          url: `${base}curriculum-library.html`,
+          title: "교과 개념 지도와 교육과정 원장",
+        })
+      }
+    >
+      개념·교육과정 원장<ArrowRight size={18} aria-hidden="true" />
+    </Button>
+  );
   return (
-    <section className="rx-catalog">
-      <header className="rx-catalog-banner">
-        <LearningIllustration kind="library" />
-        <div>
-          <p className="rx-eyebrow">READX CURRICULUM LIBRARY</p>
-          <h2>교과의 개념이, 읽기의 재료로.</h2>
-          <p>
-            학년과 교과를 골라 글을 만나고, 같은 읽기 목표를 다른 글에 적용해
-            보세요.
-          </p>
-        </div>
-        <button
-          className="rx-button"
-          onClick={() =>
-            setFrame({
-              url: `${base}curriculum-library.html`,
-              title: "교과 개념 지도와 교육과정 원장",
-            })
-          }
-        >
-          개념·교육과정 원장 <ArrowRight size={17} />
-        </button>
-      </header>
-      <div className="rx-catalog-counts">
-        <span>
-          <b>{passages.length || "—"}</b> 전체 지문
-        </span>
-        <span>
-          <b>
-            {passages.filter((p) => p.revisedLessonId).length || "—"}
-          </b>{" "}
-          개정 지문
-        </span>
-        <span>
-          <b>
-            {passages.reduce(
-              (n, p) => n + (p.diagnostic?.items.length || 0),
-              0,
-            ) || "—"}
-          </b>{" "}
-          사고 과정 문항
-        </span>
-        <p>교사 검수·학생 난도 보정 전의 체험 자료입니다.</p>
+    <section className="am-cur">
+      {pageTitle
+        ? <PageHeader title={pageTitle} sub="학년과 교과를 골라 글을 만나고, 같은 읽기 목표를 다른 글에 적용해 보세요." aside={ledgerButton} />
+        : <header className="am-cur__head">
+          <div>
+            <h2>교과의 개념이, 읽기의 재료로.</h2>
+            <p>
+              학년과 교과를 골라 글을 만나고, 같은 읽기 목표를 다른 글에 적용해
+              보세요.
+            </p>
+          </div>
+          {ledgerButton}
+        </header>}
+      <div className="ui-stats">
+        <Stat value={passages.length || "—"} label="전체 지문" />
+        <Stat value={passages.filter((p) => p.revisedLessonId).length || "—"} label="개정 지문" />
+        <Stat
+          value={passages.reduce((n, p) => n + (p.diagnostic?.items.length || 0), 0) || "—"}
+          label="사고 과정 문항"
+        />
       </div>
-      <div className="rx-catalog-filters">
-        <label className="rx-catalog-search">
-          <Search size={18} />
-          <input
-            aria-label="지문 검색"
+      <Notice tone="sample">교사 검수·학생 난도 보정 전의 체험 자료입니다.</Notice>
+      <div className="am-cur__filters">
+        <div className="am-cur__bar">
+          <SearchField
+            label="지문 검색"
             placeholder="제목, 교과 개념, 본문, 목표 검색"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={setQuery}
           />
-        </label>
-        <select
-          aria-label="자료 학년"
+          <Select
+            aria-label="자료 구성"
+            value={collection}
+            onChange={(e) => setCollection(e.target.value)}
+          >
+            <option value="all">전체 지문</option>
+            <option value="new">신규 집필 48편</option>
+            <option value="activity">단계별 읽기 활동 포함</option>
+          </Select>
+        </div>
+        <FilterChips
+          label="자료 학년"
           value={grade}
-          onChange={(e) => setGrade(e.target.value)}
-        >
-          <option value="">모든 학년</option>
-          {[1, 2, 3, 4, 5, 6].map((g) => (
-            <option key={g} value={g}>
-              {g}학년
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="자료 교과"
+          onChange={setGrade}
+          options={[{ value: "", label: "모든 학년" }, ...[1, 2, 3, 4, 5, 6].map((g) => ({ value: String(g), label: `${g}학년` }))]}
+        />
+        <FilterChips
+          label="자료 교과"
           value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-        >
-          <option value="">모든 교과</option>
-          {[...new Set(passages.flatMap((p) => subjectLabels(p.subject)))]
-            .sort()
-            .map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-        </select>
-        <select
-          aria-label="자료 구성"
-          value={collection}
-          onChange={(e) => setCollection(e.target.value)}
-        >
-          <option value="all">전체 지문</option>
-          <option value="new">신규 집필 48편</option>
-          <option value="activity">단계별 읽기 활동 포함</option>
-        </select>
+          onChange={setSubject}
+          options={[{ value: "", label: "모든 교과" }, ...subjects.map((s) => ({ value: s, label: s }))]}
+        />
       </div>
       <ReadingLevelReview passages={readingPassages} grade={grade} level={readingLevel} onLevel={setReadingLevel} />
       {error ? (
-        <div role="alert">
-          <p>{error}</p>
-          <button className="rx-button" onClick={() => setRetry((x) => x + 1)}>
-            다시 불러오기
-          </button>
-        </div>
+        <Notice
+          tone="danger"
+          action={<Button variant="secondary" onClick={() => setRetry((x) => x + 1)}>다시 불러오기</Button>}
+        >
+          {error}
+        </Notice>
+      ) : passages.length ? (
+        <p className="am-cur__result" role="status">{`${filtered.length}편의 글을 찾았어요.`}</p>
       ) : (
-        <p className="rx-catalog-result" role="status">
-          {passages.length
-            ? `${filtered.length}편의 글을 찾았어요.`
-            : "자료를 불러오고 있어요."}
-        </p>
+        <Busy label="자료를 불러오고 있어요." />
       )}
-      <div className="rx-catalog-grid">
-        {filtered.map((original) => {const p={...original,paragraphs:original.readingVariants?.[readingLevel] || original.paragraphs};return (
-          <button
-            className="rx-catalog-card"
-            key={p.id}
-            onClick={() => setSelected(p.id)}
-          >
-            <div className="rx-catalog-card-top">
-              <EditorialLessonCover lessonId={p.revisedLessonId} variant="shelf" fallback={<LearningIllustration
-                kind={
-                  p.subject.includes("과학")
-                    ? "search"
-                    : p.subject.includes("수학")
-                      ? "target"
-                      : p.subject.includes("사회")
-                        ? "transfer"
-                        : "book"
-                }
-              />}/>
-              <span>
-                {p.grade}학년 ·{" "}
-                {subjectLabels(p.subject).join(" · ") || p.subject}
+      {filtered.length > 0 && <ul className="am-cur__grid">
+        {filtered.map((original) => {const p={...original,paragraphs:original.readingVariants?.[readingLevel] || original.paragraphs};
+          const coverText = `${p.subject} ${p.conceptNames.join(" ")} ${p.title}`;
+          const assessed = assessPassage(p.paragraphs, p.grade, readingLevel);
+          return (
+          <li key={p.id}>
+            <button
+              type="button"
+              className="am-cur-card"
+              onClick={() => setSelected(p.id)}
+            >
+              <Cover text={coverText} title={p.title} className="am-cur-card__cover" />
+              <span className="am-cur-card__body">
+                <span className="am-cur-card__chips">
+                  <Chip>{p.grade}학년</Chip>
+                  <Chip tone={coverFor(coverText).subject}>{subjectLabels(p.subject).join(" · ") || p.subject}</Chip>
+                </span>
+                <strong>{p.title}</strong>
+                <small>{p.conceptNames.join(" · ")}</small>
+                <small className="num">{assessed.chars}자 · {p.paragraphs.length}문단 · {readingLevelLabels[readingLevel]} 대비 {assessed.lengthLabel}</small>
+                <span className="am-cur-card__foot">
+                  {p.diagnostic
+                    ? "시범 · 함께 · 스스로 읽기"
+                    : p.origin === "신규 집필"
+                      ? "읽기 · 자기 설명 활동"
+                      : "기존 읽기 자료"}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </span>
               </span>
-            </div>
-            <h3>{p.title}</h3>
-            <p>{p.conceptNames.join(" · ")}</p>
-            <p className="rx-passage-assessment">{assessPassage(p.paragraphs, p.grade, readingLevel).chars}자 · {p.paragraphs.length}문단 · {readingLevelLabels[readingLevel]} 대비 {assessPassage(p.paragraphs, p.grade, readingLevel).lengthLabel}</p>
-            <div className="rx-catalog-card-foot">
-              <span>
-                {p.diagnostic
-                  ? "시범 · 함께 · 스스로 읽기"
-                  : p.origin === "신규 집필"
-                    ? "읽기 · 자기 설명 활동"
-                    : "기존 읽기 자료"}
-              </span>
-              <ArrowRight size={17} />
-            </div>
-          </button>
+            </button>
+          </li>
         );})}
-      </div>
+      </ul>}
       {!error && passages.length > 0 && !filtered.length && (
-        <p className="rx-empty">
-          검색 조건에 맞는 글이 없어요. 다른 낱말이나 학년을 골라 보세요.
-        </p>
+        <EmptyState
+          art={<SceneShelf />}
+          title="검색 조건에 맞는 글이 없어요"
+          action={<Button variant="soft" onClick={resetFilters}>모든 글 보기</Button>}
+        >
+          다른 낱말이나 학년을 골라 보세요.
+        </EmptyState>
       )}
     </section>
   );
