@@ -243,7 +243,7 @@ flowchart LR
 }
 ```
 
-### 6.2 Tailwind CSS 테마 설정 ([courseware/webapp/tailwind.config.js](../../webapp/tailwind.config.js))
+### 6.2 Tailwind CSS 테마 설정 (courseware/webapp/tailwind.config.js(2026-12 전면 개편 때 삭제))
 ```javascript
 /** @type {import('tailwindcss').Config} */
 export default {

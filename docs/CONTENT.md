@@ -1,6 +1,6 @@
 # 데이터와 콘텐츠 안내
 
-기준일: 2026-11-18. 수량의 단위와 승인 상태를 함께 확인한다.
+기준일: 2026-12-10. 수량의 단위와 승인 상태를 함께 확인한다.
 
 | 자산 | 기준 경로 | 의미 |
 | --- | --- | --- |
@@ -8,11 +8,15 @@
 | 초기 슬롯 | `data/item_bank/`, `webapp/src/data/commercialMasterData.json` | 설명문 96 + 공통 기초 36 = 132슬롯 |
 | 교육과정 | `data/curriculum_2022/` | 성취기준·교과 개념·배치 원장·개정 지문 |
 | 개정 읽기 | `data/curriculum_2022/revisions/` | 144지문·432개 수준별 변형·720개 기본 연습 문항 |
+| 확인용 새 글 | `data/curriculum_2022/check_passages/` | 1~6학년 정규 목표 96개 × 독립 확인 B·전이 확인 C = 192편. 모두 초안, 미게시 |
 | 확장 원고 | `data/content_authoring/` | 제작분별 원고·편집 이력·README |
+| 표지·상황 그림 | `webapp/src/ui/art.tsx`, `art-extra.tsx` | 직접 그린 SVG. 검수용 `docs/design/art-gallery/index.html` |
 | 교재 전달본 | `output/pilot-v2/`, `output/expansion-v2-*/` | 학생/교사 HTML·활동지·검증 결과 |
 | 자료실 입력 | `outputs/01a138a0-43ff-7451-bf36-fcef9c677ac6/curriculum-library.html` | 앱 빌드가 읽는 HTML 입력 |
 
 2026-11-18 공급 보고서 기준 국어 V2는 대표 제작분과 확장 01~10를 합해 **342자료·1,478문항·72기능**이다. 승인 자료 0, 학생 보정 자료 0이며 기존 batch03·계획·버전 이력은 이 합계에서 제외한다.
+
+확인용 새 글은 [폴더 안내](../data/curriculum_2022/check_passages/README.md)와 [검수 대기 목록](../data/curriculum_2022/check_passages/REVIEW_QUEUE.md)을 따르며 `python -I -X utf8 scripts/check_g12_check_passages.py`로 검사한다. `passage_corpus.json`은 바꾸지 않았다. 다음에 만들 글·그림·음성의 범위와 순서는 [글·에셋 추가 계획](CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md)에 제안으로 적었다.
 
 각 제작분 README와 `sets.json`이 원고 범위의 기준이다. 전체 공급 현황은 `output/content-bank-v2/readiness.json`과 [제작 계획](CONTENT_PRODUCTION_PLAN_2026-11-14.md)을 따른다. 원고 존재는 앱 연결·교사 승인·학생 보정 완료를 뜻하지 않는다.
 

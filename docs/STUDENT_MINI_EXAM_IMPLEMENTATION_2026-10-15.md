@@ -64,6 +64,6 @@
 
 - [시험과 확인 지문](../webapp/src/data/miniExams.ts)
 - [타입](../webapp/src/types/miniExam.ts), [채점과 목표 계산](../webapp/src/services/miniExam.ts), [저장과 활동 상태](../webapp/src/store/useStudentAssessment.ts)
-- [대시보드와 학습 화면](../webapp/src/components/student/StudentAssessmentHub.tsx), [학생 홈 연결](../webapp/src/components/student/StudentJourneyHub.tsx), [스타일](../webapp/src/student-assessment.css)
+- [대시보드와 학습 화면](../webapp/src/components/student/StudentAssessmentHub.tsx), 학생 홈 연결(`StudentJourneyHub.tsx`, 2026-12 전면 개편 때 삭제), 스타일(`student-assessment.css`, 2026-12 전면 개편 때 삭제)
 - [회귀 검사](../webapp/tests/miniExam.test.tsx)
 - [대시보드 화면](../output/student-assessment/dashboard-desktop.jpg), [모바일 화면](../output/student-assessment/dashboard-mobile.jpg)

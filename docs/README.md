@@ -1,16 +1,22 @@
 # Read X 문서 목차
 
-정리 기준: 2026-11-18. 현재 안내 → 세부 구현 → 날짜별 기록 순서로 읽습니다. 날짜별 문서는 당시 상태를 보존하며 최신 코드의 완료 증거로 일괄 해석하지 않습니다.
+정리 기준: 2026-12-10. 현재 안내 → 세부 구현 → 날짜별 기록 순서로 읽습니다. 날짜별 문서는 당시 상태를 보존하며 최신 코드의 완료 증거로 일괄 해석하지 않습니다.
 
 [프로젝트 README](../README.md) · [최신 현황](PROJECT_STATUS.md) · [실행 방법](DEVELOPMENT.md) · [공개 계획](GITHUB_PUBLICATION_PLAN_2026-11-18.md)
 
 ## 문서 우선순위
 
-현재 실행은 개발 환경·구조·현황, 디자인은 Read X v3를 따릅니다. 과거 PRD의 Firebase·PWA·WASM·예상 출시 일정은 계획 자료입니다. `output/`의 교재·리포트는 검토용 산출물이며 실제 학생 자료를 추가하지 않습니다. 제외한 작업 로그·배포 압축본 경로는 본문에서 코드로 표기합니다.
+현재 실행은 개발 환경·구조·현황을 따릅니다. 화면은 2026-12 전면 개편 뒤의 [화면 만드는 규칙](../webapp/src/ui/README.md)이 기준이며, Read X v3와 그 이전 디자인 문서는 과거 기록입니다. Firebase 서비스 모드는 [배포 안내](DEPLOYMENT.md#firebase-서비스-read-x)가 기준이고, 과거 PRD의 Firebase 설계·PWA·WASM·예상 출시 일정은 계획 자료입니다. `output/`의 교재·리포트는 검토용 산출물이며 실제 학생 자료를 추가하지 않습니다. 제외한 작업 로그·배포 압축본 경로는 본문에서 코드로 표기합니다.
 
 ## 현재 안내
 
 - [GitHub 공개 검증 기록](PUBLICATION_VERIFICATION_2026-11-18.md)
+- [Read X 화면 만드는 규칙](<../webapp/src/ui/README.md>) — `webapp/src/ui/README.md` (현재 디자인 기준)
+- [Read X UI/UX 제로베이스 개편: 조사와 계획](<UIUX_ZERO_BASE_REDESIGN_PLAN_2026-12-08.md>) — `docs/UIUX_ZERO_BASE_REDESIGN_PLAN_2026-12-08.md`
+- [Read X 메인페이지 계획](<MAIN_PAGE_INTRO_PLAN_2026-12-10.md>) — `docs/MAIN_PAGE_INTRO_PLAN_2026-12-10.md`
+- [글·에셋 추가 계획](<CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md>) — `docs/CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md`
+- [확인용 새 글 (독립 확인 B · 전이 확인 C)](<../data/curriculum_2022/check_passages/README.md>) — `data/curriculum_2022/check_passages/README.md`
+- [확인용 새 글 검수 대기 목록](<../data/curriculum_2022/check_passages/REVIEW_QUEUE.md>) — `data/curriculum_2022/check_passages/REVIEW_QUEUE.md`
 
 - [변경 기록](<../CHANGELOG.md>) — `CHANGELOG.md`
 - [CI_AND_UI_UX_THEME_KIT_MASTER](<../CI_AND_UI_UX_THEME_KIT_MASTER.md>) — `CI_AND_UI_UX_THEME_KIT_MASTER.md`
@@ -94,6 +100,12 @@
 - [ReadX 사고구술과 어노테이션 학습 경험 상세 설계](<THINK_ALOUD_ANNOTATION_EXPERIENCE_SPEC_2026-10-15.md>) — `docs/THINK_ALOUD_ANNOTATION_EXPERIENCE_SPEC_2026-10-15.md`
 
 ## 브랜드·UI 설계와 구현
+
+2026-12 전면 개편 자료입니다. 이 아래 목록의 나머지 문서는 개편 이전 디자인의 기록입니다.
+
+- [디자인 방향 비교 시안](<design/redesign-directions/index.html>) — `docs/design/redesign-directions/index.html`
+- [메인페이지 초안과 적용 메모](<design/main-page-intro/README.md>) — `docs/design/main-page-intro/README.md`
+- [표지 오브제·상황 그림 모음](<design/art-gallery/index.html>) — `docs/design/art-gallery/index.html`
 
 - [ReadX Reading Garden UI 업데이트](<READING_GARDEN_UI_UPDATE_2026-11-14.md>) — `docs/READING_GARDEN_UI_UPDATE_2026-11-14.md`
 - [ReadX 디자인 시스템 v2 — 구현 및 검증 기록](<READX_DESIGN_SYSTEM_V2.md>) — `docs/READX_DESIGN_SYSTEM_V2.md`

@@ -80,7 +80,7 @@ RoCAT의 공개 결과 이미지는 레벨 비교, 네 영역 요약, 학습 전
 | 학부모 리포트 | 교사와 같은 정량 컴포넌트, 6개 지표·루브릭·추이가 먼저 등장 | 부모가 이해할 해석과 사례를 앞에 배치할 필요 |
 | 저장·운영 | 브라우저 저장, 내보내기, 일부 실패·복구 처리 | 계정·기관 권한·서버 제출·동기화 필요 |
 
-근거: [학생 홈](../webapp/src/components/student/StudentJourneyHub.tsx), [시험 허브](../webapp/src/components/student/StudentAssessmentHub.tsx), [미니시험 기록](../webapp/src/store/useStudentAssessment.ts), [가상 리포트 기록](../webapp/src/data/demoReportRecords.ts), [공통 리포트](../webapp/src/components/common/QuantifiedReport.tsx), [집계 계산](../webapp/src/services/reportMetrics.ts), [현재 저장 서비스](../webapp/src/services/firebaseDbService.ts).
+근거: 학생 홈(`StudentJourneyHub.tsx`, 2026-12 전면 개편 때 삭제), [시험 허브](../webapp/src/components/student/StudentAssessmentHub.tsx), [미니시험 기록](../webapp/src/store/useStudentAssessment.ts), [가상 리포트 기록](../webapp/src/data/demoReportRecords.ts), [공통 리포트](../webapp/src/components/common/QuantifiedReport.tsx), [집계 계산](../webapp/src/services/reportMetrics.ts), [현재 저장 서비스](../webapp/src/services/firebaseDbService.ts).
 
 저장된 [교사 리포트 캡처](../output/quantified-reports/teacher-desktop.jpg)는 지표의 분자·분모와 근거를 상세히 설명하고 있어 재사용 가치가 있다. [학부모 모바일 캡처](../output/quantified-reports/parent-mobile.jpg)는 375×4487px로 길어, 내용을 요약하고 상세를 펼치는 구성의 검토가 필요하다. [학생 대시보드 캡처](../output/student-assessment/dashboard-desktop.jpg)는 성적·목표·보충학습의 연결을 이미 갖추고 있다. 저장된 캡처의 관찰이며 현재 실기기 성능 측정은 아니다.
 

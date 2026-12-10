@@ -472,11 +472,11 @@ AI는 학생의 성취를 확정하거나 교사 없이 자유 응답을 최종 
 | [브랜드와 테마](./CI_AND_UI_UX_THEME_KIT_MASTER.md) | 기존 브랜드 방향과 색·지면 체계 |
 | [기존 UX 조사](../research/courseware_track4_commercial_product_ux_tei_dashboard_research.md) | 초기 벤치마크. 제품별 현재 동작은 이번 공식 자료로 보정 |
 | [App](../webapp/src/App.tsx) | 현재 역할·학습 모드 연결과 체험 안내 |
-| [학생 헤더](../webapp/src/components/layout/StudentHeader.tsx), [학생 과제함](../webapp/src/components/student/StudentJourneyHub.tsx) | 학생의 메뉴 밀도와 실제 진입점 |
+| 학생 헤더(`StudentHeader.tsx`, 2026-12 전면 개편 때 삭제), 학생 과제함(`StudentJourneyHub.tsx`, 2026-12 전면 개편 때 삭제) | 학생의 메뉴 밀도와 실제 진입점 |
 | [독서 화면](../webapp/src/components/student/SplitScreenStudio.tsx) | 기본 탭, 반응형 배치, 단서 선택·쓰기 연결 |
 | [쓰기 응답](../webapp/src/components/tei/GuidedResponse.tsx) | 자유 응답과 기기 초안, 교사 검토 필요 상태 |
-| [교사 화면](../webapp/src/components/teacher/TeacherJourneyHub.tsx), [교실 시뮬레이션](../webapp/src/components/teacher/LiveClassroomCockpit.tsx) | 체험 배정, 고정 현황, 난수 기반 화면 |
-| [부모 화면](../webapp/src/components/parent/ParentJourneyHub.tsx), [부모 헤더](../webapp/src/components/layout/ParentHeader.tsx) | 활동·성장 예시와 진단 지표 노출 |
+| 교사 화면(`TeacherJourneyHub.tsx`, 2026-12 전면 개편 때 삭제), 교실 시뮬레이션(`LiveClassroomCockpit.tsx`, 2026-12 전면 개편 때 삭제) | 체험 배정, 고정 현황, 난수 기반 화면 |
+| [부모 화면](../webapp/src/components/parent/ParentJourneyHub.tsx), 부모 헤더(`ParentHeader.tsx`, 2026-12 전면 개편 때 삭제) | 활동·성장 예시와 진단 지표 노출 |
 | [관리자 화면](../webapp/src/components/admin/ItemBankAdminStudio.tsx) | 자료실·검증·좌석 관리의 혼합 구조 |
 | [저장소](../webapp/src/store/useCoursewareStore.ts), [서비스](../webapp/src/services/firebaseDbService.ts) | 체험 저장, 공식 완료 미연결, 인증·클라우드 미구현 |
 | [콘텐츠 모델](../webapp/src/types/contentLibrary.ts), [자료실](../webapp/src/data/contentLibrary.ts), [과정 집계](../webapp/src/services/processEvidence.ts) | 목표·개념·지문 분리와 단계별 관찰 모델 |

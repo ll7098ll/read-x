@@ -1,6 +1,6 @@
 # Read X 메인페이지 계획: "전체를 소개하는 첫 화면"
 
-작성일: 2026-12-10 · 상태: 계획(구현 전)
+작성일: 2026-12-10 · 상태: 구현됨(`webapp/src/next/Landing.tsx`, 2026-12-10 `main` 반영). 아래 본문은 구현 전에 쓴 계획 그대로다.
 적용 대상: 전면 개편 작업본(워크트리 `redesign-ui-ux-baefe6`)의 `webapp/src/next/PublicPages.tsx` → `Landing()` 과 `public.css`
 전제: [전면 개편 계획](UIUX_ZERO_BASE_REDESIGN_PLAN_2026-12-08.md)의 방향 A "선명한 스튜디오", `src/ui` 부품·토큰만 사용
 
