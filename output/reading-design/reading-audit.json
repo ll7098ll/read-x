@@ -34,7 +34,7 @@
       "count": 26,
       "baselineMedian": 398,
       "min": 840,
-      "median": 907.5,
+      "median": 898,
       "max": 948,
       "belowStandard": 0
     },
@@ -51,8 +51,8 @@
       "grade": 6,
       "count": 26,
       "baselineMedian": 751,
-      "min": 1413,
-      "median": 1493,
+      "min": 1416,
+      "median": 1496,
       "max": 1642,
       "belowStandard": 0
     }
@@ -1491,7 +1491,7 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 2045,
+          "chars": 2046,
           "words": 516,
           "paragraphs": 13,
           "sentences": 43,
@@ -1635,11 +1635,11 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 2114,
-          "words": 532,
+          "chars": 2112,
+          "words": 531,
           "paragraphs": 14,
           "sentences": 42,
-          "wordsPerSentence": 12.7,
+          "wordsPerSentence": 12.6,
           "range": [
             1800,
             2300
@@ -1851,7 +1851,7 @@
       "baselineChars": 321,
       "assessment": {
         "supported": {
-          "chars": 435,
+          "chars": 436,
           "words": 106,
           "paragraphs": 4,
           "sentences": 12,
@@ -1863,7 +1863,7 @@
           "lengthLabel": "분량 범위 안"
         },
         "standard": {
-          "chars": 674,
+          "chars": 675,
           "words": 165,
           "paragraphs": 6,
           "sentences": 18,
@@ -1875,7 +1875,7 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 943,
+          "chars": 944,
           "words": 232,
           "paragraphs": 8,
           "sentences": 26,
@@ -2499,7 +2499,7 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1531,
+          "chars": 1532,
           "words": 379,
           "paragraphs": 10,
           "sentences": 33,
@@ -2643,11 +2643,11 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 2056,
-          "words": 513,
+          "chars": 2050,
+          "words": 511,
           "paragraphs": 14,
           "sentences": 44,
-          "wordsPerSentence": 11.7,
+          "wordsPerSentence": 11.6,
           "range": [
             1800,
             2300
@@ -4673,11 +4673,11 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 983,
-          "words": 247,
+          "chars": 924,
+          "words": 233,
           "paragraphs": 8,
-          "sentences": 22,
-          "wordsPerSentence": 11.2,
+          "sentences": 21,
+          "wordsPerSentence": 11.1,
           "range": [
             850,
             1100
@@ -5841,11 +5841,11 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1294,
-          "words": 318,
+          "chars": 1227,
+          "words": 302,
           "paragraphs": 9,
-          "sentences": 29,
-          "wordsPerSentence": 11,
+          "sentences": 28,
+          "wordsPerSentence": 10.8,
           "range": [
             1100,
             1400
@@ -5868,11 +5868,11 @@
       "baselineChars": 440,
       "assessment": {
         "supported": {
-          "chars": 675,
-          "words": 168,
+          "chars": 612,
+          "words": 152,
           "paragraphs": 5,
-          "sentences": 15,
-          "wordsPerSentence": 11.2,
+          "sentences": 14,
+          "wordsPerSentence": 10.9,
           "range": [
             550,
             800
@@ -5880,11 +5880,11 @@
           "lengthLabel": "분량 범위 안"
         },
         "standard": {
-          "chars": 931,
-          "words": 231,
+          "chars": 868,
+          "words": 215,
           "paragraphs": 7,
-          "sentences": 21,
-          "wordsPerSentence": 11,
+          "sentences": 20,
+          "wordsPerSentence": 10.8,
           "range": [
             800,
             1100
@@ -5892,11 +5892,11 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1297,
-          "words": 322,
+          "chars": 1234,
+          "words": 306,
           "paragraphs": 9,
-          "sentences": 29,
-          "wordsPerSentence": 11.1,
+          "sentences": 28,
+          "wordsPerSentence": 10.9,
           "range": [
             1100,
             1400
@@ -5916,7 +5916,7 @@
       "baselineChars": 548,
       "assessment": {
         "supported": {
-          "chars": 859,
+          "chars": 858,
           "words": 221,
           "paragraphs": 6,
           "sentences": 18,
@@ -5928,7 +5928,7 @@
           "lengthLabel": "분량 범위 안"
         },
         "standard": {
-          "chars": 1151,
+          "chars": 1150,
           "words": 299,
           "paragraphs": 8,
           "sentences": 23,
@@ -5940,7 +5940,7 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1519,
+          "chars": 1518,
           "words": 392,
           "paragraphs": 10,
           "sentences": 29,
@@ -6242,7 +6242,7 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1576,
+          "chars": 1577,
           "words": 389,
           "paragraphs": 11,
           "sentences": 35,
@@ -6341,11 +6341,11 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1580,
-          "words": 406,
+          "chars": 1575,
+          "words": 404,
           "paragraphs": 10,
           "sentences": 31,
-          "wordsPerSentence": 13.1,
+          "wordsPerSentence": 13,
           "range": [
             1500,
             1900
@@ -6392,7 +6392,7 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1518,
+          "chars": 1519,
           "words": 373,
           "paragraphs": 10,
           "sentences": 32,
@@ -6442,7 +6442,7 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1537,
+          "chars": 1538,
           "words": 388,
           "paragraphs": 10,
           "sentences": 36,
@@ -6640,8 +6640,8 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1532,
-          "words": 380,
+          "chars": 1530,
+          "words": 379,
           "paragraphs": 10,
           "sentences": 33,
           "wordsPerSentence": 11.5,
@@ -6688,11 +6688,11 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1537,
-          "words": 370,
+          "chars": 1534,
+          "words": 369,
           "paragraphs": 10,
           "sentences": 29,
-          "wordsPerSentence": 12.8,
+          "wordsPerSentence": 12.7,
           "range": [
             1500,
             1900
@@ -6765,8 +6765,8 @@
       "baselineChars": 716,
       "assessment": {
         "supported": {
-          "chars": 1022,
-          "words": 254,
+          "chars": 1025,
+          "words": 255,
           "paragraphs": 7,
           "sentences": 21,
           "wordsPerSentence": 12.1,
@@ -6777,8 +6777,8 @@
           "lengthLabel": "분량 범위 안"
         },
         "standard": {
-          "chars": 1413,
-          "words": 354,
+          "chars": 1416,
+          "words": 355,
           "paragraphs": 10,
           "sentences": 30,
           "wordsPerSentence": 11.8,
@@ -6789,8 +6789,8 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1848,
-          "words": 459,
+          "chars": 1851,
+          "words": 460,
           "paragraphs": 13,
           "sentences": 39,
           "wordsPerSentence": 11.8,
@@ -6968,11 +6968,11 @@
       "baselineChars": 687,
       "assessment": {
         "supported": {
-          "chars": 1094,
-          "words": 272,
+          "chars": 1100,
+          "words": 273,
           "paragraphs": 7,
           "sentences": 23,
-          "wordsPerSentence": 11.8,
+          "wordsPerSentence": 11.9,
           "range": [
             900,
             1200
@@ -6980,11 +6980,11 @@
           "lengthLabel": "분량 범위 안"
         },
         "standard": {
-          "chars": 1493,
-          "words": 375,
+          "chars": 1499,
+          "words": 376,
           "paragraphs": 10,
           "sentences": 32,
-          "wordsPerSentence": 11.7,
+          "wordsPerSentence": 11.8,
           "range": [
             1400,
             1800
@@ -6992,8 +6992,8 @@
           "lengthLabel": "분량 범위 안"
         },
         "challenge": {
-          "chars": 1926,
-          "words": 482,
+          "chars": 1932,
+          "words": 483,
           "paragraphs": 13,
           "sentences": 41,
           "wordsPerSentence": 11.8,

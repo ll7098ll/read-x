@@ -841,7 +841,7 @@
       "id": "explain-0",
       "passageId": "g1-d-soap",
       "skill": "connect",
-      "prompt": "글을 보고 왜 그렇게 생각했는지 짧게 쓰거나 선생님에게 말해 주세요.",
+      "prompt": "비누를 다시 잡은 까닭을 글에서 찾아 짧게 쓰거나 선생님에게 말해 주세요.",
       "options": [],
       "evidence": [
         0
@@ -880,10 +880,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -902,7 +904,7 @@
       "id": "explain-1",
       "passageId": "g1-d-hat",
       "skill": "connect",
-      "prompt": "글을 보고 왜 그렇게 생각했는지 짧게 쓰거나 선생님에게 말해 주세요.",
+      "prompt": "모자를 손으로 잡은 까닭을 글에서 찾아 짧게 쓰거나 선생님에게 말해 주세요.",
       "options": [],
       "evidence": [
         0
@@ -941,10 +943,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -1377,7 +1381,7 @@
       "id": "explain-0",
       "passageId": "g1-d-clay",
       "skill": "connect",
-      "prompt": "글을 보고 왜 그렇게 생각했는지 짧게 쓰거나 선생님에게 말해 주세요.",
+      "prompt": "젖은 찰흙 작품을 지금 상자에 넣어도 될까요? 까닭을 짧게 쓰거나 선생님에게 말해 주세요.",
       "options": [],
       "evidence": [
         0
@@ -1416,10 +1420,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -1438,7 +1444,7 @@
       "id": "explain-1",
       "passageId": "g1-d-star",
       "skill": "connect",
-      "prompt": "글을 보고 왜 그렇게 생각했는지 짧게 쓰거나 선생님에게 말해 주세요.",
+      "prompt": "별 이름표와 동그라미 이름표는 각각 어디에 붙이나요? 짧게 쓰거나 선생님에게 말해 주세요.",
       "options": [],
       "evidence": [
         0
@@ -1477,10 +1483,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -6303,7 +6311,7 @@
       "id": "explain-0",
       "passageId": "g2-d-color",
       "skill": "connect",
-      "prompt": "글을 보고 왜 그렇게 생각했는지 짧게 쓰거나 선생님에게 말해 주세요.",
+      "prompt": "색연필을 빨리 찾을 수 있었던 까닭을 글에서 찾아 짧게 써 주세요.",
       "options": [],
       "evidence": [
         0
@@ -6342,10 +6350,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -6364,7 +6374,7 @@
       "id": "explain-1",
       "passageId": "g2-d-plant",
       "skill": "connect",
-      "prompt": "글을 보고 왜 그렇게 생각했는지 짧게 쓰거나 선생님에게 말해 주세요.",
+      "prompt": "막대를 세워 줄기를 받친 까닭을 글에서 찾아 짧게 써 주세요.",
       "options": [],
       "evidence": [
         0
@@ -6403,10 +6413,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -6839,7 +6851,7 @@
       "id": "explain-0",
       "passageId": "g2-d-stamp",
       "skill": "connect",
-      "prompt": "글을 보고 왜 그렇게 생각했는지 짧게 쓰거나 선생님에게 말해 주세요.",
+      "prompt": "지우가 도장을 받으려면 어떻게 해야 하나요? 그렇게 생각한 까닭도 짧게 써 주세요.",
       "options": [],
       "evidence": [
         0
@@ -6878,10 +6890,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -6900,7 +6914,7 @@
       "id": "explain-1",
       "passageId": "g2-d-bookmark",
       "skill": "connect",
-      "prompt": "글을 보고 왜 그렇게 생각했는지 짧게 쓰거나 선생님에게 말해 주세요.",
+      "prompt": "민수에게 알맞은 책갈피는 무엇인가요? 그렇게 고른 까닭도 짧게 써 주세요.",
       "options": [],
       "evidence": [
         0
@@ -6939,10 +6953,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -12387,7 +12403,7 @@
       "id": "explain-0",
       "passageId": "bag",
       "skill": "connect",
-      "prompt": "이 글의 사건이나 정보를 두 가지 이상 연결해서 설명하고, 근거가 되는 문단을 골라 주세요.",
+      "prompt": "지우가 가방을 교실 안쪽으로 옮긴 까닭을 두 문단의 내용을 이어 설명하고, 근거가 되는 문단을 골라 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -12429,10 +12445,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -12452,7 +12470,7 @@
       "id": "explain-1",
       "passageId": "seed",
       "skill": "connect",
-      "prompt": "이 글의 사건이나 정보를 두 가지 이상 연결해서 설명하고, 근거가 되는 문단을 골라 주세요.",
+      "prompt": "수아가 오늘 아침 물을 준 까닭을 물 주는 규칙과 오늘 흙의 상태를 이어 설명하고, 근거가 되는 문단을 골라 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -12494,10 +12512,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -13097,7 +13117,7 @@
       "id": "explain-0",
       "passageId": "bridge",
       "skill": "connect",
-      "prompt": "이 글의 사건이나 정보를 두 가지 이상 연결해서 설명하고, 근거가 되는 문단을 골라 주세요.",
+      "prompt": "유나가 평소보다 4분 일찍 출발한 까닭을 길마다 걸리는 시간과 오늘 상황을 이어 설명하고, 근거가 되는 문단을 골라 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -13139,10 +13159,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -13162,7 +13184,7 @@
       "id": "explain-1",
       "passageId": "poster",
       "skill": "connect",
-      "prompt": "이 글의 사건이나 정보를 두 가지 이상 연결해서 설명하고, 근거가 되는 문단을 골라 주세요.",
+      "prompt": "준비물을 잊은 친구가 줄어든 것을 글씨 크기만의 효과라고 할 수 있을까요? 까닭을 설명하고, 근거가 되는 문단을 골라 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -13204,10 +13226,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -18689,7 +18713,7 @@
       "id": "explain-0",
       "passageId": "bag",
       "skill": "connect",
-      "prompt": "이 글의 사건이나 정보를 두 가지 이상 연결해서 설명하고, 근거가 되는 문단을 골라 주세요.",
+      "prompt": "지우가 가방을 둘 곳을 정하는 방법을 비가 들어온 날과 비가 그친 날로 나누어 설명하고, 근거가 되는 문단을 골라 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -18736,10 +18760,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -18760,7 +18786,7 @@
       "id": "explain-1",
       "passageId": "seed",
       "skill": "connect",
-      "prompt": "이 글의 사건이나 정보를 두 가지 이상 연결해서 설명하고, 근거가 되는 문단을 골라 주세요.",
+      "prompt": "수아가 물을 주는 방법과 관찰 기록에 적는 내용을 함께 설명하고, 근거가 되는 문단을 골라 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -18807,10 +18833,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -19429,7 +19457,7 @@
       "id": "explain-0",
       "passageId": "bridge",
       "skill": "connect",
-      "prompt": "이 글의 사건이나 정보를 두 가지 이상 연결해서 설명하고, 근거가 되는 문단을 골라 주세요.",
+      "prompt": "유나가 도서실에 가는 방법을 다리가 막힌 경우와 공원 길까지 막힌 경우로 나누어 설명하고, 근거가 되는 문단을 골라 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -19476,10 +19504,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -19500,7 +19530,7 @@
       "id": "explain-1",
       "passageId": "poster",
       "skill": "connect",
-      "prompt": "이 글의 사건이나 정보를 두 가지 이상 연결해서 설명하고, 근거가 되는 문단을 골라 주세요.",
+      "prompt": "준비물을 잊은 친구가 줄어든 것을 글씨 크기만의 효과라고 단정하기 어려운 까닭을 두 가지 이상 설명하고, 근거가 되는 문단을 골라 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -19547,10 +19577,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -24575,7 +24607,7 @@
     "title": "도구의 표시",
     "paragraphs": [
       "도구함에는 측정 도구와 꾸미기 도구를 나누어 넣는다. 자는 측정 도구, 색종이는 꾸미기 도구이다.",
-      "글의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다."
+      "이름의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다. 이름이 길거나 비슷해도 도구가 하는 일은 다를 수 있기 때문이다."
     ],
     "question": {
       "id": "g5-d-label-q0",
@@ -24595,7 +24627,7 @@
       "evidenceQuotes": [
         {
           "paragraph": 1,
-          "text": "글의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다."
+          "text": "이름의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다. 이름이 길거나 비슷해도 도구가 하는 일은 다를 수 있기 때문이다."
         }
       ],
       "explanation": "목적은 그 도구를 써서 무엇을 하려는지를 뜻한다.",
@@ -24609,7 +24641,7 @@
       "difficulty": {
         "band": "입문",
         "basis": "편집상 요구 분석 · 학생 정답률로 보정하기 전",
-        "chars": 87,
+        "chars": 125,
         "paragraphs": 2,
         "conditions": 0,
         "requiredParagraphs": 1,
@@ -24628,10 +24660,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "본문의 ‘글의 길이’를 ‘이름의 길이’로 고치고 까닭 문장을 보탬"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": true
     }
@@ -24645,7 +24679,7 @@
     "title": "도구의 표시",
     "paragraphs": [
       "도구함에는 측정 도구와 꾸미기 도구를 나누어 넣는다. 자는 측정 도구, 색종이는 꾸미기 도구이다.",
-      "글의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다."
+      "이름의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다. 이름이 길거나 비슷해도 도구가 하는 일은 다를 수 있기 때문이다."
     ],
     "question": {
       "id": "g5-d-label-q1",
@@ -24679,7 +24713,7 @@
       "difficulty": {
         "band": "입문",
         "basis": "편집상 요구 분석 · 학생 정답률로 보정하기 전",
-        "chars": 87,
+        "chars": 125,
         "paragraphs": 2,
         "conditions": 0,
         "requiredParagraphs": 1,
@@ -24698,10 +24732,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "본문의 ‘글의 길이’를 ‘이름의 길이’로 고치고 까닭 문장을 보탬"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": true
     }
@@ -24715,7 +24751,7 @@
     "title": "도구의 표시",
     "paragraphs": [
       "도구함에는 측정 도구와 꾸미기 도구를 나누어 넣는다. 자는 측정 도구, 색종이는 꾸미기 도구이다.",
-      "글의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다."
+      "이름의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다. 이름이 길거나 비슷해도 도구가 하는 일은 다를 수 있기 때문이다."
     ],
     "question": {
       "id": "g5-d-label-q2",
@@ -24740,7 +24776,7 @@
         },
         {
           "paragraph": 1,
-          "text": "글의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다."
+          "text": "이름의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다. 이름이 길거나 비슷해도 도구가 하는 일은 다를 수 있기 때문이다."
         }
       ],
       "explanation": "도구를 사용하는 목적이 분류 기준이며 이름의 글자 수가 기준은 아니다.",
@@ -24754,7 +24790,7 @@
       "difficulty": {
         "band": "기본",
         "basis": "편집상 요구 분석 · 학생 정답률로 보정하기 전",
-        "chars": 87,
+        "chars": 125,
         "paragraphs": 2,
         "conditions": 0,
         "requiredParagraphs": 2,
@@ -24773,10 +24809,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "본문의 ‘글의 길이’를 ‘이름의 길이’로 고치고 까닭 문장을 보탬"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": true
     }
@@ -24790,7 +24828,7 @@
     "title": "도구의 표시",
     "paragraphs": [
       "도구함에는 측정 도구와 꾸미기 도구를 나누어 넣는다. 자는 측정 도구, 색종이는 꾸미기 도구이다.",
-      "글의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다."
+      "이름의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다. 이름이 길거나 비슷해도 도구가 하는 일은 다를 수 있기 때문이다."
     ],
     "question": {
       "id": "g5-d-label-q3",
@@ -24815,7 +24853,7 @@
         },
         {
           "paragraph": 1,
-          "text": "글의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다."
+          "text": "이름의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다. 이름이 길거나 비슷해도 도구가 하는 일은 다를 수 있기 때문이다."
         }
       ],
       "explanation": "이름의 겉모양만으로 실제 기능이 같다고 보장할 수 없어서 쓰임을 확인한다.",
@@ -24829,7 +24867,7 @@
       "difficulty": {
         "band": "기본",
         "basis": "편집상 요구 분석 · 학생 정답률로 보정하기 전",
-        "chars": 87,
+        "chars": 125,
         "paragraphs": 2,
         "conditions": 0,
         "requiredParagraphs": 2,
@@ -24848,10 +24886,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "본문의 ‘글의 길이’를 ‘이름의 길이’로 고치고 까닭 문장을 보탬"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": true
     }
@@ -25157,13 +25197,13 @@
     "title": "도구의 표시",
     "paragraphs": [
       "도구함에는 측정 도구와 꾸미기 도구를 나누어 넣는다. 자는 측정 도구, 색종이는 꾸미기 도구이다.",
-      "글의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다."
+      "이름의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다. 이름이 길거나 비슷해도 도구가 하는 일은 다를 수 있기 때문이다."
     ],
     "question": {
       "id": "explain-0",
       "passageId": "g5-d-label",
       "skill": "integrate",
-      "prompt": "두 가지 이상의 정보와 근거를 연결해 설명해 주세요.",
+      "prompt": "도구를 분류할 때 이름의 길이보다 쓰는 목적을 살펴야 하는 까닭을 글의 예와 이어 설명해 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -25177,7 +25217,7 @@
         },
         {
           "paragraph": 1,
-          "text": "글의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다."
+          "text": "이름의 길이만 보고 분류하지 않고 도구를 쓰는 목적을 살핀다. 이름이 길거나 비슷해도 도구가 하는 일은 다를 수 있기 때문이다."
         }
       ],
       "explanation": "실제 도구의 목적을 기준으로 나누므로 이름 글자 수만 보고 분류하면 안 된다.",
@@ -25186,7 +25226,7 @@
       "difficulty": {
         "band": "기본",
         "basis": "편집상 요구 분석 · 학생 정답률로 보정하기 전",
-        "chars": 87,
+        "chars": 125,
         "paragraphs": 2,
         "conditions": 0,
         "requiredParagraphs": 2,
@@ -25205,10 +25245,13 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘",
+        "본문의 ‘글의 길이’를 ‘이름의 길이’로 고치고 까닭 문장을 보탬"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -25228,7 +25271,7 @@
       "id": "explain-1",
       "passageId": "g5-d-park",
       "skill": "integrate",
-      "prompt": "두 가지 이상의 정보와 근거를 연결해 설명해 주세요.",
+      "prompt": "이 관찰 기록으로 말할 수 있는 것과 말할 수 없는 것을 하나씩 설명해 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -25270,10 +25313,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -25875,7 +25920,7 @@
       "id": "explain-0",
       "passageId": "g5-d-rules",
       "skill": "integrate",
-      "prompt": "두 가지 이상의 정보와 근거를 연결해 설명해 주세요.",
+      "prompt": "이 행사가 예정대로 열릴 수 있는지 판단하고, 규칙과 지금 상황을 이어 까닭을 설명해 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -25917,10 +25962,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -25940,7 +25987,7 @@
       "id": "explain-1",
       "passageId": "g5-d-poster",
       "skill": "integrate",
-      "prompt": "두 가지 이상의 정보와 근거를 연결해 설명해 주세요.",
+      "prompt": "준비물을 잊은 비율이 줄어든 것을 글씨 크기만의 효과로 볼 수 없는 까닭을 두 가지 설명해 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -25982,10 +26029,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -28912,12 +28961,12 @@
         "한 번의 달리기에서 지수가 먼저 도착했다. 달린 거리와 출발 시각은 같았다.",
         "친구는 다른 거리에서도 지수가 늘 빠를 것이라 말했다."
       ],
-      "prompt": "근거가 부족한 부분은?",
+      "prompt": "친구의 말을 바르게 평가한 것은?",
       "options": [
-        "오늘 먼저 왔으므로 다른 날도 언제나 먼저 온다",
-        "거리 조건이 같았으므로 오늘 순위도 알 수 없다",
-        "관찰하지 않은 거리와 상황까지 확대했다",
-        "출발 시각이 같으므로 다른 거리의 순위도 같다"
+        "오늘 먼저 왔으므로 다른 날에도 맞는 말이다",
+        "오늘 순위도 믿을 수 없으므로 의미 없는 말이다",
+        "관찰하지 않은 거리와 상황까지 넓힌 말이다",
+        "출발 시각이 같았으므로 다른 거리에도 맞는 말이다"
       ],
       "answer": 2,
       "evidence": [
@@ -28929,6 +28978,7 @@
       "oralAllowed": false,
       "version": 3,
       "corrections": [
+        "발문과 선지를 모두 ‘평가’ 형식으로 맞춰 오답이 정답으로 읽히지 않게 함",
         "고학년 오답을 부분 조건·범위 혼동을 진단하는 선지로 보완"
       ],
       "evidenceAlternatives": [
@@ -28951,10 +29001,10 @@
       "explanation": "같은 거리에서 얻은 한 기록을 다른 거리와 모든 날로 확대했다.",
       "sampleResponse": "같은 거리에서 얻은 한 기록을 다른 거리와 모든 날로 확대했다.",
       "optionReasons": [
-        "“오늘 먼저 왔으므로 다른 날도 언제나 먼저 온다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 같은 거리에서 얻은 한 기록을 다른 거리와 모든 날로 확대했다.",
-        "“거리 조건이 같았으므로 오늘 순위도 알 수 없다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 같은 거리에서 얻은 한 기록을 다른 거리와 모든 날로 확대했다.",
+        "“오늘 먼저 왔으므로 다른 날에도 맞는 말이다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 같은 거리에서 얻은 한 기록을 다른 거리와 모든 날로 확대했다.",
+        "“오늘 순위도 믿을 수 없으므로 의미 없는 말이다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 같은 거리에서 얻은 한 기록을 다른 거리와 모든 날로 확대했다.",
         "같은 거리에서 얻은 한 기록을 다른 거리와 모든 날로 확대했다.",
-        "“출발 시각이 같으므로 다른 거리의 순위도 같다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 같은 거리에서 얻은 한 기록을 다른 거리와 모든 날로 확대했다."
+        "“출발 시각이 같았으므로 다른 거리에도 맞는 말이다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 같은 거리에서 얻은 한 기록을 다른 거리와 모든 날로 확대했다."
       ],
       "difficulty": {
         "band": "기본",
@@ -29003,12 +29053,12 @@
         "월요일보다 화요일에 읽은 시간이 두 배였다. 난도와 이해 문항 결과는 기록하지 않았다.",
         "“읽기 능력이 두 배가 되었다”는 문장이 쓰였다."
       ],
-      "prompt": "판단의 문제점은?",
+      "prompt": "“읽기 능력이 두 배가 되었다”는 문장을 바르게 평가한 것은?",
       "options": [
-        "이해 기록이 없으므로 읽은 시간 기록도 틀렸다",
-        "시간과 이해 능력을 같은 지표로 보았다",
-        "시간이 두 배이므로 이해한 양도 두 배라고 본다",
-        "읽은 시간이 늘었으므로 난도 확인은 필요 없다"
+        "이해 기록이 없으므로 시간 기록까지 틀린 문장이다",
+        "읽은 시간과 이해 능력을 같은 것으로 본 문장이다",
+        "시간이 두 배이므로 능력도 두 배라는 맞는 문장이다",
+        "시간이 늘었으므로 난도를 몰라도 맞는 문장이다"
       ],
       "answer": 1,
       "evidence": [
@@ -29020,6 +29070,7 @@
       "oralAllowed": false,
       "version": 3,
       "corrections": [
+        "발문과 선지를 모두 ‘평가’ 형식으로 맞춰 오답이 정답으로 읽히지 않게 함",
         "고학년 오답을 부분 조건·범위 혼동을 진단하는 선지로 보완"
       ],
       "evidenceAlternatives": [
@@ -29042,10 +29093,10 @@
       "explanation": "읽은 시간과 이해 능력은 다른 지표이며 난도와 이해 결과도 확인하지 않았다.",
       "sampleResponse": "읽은 시간과 이해 능력은 다른 지표이며 난도와 이해 결과도 확인하지 않았다.",
       "optionReasons": [
-        "“이해 기록이 없으므로 읽은 시간 기록도 틀렸다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 읽은 시간과 이해 능력은 다른 지표이며 난도와 이해 결과도 확인하지 않았다.",
+        "“이해 기록이 없으므로 시간 기록까지 틀린 문장이다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 읽은 시간과 이해 능력은 다른 지표이며 난도와 이해 결과도 확인하지 않았다.",
         "읽은 시간과 이해 능력은 다른 지표이며 난도와 이해 결과도 확인하지 않았다.",
-        "“시간이 두 배이므로 이해한 양도 두 배라고 본다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 읽은 시간과 이해 능력은 다른 지표이며 난도와 이해 결과도 확인하지 않았다.",
-        "“읽은 시간이 늘었으므로 난도 확인은 필요 없다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 읽은 시간과 이해 능력은 다른 지표이며 난도와 이해 결과도 확인하지 않았다."
+        "“시간이 두 배이므로 능력도 두 배라는 맞는 문장이다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 읽은 시간과 이해 능력은 다른 지표이며 난도와 이해 결과도 확인하지 않았다.",
+        "“시간이 늘었으므로 난도를 몰라도 맞는 문장이다”로는 문항이 묻는 답을 뒷받침할 수 없습니다. 읽은 시간과 이해 능력은 다른 지표이며 난도와 이해 결과도 확인하지 않았다."
       ],
       "difficulty": {
         "band": "기본",
@@ -31626,7 +31677,7 @@
       "id": "explain-0",
       "passageId": "g6-d-purpose",
       "skill": "integrate",
-      "prompt": "두 가지 이상의 정보와 근거를 연결해 설명해 주세요.",
+      "prompt": "물건을 기능에 따라 나눌 때 이름에 같은 글자가 있다는 것을 근거로 삼을 수 없는 까닭을 설명해 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -31668,10 +31719,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -31691,7 +31744,7 @@
       "id": "explain-1",
       "passageId": "g6-d-observation",
       "skill": "integrate",
-      "prompt": "두 가지 이상의 정보와 근거를 연결해 설명해 주세요.",
+      "prompt": "이 기록으로 확인한 것과 더 확인해야 할 것을 하나씩 설명해 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -31733,10 +31786,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -32336,7 +32391,7 @@
       "id": "explain-0",
       "passageId": "g6-d-exception",
       "skill": "integrate",
-      "prompt": "두 가지 이상의 정보와 근거를 연결해 설명해 주세요.",
+      "prompt": "이 프로그램이 열리는지 판단하고, 여러 조건 가운데 어느 조건이 결정을 정했는지 설명해 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -32378,10 +32433,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }
@@ -32401,7 +32458,7 @@
       "id": "explain-1",
       "passageId": "g6-d-conclusion",
       "skill": "integrate",
-      "prompt": "두 가지 이상의 정보와 근거를 연결해 설명해 주세요.",
+      "prompt": "보고서의 결론 ‘글씨 확대의 단독 효과’가 지나친 까닭과, 표의 자료로 확인할 수 있는 것을 함께 설명해 주세요.",
       "options": [],
       "evidence": [
         0,
@@ -32443,10 +32500,12 @@
         "status": "교사 수업 검토 대상",
         "empiricalDifficulty": "미보정"
       },
-      "corrections": []
+      "corrections": [
+        "무엇을 설명할지 발문에 밝힘"
+      ]
     },
     "changes": {
-      "contentChanged": false,
+      "contentChanged": true,
       "evidenceChanged": false,
       "orderChanged": false
     }

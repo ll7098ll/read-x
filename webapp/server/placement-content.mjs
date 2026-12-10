@@ -2,7 +2,7 @@
 import { firstCourseLessons } from '../shared/learning-config.mjs';
 import { makeDiagnostic } from './diagnostic-forms.mjs';
 import { reviewDiagnostic, publicAssessmentQuestion } from './assessment-review.mjs';
-export const placementVersion = 'g16-placement-3';
+export const placementVersion = 'g16-placement-4';
 export const skills = { words: '어휘·문장', evidence: '정보 확인', connect: '관계 연결',interpret:'추론·해석',evaluate:'근거 평가',integrate:'자료 통합' };
 export const courseLessons = firstCourseLessons;
 const passage = (id, title, paragraphs, rows) => ({ id, title, paragraphs, questions: rows.map((r, i) => {
@@ -78,7 +78,7 @@ export function placementFormAtVersion(grade,branch=null,version=placementVersio
  if(![1,2,3,4,5,6].includes(grade)||branch!==null&&!['support','extend'].includes(branch))throw new Error('학년과 진단 분기를 확인해 주세요.');
  if(version==='g34-pilot-1')return legacyPlacementForm(grade,branch);
  const raw=makeDiagnostic(grade,branch,legacyPlacementForm);
- return version==='g16-placement-2'?raw:reviewDiagnostic(raw);
+ return version==='g16-placement-2'?raw:reviewDiagnostic(raw,version);
 }
 export const placementForm=(grade,branch=null)=>placementFormAtVersion(grade,branch);
 export const publicForm = form => ({ ...form, passages: form.passages.map(({questions,...p})=>p), questions: form.questions.map(publicAssessmentQuestion) });
