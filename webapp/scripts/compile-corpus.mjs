@@ -21,7 +21,7 @@ export async function compileCorpus(root, app) {
     if(lesson.questions.length!==5 || levels.some(l=>!lesson.layers[l]?.length)) throw new Error(`Incomplete revision: ${lesson.id}`);
     for(const q of lesson.questions){
       if(!q.evidence.length || q.evidence.some(id=>!core.some(p=>p.id===id))) throw new Error(`Missing evidence: ${q.id}`);
-      if(q.responseKind!=="explanation" && (!q.options[q.answer] || q.optionReasons.length!==q.options.length || !q.scenario)) throw new Error(`Invalid application: ${q.id}`);
+      if(q.responseKind!=="explanation" && (!q.options[q.answer] || q.optionReasons.length!==q.options.length || (q.skill==="새 상황 적용" && !q.scenario))) throw new Error(`Invalid choice question: ${q.id}`);
     }
     for(const model of lesson.model) if(!core.find(p=>p.id===model.paragraph)?.text.includes(model.quote)) throw new Error(`Missing model anchor: ${lesson.id}`);
     for(const [level,questions] of Object.entries(lesson.levelQuestions || {})) {

@@ -7,12 +7,14 @@ export type ReadingParagraph = { id: string; text: string };
 export type ProgressiveQuestion = {
   id: string; skill: typeof thinkingLadder[number]; prompt: string; scenario?: string;
   responseKind?: "explanation";
+  /** 대표 목표 행동을 묻는 문항, 실제로 글을 쓰는 과제. scripts/check_reading_lessons.py가 확인한다. */
+  goalAction?: boolean; taskKind?: "writing"; rubric?: string[];
   options: string[]; answer: number; evidence: string[]; hints: [string, string, string];
   explanation: string; optionReasons: string[];
 };
 export type ProgressiveLesson = {
   id: string; grade: number; title: string; concept: string;
-  version?: number; sourcePassageId?: string; goalIds?: string[];
+  version?: number; sourcePassageId?: string; goalIds?: string[]; standardIds?: string[];
   layers: Record<ReadingLevel, ReadingParagraph[]>;
   vocabulary: { word: string; meaning: string }[];
   model: { paragraph: string; quote: string; kind: "target" | "evidence" | "link"; thought: string }[];
