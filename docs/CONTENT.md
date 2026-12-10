@@ -18,6 +18,8 @@
 
 2026-12-10에 지문·문항 전체를 학년 수준과 원래 목표에 비추어 검수했다. 결과와 수정 순서는 [지문·문항 전체 검수와 보완·수정 계획](PASSAGE_ITEM_AUDIT_AND_REVISION_PLAN_2026-12-10.md)을 따르며, 수치는 `python -I -X utf8 scripts/audit_grade_fit.py`로 다시 센다. 이 검수는 AI 검수이며 교사 승인이 아니다.
 
+같은 날 개정 읽기 144편을 이 계획에 따라 고쳤다. 원고의 원본은 `data/curriculum_2022/revisions/grade-{학년}.json`이다. 고친 뒤에는 `python -I -X utf8 scripts/check_reading_lessons.py`로 검사하고 `webapp`에서 `npm run prepare:content`로 앱 자료를 다시 만든다. 교사 검수와 학생 보정은 아직 하지 않았다.
+
 확인용 새 글은 [폴더 안내](../data/curriculum_2022/check_passages/README.md)와 [검수 대기 목록](../data/curriculum_2022/check_passages/REVIEW_QUEUE.md)을 따르며 `python -I -X utf8 scripts/check_g12_check_passages.py`로 검사한다. `passage_corpus.json`은 바꾸지 않았다. 다음에 만들 글·그림·음성의 범위와 순서는 [글·에셋 추가 계획](CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md)에 제안으로 적었다.
 
 각 제작분 README와 `sets.json`이 원고 범위의 기준이다. 전체 공급 현황은 `output/content-bank-v2/readiness.json`과 [제작 계획](CONTENT_PRODUCTION_PLAN_2026-11-14.md)을 따른다. 원고 존재는 앱 연결·교사 승인·학생 보정 완료를 뜻하지 않는다.

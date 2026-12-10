@@ -4,7 +4,7 @@
 개념의 학년 배치, 정답의 유일성, 문장의 자연스러움은 사람이 읽고 판단한다.
 
 실행: python -I -X utf8 scripts/audit_grade_fit.py
-결과: output/content-audit-2026-12-10/grade-fit-metrics.json
+결과: output/content-audit-2026-12-10/grade-fit-metrics-latest.json
 """
 import collections
 import glob
@@ -14,7 +14,7 @@ import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "output" / "content-audit-2026-12-10" / "grade-fit-metrics.json"
+OUT = ROOT / "output" / "content-audit-2026-12-10" / "grade-fit-metrics-latest.json"  # grade-fit-metrics.json은 개정 전 검수 때의 수치라 덮어쓰지 않는다
 
 # webapp/src/data/readingPolicy.ts 와 같은 값
 LENGTH = {1: ((150, 250), (250, 400), (400, 550)), 2: ((250, 400), (400, 600), (600, 800)),
@@ -70,7 +70,7 @@ def revised_lessons():
             subjects[subject(lesson["concept"])] += 1
             is_writing = "-W" in lesson["goalIds"][0]
             writing_goal += is_writing
-            writing_task += is_writing and any(q.get("responseKind") == "writing" for q in lesson["questions"])
+            writing_task += is_writing and any("writing" in (q.get("responseKind"), q.get("taskKind")) for q in lesson["questions"])
             for frame in lesson.get("model", []):
                 opening = frame["thought"]
                 model_frames[next((k for k in ("먼저 질문을 읽어 볼게", "이제 ", "내 설명이 근거에 맞는지") if opening.startswith(k)), opening[:8])] += 1

@@ -1,0 +1,960 @@
+{
+ "asOf": "2026-12-10",
+ "note": "자동으로 센 값. 학년 적합 판정이 아니다.",
+ "revisedLessons": {
+  "1": {
+   "lessons": 20,
+   "chars": {
+    "supported": {
+     "min": 165,
+     "median": 205.0,
+     "max": 242,
+     "policy": [
+      150,
+      250
+     ]
+    },
+    "standard": {
+     "min": 261,
+     "median": 304.5,
+     "max": 341,
+     "policy": [
+      250,
+      400
+     ]
+    },
+    "challenge": {
+     "min": 406,
+     "median": 439.5,
+     "max": 497,
+     "policy": [
+      400,
+      550
+     ]
+    }
+   },
+   "standardInLowerQuarterOfRange": 5,
+   "wordsPerSentence": {
+    "min": 3.9,
+    "median": 4.95,
+    "max": 6.2,
+    "policy": [
+     3,
+     7
+    ],
+    "outOfPolicy": 0
+   },
+   "keyTerms": {
+    "3": 4,
+    "2": 16,
+    "policy": [
+     1,
+     2
+    ],
+    "belowPolicy": 0
+   },
+   "subjects": {
+    "슬기로운": 2,
+    "수학": 3,
+    "국어": 1,
+    "통합": 14
+   },
+   "choiceItems": 80,
+   "choiceOptionCountMismatch": 0,
+   "correctOptionIsLongest": 44,
+   "distinctChoicePrompts": 80,
+   "hintTotal": 300,
+   "hintDistinctShapes": 283,
+   "thinkAloudTotal": 60,
+   "thinkAloudDistinctOpenings": 58,
+   "writingGoalLessons": 5,
+   "writingGoalLessonsWithWritingTask": 5
+  },
+  "2": {
+   "lessons": 20,
+   "chars": {
+    "supported": {
+     "min": 268,
+     "median": 308.5,
+     "max": 342,
+     "policy": [
+      250,
+      400
+     ]
+    },
+    "standard": {
+     "min": 401,
+     "median": 431.5,
+     "max": 480,
+     "policy": [
+      400,
+      600
+     ]
+    },
+    "challenge": {
+     "min": 620,
+     "median": 654.0,
+     "max": 696,
+     "policy": [
+      600,
+      800
+     ]
+    }
+   },
+   "standardInLowerQuarterOfRange": 17,
+   "wordsPerSentence": {
+    "min": 5.0,
+    "median": 6.3,
+    "max": 9.7,
+    "policy": [
+     4,
+     9
+    ],
+    "outOfPolicy": 1
+   },
+   "keyTerms": {
+    "2": 1,
+    "3": 19,
+    "policy": [
+     2,
+     3
+    ],
+    "belowPolicy": 0
+   },
+   "subjects": {
+    "수학": 5,
+    "슬기로운": 2,
+    "보건": 1,
+    "통합": 12
+   },
+   "choiceItems": 66,
+   "choiceOptionCountMismatch": 0,
+   "correctOptionIsLongest": 25,
+   "distinctChoicePrompts": 65,
+   "hintTotal": 300,
+   "hintDistinctShapes": 295,
+   "thinkAloudTotal": 60,
+   "thinkAloudDistinctOpenings": 58,
+   "writingGoalLessons": 5,
+   "writingGoalLessonsWithWritingTask": 5
+  },
+  "3": {
+   "lessons": 26,
+   "chars": {
+    "supported": {
+     "min": 417,
+     "median": 458.5,
+     "max": 547,
+     "policy": [
+      400,
+      600
+     ]
+    },
+    "standard": {
+     "min": 618,
+     "median": 674.0,
+     "max": 766,
+     "policy": [
+      600,
+      850
+     ]
+    },
+    "challenge": {
+     "min": 851,
+     "median": 932.0,
+     "max": 1081,
+     "policy": [
+      850,
+      1100
+     ]
+    }
+   },
+   "standardInLowerQuarterOfRange": 9,
+   "wordsPerSentence": {
+    "min": 6.4,
+    "median": 7.4,
+    "max": 8.7,
+    "policy": [
+     6,
+     12
+    ],
+    "outOfPolicy": 0
+   },
+   "keyTerms": {
+    "3": 19,
+    "4": 7,
+    "policy": [
+     3,
+     4
+    ],
+    "belowPolicy": 0
+   },
+   "subjects": {
+    "과학": 9,
+    "국어": 9,
+    "사회": 5,
+    "수학": 3
+   },
+   "choiceItems": 51,
+   "choiceOptionCountMismatch": 0,
+   "correctOptionIsLongest": 26,
+   "distinctChoicePrompts": 51,
+   "hintTotal": 390,
+   "hintDistinctShapes": 386,
+   "thinkAloudTotal": 78,
+   "thinkAloudDistinctOpenings": 77,
+   "writingGoalLessons": 5,
+   "writingGoalLessonsWithWritingTask": 5
+  },
+  "4": {
+   "lessons": 26,
+   "chars": {
+    "supported": {
+     "min": 582,
+     "median": 632.0,
+     "max": 719,
+     "policy": [
+      550,
+      800
+     ]
+    },
+    "standard": {
+     "min": 843,
+     "median": 900.0,
+     "max": 984,
+     "policy": [
+      800,
+      1100
+     ]
+    },
+    "challenge": {
+     "min": 1110,
+     "median": 1187.0,
+     "max": 1276,
+     "policy": [
+      1100,
+      1400
+     ]
+    }
+   },
+   "standardInLowerQuarterOfRange": 8,
+   "wordsPerSentence": {
+    "min": 6.8,
+    "median": 7.9,
+    "max": 9.8,
+    "policy": [
+     7,
+     14
+    ],
+    "outOfPolicy": 1
+   },
+   "keyTerms": {
+    "4": 20,
+    "3": 4,
+    "5": 2,
+    "policy": [
+     3,
+     5
+    ],
+    "belowPolicy": 0
+   },
+   "subjects": {
+    "과학": 11,
+    "사회": 9,
+    "수학": 5,
+    "국어": 1
+   },
+   "choiceItems": 54,
+   "choiceOptionCountMismatch": 0,
+   "correctOptionIsLongest": 16,
+   "distinctChoicePrompts": 54,
+   "hintTotal": 390,
+   "hintDistinctShapes": 387,
+   "thinkAloudTotal": 78,
+   "thinkAloudDistinctOpenings": 76,
+   "writingGoalLessons": 5,
+   "writingGoalLessonsWithWritingTask": 5
+  },
+  "5": {
+   "lessons": 26,
+   "chars": {
+    "supported": {
+     "min": 786,
+     "median": 854.0,
+     "max": 928,
+     "policy": [
+      700,
+      1000
+     ]
+    },
+    "standard": {
+     "min": 1105,
+     "median": 1150.0,
+     "max": 1285,
+     "policy": [
+      1100,
+      1500
+     ]
+    },
+    "challenge": {
+     "min": 1501,
+     "median": 1522.5,
+     "max": 1651,
+     "policy": [
+      1500,
+      1900
+     ]
+    }
+   },
+   "standardInLowerQuarterOfRange": 21,
+   "wordsPerSentence": {
+    "min": 7.3,
+    "median": 8.45,
+    "max": 10.6,
+    "policy": [
+     8,
+     17
+    ],
+    "outOfPolicy": 8
+   },
+   "keyTerms": {
+    "5": 26,
+    "policy": [
+     4,
+     6
+    ],
+    "belowPolicy": 0
+   },
+   "subjects": {
+    "과학": 10,
+    "수학": 4,
+    "사회": 6,
+    "실과": 1,
+    "국어": 5
+   },
+   "choiceItems": 60,
+   "choiceOptionCountMismatch": 0,
+   "correctOptionIsLongest": 32,
+   "distinctChoicePrompts": 60,
+   "hintTotal": 390,
+   "hintDistinctShapes": 390,
+   "thinkAloudTotal": 78,
+   "thinkAloudDistinctOpenings": 78,
+   "writingGoalLessons": 5,
+   "writingGoalLessonsWithWritingTask": 5
+  },
+  "6": {
+   "lessons": 26,
+   "chars": {
+    "supported": {
+     "min": 911,
+     "median": 974.0,
+     "max": 1127,
+     "policy": [
+      900,
+      1200
+     ]
+    },
+    "standard": {
+     "min": 1408,
+     "median": 1424.0,
+     "max": 1585,
+     "policy": [
+      1400,
+      1800
+     ]
+    },
+    "challenge": {
+     "min": 1815,
+     "median": 1852.5,
+     "max": 1945,
+     "policy": [
+      1800,
+      2300
+     ]
+    }
+   },
+   "standardInLowerQuarterOfRange": 25,
+   "wordsPerSentence": {
+    "min": 5.2,
+    "median": 8.850000000000001,
+    "max": 9.8,
+    "policy": [
+     9,
+     20
+    ],
+    "outOfPolicy": 14
+   },
+   "keyTerms": {
+    "6": 25,
+    "7": 1,
+    "policy": [
+     5,
+     7
+    ],
+    "belowPolicy": 0
+   },
+   "subjects": {
+    "과학": 11,
+    "수학": 4,
+    "사회": 9,
+    "실과": 2
+   },
+   "choiceItems": 47,
+   "choiceOptionCountMismatch": 0,
+   "correctOptionIsLongest": 7,
+   "distinctChoicePrompts": 47,
+   "hintTotal": 390,
+   "hintDistinctShapes": 386,
+   "thinkAloudTotal": 78,
+   "thinkAloudDistinctOpenings": 72,
+   "writingGoalLessons": 5,
+   "writingGoalLessonsWithWritingTask": 5
+  }
+ },
+ "assessmentTasks": {
+  "1": {
+   "tasks": 70,
+   "stimulusChars": {
+    "min": 18,
+    "median": 31.5,
+    "max": 51
+   },
+   "optionCounts": {
+    "3": 66,
+    "0": 4
+   },
+   "policyOptions": 3
+  },
+  "2": {
+   "tasks": 70,
+   "stimulusChars": {
+    "min": 22,
+    "median": 45.0,
+    "max": 64
+   },
+   "optionCounts": {
+    "3": 66,
+    "0": 4
+   },
+   "policyOptions": 3
+  },
+  "3": {
+   "tasks": 80,
+   "stimulusChars": {
+    "min": 36,
+    "median": 61.5,
+    "max": 151
+   },
+   "optionCounts": {
+    "4": 76,
+    "0": 4
+   },
+   "policyOptions": 4
+  },
+  "4": {
+   "tasks": 80,
+   "stimulusChars": {
+    "min": 36,
+    "median": 69.5,
+    "max": 198
+   },
+   "optionCounts": {
+    "4": 76,
+    "0": 4
+   },
+   "policyOptions": 4
+  },
+  "5": {
+   "tasks": 80,
+   "stimulusChars": {
+    "min": 45,
+    "median": 74.0,
+    "max": 133
+   },
+   "optionCounts": {
+    "4": 76,
+    "0": 4
+   },
+   "policyOptions": 5
+  },
+  "6": {
+   "tasks": 80,
+   "stimulusChars": {
+    "min": 53,
+    "median": 91.0,
+    "max": 160
+   },
+   "optionCounts": {
+    "4": 76,
+    "0": 4
+   },
+   "policyOptions": 5
+  }
+ },
+ "checkPassages": {
+  "1": {
+   "passages": 32,
+   "chars": {
+    "min": 249,
+    "median": 276.0,
+    "max": 337,
+    "standardPolicy": [
+     250,
+     400
+    ]
+   },
+   "belowStandardPolicy": 1,
+   "subjects": {
+    "통합": 14,
+    "음악": 2,
+    "수학": 6,
+    "미술": 2,
+    "국어": 2,
+    "안전한": 4,
+    "즐거운": 2
+   },
+   "itemKinds": {
+    "choice": 96,
+    "explanation": 22,
+    "writing": 10
+   },
+   "optionCounts": {
+    "3": 96
+   }
+  },
+  "2": {
+   "passages": 32,
+   "chars": {
+    "min": 330,
+    "median": 356.0,
+    "max": 400,
+    "standardPolicy": [
+     400,
+     600
+    ]
+   },
+   "belowStandardPolicy": 31,
+   "subjects": {
+    "통합": 14,
+    "미술": 3,
+    "안전한": 3,
+    "음악": 2,
+    "수학": 6,
+    "국어": 2,
+    "즐거운": 2
+   },
+   "itemKinds": {
+    "choice": 89,
+    "explanation": 22,
+    "writing": 10
+   },
+   "optionCounts": {
+    "3": 89
+   }
+  },
+  "3": {
+   "passages": 32,
+   "chars": {
+    "min": 584,
+    "median": 627.0,
+    "max": 728,
+    "standardPolicy": [
+     600,
+     850
+    ]
+   },
+   "belowStandardPolicy": 6,
+   "subjects": {
+    "과학": 10,
+    "체육": 3,
+    "국어": 4,
+    "수학": 4,
+    "사회": 6,
+    "음악": 1,
+    "미술": 2,
+    "도덕": 2
+   },
+   "itemKinds": {
+    "choice": 90,
+    "explanation": 22,
+    "writing": 10
+   },
+   "optionCounts": {
+    "4": 90
+   }
+  },
+  "4": {
+   "passages": 32,
+   "chars": {
+    "min": 760,
+    "median": 813.5,
+    "max": 879,
+    "standardPolicy": [
+     800,
+     1100
+    ]
+   },
+   "belowStandardPolicy": 11,
+   "subjects": {
+    "과학": 9,
+    "체육": 4,
+    "사회": 8,
+    "음악": 1,
+    "미술": 2,
+    "국어": 3,
+    "수학": 4,
+    "도덕": 1
+   },
+   "itemKinds": {
+    "choice": 95,
+    "explanation": 22,
+    "writing": 10
+   },
+   "optionCounts": {
+    "4": 95
+   }
+  },
+  "5": {
+   "passages": 32,
+   "chars": {
+    "min": 1002,
+    "median": 1062.0,
+    "max": 1145,
+    "standardPolicy": [
+     1100,
+     1500
+    ]
+   },
+   "belowStandardPolicy": 24,
+   "subjects": {
+    "과학": 8,
+    "음악": 2,
+    "체육": 3,
+    "수학": 2,
+    "사회": 6,
+    "국어": 2,
+    "실과": 4,
+    "보건": 1,
+    "미술": 2,
+    "도덕": 2
+   },
+   "itemKinds": {
+    "choice": 88,
+    "explanation": 22,
+    "writing": 10
+   },
+   "optionCounts": {
+    "5": 88
+   }
+  },
+  "6": {
+   "passages": 32,
+   "chars": {
+    "min": 1270,
+    "median": 1322.5,
+    "max": 1424,
+    "standardPolicy": [
+     1400,
+     1800
+    ]
+   },
+   "belowStandardPolicy": 30,
+   "subjects": {
+    "과학": 9,
+    "체육": 2,
+    "음악": 1,
+    "사회": 9,
+    "실과": 3,
+    "수학": 2,
+    "미술": 2,
+    "국어": 3,
+    "보건": 1
+   },
+   "itemKinds": {
+    "choice": 94,
+    "explanation": 23,
+    "writing": 10
+   },
+   "optionCounts": {
+    "5": 94
+   }
+  }
+ },
+ "koreanBank": {
+  "sets": {
+   "1": 409,
+   "2": 409,
+   "3": 409,
+   "4": 409,
+   "5": 409,
+   "6": 409
+  },
+  "medianCharsByTrack": {
+   "information": [
+    142,
+    169,
+    225,
+    230,
+    272,
+    290
+   ],
+   "language": [
+    114,
+    149,
+    159,
+    174,
+    192,
+    212
+   ],
+   "literature": [
+    172,
+    217,
+    265,
+    280,
+    326,
+    345
+   ],
+   "media": [
+    168,
+    180,
+    193,
+    232,
+    230,
+    255
+   ],
+   "oral": [
+    115,
+    113,
+    132,
+    153,
+    184,
+    209
+   ],
+   "writing": [
+    149,
+    187,
+    208,
+    218,
+    255,
+    248
+   ]
+  },
+  "maxCharsByTrack": {
+   "information": [
+    269,
+    320,
+    529,
+    559,
+    785,
+    906
+   ],
+   "language": [
+    229,
+    270,
+    263,
+    290,
+    293,
+    392
+   ],
+   "literature": [
+    369,
+    436,
+    689,
+    641,
+    1190,
+    1379
+   ],
+   "media": [
+    390,
+    379,
+    581,
+    600,
+    394,
+    453
+   ],
+   "oral": [
+    194,
+    275,
+    227,
+    259,
+    403,
+    465
+   ],
+   "writing": [
+    239,
+    324,
+    345,
+    327,
+    456,
+    504
+   ]
+  },
+  "questionKinds": {
+   "1": {
+    "single_choice": 89,
+    "ordering": 17,
+    "evidence_selection": 34,
+    "revision": 84,
+    "explanation": 1345,
+    "question_generation": 4,
+    "classification": 11,
+    "writing": 92,
+    "matching": 48,
+    "spoken_response": 33,
+    "oral_reading": 12
+   },
+   "2": {
+    "single_choice": 89,
+    "ordering": 28,
+    "explanation": 1330,
+    "evidence_selection": 34,
+    "matching": 45,
+    "revision": 81,
+    "classification": 19,
+    "writing": 100,
+    "question_generation": 6,
+    "spoken_response": 33,
+    "table_completion": 4
+   },
+   "3": {
+    "single_choice": 87,
+    "classification": 22,
+    "explanation": 1344,
+    "matching": 41,
+    "evidence_selection": 25,
+    "revision": 91,
+    "writing": 92,
+    "ordering": 8,
+    "question_generation": 5,
+    "spoken_response": 45,
+    "table_completion": 9
+   },
+   "4": {
+    "single_choice": 87,
+    "matching": 44,
+    "explanation": 1348,
+    "evidence_selection": 22,
+    "revision": 86,
+    "ordering": 6,
+    "classification": 18,
+    "writing": 102,
+    "table_completion": 14,
+    "question_generation": 9,
+    "spoken_response": 33
+   },
+   "5": {
+    "single_choice": 87,
+    "classification": 24,
+    "explanation": 1337,
+    "matching": 38,
+    "revision": 96,
+    "question_generation": 17,
+    "table_completion": 12,
+    "writing": 102,
+    "evidence_selection": 18,
+    "spoken_response": 33,
+    "ordering": 5
+   },
+   "6": {
+    "single_choice": 87,
+    "classification": 22,
+    "explanation": 1338,
+    "evidence_selection": 16,
+    "ordering": 2,
+    "matching": 38,
+    "question_generation": 22,
+    "revision": 92,
+    "writing": 92,
+    "table_completion": 16,
+    "spoken_response": 45
+   }
+  }
+ },
+ "legacySlots": {
+  "1": {
+   "slots": 16,
+   "chars": {
+    "min": 135,
+    "median": 182.5,
+    "max": 221,
+    "standardPolicy": [
+     250,
+     400
+    ]
+   },
+   "belowStandardPolicy": 16,
+   "markedPublished": 16
+  },
+  "2": {
+   "slots": 16,
+   "chars": {
+    "min": 193,
+    "median": 248.5,
+    "max": 342,
+    "standardPolicy": [
+     400,
+     600
+    ]
+   },
+   "belowStandardPolicy": 16,
+   "markedPublished": 16
+  },
+  "3": {
+   "slots": 16,
+   "chars": {
+    "min": 319,
+    "median": 477.5,
+    "max": 677,
+    "standardPolicy": [
+     600,
+     850
+    ]
+   },
+   "belowStandardPolicy": 10,
+   "markedPublished": 16
+  },
+  "4": {
+   "slots": 16,
+   "chars": {
+    "min": 354,
+    "median": 406.5,
+    "max": 549,
+    "standardPolicy": [
+     800,
+     1100
+    ]
+   },
+   "belowStandardPolicy": 16,
+   "markedPublished": 15
+  },
+  "5": {
+   "slots": 16,
+   "chars": {
+    "min": 418,
+    "median": 467.0,
+    "max": 1067,
+    "standardPolicy": [
+     1100,
+     1500
+    ]
+   },
+   "belowStandardPolicy": 16,
+   "markedPublished": 15
+  },
+  "6": {
+   "slots": 16,
+   "chars": {
+    "min": 596,
+    "median": 754.0,
+    "max": 1214,
+    "standardPolicy": [
+     1400,
+     1800
+    ]
+   },
+   "belowStandardPolicy": 16,
+   "markedPublished": 15
+  }
+ }
+}
