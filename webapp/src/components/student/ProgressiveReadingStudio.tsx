@@ -233,6 +233,7 @@ export function ProgressiveLessonView({sourceLesson,level,run,setRun,serverManag
   const index = Math.min(run.index,total-1);
   const q = lesson.questions[index];
   const openResponse = q.responseKind === "explanation";
+  const writingTask = q.taskKind === "writing";
   const r = run.responses[q.id] || blankProgressiveResponse();
   const last = r.submissions.slice(-1)[0];
   const lastId = last?.id;
@@ -375,7 +376,7 @@ export function ProgressiveLessonView({sourceLesson,level,run,setRun,serverManag
   };
 
   const canNext = canAdvanceProgressive({...run,index},lesson);
-  const missing = [!openResponse && r.choice === null && "판단", !r.evidence.length && "근거 문단", !r.reason.trim() && "까닭"].filter(Boolean);
+  const missing = [!openResponse && r.choice === null && "판단", !r.evidence.length && "근거 문단", !r.reason.trim() && (writingTask ? "내 글" : "까닭")].filter(Boolean);
   const fieldNo = (n:number) => (openResponse ? n-1 : n);
   const picked = [...r.evidence].sort((a,b)=>paraNo(a)-paraNo(b));
   const helpWords = modelPhase || guided;
@@ -503,7 +504,7 @@ export function ProgressiveLessonView({sourceLesson,level,run,setRun,serverManag
           </> : <>
             <p className="rd-eyebrow">{index<2?"같이 해보기":"스스로"} · 질문 <span className="num">{index+1} / {total}</span><Chip>{stepLabels[index]}</Chip></p>
             <h2>{q.prompt}</h2>
-            {index===4&&<p className="rd-quiet">{young?"배운 방법을 다른 상황에도 써 봐요.":lesson.grade>=5?"수능형 사고 연습 · 새 보기에 원리 적용하기":"새 보기에 조건과 원리 적용하기"}</p>}
+            {writingTask?<p className="rd-quiet">{young?"배운 대로 직접 써 봐요.":"배운 방법으로 직접 글을 써 보기"}</p>:index===4&&<p className="rd-quiet">{young?"배운 방법을 다른 상황에도 써 봐요.":lesson.grade>=5?"수능형 사고 연습 · 새 보기에 원리 적용하기":"새 보기에 조건과 원리 적용하기"}</p>}
             {q.scenario&&<div className="rd-scenario"><b>보기</b><p>{q.scenario}</p></div>}
 
             <div className="rd-card">
@@ -528,9 +529,9 @@ export function ProgressiveLessonView({sourceLesson,level,run,setRun,serverManag
               </div>
 
               <label className="rd-field">
-                <span className="rd-field__label"><i>{fieldNo(3)}</i>{openResponse ? "내 답과 그렇게 생각한 까닭을 써요" : young?"왜 이 답을 골랐나요?":"근거가 내 판단을 어떻게 뒷받침하나요?"}</span>
-                <textarea ref={reasonInput} rows={3} spellCheck={false} value={r.reason} onChange={e=>edit({reason:e.target.value})} onFocus={()=>{ if (sheet) setSnap("full"); }}
-                  placeholder={young?"내 생각을 짧게 적어요.":"고른 문단과 내 생각을 연결해 써요."}/>
+                <span className="rd-field__label"><i>{fieldNo(3)}</i>{writingTask ? "내 글을 써요" : openResponse ? "내 답과 그렇게 생각한 까닭을 써요" : young?"왜 이 답을 골랐나요?":"근거가 내 판단을 어떻게 뒷받침하나요?"}</span>
+                <textarea ref={reasonInput} rows={writingTask?7:3} spellCheck={false} value={r.reason} onChange={e=>edit({reason:e.target.value})} onFocus={()=>{ if (sheet) setSnap("full"); }}
+                  placeholder={writingTask?"질문에서 부탁한 내용을 빠짐없이 써요.":young?"내 생각을 짧게 적어요.":"고른 문단과 내 생각을 연결해 써요."}/>
               </label>
             </div>
 

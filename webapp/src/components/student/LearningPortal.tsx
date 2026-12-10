@@ -319,6 +319,11 @@ export function LearningPortal({user,users,classes=[],initialRunId='',initialAss
   </div>;
 }
 
+/** 서술형과 쓰기 과제를 검토할 때 보는 기준. 교사 화면에만 쓴다. */
+function RubricList({question}:{question?:ProgressiveLesson['questions'][number]}) {
+  return question?.rubric?.length ? <><h5>채점 기준</h5><ul>{question.rubric.map(c => <li key={c}>{c}</li>)}</ul></> : null;
+}
+
 function TeacherLesson({preview,user,approved,paused,students,busy,onApprove,onAssign,onAvailability,onReload}:any) {
   const lesson: ProgressiveLesson = preview.lesson;
   const [level, setLevel] = useState<ReadingLevel>('standard');
@@ -333,6 +338,7 @@ function TeacherLesson({preview,user,approved,paused,students,busy,onApprove,onA
           <h4>{q.prompt}</h4>{q.scenario && <p>{q.scenario}</p>}
           <ol>{q.options.map((o,i) => <li key={i} data-answer={i === q.answer || undefined}>{o}{i === q.answer ? ' · 정답' : ''}<p>{q.optionReasons[i]}</p></li>)}</ol>
           <p>{q.explanation}</p>
+          <RubricList question={q}/>
         </article>)}
       </div>
     </Disclosure>
@@ -483,6 +489,8 @@ function LearningReport({ detail: d, user, busy, onReview, onRevoke, onChooseAno
     return () => { window.removeEventListener('beforeprint', expandForPrint); window.removeEventListener('afterprint', restore); restore(); };
   }, []);
   const teacher = user.role === 'teacher', submitted = ['submitted','reviewed'].includes(d.status);
+  const guideFor = (id: string): ProgressiveLesson['questions'][number] | undefined =>
+    [...(d.lesson?.questions || []), ...Object.values(d.lesson?.levelQuestions || {}).flat() as any[]].find(q => q.id === id);
   const fallbackPassage = progressivePassage(d.lesson, d.assignment.level);
   const rows = d.report.rows;
   const completeReviews = rows.filter(row => {
@@ -517,6 +525,7 @@ function LearningReport({ detail: d, user, busy, onReview, onRevoke, onChooseAno
         <StudentEvidenceReflection submission={s} fallbackPassage={fallbackPassage} reader={user.role}/>
         {s.annotations?.map(a => <p key={a.id} className="ln-quiet">생각 표시: {a.quote} · {a.note}</p>)}
       </article>)}
+      {teacher && guideFor(row.questionId)?.rubric?.length ? <Disclosure summary="예시 답과 채점 기준"><div className="ln-review"><p>{guideFor(row.questionId)!.explanation}</p><RubricList question={guideFor(row.questionId)}/></div></Disclosure> : null}
       {teacher && submitted ? <div className="ui-form__row ln-record__review">
         <Field label="설명과 근거 판단"><Select value={reviews[row.questionId]?.outcome || ''} onChange={e => setReviews({ ...reviews, [row.questionId]: { ...reviews[row.questionId], outcome: e.target.value } })}><option value="">판단 선택</option><option value="success">적절한 설명과 근거 확인</option><option value="needs_support">다음 지도가 필요함</option></Select></Field>
         <Field label="지도 의견"><TextArea maxLength={2000} value={reviews[row.questionId]?.note || ''} onChange={e => setReviews({ ...reviews, [row.questionId]: { ...reviews[row.questionId], note: e.target.value } })}/></Field>

@@ -513,6 +513,16 @@ export const coverKeywordsExtra: [RegExp, CoverObjectKey][] = [
   [/상자|모양|단추|놓는 방향|고리/, "blocks"],
   [/하루|아침|햇빛|계절|재생 에너지|알아차/, "sun"],
   [/교실|도서관|문단|내 말로|두 글|같은 말/, "book"],
+  // 2026-12 개정으로 소재가 바뀐 글
+  [/옛날 모습/, "hanok"],
+  [/다시 쓰고/, "factory"],
+  [/낮과 밤/, "planet"],
+  [/지구의 물/, "globe"],
+  [/용돈|돈은/, "coin"],
+  [/화산/, "rock"],
+  [/소화 기관/, "bean"],
+  [/달리기/, "whistle"],
+  [/난로|에어컨/, "thermometer"],
 ];
 // cover-keywords:end
 

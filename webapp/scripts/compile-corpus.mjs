@@ -34,8 +34,12 @@ export async function compileCorpus(root, app) {
     const lesson=byId.get(old.id);
     if(!lesson) return old;
     const readingVariants=Object.fromEntries(levels.map((level,i)=>[level,levels.slice(0,i+1).flatMap(l=>lesson.layers[l].map(p=>p.text))]));
-    const {table,teacherThinkingModel,independentCheck,writingPrompt,diagnostic,...metadata}=old;
-    return {...metadata,version:2,originalPurpose:old.purpose,purpose:"practice",title:lesson.title,paragraphs:readingVariants.standard,readingVariants,
+    const {table,teacherThinkingModel,independentCheck,writingPrompt,diagnostic,legacyPerformanceGoal,conceptIds,...metadata}=old;
+    // 소재를 바꾼 글이 있으므로 교과·개념 표기는 옛 기준 자료가 아니라 개정 원고("교과 · 개념")를 따른다.
+    const cut=lesson.concept.indexOf(" · ");
+    if(cut<1) throw new Error(`Invalid concept label: ${lesson.id}`);
+    const labels={subject:lesson.concept.slice(0,cut),conceptNames:[lesson.concept.slice(cut+3)],originalConceptIds:conceptIds,standardIds:lesson.standardIds||[]};
+    return {...metadata,...labels,version:2,originalPurpose:old.purpose,purpose:"practice",title:lesson.title,paragraphs:readingVariants.standard,readingVariants,
       revisedLessonId:lesson.id,reviewState:"needs_review",editorialReview:lesson.editorialReview,
       contentHash:createHash("sha256").update(readingVariants.standard.join("\n")).digest("hex"),
       diagnostic:{purpose:"scaffolded_practice",items:lesson.questions},

@@ -154,6 +154,10 @@ def check_lesson(lesson, std, out):
             err("도전글 전용 문항(levelQuestions.challenge) 없음")
         elif not any(e not in core_ids for q in ch for e in q["evidence"]):
             err("도전글 문항이 모두 도움글 문단만 근거로 씀")
+        else:
+            top_ids = {p["id"] for p in layers["challenge"]}
+            if not any(e in top_ids for q in ch for e in q["evidence"]):
+                err("도전글 문항이 도전 문단을 한 번도 근거로 쓰지 않음")
 
     # 시범
     for m in lesson["model"]:
