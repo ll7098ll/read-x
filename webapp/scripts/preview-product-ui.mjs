@@ -10,8 +10,10 @@ const root=fileURLToPath(new URL('..',import.meta.url));
 const service=createExamService({dbPath:':memory:',privacyMode:'synthetic',timer:false});
 const vite=await createViteServer({root,configFile:false,plugins:[react()],server:{middlewareMode:true,hmr:false,fs:{deny:['.env','.env.*','**/server/**','**/.exam-data/**','**/.git/**']}}});
 const server=createHttpServer((req,res)=>req.url.startsWith('/api/exam/')?service.handler(req,res):vite.middlewares(req,res));
-await new Promise(resolve=>server.listen(5194,'127.0.0.1',resolve));
-const origin='http://127.0.0.1:5194',password='Preview-Only-2026!';
+// 포트는 PORT 환경 변수나 --port=번호 로 바꿀 수 있다(작업 폴더가 여럿일 때 충돌을 피한다). 기본 5194.
+const port=Number(process.env.PORT)||Number((process.argv.find(a=>a.startsWith('--port='))||'').slice(7))||5194;
+await new Promise(resolve=>server.listen(port,'127.0.0.1',resolve));
+const origin='http://127.0.0.1:'+port,password='Preview-Only-2026!';
 const client=()=>{let cookie='';return async(path,body)=>{
   const res=await fetch(origin+'/api/exam'+path,{method:body===undefined?'GET':'POST',headers:{Cookie:cookie,Origin:origin,'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
   if(res.headers.get('set-cookie'))cookie=res.headers.get('set-cookie').split(';')[0];

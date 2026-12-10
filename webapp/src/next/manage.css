@@ -1,0 +1,333 @@
+/* 학원 운영, 수강료, 개인정보, 운영 점검 화면. 어른 화면의 촘촘한 묶음. */
+
+/* ── 화면과 묶음의 세로 줄 ── */
+.mg-page,
+.mg-tab,
+.mg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  min-width: 0;
+}
+.mg-tab[hidden] {
+  display: none;
+}
+.mg-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.mg-headlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* ── 처리 결과 알림: 긴 화면에서도 보이게 위에 붙는다 ── */
+.mg-msgs {
+  position: sticky;
+  top: var(--s-3);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.mg-msgs .ui-notice {
+  box-shadow: var(--shadow-float);
+}
+
+/* ── 펼치는 묶음 ── */
+.mg-fold[data-level="inner"] {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.mg-fold[data-level="inner"] > .ui-disc__body {
+  gap: var(--s-4);
+  padding-top: var(--s-3);
+}
+.mg-fold[data-level="card"] {
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.mg-fold[data-level="card"] > summary {
+  min-height: 64px;
+  padding: var(--s-3) var(--s-6);
+  border-radius: var(--r-card);
+}
+.mg-fold[data-level="card"] > .ui-disc__body {
+  gap: var(--s-4);
+  padding: var(--s-2) var(--s-6) var(--s-6);
+}
+.mg-fold__title {
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.mg-fold > summary .ui-chip {
+  flex: none;
+}
+.mg-fold__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mg-fold > summary:hover .ui-disc__chev {
+    color: var(--action);
+  }
+}
+
+/* ── 입력 묶음 ── */
+.mg-set,
+.mg-group,
+.mg-proof {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+}
+.mg-set {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: 0;
+}
+.mg-set > legend,
+.mg-proof > legend {
+  padding: 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.mg-set > legend {
+  margin-bottom: var(--s-3);
+}
+.mg-group {
+  padding: 0;
+}
+.mg-group > legend {
+  padding: 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.mg-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-6);
+}
+.mg-checks--col {
+  flex-direction: column;
+}
+.mg-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.mg-proof > legend {
+  float: left;
+  width: 100%;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.mg-proof > .ui-field {
+  flex: 1 1 220px;
+  max-width: 360px;
+}
+/* 한 줄에 놓는 짧은 양식: 칸은 늘어나고 버튼은 끝에 붙는다 */
+.mg-rowform {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-3) var(--s-4);
+}
+.mg-rowform > .ui-field {
+  flex: 1 1 160px;
+}
+.mg-rowform > .ui-check {
+  flex: none;
+}
+.mg-rowform > .mg-rowform__name {
+  flex: 0 0 140px;
+  align-self: center;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.mg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* ── 글과 작은 제목 ── */
+.mg-h {
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.mg-h4 {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.mg-note {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.mg-sub {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+.mg-doc {
+  white-space: pre-wrap;
+}
+.mg-code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--ink-100);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: var(--fs-caption);
+  overflow-wrap: anywhere;
+}
+.mg-pre {
+  max-height: 400px;
+  margin: 0;
+  padding: var(--s-4);
+  overflow: auto;
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+  font-size: var(--fs-caption);
+  white-space: pre-wrap;
+}
+.mg-codebox {
+  min-height: 0;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+/* ── 목록 ── */
+.mg-list {
+  display: flex;
+  flex-direction: column;
+}
+.mg-list > li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.mg-list > li:last-child {
+  border-bottom: 0;
+}
+.mg-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-3);
+}
+.mg-list--plain > li {
+  padding: 6px 0;
+  border-bottom: 0;
+}
+.mg-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.mg-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-3);
+}
+.mg-divide {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line-soft);
+}
+.mg-dl {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
+  gap: var(--s-2) var(--s-4);
+  margin: 0;
+}
+.mg-dl dt {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.mg-dl dd {
+  margin: 0;
+}
+@container page (max-width: 560px) {
+  .mg-dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .mg-dl dd {
+    margin-bottom: var(--s-2);
+  }
+}
+
+/* ── 표 안의 덧붙임 ── */
+.mg-table td {
+  vertical-align: top;
+}
+.mg-table td small {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+.mg-table td .ui-chip {
+  margin-top: 4px;
+}
+
+/* ── 안내문 ── */
+.mg-policy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.mg-policy__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mg-policy__title {
+  font-size: var(--fs-17);
+  font-weight: 800;
+}
+.mg-policy__part {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ── 권리 요청 상세 ── */
+.mg-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--surface-sunk);
+}
+.mg-detail .ui-input,
+.mg-detail .ui-textarea {
+  background: var(--surface);
+}
+
+@media print {
+  .mg-msgs {
+    position: static;
+  }
+}

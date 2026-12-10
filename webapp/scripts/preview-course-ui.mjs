@@ -13,8 +13,10 @@ const server=createServer(async(req,res)=>{
  if(req.url.startsWith('/api/exam/'))return service.handler(req,res);
  vite.middlewares(req,res);
 });
-await new Promise(r=>server.listen(5195,'127.0.0.1',r));
-let cookie='';const origin='http://127.0.0.1:5195';
+// 포트는 PORT 환경 변수나 --port=번호 로 바꿀 수 있다. 기본 5195.
+const port=Number(process.env.PORT)||Number((process.argv.find(a=>a.startsWith('--port='))||'').slice(7))||5195;
+await new Promise(r=>server.listen(port,'127.0.0.1',r));
+let cookie='';const origin='http://127.0.0.1:'+port;
 const res=await fetch(origin+'/api/exam/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'코스 검증 교사',username:'course-teacher',password:'Course-Preview-2026!'})});
 cookie=res.headers.get('set-cookie').split(';')[0];if(!res.ok)throw Error(await res.text());
 const roster=await fetch(origin+'/api/exam/roster',{method:'POST',headers:{'Content-Type':'application/json',Cookie:cookie,Origin:origin},body:JSON.stringify({student:{name:'코스 검증 학생',username:'course-student',password:'Course-Preview-2026!'}})});

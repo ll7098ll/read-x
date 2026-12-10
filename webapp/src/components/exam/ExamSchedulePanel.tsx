@@ -2,6 +2,8 @@ import React,{useRef,useState} from 'react';
 import type {ExamAssignment,ExamDashboard,ExamFormSummary,ExamUser} from '../../types/exam';
 import {examApi} from '../../services/examApi';
 import {fromKst,localDate} from './examDate';
+import {Button,Checkbox,Disclosure,Field,Notice,Select,TextInput} from '../../ui';
+import '../../next/account.css';
 
 const value=(form:FormData,key:string)=>String(form.get(key)??'').trim();
 const formLabel=(form:ExamFormSummary)=>`초${form.grade} · ${form.title} · 버전 ${form.version}`;
@@ -37,48 +39,51 @@ export function ExamSchedulePanel({assignment,classes,students,forms,at,busy,onA
     });
     pending.current=null;
   };
-  return <details className="ex-card no-print">
-    <summary>응시 전 배정 변경</summary>
-    <form onSubmit={event=>{
+  return <Disclosure className="ac-panel no-print" summary="응시 전 배정 변경">
+    <form className="ui-form" onSubmit={event=>{
       event.preventDefault();const fields=new FormData(event.currentTarget);
       onAction(()=>save('reschedule',{classId,studentIds:eligible,title:value(fields,'title'),
         opensAt:dateValue(fields,'opensAt',assignment.opensAt),closesAt:dateValue(fields,'closesAt',assignment.closesAt),
         ...(form?{formId:form.id,formVersion:form.version,formHash:form.contentHash}:{})
       }));
-    }}><fieldset disabled={busy||cancel}>
-      <legend>배정 내용</legend>
-      <div className="ex-fields">
-        <label>회차 이름<input name="title" required maxLength={100} defaultValue={assignment.title}/></label>
-        <label>응시 시작 (한국 시간)<input name="opensAt" type="datetime-local" required defaultValue={localDate(assignment.opensAt)}/></label>
-        <label>응시 마감 (한국 시간)<input name="closesAt" type="datetime-local" required defaultValue={localDate(assignment.closesAt)}/></label>
+    }}><fieldset className="ac-set" disabled={busy||cancel}>
+      <legend className="sr-only">배정 내용</legend>
+      <div className="ui-form__row">
+        <Field label="회차 이름"><TextInput name="title" required maxLength={100} defaultValue={assignment.title}/></Field>
+        <Field label="응시 시작 (한국 시간)"><TextInput name="opensAt" type="datetime-local" required defaultValue={localDate(assignment.opensAt)}/></Field>
+        <Field label="응시 마감 (한국 시간)"><TextInput name="closesAt" type="datetime-local" required defaultValue={localDate(assignment.closesAt)}/></Field>
       </div>
-      <label>시험지<select value={formId} onChange={event=>setFormId(event.target.value)}>
-        <option value="">현재 시험지 유지 · 초{assignment.grade} · 버전 {assignment.formVersion}</option>
-        {alternatives.map(item=><option key={formKey(item)} value={formKey(item)}>{formLabel(item)}</option>)}
-      </select></label>
-      {form&&!!assignment.supportPlans?.length&&<p role="status">시험지를 바꾸면 기존 추가 시간·읽기 지원을 다시 승인해야 합니다.</p>}
-      <label>배정할 반<select required value={classId} onChange={event=>{setClassId(event.target.value);setStudentsSelected([]);}}>
-        {!classrooms.some(item=>item.id===classId)&&<option value="">운영 중인 반 선택</option>}
-        {classrooms.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
-      </select></label>
-      <fieldset><legend>배정 학생 {eligible.length}명</legend>
-        {missing>0&&<p>현재 이용할 수 없는 이전 배정 학생 {missing}명은 저장 시 제외됩니다.</p>}
-        {available.map(student=><label key={student.id} className="ex-check"><input type="checkbox" checked={assigned.has(student.id)} onChange={event=>{
+      <div className="ui-form__row">
+        <Field label="시험지"><Select value={formId} onChange={event=>setFormId(event.target.value)}>
+          <option value="">현재 시험지 유지 · 초{assignment.grade} · 버전 {assignment.formVersion}</option>
+          {alternatives.map(item=><option key={formKey(item)} value={formKey(item)}>{formLabel(item)}</option>)}
+        </Select></Field>
+        <Field label="배정할 반"><Select required value={classId} onChange={event=>{setClassId(event.target.value);setStudentsSelected([]);}}>
+          {!classrooms.some(item=>item.id===classId)&&<option value="">운영 중인 반 선택</option>}
+          {classrooms.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
+        </Select></Field>
+      </div>
+      {form&&!!assignment.supportPlans?.length&&<Notice tone="warn" role="status">시험지를 바꾸면 기존 추가 시간·읽기 지원을 다시 승인해야 합니다.</Notice>}
+      <fieldset className="ac-group"><legend>배정 학생 {eligible.length}명</legend>
+        {missing>0&&<p className="ac-quiet">현재 이용할 수 없는 이전 배정 학생 {missing}명은 저장 시 제외됩니다.</p>}
+        {!!available.length&&<div className="ac-checks">{available.map(student=><Checkbox key={student.id} label={student.name} checked={assigned.has(student.id)} onChange={event=>{
           const checked=event.target.checked;
           setStudentsSelected(current=>checked?[...current,student.id]:current.filter(id=>id!==student.id));
-        }}/>{student.name}</label>)}
-        {!available.length&&<p>현재 선택한 반에 배정할 수 있는 학생이 없습니다.</p>}
+        }}/>)}</div>}
+        {!available.length&&<p className="ac-quiet">현재 선택한 반에 배정할 수 있는 학생이 없습니다.</p>}
       </fieldset>
-      <button disabled={!eligible.length}>변경한 배정 저장</button>
+      <div className="ui-form__actions"><Button type="submit" variant="secondary" disabled={!eligible.length}>변경한 배정 저장</Button></div>
     </fieldset></form>
-    {cancel?<form onSubmit={event=>{
+    {cancel?<form className="ui-form" onSubmit={event=>{
       event.preventDefault();
       onAction(()=>save('cancel',{}));
-    }}><fieldset disabled={busy}><legend>배정 취소 확인</legend>
-      <p>학생의 응시 목록에서 회차를 내리고 취소를 알립니다. 교사 화면에는 취소 기록이 남습니다.</p>
-      <label className="ex-check"><input type="checkbox" required/>이 회차의 배정을 취소합니다.</label>
-      <button>배정 취소 확정</button>
-      <button type="button" onClick={()=>setCancel(false)}>돌아가기</button>
-    </fieldset></form>:<button type="button" disabled={busy} onClick={()=>setCancel(true)}>배정 취소</button>}
-  </details>;
+    }}><fieldset className="ac-group" disabled={busy}><legend>배정 취소 확인</legend>
+      <Notice tone="warn">학생의 응시 목록에서 회차를 내리고 취소를 알립니다. 교사 화면에는 취소 기록이 남습니다.</Notice>
+      <Checkbox required label="이 회차의 배정을 취소합니다."/>
+      <div className="ui-form__actions">
+        <Button type="submit" variant="danger">배정 취소 확정</Button>
+        <Button variant="ghost" onClick={()=>setCancel(false)}>돌아가기</Button>
+      </div>
+    </fieldset></form>:<div className="ac-actions"><Button variant="danger" disabled={busy} onClick={()=>setCancel(true)}>배정 취소</Button></div>}
+  </Disclosure>;
 }

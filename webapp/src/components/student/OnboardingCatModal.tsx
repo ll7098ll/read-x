@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Button, Card, Chip, Disclosure, KeyValues, Notice, PageHeader, SampleMark, Stages, type StageState } from '../../ui';
+import { findLesson } from '../../data/lessonCatalog';
+import { revisedLessonForSlot } from '../../data/corpusReading';
 import { useCoursewareStore } from '../../store/useCoursewareStore';
 import type { GradeData } from '../../types/courseware';
+import '../../next/play.css';
 
 interface OnboardingCatModalProps {
   gradeData: GradeData;
@@ -32,6 +37,7 @@ export const OnboardingCatModal: React.FC<OnboardingCatModalProps> = ({
     setStudentMode,
     boostSmartScore,
     dynamicSubskillScores,
+    customSlotsById,
   } = useCoursewareStore();
 
   // CAT Question Pool (Adaptive 3-Tier Branching)
@@ -226,223 +232,83 @@ export const OnboardingCatModal: React.FC<OnboardingCatModalProps> = ({
     }
   };
 
+  // 연습 화면으로 옮겨 가면 이 화면은 닫힌다.
   const handleApplyPrescription = () => {
     setActiveSlotId(prescribedSlot);
-    onClose();
     setStudentMode('clinic');
   };
 
+  /* ── 여기부터는 화면에 보여 주는 말만 고른다. 위의 계산과 저장은 그대로다. ── */
+  const stageNames = ['첫째 글', '둘째 글', '셋째 글'];
+  const plainDomain = currentItem.domain.replace(/\s*\([A-Z /]+\)$/, '');
+  const correctCount = answersHistory.filter((h) => h.isCorrect).length;
+  const missed = answersHistory.some((h) => !h.isCorrect);
+  const startLine = calculatedKread >= 1000 ? '조금 어려운 글도 읽어 볼 만해요'
+    : calculatedKread >= 850 ? '학년에 맞는 글부터 읽어요' : '쉬운 글부터 차근차근 읽어요';
+  const watchLine = detectedTrap === 'D3' ? '글에 없는 내용을 덧붙인 보기를 조심해요'
+    : detectedTrap === 'D1' ? '글과 조금 다르게 쓴 보기를 조심해요' : '조건과 결과를 바꿔 쓴 보기를 조심해요';
+  const prescribedLesson = findLesson(prescribedSlot);
+  const prescribedTitle = prescribedLesson && 'real_csat_test' in prescribedLesson
+    ? (customSlotsById[prescribedSlot] ? prescribedLesson.real_csat_test.passage_title : revisedLessonForSlot(prescribedSlot)?.title || prescribedLesson.real_csat_test.passage_title)
+    : '';
+
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-300 overflow-hidden my-auto flex flex-col">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-900 text-white px-5 py-4 flex items-center justify-between border-b border-blue-400/30">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center text-xl font-black">
-              🎯
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="font-black text-base sm:text-lg">
-                  Read X 진단 화면 체험
-                </h2>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950 font-black">
-                  MODE 1 · ADAPTIVE CAT
-                </span>
-              </div>
-              <p className="text-xs text-blue-150 text-indigo-100">
-                진단 화면의 동작을 살펴보는 체험입니다. 문항·지수·처방은 예시이며 실제 능력을 판정하지 않습니다.
-              </p>
-            </div>
+    <>
+      <PageHeader title="읽기 출발점 확인" sub="짧은 글 세 편을 읽고 답해요. 답에 따라 다음 글이 달라져요."
+        aside={<><SampleMark /><Button variant="secondary" onClick={onClose}><ArrowLeft size={18} aria-hidden="true" />연습으로 돌아가기</Button></>} />
+      <Notice tone="sample">진단 화면의 동작을 살펴보는 체험입니다. 문항·지수·처방은 예시이며 실제 능력을 판정하지 않습니다.</Notice>
+
+      {!testCompleted ? (
+        <Card className="pl-check">
+          <Stages label="문제 순서" steps={stageNames.map((label, i) => ({
+            label, state: (currentStage > i + 1 ? 'done' : currentStage === i + 1 ? 'now' : 'todo') as StageState,
+          }))} />
+          <p className="pl-check__kind">{plainDomain}</p>
+          <blockquote className="pl-check__passage">{currentItem.passageSnippet}</blockquote>
+
+          <fieldset className="pl-check__question">
+            <legend><span className="num">{currentStage}.</span> {currentItem.stem}</legend>
+            {currentItem.options.map((opt) => (
+              <button key={opt.no} type="button" className="ui-option ui-option--lg" aria-pressed={selectedOptionNo === opt.no}
+                onClick={() => handleSelectOption(opt.no)}>
+                <span className="ui-option__no num">{opt.no}</span>
+                <span>{opt.text}</span>
+              </button>
+            ))}
+          </fieldset>
+
+          <div className="pl-actions">
+            <p className="pl-quiet">답에 따라 다음 글이 조금 쉬워지거나 어려워져요.</p>
+            <Button size="lg" disabled={selectedOptionNo === null} onClick={handleNextStep}>
+              {currentStage === 3 ? '결과 보기' : '다음 글'}<ArrowRight size={20} aria-hidden="true" />
+            </Button>
           </div>
-
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm font-bold transition cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
-
-        {/* Body */}
-        {!testCompleted ? (
-          <div className="p-5 sm:p-6 space-y-4">
-            {/* Progress Step Bar */}
-            <div className="flex items-center justify-between text-xs pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <span className="font-black text-indigo-700">문항 {currentStage} / 3</span>
-                <span className="text-slate-400">·</span>
-                <span className="font-bold text-slate-600">진단 영역: {currentItem.domain}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                {[1, 2, 3].map((step) => (
-                  <div
-                    key={step}
-                    className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black transition ${
-                      currentStage === step
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : currentStage > step
-                        ? 'bg-emerald-500 text-white'
-                        : 'bg-slate-200 text-slate-500'
-                    }`}
-                  >
-                    {currentStage > step ? '✓' : step}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Passage Snippet Box */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs sm:text-sm leading-relaxed font-serif">
-              <div className="text-[11px] font-sans font-bold text-slate-400 mb-1 flex items-center justify-between">
-                <span>[진단 지문 텍스트]</span>
-                <span className="font-mono text-indigo-600 font-bold">
-                  난이도 가중치: KReaD {currentItem.kreadWeight}
-                </span>
-              </div>
-              {currentItem.passageSnippet}
-            </div>
-
-            {/* Question Stem */}
-            <div className="font-black text-sm text-slate-900 pt-1">
-              Q{currentStage}. {currentItem.stem}
-            </div>
-
-            {/* Options List */}
-            <div className="space-y-2 pt-1">
-              {currentItem.options.map((opt) => (
-                <button
-                  key={opt.no}
-                  onClick={() => handleSelectOption(opt.no)}
-                  className={`w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between cursor-pointer ${
-                    selectedOptionNo === opt.no
-                      ? 'bg-indigo-50 border-indigo-600 text-indigo-950 font-black shadow-xs ring-2 ring-indigo-500/20'
-                      : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700 font-medium'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-black ${
-                        selectedOptionNo === opt.no
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-slate-200 text-slate-600'
-                      }`}
-                    >
-                      {opt.no}
-                    </span>
-                    <span>{opt.text}</span>
-                  </div>
-                  {selectedOptionNo === opt.no && (
-                    <span className="text-indigo-600 font-bold text-xs">선택됨</span>
-                  )}
-                </button>
+        </Card>
+      ) : (
+        <Card className="pl-check" role="status">
+          <p><Chip tone="ink">확인 끝</Chip></p>
+          <h2 className="ui-section-title">세 문제 가운데 {correctCount}문제를 맞혔어요</h2>
+          <KeyValues items={[
+            { k: '어디서부터 읽을까요', v: startLine },
+            ...(missed ? [{ k: '다음에 살펴볼 점', v: watchLine }] : []),
+            { k: '먼저 해 볼 연습', v: prescribedTitle || `${gradeData.grade_num}학년 보충 연습` },
+          ]} />
+          <Disclosure summary="문제와 풀이 다시 보기">
+            <ol className="pl-review">
+              {answersHistory.map((h, i) => (
+                <li key={h.key}>
+                  <p><b><span className="num">{i + 1}.</span> {catPool[h.key].stem}</b><Chip tone={h.isCorrect ? 'ok' : 'warn'}>{h.isCorrect ? '맞힘' : '다시 볼 문제'}</Chip></p>
+                  <p className="pl-quiet">{catPool[h.key].explanation}</p>
+                </li>
               ))}
-            </div>
-
-            {/* Bottom Action */}
-            <div className="pt-3 flex items-center justify-between border-t border-slate-100">
-              <span className="text-[11px] text-slate-400">
-                💡 응답 결과에 따라 다음 문항의 KReaD 난이도가 자동 조절됩니다.
-              </span>
-              <button
-                disabled={selectedOptionNo === null}
-                onClick={handleNextStep}
-                className={`px-5 py-2.5 rounded-xl text-xs font-black transition shadow ${
-                  selectedOptionNo !== null
-                    ? 'bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer'
-                    : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                }`}
-              >
-                {currentStage === 3 ? '최종 진단 결과 판정 ➔' : '다음 적응형 문항으로 ➔'}
-              </button>
-            </div>
+            </ol>
+          </Disclosure>
+          <div className="pl-actions">
+            <Button variant="secondary" onClick={onClose}>닫기</Button>
+            <Button size="lg" onClick={handleApplyPrescription}>이 연습 시작하기<ArrowRight size={20} aria-hidden="true" /></Button>
           </div>
-        ) : (
-          /* Test Complete Result View */
-          <div className="p-6 space-y-5 animate-fade-in">
-            <div className="text-center py-2">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-emerald-400 to-indigo-600 flex items-center justify-center text-3xl shadow-lg mb-2">
-                🎉
-              </div>
-              <h3 className="text-lg font-black text-slate-900">
-                CAT 온보딩 문해력 적응형 진단 완료!
-              </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
-                3개 적응형 문항 반응 분석을 통해 학생의 시작 독서 레벨과 처방 슬롯이 도출되었습니다.
-              </p>
-            </div>
-
-            {/* Key Metrics Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-center">
-                <div className="text-[11px] font-bold text-blue-700">시작 KReaD 독서지수</div>
-                <div className="text-2xl font-black text-blue-900 mt-1">
-                  {calculatedKread}{' '}
-                  <span className="text-xs font-normal text-blue-600">KReaD</span>
-                </div>
-                <div className="text-[10px] text-blue-700 font-bold mt-1">
-                  {calculatedKread >= 1000
-                    ? '동학년 상위 5% 최상위권'
-                    : calculatedKread >= 850
-                    ? '초등 5학년 적정 수준'
-                    : '기초 보강 권장'}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-center">
-                <div className="text-[11px] font-bold text-rose-700">핵심 방어 함정</div>
-                <div className="text-2xl font-black text-rose-900 mt-1">{detectedTrap}</div>
-                <div className="text-[10px] text-rose-700 font-bold mt-1">
-                  {detectedTrap === 'D3'
-                    ? '전제 왜곡 및 비약 주의'
-                    : detectedTrap === 'D1'
-                    ? '미세 사실 불일치 착오'
-                    : '조건부 인과 혼동'}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
-                <div className="text-[11px] font-bold text-emerald-700">처방 1차 추천 슬롯</div>
-                <div className="text-xl font-black text-emerald-900 mt-1.5 font-mono">
-                  {prescribedSlot}
-                </div>
-                <div className="text-[10px] text-emerald-700 font-bold mt-1">
-                  1:1 맞춤형 클리닉 시작
-                </div>
-              </div>
-            </div>
-
-            {/* Prescribed Roadmap Action Box */}
-            <div className="p-4 rounded-xl bg-slate-900 text-white text-xs space-y-2">
-              <div className="font-black text-emerald-300 flex items-center justify-between">
-                <span>🚀 원클릭 맞춤형 16차시 코스 자동 배정</span>
-                <span className="text-[11px] text-slate-400">Dick & Carey 수행목표 연동</span>
-              </div>
-              <p className="text-slate-300 text-[11px] leading-relaxed">
-                진단 결과에 따라 결손 위험이 있는 영역을 보강하기 위해{' '}
-                <b className="text-white">[{prescribedSlot}]</b> 슬롯의 징검다리 클리닉으로 이동합니다.
-                오답 백신 6종 및 TEI 상호작용 학습이 준비되어 있습니다.
-              </p>
-            </div>
-
-            {/* Actions */}
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                onClick={onClose}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
-              >
-                닫기
-              </button>
-              <button
-                onClick={handleApplyPrescription}
-                className="px-5 py-2 rounded-xl text-xs font-black bg-indigo-600 hover:bg-indigo-500 text-white shadow-md transition cursor-pointer"
-              >
-                맞춤형 클리닉으로 지금 시작하기 ➔
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+        </Card>
+      )}
+    </>
   );
 };

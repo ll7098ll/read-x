@@ -1,0 +1,888 @@
+/* 생각 과정 수업(#/student/journey). 머리말 jn-
+   StudioFrame의 .ui-page 안에서 그린다. 글은 흰 면, 표시는 근거 노랑과 시범 파랑만 쓴다. */
+
+.jn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  min-width: 0;
+}
+.jn-quiet {
+  color: var(--text-2);
+  font-size: var(--fs-small);
+}
+.jn-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.jn-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--action);
+}
+.jn-eyebrow > span {
+  color: var(--text-2);
+  font-weight: 600;
+}
+.jn-eyebrow .ui-chip {
+  margin-left: 6px;
+}
+.jn .ui-btn svg,
+.jn-eyebrow svg {
+  flex: none;
+}
+/* 글이 긴 버튼은 줄을 바꾼다 */
+.jn-wrapbtn {
+  white-space: normal;
+  text-align: left;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  line-height: 1.4;
+}
+
+/* ── 수업 머리 ── */
+.jn-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-6);
+}
+.jn-head__text {
+  min-width: 0;
+}
+.jn-head h1 {
+  margin-top: 4px;
+  font-size: var(--fs-24);
+  font-weight: 800;
+}
+.jn-head__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-2);
+  min-width: 0;
+  max-width: 100%;
+}
+.jn-head__aside .ui-stages {
+  flex-wrap: wrap;
+}
+.jn-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.jn-save svg {
+  flex: none;
+}
+.jn-save[data-failed] {
+  padding: 6px var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ── 전체 과정 ── */
+.jn-outline {
+  background: var(--surface);
+}
+.jn-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--s-2);
+}
+.jn-steps button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 var(--s-3) 0 var(--s-2);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-align: left;
+  transition: background-color var(--dur-1) var(--ease);
+}
+.jn-steps i,
+.jn-field__label i,
+.jn-hints i {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink-800);
+  color: var(--surface);
+  font-size: var(--fs-13);
+  font-style: normal;
+  font-weight: 700;
+}
+.jn-steps button:disabled {
+  color: var(--text-3);
+}
+.jn-steps button:disabled i {
+  background: var(--ink-200);
+  color: var(--ink-500);
+}
+.jn-steps button[aria-current] {
+  background: var(--action);
+  color: var(--on-action);
+}
+.jn-steps button[aria-current] i {
+  background: var(--surface);
+  color: var(--action);
+}
+
+/* ── 지금 과정 ── */
+.jn-step {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-5);
+}
+.jn-step > div {
+  min-width: 0;
+}
+.jn-step h2 {
+  margin-top: 4px;
+  font-size: var(--fs-32);
+  font-weight: 800;
+  outline: 0;
+  scroll-margin-top: var(--s-5);
+}
+.jn-step h2 + p {
+  margin-top: 6px;
+  color: var(--text-2);
+}
+
+/* ── 시작: 오늘 읽을 글 고르기 ── */
+.jn-intro {
+  display: grid;
+  gap: var(--s-5);
+  align-items: start;
+}
+.jn-intro__main {
+  gap: var(--s-4);
+}
+.jn-intro__title {
+  font-size: var(--fs-24);
+  font-weight: 800;
+}
+.jn-intro__title em {
+  font-style: normal;
+  color: var(--action);
+}
+.jn-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--s-4) 0 0;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
+.jn-block__title {
+  padding: 0;
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.jn-block__title .num {
+  margin-left: 4px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+fieldset.jn-block > legend {
+  float: left;
+  width: 100%;
+}
+.jn-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--s-4);
+}
+.jn-shelf li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.jn-shelf__cover {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin-bottom: 4px;
+  border-radius: var(--r-control);
+}
+.jn-shelf__cover svg {
+  width: 62%;
+}
+.jn-shelf b {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.jn-shelf small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.jn-levels__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--s-2);
+}
+.jn-level {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--tap-main);
+  padding: 10px var(--s-4);
+  border-radius: var(--r-control);
+  box-shadow: inset 0 0 0 2px var(--line);
+  text-align: left;
+  transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
+}
+.jn-level b {
+  font-size: var(--fs-body);
+  font-weight: 800;
+}
+.jn-level small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.jn-level[aria-pressed="true"] {
+  background: var(--action-softer);
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+.jn-level[aria-pressed="true"] b {
+  color: var(--action);
+}
+.jn-intro__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+}
+.jn-intro__actions .ui-btn {
+  white-space: normal;
+}
+.jn-intro__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.jn-path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.jn-path li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+.jn-path__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--action-soft);
+  color: var(--action);
+}
+.jn-path small {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-3);
+}
+.jn-path h3 {
+  font-size: var(--fs-body);
+  font-weight: 800;
+}
+.jn-path p {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+/* ── 글과 활동 ── */
+.jn-switch {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0 calc(var(--s-2) * -1);
+  padding: var(--s-2);
+  background: var(--bg);
+}
+.jn-switch .ui-seg {
+  align-self: stretch;
+  display: flex;
+}
+.jn-switch .ui-seg button {
+  flex: 1;
+  min-height: var(--tap);
+}
+.jn-switch__q {
+  padding: 10px var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.jn-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: start;
+}
+
+/* 글 */
+.jn-reader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-6);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.jn-reader__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.jn-reader__top .ui-seg {
+  align-self: center;
+}
+.jn-reader__top .ui-seg button {
+  min-width: 48px;
+  padding: 0 10px;
+  line-height: 1;
+}
+.jn-reader__title {
+  font-size: calc(var(--fs-24) * var(--passage-scale));
+  font-weight: 800;
+}
+.jn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px var(--s-4);
+  padding: var(--s-3) 0;
+  border-block: 1px solid var(--line-soft);
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.jn-legend b {
+  color: var(--text);
+  font-weight: 700;
+}
+.jn-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.jn-tools .ui-seg {
+  flex-wrap: wrap;
+}
+.jn-tools .ui-seg button {
+  min-height: var(--tap);
+}
+.jn-passage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+}
+.jn-para {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--s-2) var(--s-2);
+}
+.jn-para > :not(.jn-para__no) {
+  grid-column: 2;
+  min-width: 0;
+}
+.jn-para__no {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: calc((var(--passage-size) * var(--passage-scale) * var(--passage-leading) - 28px) / 2);
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-3);
+}
+.jn-para > p {
+  max-width: var(--passage-measure);
+  font-size: calc(var(--passage-size) * var(--passage-scale));
+  line-height: var(--passage-leading);
+  color: var(--ink-900);
+  letter-spacing: -0.005em;
+}
+.jn-sent {
+  display: inline;
+  padding: 3px 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color var(--dur-1) var(--ease);
+}
+.jn-sent svg {
+  display: inline;
+  margin-left: 4px;
+  vertical-align: -2px;
+}
+.jn-sent[data-model] {
+  background: var(--model-mark);
+}
+.jn-sent[data-picked] {
+  background: var(--evidence);
+  box-shadow: 0 2px 0 var(--evidence-strong);
+}
+.jn-sent[data-focused] {
+  outline: 2px dashed var(--action);
+  outline-offset: 2px;
+}
+.jn-think {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--s-4);
+  border-radius: 6px var(--r-card) var(--r-card) var(--r-card);
+  background: var(--action-softer);
+  box-shadow: inset 4px 0 0 var(--action);
+  font-size: var(--fs-small);
+  line-height: 1.7;
+}
+.jn-think b {
+  font-size: var(--fs-13);
+  color: var(--action);
+}
+.jn-think__rel {
+  font-weight: 700;
+}
+.jn-vocab {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+}
+.jn-vocab > div {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+.jn-vocab dt {
+  font-weight: 700;
+}
+.jn-vocab dd {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.jn-reader__foot {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line-soft);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* 활동 */
+.jn-activity {
+  container: jn-act / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.jn-activity > .ui-disc {
+  background: var(--surface);
+}
+.jn-activity .ui-card {
+  gap: var(--s-4);
+}
+.jn-activity .ui-card h3 {
+  font-size: var(--fs-20);
+  font-weight: 800;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.jn-quote {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--model-mark);
+  font-weight: 700;
+}
+.jn-model .ui-seg button {
+  min-width: 56px;
+  min-height: var(--tap);
+}
+.jn-model .ui-check {
+  padding: 0;
+  align-items: center;
+}
+.jn-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s-3);
+  min-width: 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line-soft);
+}
+.jn-writing .jn-field,
+.jn-reflect .jn-field {
+  padding-top: 0;
+  border-top: 0;
+}
+.jn-field__label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.jn-picked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.jn-picked li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-1);
+  border-radius: var(--r-control);
+  background: var(--evidence);
+}
+.jn-source {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 12px var(--s-3);
+  border-radius: var(--r-control);
+  color: var(--ink-900);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  text-align: left;
+}
+.jn-source svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--text-2);
+}
+.jn-bring,
+.jn-help {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+.jn-say {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+  font-size: var(--fs-small);
+  line-height: 1.7;
+}
+.jn-hints {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  width: 100%;
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--warn-soft);
+  color: var(--ink-800);
+  font-size: var(--fs-small);
+}
+.jn-hints li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+.jn-hints i {
+  background: var(--warn);
+}
+.jn-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--action-softer);
+  font-size: var(--fs-small);
+  outline: 0;
+}
+.jn-feedback[data-tone="ok"] {
+  background: var(--ok-soft);
+}
+.jn-feedback[data-tone="retry"] {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--evidence-strong);
+}
+.jn-feedback h4 {
+  font-size: var(--fs-body);
+  font-weight: 800;
+}
+.jn-feedback .ui-btn {
+  margin-top: var(--s-2);
+}
+.jn-teacher {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  width: 100%;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+.jn-teacher svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--action);
+}
+.jn-teacher b {
+  display: block;
+}
+
+/* 내 생각의 흔적 */
+.jn-trace__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  font-size: var(--fs-small);
+}
+.jn-trace__item + .jn-trace__item {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+.jn-trace__when {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.jn-trace .jn-source {
+  flex: none;
+  background: var(--evidence);
+}
+.jn-trace__note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: var(--s-3);
+  box-shadow: inset 3px 0 0 var(--line);
+}
+.jn-trace__note .jn-source {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+/* 내 말로 정리 */
+.jn-writing__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: start;
+}
+.jn-writing__form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.jn-writing__form > .ui-btn--secondary {
+  align-self: flex-start;
+}
+.jn-revision {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  font-size: var(--fs-small);
+}
+.jn-revision small {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.jn-selfcheck {
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+  font-size: var(--fs-small);
+}
+.jn-selfcheck h4 {
+  margin-bottom: 6px;
+  font-size: var(--fs-small);
+  font-weight: 800;
+}
+.jn-selfcheck li {
+  position: relative;
+  padding-left: var(--s-4);
+  line-height: 1.7;
+}
+.jn-selfcheck li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.75em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-400);
+}
+@container jn-act (min-width: 760px) {
+  .jn-writing__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+/* 돌아보기: 끝낸 순간에만 라임 */
+.jn-reflect {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.jn-done {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-5);
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-card);
+  background: var(--today-soft);
+  color: var(--on-today);
+}
+.jn-done svg {
+  flex: none;
+  width: 150px;
+}
+.jn-done > div {
+  flex: 1;
+  min-width: 240px;
+}
+.jn-done h3 {
+  font-size: var(--fs-24);
+  font-weight: 800;
+}
+.jn-done p {
+  margin-top: 6px;
+  font-size: var(--fs-small);
+}
+.jn-finish {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+/* ── 넓은 화면: 글 왼쪽, 활동 오른쪽. 활동은 글을 내려 읽는 동안 따라온다 ── */
+@container page (min-width: 900px) {
+  .jn-intro {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  }
+  .jn-switch {
+    display: none;
+  }
+  .jn-work[data-reader] {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  }
+  .jn-work[data-reader] .jn-activity {
+    position: sticky;
+    top: var(--s-4);
+    max-height: calc(100dvh - var(--bar-h) - var(--s-8));
+    margin: -4px;
+    padding: 4px;
+    border-radius: var(--r-card);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .jn-reader {
+    padding: var(--s-8);
+  }
+}
+/* 좁은 화면: 글과 활동을 한 번에 하나씩 본다 */
+@container page (max-width: 899px) {
+  .jn-head__aside {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .jn-step h2 {
+    font-size: var(--fs-24);
+  }
+  .jn-work[data-reader][data-pane="text"] .jn-activity,
+  .jn-work[data-reader][data-pane="activity"] .jn-reader {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jn-steps button:hover:not(:disabled):not([aria-current]) {
+    background: var(--ink-100);
+  }
+  .jn-level:hover:not([aria-pressed="true"]) {
+    background: var(--surface-sunk);
+  }
+  .jn-passage[data-pickable] .jn-sent:hover:not([data-picked]) {
+    background: var(--surface-sunk);
+  }
+  .jn-source:hover {
+    text-decoration: underline;
+  }
+}
+
+@media print {
+  .jn-switch,
+  .jn-outline,
+  .jn-tools,
+  .jn-finish,
+  .jn-help > .ui-btn {
+    display: none !important;
+  }
+  .jn-work[data-reader] .jn-activity {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}

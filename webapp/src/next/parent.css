@@ -1,0 +1,294 @@
+/* 학부모 체험 화면: 이번 주, 생각 기록, 리포트, 대화. 머리말 pa- */
+
+/* 어느 아이의 기록인지 알려 주는 줄 */
+.pa-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.pa-child__who {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+  min-width: 0;
+  font-size: var(--fs-17);
+}
+.pa-child__who b {
+  font-weight: 800;
+}
+.pa-child__who small,
+.pa-child__sample {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.pa-child__sample {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.pa-child .ui-select {
+  width: auto;
+  min-width: 180px;
+}
+
+/* 두 칸 배치 */
+.pa-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+@container page (min-width: 820px) {
+  .pa-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .pa-grid--lead {
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  }
+}
+.pa-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.pa-h {
+  font-size: var(--fs-20);
+  font-weight: 800;
+}
+.pa-kicker {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.pa-fine {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+  line-height: 1.6;
+}
+.pa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-3);
+  margin-top: var(--s-1);
+}
+
+/* 이번 주 읽은 글 */
+.pa-read {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+.pa-read__cover {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+}
+.pa-read h2 {
+  font-size: var(--fs-20);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.pa-goal {
+  padding: 12px var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+}
+.pa-goal b {
+  display: block;
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.pa-letter {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+.pa-letter p {
+  flex: 1;
+  min-width: 0;
+  padding: var(--s-4);
+  border-radius: 6px var(--r-card) var(--r-card) var(--r-card);
+  background: var(--action-softer);
+  font-size: var(--fs-17);
+  line-height: 1.7;
+}
+.pa-stats .ui-stat {
+  background: var(--surface-sunk);
+}
+
+/* 일정 */
+.pa-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.pa-schedule li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+.pa-schedule svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--text-2);
+}
+.pa-schedule b {
+  font-weight: 700;
+}
+.pa-schedule p {
+  color: var(--text-2);
+}
+
+/* 대화 질문 */
+.pa-ask {
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--evidence);
+  color: var(--ink-900);
+  font-size: var(--fs-17);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.pa-talk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+@container page (min-width: 820px) {
+  .pa-talk {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.pa-talk li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--surface-sunk);
+}
+.pa-talk__num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink-800);
+  color: var(--surface);
+  font-size: var(--fs-13);
+  font-weight: 800;
+}
+.pa-talk h3 {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.pa-talk blockquote {
+  flex: 1;
+  font-size: var(--fs-17);
+  font-weight: 700;
+  line-height: 1.55;
+}
+.pa-talk p {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.pa-any {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.pa-any li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pa-any small {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.pa-any b {
+  font-weight: 700;
+}
+.pa-any p {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.pa-grid .ui-stages {
+  flex-wrap: wrap;
+}
+
+/* 이 기기에서 한 연습 */
+.pa-three {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-3);
+}
+.pa-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.pa-tile svg {
+  margin-bottom: var(--s-2);
+  color: var(--text-2);
+}
+.pa-tile h3 {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.pa-tile p {
+  font-size: var(--fs-17);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.pa-tile small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.pa-drafts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.pa-drafts li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--s-4);
+  border-radius: 6px var(--r-card) var(--r-card) var(--r-card);
+  background: var(--action-softer);
+}
+.pa-drafts h3 {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.pa-drafts p {
+  font-size: var(--fs-17);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.pa-drafts small {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+@media print {
+  .pa-child {
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+}

@@ -1,0 +1,497 @@
+/* 계정 폼(로그인, 추가 인증, 등록)과 교사 도구(배정 변경, 채점 정정, 검토 목록, 알림, 학습 현황). 머리말 ac- */
+
+/* 화면 한 장을 이루는 세로 묶음 */
+.ac-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+/* ── 입력 묶음 ── */
+/* 한꺼번에 잠그는 묶음(fieldset disabled)과 이름이 붙은 작은 묶음 */
+.ac-set,
+.ac-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ac-set {
+  gap: var(--s-4);
+}
+.ac-group {
+  gap: var(--s-3);
+}
+/* 이름표를 흐름 안에 두어 간격 규칙을 같이 받게 한다 */
+.ac-group > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: var(--fs-body);
+  font-weight: 800;
+}
+.ac-quiet {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.ac-h {
+  font-size: var(--fs-body);
+  font-weight: 800;
+}
+.ac-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 0 var(--s-4);
+}
+.ac-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+/* ── 로그인과 계정 확인 카드 ── */
+.ac-auth {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  padding: var(--s-8);
+  gap: var(--s-5);
+}
+.ac-auth__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.ac-auth__head h1,
+.ac-auth__head h2 {
+  font-size: var(--fs-24);
+  font-weight: 800;
+}
+.ac-auth__head p {
+  color: var(--text-2);
+}
+/* 다른 카드 안에 놓이면 카드가 겹치지 않게 면을 없앤다 */
+.ui-card > .ac-auth {
+  width: 100%;
+  padding: 0;
+}
+.ac-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-2);
+  margin-inline: calc(var(--s-3) * -1);
+}
+.ac-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+/* ── 한 번만 보여 주는 코드 ── */
+.ac-code {
+  min-height: 0;
+  resize: none;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: var(--fs-15);
+  letter-spacing: 0.02em;
+  word-break: break-all;
+}
+.ac-codes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.ac-codes__title {
+  font-size: var(--fs-17);
+  font-weight: 800;
+}
+.ac-codes__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.ac-codelist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: var(--s-2);
+}
+.ac-codelist li {
+  padding: 10px var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+}
+.ac-codelist code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: var(--fs-15);
+  font-weight: 700;
+  word-break: break-all;
+}
+
+/* ── 펼치는 도구 묶음: 한 단 낮은 면 위에서는 입력 칸을 흰 면으로 ── */
+.ac-panel .ui-input,
+.ac-panel .ui-textarea {
+  background-color: var(--surface);
+}
+.ac-sub {
+  background: var(--surface);
+}
+.ac-sub .ui-input,
+.ac-sub .ui-textarea {
+  background-color: var(--surface-sunk);
+}
+.ac-history {
+  display: flex;
+  flex-direction: column;
+}
+.ac-history li {
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-small);
+}
+.ac-history li:last-child {
+  border-bottom: 0;
+}
+.ac-history p {
+  color: var(--text-2);
+}
+.ac-impact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+
+/* ── 거르기 줄과 목록 ── */
+.ac-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-3) var(--s-4);
+}
+.ac-bar > .ui-field {
+  flex: 0 1 240px;
+}
+.ac-bar .ui-input {
+  background-color: var(--surface);
+}
+.ac-list {
+  padding-block: var(--s-2);
+  gap: 0;
+}
+.ac-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.ac-row:last-child {
+  border-bottom: 0;
+}
+.ac-row__main {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ac-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+.ac-row__title {
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.ac-row__main > p {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.ac-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.ac-more {
+  align-self: center;
+}
+
+/* ── 학습 현황 ── */
+.ac-toplinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+.ac-cardlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--tap);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ac-eyebrow {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.ac-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--s-3);
+}
+.ac-pair > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+}
+.ac-pair h3 {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.ac-pair blockquote {
+  padding-left: var(--s-3);
+  border-left: 3px solid var(--evidence-strong);
+}
+.ac-todo {
+  display: flex;
+  flex-direction: column;
+}
+.ac-todo li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s-4);
+  border-bottom: 1px solid var(--line-soft);
+}
+.ac-todo li:last-child {
+  border-bottom: 0;
+}
+.ac-todo a {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: var(--s-3) 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.ac-todo a small {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+.ac-todo a strong {
+  font-weight: 700;
+  color: var(--action);
+}
+.ac-todo__preview {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ac-todo li > span {
+  padding-bottom: var(--s-3);
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+.ac-period {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.ac-period__quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.ac-period .ui-disc {
+  background: var(--surface);
+}
+.ac-period__range {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.ac-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.ac-meta > p {
+  font-weight: 700;
+  color: var(--text);
+}
+.ac-basis > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--action);
+}
+.ac-basis > summary::-webkit-details-marker {
+  display: none;
+}
+.ac-basis > p {
+  padding-bottom: var(--s-3);
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+.ac-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.ac-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s-3);
+}
+.ac-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--s-4) var(--s-5) 0;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.ac-metric h3 {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.ac-metric > strong {
+  font-size: var(--fs-32);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.ac-metric > span {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.ac-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--s-6);
+  align-items: start;
+}
+.ac-obs {
+  display: flex;
+  flex-direction: column;
+}
+.ac-obs li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.ac-obs li:last-child {
+  border-bottom: 0;
+}
+.ac-obs h3 {
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.ac-obs p {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+.ac-line {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  color: var(--text-2);
+}
+.ac-tlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ac-records__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-3) var(--s-4);
+}
+.ac-records__bar .ui-search {
+  width: min(100%, 320px);
+}
+.ac-records__bar .ui-field {
+  flex: 0 1 220px;
+}
+.ac-sample h3 {
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.ac-sample p {
+  white-space: pre-wrap;
+  font-size: var(--fs-small);
+}
+.ac-policy {
+  font-size: var(--fs-small);
+  color: var(--text-2);
+}
+
+@media print {
+  .ac-stack .ui-tablewrap {
+    overflow: visible;
+  }
+  .ac-two {
+    display: block;
+  }
+  .ac-metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ac-metric {
+    break-inside: avoid;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+}

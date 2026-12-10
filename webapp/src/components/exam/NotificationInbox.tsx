@@ -1,5 +1,7 @@
 import React, {useEffect,useState} from 'react';
 import {examApi} from '../../services/examApi';
+import {Busy,Button,Card,Chip,EmptyState,Notice,PageHeader} from '../../ui';
+import '../../next/account.css';
 
 const labels={
   exam_assignment:'새 모의고사 배정',exam_rescheduled:'모의고사 배정 변경',exam_cancelled:'모의고사 배정 취소',
@@ -47,29 +49,28 @@ export function NotificationInbox(){
     }
   };
   const unread=page?.items.filter(item=>item.readAt===null)??[];
-  return <section className="ex-card">
-    <h1>알림</h1>
-    {page&&<p role="status">최근 30일 · 읽지 않은 알림 {page.unread}개</p>}
-    {error&&<p className="ex-error" role="alert">{error}</p>}
-    <div className="ex-actions">
-      <button type="button" disabled={busy} onClick={()=>void act(()=>load(''))}>{before?'최신 알림 보기':'새로고침'}</button>
-      {!!unread.length&&<button type="button" disabled={busy} onClick={()=>void act(async()=>{await mark(unread.map(item=>item.id));await load(before);})}>이 페이지 모두 읽음</button>}
-    </div>
-    {!page&&!error&&<p>알림을 불러오는 중입니다.</p>}
-    {page?.items.length===0&&<p>지금 확인할 알림이 없습니다.</p>}
-    {page?.items.map(item=><article key={item.id} className="ex-followup-row">
-      <div>
-        <p className="ex-muted">{labels[item.kind]} · {date.format(item.at)}{item.readAt===null?' · 읽지 않음':''}</p>
-        <strong>{item.title}</strong>
+  return <div className="ac-stack">
+    <PageHeader title="알림" sub={page?<span role="status">최근 30일 · 읽지 않은 알림 {page.unread}개</span>:undefined}
+      aside={<>
+        {!!unread.length&&<Button variant="soft" disabled={busy} onClick={()=>void act(async()=>{await mark(unread.map(item=>item.id));await load(before);})}>이 페이지 모두 읽음</Button>}
+        <Button variant="secondary" disabled={busy} onClick={()=>void act(()=>load(''))}>{before?'최신 알림 보기':'새로고침'}</Button>
+      </>}/>
+    {error&&<Notice tone="danger">{error}</Notice>}
+    {!page&&!error&&<Busy label="알림을 불러오는 중입니다."/>}
+    {page?.items.length===0&&<Card><EmptyState title="새 알림이 없어요">지금 확인할 알림이 없습니다.</EmptyState></Card>}
+    {!!page?.items.length&&<Card className="ac-list"><ul>{page.items.map(item=><li key={item.id} className="ac-row">
+      <div className="ac-row__main">
+        <p className="ac-row__meta"><Chip tone={item.readAt===null?'action':undefined}>{labels[item.kind]}</Chip>{date.format(item.at)}{item.readAt===null?' · 읽지 않음':''}</p>
+        <strong className="ac-row__title">{item.title}</strong>
         {item.studentName&&<p>{item.studentName}</p>}
       </div>
-      <a className="rx-text-link" href={item.target} aria-label={item.title+(item.kind==='exam_correction'?' 정정 결과 열기':' 열기')} onClick={event=>{
+      <a className={item.readAt===null?'ui-btn ui-btn--soft':'ui-btn ui-btn--ghost'} href={item.target} aria-label={item.title+(item.kind==='exam_correction'?' 정정 결과 열기':' 열기')} onClick={event=>{
         if(busy){event.preventDefault();return;}
         if(item.readAt!==null||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
         event.preventDefault();
         void act(async()=>{await mark([item.id]);window.location.hash=item.target;});
       }}>{item.kind==='reading_replaced'?'새 판본 보기':item.kind==='reading_assignment'&&item.target.includes('?assignment=')?'읽기 과제 보기':assignmentLinks.has(item.kind)?'과제 목록 보기':item.kind.endsWith('_help')?'도움 답변 보기':item.kind==='exam_correction'?'정정 결과 보기':'결과 보기'}</a>
-    </article>)}
-    {page?.next&&<button type="button" disabled={busy} onClick={()=>void act(()=>load(page.next!))}>이전 알림 더 보기</button>}
-  </section>;
+    </li>)}</ul></Card>}
+    {page?.next&&<Button className="ac-more" variant="secondary" disabled={busy} onClick={()=>void act(()=>load(page.next!))}>이전 알림 더 보기</Button>}
+  </div>;
 }

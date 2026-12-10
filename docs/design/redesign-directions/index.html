@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read X 디자인 방향 시안</title>
+<meta name="claude:search" content="Read X 문해력 코스웨어 전면 개편을 위한 디자인 방향 비교 보드. 같은 학생 홈과 읽기 수업 화면을 세 가지 시각 방향(선명한 스튜디오, 잉크 매거진, 말랑 놀이터)으로 그린 축소 시안과 색, 글자, 그림, 장단점 비교표를 한 페이지에서 본다. 무드보드, 스타일 타일, 디자인 콘셉트 비교.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+/* 보드 자체는 중립. 시안(.scr) 안쪽만 각 방향의 색을 쓴다. 배치: 왼쪽 설명 + 오른쪽 두 화면. */
+:root{
+  --bg:#ECEEF2; --panel:#FFFFFF; --ink:#1B2433; --muted:#5A6577; --line:#D5DAE3; --accent:#3157D5;
+  --good:#1F6B4A; --warn:#8A5A00; --bad:#A33A4B;
+  --ui:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --serif:"Noto Serif KR","Nanum Myeongjo",Batang,serif;
+  --round:"Jua","Pretendard Variable","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#12151B;--panel:#1A1F28;--ink:#E8ECF2;--muted:#9BA6B7;--line:#2B3240;--accent:#93ABFF;--good:#7FD3A8;--warn:#E7BE6B;--bad:#F09AA8;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#12151B;--panel:#1A1F28;--ink:#E8ECF2;--muted:#9BA6B7;--line:#2B3240;--accent:#93ABFF;--good:#7FD3A8;--warn:#E7BE6B;--bad:#F09AA8;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1320px;margin:0 auto;padding:40px 24px 72px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3,h4,p,dl,dd,figure{margin:0}
+h1,h2{text-wrap:balance;letter-spacing:-.02em}
+.top{display:flex;flex-direction:column;gap:14px;max-width:780px}
+.kept{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px;color:var(--muted)}
+.kept svg{width:32px;height:32px;flex:none}
+.kept b{color:var(--ink);font-weight:800;font-size:17px;letter-spacing:-.02em}
+.kept b i{font-style:normal;color:#3157D5}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.2;font-weight:800}
+.top p{color:var(--muted);font-size:17px}
+.dir{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:28px;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:24px}
+.info{display:flex;flex-direction:column;gap:18px}
+.tag{display:flex;align-items:center;gap:10px}
+.letter{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--ink);color:var(--panel)}
+.pick{font-size:13px;font-weight:700;color:var(--accent);border:1.5px solid currentColor;border-radius:999px;padding:2px 10px}
+.info h2{font-size:26px;line-height:1.25;font-weight:800}
+.concept{color:var(--muted)}
+.info dl{display:flex;flex-direction:column;gap:14px;font-size:14.5px}
+.info dt{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw span{width:34px;height:34px;border-radius:10px;border:1px solid var(--line)}
+.plus dd{color:var(--good)}.minus dd{color:var(--bad)}
+.mocks{display:grid;grid-template-columns:1fr;gap:18px;min-width:0}
+figure{display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{font-size:13px;color:var(--muted)}
+.frame{container-type:inline-size;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,30,50,.08)}
+.scr{width:100%;height:100%;display:flex;color-scheme:light;line-height:1.45;overflow:hidden}
+.scr svg{display:block}
+.scr h3,.scr h4,.scr p{margin:0}
+.ico{width:2.2cqw;height:2.2cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ───────── A. 선명한 스튜디오 ───────── */
+.a{background:#F3F5FA;color:#202D40;font-family:var(--ui)}
+.a-rail{width:7.2cqw;background:#fff;display:flex;flex-direction:column;align-items:center;gap:.9cqw;padding:1.6cqw 0;border-right:.08cqw solid #E4E8F0}
+.a-rail .logo{width:3.6cqw;height:3.6cqw;margin-bottom:1.2cqw}
+.a-nav{display:flex;flex-direction:column;align-items:center;gap:.3cqw;width:5.4cqw;padding:.8cqw 0;border-radius:1.3cqw;font-size:.92cqw;font-weight:600;color:#6B778C}
+.a-nav.on{background:#E7EDFF;color:#3157D5;font-weight:800}
+.a-me{margin-top:auto;width:3.4cqw;height:3.4cqw;border-radius:50%;background:#FFE3D3;display:grid;place-items:center;font-weight:800;font-size:1.25cqw;color:#B4532A}
+.a-main{flex:1;min-width:0;padding:2.2cqw 2.6cqw 2.4cqw;display:flex;flex-direction:column;gap:1.5cqw}
+.a-head{display:flex;justify-content:space-between;align-items:flex-end}
+.a-head h3{font-size:2.5cqw;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.a-head p{font-size:1.25cqw;color:#5B6678;margin-top:.3cqw}
+.a-week{display:flex;align-items:center;gap:.9cqw;background:#fff;border-radius:999px;padding:.6cqw 1.4cqw .6cqw .7cqw;font-size:1.05cqw;font-weight:600;color:#5B6678}
+.a-week i{display:flex;gap:.35cqw}
+.a-week i b{width:1.5cqw;height:1.5cqw;border-radius:50%;background:#3157D5}
+.a-week i b:last-child{background:#DDE3EE}
+.a-bento{flex:1;min-height:0;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr 1fr 16.4cqw;gap:1.3cqw}
+.a-hero{grid-column:span 8;grid-row:span 2;background:#DDF58A;border-radius:2.4cqw;padding:2.3cqw 2.5cqw;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:1cqw}
+.a-chip{display:inline-flex;align-items:center;gap:.5cqw;background:#202D40;color:#DDF58A;border-radius:999px;padding:.35cqw 1.1cqw;font-size:.98cqw;font-weight:700}
+.a-hero h4{font-size:2.55cqw;font-weight:800;letter-spacing:-.035em;line-height:1.22;max-width:30cqw}
+.a-steps{display:flex;align-items:center;gap:.6cqw;font-size:1.02cqw;font-weight:700;color:#3C4A22}
+.a-steps span{display:inline-flex;align-items:center;gap:.4cqw;background:rgba(255,255,255,.6);border-radius:999px;padding:.3cqw .9cqw}
+.a-steps span.now{background:#fff;color:#3157D5}
+.a-steps em{font-style:normal;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#202D40;color:#DDF58A;font-size:.75cqw;display:grid;place-items:center}
+.a-btn{margin-top:auto;display:inline-flex;align-items:center;gap:.7cqw;background:#3157D5;color:#fff;border-radius:1.4cqw;padding:1.05cqw 2.2cqw;font-size:1.4cqw;font-weight:800;box-shadow:0 .42cqw 0 #1E3A9F}
+.a-hero .art{position:absolute;right:.4cqw;bottom:-.6cqw;width:24cqw;height:24cqw}
+.a-card{grid-column:span 4;background:#fff;border-radius:2cqw;padding:1.5cqw 1.6cqw;display:flex;flex-direction:column;gap:.7cqw}
+.a-card h5{margin:0;font-size:1cqw;font-weight:700;color:#6B778C}
+.a-card p{font-size:1.22cqw;font-weight:600;line-height:1.5}
+.a-who{display:flex;align-items:center;gap:.6cqw;font-size:.95cqw;color:#6B778C;margin-top:auto}
+.a-who i{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#D9F5E5}
+.a-words{display:flex;flex-wrap:wrap;gap:.5cqw}
+.a-words span{background:#EEF2FF;color:#3157D5;border-radius:.8cqw;padding:.35cqw .85cqw;font-size:1.05cqw;font-weight:700}
+.a-words span.new{background:#FFF1B8;color:#7A5600}
+.a-big{font-size:2.3cqw;font-weight:800;letter-spacing:-.03em;line-height:1}
+.a-big small{font-size:1.05cqw;font-weight:600;color:#6B778C;margin-left:.3cqw}
+.a-cover{grid-column:span 4;background:#fff;border-radius:2cqw;overflow:hidden;display:flex}
+.a-cover .tile{width:38%;display:grid;place-items:center}
+.a-cover .tile svg{width:78%;height:auto}
+.a-cover .body{flex:1;padding:1.3cqw 1.4cqw;display:flex;flex-direction:column;gap:.5cqw;min-width:0}
+.a-cover .k{font-size:.88cqw;font-weight:700;color:#6B778C}
+.a-cover h6{margin:0;font-size:1.18cqw;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.a-st{margin-top:auto;align-self:flex-start;font-size:.88cqw;font-weight:700;border-radius:999px;padding:.25cqw .85cqw}
+.a-st.done{background:#D9F5E5;color:#1F6B4A}.a-st.now{background:#E7EDFF;color:#3157D5}.a-st.next{background:#EEF0F4;color:#6B778C}
+
+/* ───────── B. 잉크 매거진 ───────── */
+.b{background:#F5F6F8;color:#202D40;font-family:var(--ui)}
+.b-side{width:17cqw;background:#161F2E;color:#C9D2E0;display:flex;flex-direction:column;padding:2cqw 1.3cqw;gap:.4cqw}
+.b-logo{display:flex;align-items:center;gap:.8cqw;font-size:1.55cqw;font-weight:800;color:#fff;letter-spacing:-.02em;margin:0 0 2cqw .5cqw}
+.b-logo svg{width:2.7cqw;height:2.7cqw}
+.b-logo i{font-style:normal;color:#DDF58A}
+.b-nav{display:flex;align-items:center;gap:.9cqw;padding:.85cqw .9cqw;border-radius:.6cqw;font-size:1.12cqw;font-weight:500}
+.b-nav .ico{width:1.7cqw;height:1.7cqw;stroke-width:1.7}
+.b-nav.on{background:#243044;color:#DDF58A;font-weight:700;box-shadow:inset .25cqw 0 0 #DDF58A}
+.b-me{margin-top:auto;border-top:.08cqw solid #2C394E;padding:1.2cqw .6cqw 0;font-size:1cqw}
+.b-me b{display:block;color:#fff;font-size:1.12cqw}
+.b-main{flex:1;min-width:0;padding:2.4cqw 3cqw;display:flex;flex-direction:column;gap:1.6cqw}
+.b-date{font-size:.95cqw;font-weight:600;letter-spacing:.08em;color:#6B778C}
+.b-main>header h3{font-family:var(--serif);font-size:2.6cqw;font-weight:700;letter-spacing:-.03em;line-height:1.25;margin-top:.3cqw}
+.b-hero{background:#202D40;color:#fff;border-radius:.6cqw;display:flex;min-height:21cqw;overflow:hidden}
+.b-hero .txt{flex:1;padding:2.2cqw 2.4cqw;display:flex;flex-direction:column;align-items:flex-start;gap:.9cqw}
+.b-eye{font-size:.95cqw;font-weight:600;letter-spacing:.06em;color:#A9B6CA}
+.b-hero h4{font-family:var(--serif);font-size:2.5cqw;font-weight:700;line-height:1.3;letter-spacing:-.03em;color:#DDF58A;max-width:30cqw}
+.b-flow{font-size:1.05cqw;color:#C9D2E0}
+.b-flow b{color:#fff}
+.b-btn{margin-top:auto;background:#DDF58A;color:#202D40;border-radius:.4cqw;padding:.95cqw 2cqw;font-size:1.25cqw;font-weight:800}
+.b-hero .art{width:23cqw;flex:none}
+.b-hero .art svg{width:100%;height:100%}
+.b-cols{flex:1;min-height:0;display:grid;grid-template-columns:1.5fr 1fr;gap:3cqw}
+.b-cols h5{margin:0 0 .5cqw;font-size:.95cqw;font-weight:700;letter-spacing:.08em;color:#6B778C;border-bottom:.16cqw solid #202D40;padding-bottom:.6cqw}
+.b-row{display:flex;align-items:baseline;gap:1.2cqw;padding:.8cqw 0;border-bottom:.08cqw solid #D5DAE3;font-size:1.2cqw}
+.b-row i{font-style:normal;font-family:var(--serif);font-weight:700;color:#9AA5B6;width:1.6cqw}
+.b-row b{flex:1;font-weight:600}
+.b-row span{font-size:.95cqw;color:#6B778C}
+.b-row span.now{color:#3157D5;font-weight:700}
+.b-quote{font-family:var(--serif);font-size:1.3cqw;line-height:1.7;font-weight:500}
+.b-by{font-size:.95cqw;color:#6B778C;margin-top:.5cqw}
+
+/* ───────── C. 말랑 놀이터 ───────── */
+.c{background:#E6F1FF;color:#202D40;font-family:var(--ui);flex-direction:column}
+.c-top{display:flex;align-items:center;gap:2cqw;padding:1.4cqw 2.4cqw}
+.c-logo{display:flex;align-items:center;gap:.7cqw;font-size:1.6cqw;font-weight:800;letter-spacing:-.02em}
+.c-logo svg{width:3cqw;height:3cqw}
+.c-logo i{font-style:normal;color:#3157D5}
+.c-tabs{display:flex;gap:.6cqw;margin:0 auto;background:#fff;border-radius:999px;padding:.4cqw;border:.2cqw solid #202D40}
+.c-tabs span{font-family:var(--round);font-size:1.3cqw;padding:.45cqw 1.6cqw;border-radius:999px;color:#5B6678}
+.c-tabs span.on{background:#FFC83D;color:#202D40}
+.c-av{width:3.4cqw;height:3.4cqw;border-radius:50%;background:#FF7A59;border:.2cqw solid #202D40}
+.c-body{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;gap:1.6cqw;padding:0 2.4cqw 2.2cqw}
+.c-path{position:relative;border-radius:3cqw;background:#CFE4FF;overflow:hidden}
+.c-path svg{width:100%;height:100%}
+.c-path text{font-family:var(--round)}
+.c-today{display:flex;flex-direction:column;gap:1.2cqw}
+.c-card{background:#fff;border:.24cqw solid #202D40;border-radius:2.6cqw;box-shadow:0 .5cqw 0 #202D40;padding:1.6cqw;display:flex;flex-direction:column;gap:.8cqw}
+.c-card.main{flex:1}
+.c-tile{height:11cqw;border-radius:1.8cqw;background:#FFE7A6;display:grid;place-items:center}
+.c-tile svg{height:9cqw;width:auto}
+.c-k{font-family:var(--round);font-size:1.1cqw;color:#FF7A59}
+.c-card h4{font-family:var(--round);font-size:1.75cqw;font-weight:400;line-height:1.3}
+.c-btn{margin-top:auto;text-align:center;font-family:var(--round);font-size:1.55cqw;background:#3CCB9A;color:#10382B;border:.24cqw solid #202D40;border-radius:999px;padding:.8cqw;box-shadow:0 .45cqw 0 #202D40}
+.c-mini{flex-direction:row;align-items:center;gap:1.2cqw;font-family:var(--round);font-size:1.25cqw}
+.c-mini b{font-size:2.4cqw;font-weight:400;color:#3157D5}
+
+/* ───────── 읽기 수업(세 방향 공통 뼈대, 값만 다름) ───────── */
+.r{flex-direction:column;background:var(--r-bg);color:#202D40;font-family:var(--ui)}
+.r-bar{display:flex;align-items:center;gap:1.4cqw;height:5cqw;padding:0 1.8cqw;background:var(--r-bar);color:var(--r-bar-ink);border-bottom:var(--r-rule)}
+.r-x{width:3cqw;height:3cqw;border-radius:var(--r-rad-s);display:grid;place-items:center;background:var(--r-x)}
+.r-x .ico{width:1.5cqw;height:1.5cqw}
+.r-ttl{font-size:1.15cqw;font-weight:700;white-space:nowrap}
+.r-stage{display:flex;gap:.5cqw;margin:0 auto;font-size:1cqw;font-weight:700;font-family:var(--r-step-font)}
+.r-stage span{padding:.4cqw 1.2cqw;border-radius:999px;background:var(--r-step);color:var(--r-step-ink)}
+.r-stage span.on{background:var(--r-step-on);color:var(--r-step-on-ink)}
+.r-tool{font-size:1cqw;font-weight:600;opacity:.8;white-space:nowrap}
+.r-body{flex:1;min-height:0;display:grid;grid-template-columns:55fr 45fr;gap:var(--r-gap);padding:var(--r-pad)}
+.r-pass{background:var(--r-paper);border-radius:var(--r-rad);padding:2.6cqw 3.2cqw;overflow:hidden;border:var(--r-edge)}
+.r-pass .k{font-size:.95cqw;font-weight:700;color:var(--r-k);letter-spacing:var(--r-track)}
+.r-pass h4{font-family:var(--r-display);font-size:2.2cqw;font-weight:var(--r-display-w);letter-spacing:-.03em;line-height:1.3;margin:.5cqw 0 1.4cqw}
+.r-pass p{font-family:var(--r-text);font-size:1.5cqw;line-height:1.95;margin-bottom:1.1cqw;display:flex;gap:1cqw}
+.r-pass p i{font-style:normal;font-family:var(--ui);font-size:.9cqw;font-weight:700;color:#9AA5B6;padding-top:.8cqw}
+.r-pass mark{background:var(--r-hl);color:inherit;border-radius:.3cqw;padding:.15cqw .1cqw;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.r-act{background:var(--r-act);border-radius:var(--r-rad);padding:2.2cqw 2.4cqw;display:flex;flex-direction:column;gap:1cqw;border:var(--r-edge)}
+.r-q{font-size:.95cqw;font-weight:700;color:var(--r-k);letter-spacing:var(--r-track)}
+.r-act h4{font-family:var(--r-display);font-size:1.65cqw;font-weight:var(--r-display-w);line-height:1.4;letter-spacing:-.02em}
+.r-opt{display:flex;align-items:center;gap:1cqw;padding:1.05cqw 1.3cqw;border-radius:var(--r-rad-s);border:var(--r-opt-edge);background:var(--r-opt);font-size:1.25cqw;font-weight:600}
+.r-opt i{font-style:normal;width:2cqw;height:2cqw;border-radius:50%;display:grid;place-items:center;font-size:1cqw;font-weight:800;background:var(--r-num);flex:none}
+.r-opt.on{border:var(--r-opt-on-edge);background:var(--r-opt-on)}
+.r-opt.on i{background:var(--r-primary);color:var(--r-primary-ink)}
+.r-ev{font-size:1.05cqw;padding:.9cqw 1.2cqw;border-radius:var(--r-rad-s);background:var(--r-hl);font-weight:600;line-height:1.5}
+.r-ev b{display:block;font-size:.9cqw;opacity:.7}
+.r-go{margin-top:auto;text-align:center;background:var(--r-primary);color:var(--r-primary-ink);border-radius:var(--r-btn-rad);padding:1.05cqw;font-size:1.35cqw;font-weight:800;box-shadow:var(--r-ledge);border:var(--r-btn-edge);font-family:var(--r-step-font)}
+.ra{--r-bg:#F3F5FA;--r-bar:#fff;--r-bar-ink:#202D40;--r-rule:.08cqw solid #E4E8F0;--r-x:#EEF0F4;--r-rad:2.2cqw;--r-rad-s:1.2cqw;--r-step:#EEF0F4;--r-step-ink:#6B778C;--r-step-on:#3157D5;--r-step-on-ink:#fff;--r-step-font:var(--ui);--r-gap:1.3cqw;--r-pad:1.4cqw 1.8cqw 1.8cqw;--r-paper:#fff;--r-act:#fff;--r-edge:0 solid transparent;--r-k:#3157D5;--r-track:0;--r-display:var(--ui);--r-display-w:800;--r-text:var(--ui);--r-hl:#FFF1B8;--r-opt:#F6F8FC;--r-opt-edge:.16cqw solid transparent;--r-opt-on:#E7EDFF;--r-opt-on-edge:.16cqw solid #3157D5;--r-num:#fff;--r-primary:#3157D5;--r-primary-ink:#fff;--r-btn-rad:1.4cqw;--r-ledge:0 .42cqw 0 #1E3A9F;--r-btn-edge:0 solid transparent}
+.rb{--r-bg:#fff;--r-bar:#161F2E;--r-bar-ink:#fff;--r-rule:0 solid transparent;--r-x:#243044;--r-rad:0;--r-rad-s:.4cqw;--r-step:transparent;--r-step-ink:#A9B6CA;--r-step-on:#DDF58A;--r-step-on-ink:#202D40;--r-step-font:var(--ui);--r-gap:0;--r-pad:0;--r-paper:#fff;--r-act:#F5F6F8;--r-edge:0 solid transparent;--r-k:#6B778C;--r-track:.08em;--r-display:var(--serif);--r-display-w:700;--r-text:var(--serif);--r-hl:#EAF7B4;--r-opt:#fff;--r-opt-edge:.08cqw solid #C9D0DB;--r-opt-on:#fff;--r-opt-on-edge:.16cqw solid #202D40;--r-num:#EEF0F4;--r-primary:#202D40;--r-primary-ink:#DDF58A;--r-btn-rad:.4cqw;--r-ledge:none;--r-btn-edge:0 solid transparent}
+.rc{--r-bg:#E6F1FF;--r-bar:#E6F1FF;--r-bar-ink:#202D40;--r-rule:0 solid transparent;--r-x:#fff;--r-rad:2.6cqw;--r-rad-s:1.6cqw;--r-step:#fff;--r-step-ink:#5B6678;--r-step-on:#FFC83D;--r-step-on-ink:#202D40;--r-step-font:var(--round);--r-gap:1.4cqw;--r-pad:.4cqw 2cqw 2cqw;--r-paper:#fff;--r-act:#fff;--r-edge:.24cqw solid #202D40;--r-k:#FF7A59;--r-track:0;--r-display:var(--round);--r-display-w:400;--r-text:var(--ui);--r-hl:#FFE08A;--r-opt:#fff;--r-opt-edge:.2cqw solid #202D40;--r-opt-on:#D8F6EA;--r-opt-on-edge:.2cqw solid #202D40;--r-num:#EEF0F4;--r-primary:#3CCB9A;--r-primary-ink:#10382B;--r-btn-rad:999px;--r-ledge:0 .45cqw 0 #202D40;--r-btn-edge:.24cqw solid #202D40}
+
+/* ───────── 비교 ───────── */
+.cmp{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.cmp h2{font-size:24px;font-weight:800}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:13px;color:var(--muted);font-weight:700}
+tbody th{font-weight:600;width:28%}
+.lv{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;border:1.5px solid currentColor}
+.lv.g{color:var(--good)}.lv.m{color:var(--warn)}.lv.b{color:var(--bad)}
+td small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.rec{border-left:4px solid var(--accent);padding:4px 0 4px 16px;max-width:820px}
+.rec b{font-weight:800}
+.note{font-size:13.5px;color:var(--muted)}
+@media (max-width:900px){.dir{grid-template-columns:1fr;padding:20px}.wrap{padding:24px 16px 56px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="rx" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#DDF58A"/><path d="M19 18L45 46" stroke="#202D40" stroke-width="8" stroke-linecap="round"/><path d="M45 18L19 46" stroke="#DDF58A" stroke-width="14" stroke-linecap="round"/><path d="M45 18L19 46" stroke="#3157D5" stroke-width="8" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 8h7M8 12h5"/></symbol>
+    <symbol id="i-exam" viewBox="0 0 24 24"><path d="M9 3h6v4H9zM9 5H5v16h14V5h-4M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-grow" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <radialGradient id="g-blue" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#A9C0FF"/><stop offset="1" stop-color="#3157D5"/></radialGradient>
+    <radialGradient id="g-peach" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFD9C2"/><stop offset="1" stop-color="#F08A5D"/></radialGradient>
+    <radialGradient id="g-green" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#B8F0CF"/><stop offset="1" stop-color="#2FA36B"/></radialGradient>
+    <radialGradient id="g-butter" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#F2B92F"/></radialGradient>
+    <linearGradient id="g-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FAAFF"/><stop offset="1" stop-color="#3157D5"/></linearGradient>
+    <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient>
+    <symbol id="a-beaker" viewBox="0 0 200 200">
+      <ellipse cx="102" cy="182" rx="62" ry="9" fill="#202D40" opacity=".14"/>
+      <rect x="46" y="34" width="112" height="142" rx="30" fill="url(#g-glass)"/>
+      <path d="M52 96h100v50a26 26 0 0 1-26 26H78a26 26 0 0 1-26-26z" fill="url(#g-liq)"/>
+      <ellipse cx="102" cy="96" rx="50" ry="9" fill="#B9CBFF"/>
+      <rect x="70" y="114" width="26" height="26" rx="7" fill="#fff" transform="rotate(-14 83 127)"/>
+      <rect x="106" y="126" width="22" height="22" rx="6" fill="#fff" opacity=".85" transform="rotate(12 117 137)"/>
+      <rect x="92" y="60" width="24" height="24" rx="7" fill="#fff" transform="rotate(20 104 72)"/>
+      <rect x="58" y="48" width="9" height="88" rx="4.5" fill="#fff" opacity=".8"/>
+      <ellipse cx="102" cy="38" rx="52" ry="9" fill="none" stroke="#fff" stroke-width="6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <span class="kept"><svg><use href="#rx"/></svg><b>Read <i>X</i></b> 로고는 그대로 둡니다</span>
+    <h1>새 Read X, 세 가지 방향</h1>
+    <p>로고만 남기고 전부 새로 만든다는 전제로, 같은 두 화면(학생 홈, 읽기 수업)을 세 방향으로 그렸습니다. 완성 화면이 아니라 방향을 고르기 위한 축소 시안입니다. 화면 속 글은 지금 앱의 5학년 과학 수업에서 가져왔습니다.</p>
+  </header>
+
+  <!-- ══════ A ══════ -->
+  <section class="dir" id="direction-a">
+    <aside class="info">
+      <div class="tag"><span class="letter">A</span><span class="pick">권장</span></div>
+      <h2>선명한 스튜디오</h2>
+      <p class="concept">밝은 바탕에 큼직한 카드, 굵은 글자, 손에 잡힐 듯한 입체 그림. 홈과 서가는 경쾌하게, 읽기 수업 안은 조용하게 둡니다.</p>
+      <dl>
+        <div><dt>색</dt><dd><div class="sw"><span style="background:#F3F5FA"></span><span style="background:#202D40"></span><span style="background:#3157D5"></span><span style="background:#DDF58A"></span><span style="background:#DCEBFF"></span><span style="background:#FFE3D3"></span><span style="background:#D9F5E5"></span><span style="background:#FFF1B8"></span></div>로고의 파랑은 누르는 것, 라임은 오늘 할 일. 교과마다 파스텔 한 색.</dd></div>
+        <div><dt>글자</dt><dd>고딕 한 가지를 굵기와 크기 차이로 씁니다. 제목은 아주 굵게.</dd></div>
+        <div><dt>그림</dt><dd>파스텔 타일 위에 글의 소재 하나를 입체 오브제로.</dd></div>
+        <div class="plus"><dt>잘 맞는 점</dt><dd>1~6학년과 어른 모두에게 무난합니다. 지금 화면과 가장 확실히 달라 보입니다. 표지를 오브제 하나로 해결해 그림 수급이 쉽습니다.</dd></div>
+        <div class="minus"><dt>걱정되는 점</dt><dd>요즘 흔한 인상이 될 수 있어, 로고의 라임과 X 모양을 적극적으로 써서 구별해야 합니다.</dd></div>
+      </dl>
+    </aside>
+    <div class="mocks">
+      <figure>
+        <div class="frame"><div class="scr a">
+          <nav class="a-rail">
+            <svg class="logo"><use href="#rx"/></svg>
+            <span class="a-nav on"><svg class="ico"><use href="#i-home"/></svg>오늘</span>
+            <span class="a-nav"><svg class="ico"><use href="#i-book"/></svg>읽기</span>
+            <span class="a-nav"><svg class="ico"><use href="#i-exam"/></svg>모의고사</span>
+            <span class="a-nav"><svg class="ico"><use href="#i-grow"/></svg>내 성장</span>
+            <span class="a-me">윤</span>
+          </nav>
+          <div class="a-main">
+            <div class="a-head">
+              <div><h3>서윤아, 안녕!</h3><p>오늘은 과학 글 한 편이 기다리고 있어요.</p></div>
+              <span class="a-week"><i><b></b><b></b><b></b></i>이번 주 3편 중 2편</span>
+            </div>
+            <div class="a-bento">
+              <article class="a-hero">
+                <span class="a-chip">오늘의 읽기 · 10분</span>
+                <h4>빨리 녹는 것과 많이 녹는 것은 다릅니다</h4>
+                <div class="a-steps"><span><em>✓</em>시범 보기</span><span class="now">같이 해보기</span><span>스스로</span></div>
+                <span class="a-btn">이어서 읽기 →</span>
+                <svg class="art"><use href="#a-beaker"/></svg>
+              </article>
+              <article class="a-card">
+                <h5>선생님 한마디</h5>
+                <p>조건이 달라지는 문장을 꼼꼼하게 찾았어요.</p>
+                <span class="a-who"><i></i>미리보기 선생님 · 어제</span>
+              </article>
+              <article class="a-card">
+                <h5>모은 낱말</h5>
+                <span class="a-big">12<small>개</small></span>
+                <div class="a-words"><span>용해</span><span>용매</span><span class="new">용해도 · 새 낱말</span></div>
+              </article>
+              <article class="a-cover">
+                <div class="tile" style="background:#FFE3D3"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="28" ry="5" fill="#202D40" opacity=".12"/><circle cx="50" cy="48" r="30" fill="url(#g-peach)"/><ellipse cx="50" cy="52" rx="44" ry="10" fill="none" stroke="#fff" stroke-width="5" transform="rotate(-18 50 52)"/></svg></div>
+                <div class="body"><span class="k">읽기 · 과학</span><h6>설탕의 양과 진하기는 다른 정보입니다</h6><span class="a-st done">끝냈어요</span></div>
+              </article>
+              <article class="a-cover">
+                <div class="tile" style="background:#D9F5E5"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="28" ry="5" fill="#202D40" opacity=".12"/><path d="M22 50a28 28 0 0 1 56 0v2H22z" fill="url(#g-green)"/><path d="M22 54h56v2a28 28 0 0 1-56 0z" fill="url(#g-butter)"/></svg></div>
+                <div class="body"><span class="k">읽기 · 수학</span><h6>분수의 이름과 실제 넓이를 구별합니다</h6><span class="a-st done">끝냈어요</span></div>
+              </article>
+              <article class="a-cover">
+                <div class="tile" style="background:#DCEBFF"><svg viewBox="0 0 200 200"><use href="#a-beaker"/></svg></div>
+                <div class="body"><span class="k">읽기 · 과학</span><h6>빨리 녹는 것과 많이 녹는 것은 다릅니다</h6><span class="a-st now">읽는 중</span></div>
+              </article>
+            </div>
+          </div>
+        </div></div>
+        <figcaption>학생 홈 · 가로 태블릿 1280×800 기준</figcaption>
+      </figure>
+      <figure><div class="frame" data-reading="ra"></div><figcaption>읽기 수업 · 메뉴를 숨기고 글과 활동만 남깁니다</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ══════ B ══════ -->
+  <section class="dir" id="direction-b">
+    <aside class="info">
+      <div class="tag"><span class="letter">B</span></div>
+      <h2>잉크 매거진</h2>
+      <p class="concept">짙은 잉크 면과 라임의 강한 대비, 큰 명조 제목. 잡지처럼 글이 주인공입니다.</p>
+      <dl>
+        <div><dt>색</dt><dd><div class="sw"><span style="background:#161F2E"></span><span style="background:#202D40"></span><span style="background:#DDF58A"></span><span style="background:#F5F6F8"></span><span style="background:#3157D5"></span></div>로고의 세 색만으로 끝냅니다. 파랑은 선택과 링크에만.</dd></div>
+        <div><dt>글자</dt><dd>제목과 지문은 명조, 메뉴와 버튼은 고딕.</dd></div>
+        <div><dt>그림</dt><dd>잉크와 라임 두 색의 도형 그래픽.</dd></div>
+        <div class="plus"><dt>잘 맞는 점</dt><dd>고학년, 선생님, 학부모에게 믿음직해 보입니다. 긴 글을 읽기에 가장 차분합니다.</dd></div>
+        <div class="minus"><dt>걱정되는 점</dt><dd>1~3학년에게 무겁고 어려워 보입니다. 지금의 문서 같은 느낌으로 다시 가까워질 수 있습니다.</dd></div>
+      </dl>
+    </aside>
+    <div class="mocks">
+      <figure>
+        <div class="frame"><div class="scr b">
+          <nav class="b-side">
+            <span class="b-logo"><svg><use href="#rx"/></svg>Read&nbsp;<i>X</i></span>
+            <span class="b-nav on"><svg class="ico"><use href="#i-home"/></svg>오늘</span>
+            <span class="b-nav"><svg class="ico"><use href="#i-book"/></svg>읽기</span>
+            <span class="b-nav"><svg class="ico"><use href="#i-exam"/></svg>모의고사</span>
+            <span class="b-nav"><svg class="ico"><use href="#i-grow"/></svg>내 성장</span>
+            <span class="b-me"><b>김서윤</b>5학년 · 생각이 자라는 반</span>
+          </nav>
+          <div class="b-main">
+            <header><span class="b-date">12월 8일 화요일</span><h3>오늘은 한 편, 천천히 깊게.</h3></header>
+            <article class="b-hero">
+              <div class="txt">
+                <span class="b-eye">오늘의 읽기 · 과학 · 10분</span>
+                <h4>빨리 녹는 것과 많이 녹는 것은 다릅니다</h4>
+                <span class="b-flow">시범 보기 → <b>같이 해보기</b> → 스스로</span>
+                <span class="b-btn">이어서 읽기</span>
+              </div>
+              <div class="art"><svg viewBox="0 0 230 210" preserveAspectRatio="xMidYMid slice"><rect width="230" height="210" fill="#161F2E"/><circle cx="150" cy="112" r="74" fill="#DDF58A"/><circle cx="150" cy="112" r="50" fill="none" stroke="#202D40" stroke-width="2"/><circle cx="150" cy="112" r="28" fill="#202D40"/><path d="M30 178h170" stroke="#DDF58A" stroke-width="2"/><rect x="38" y="42" width="34" height="34" fill="none" stroke="#DDF58A" stroke-width="2"/><rect x="54" y="58" width="34" height="34" fill="#3157D5"/></svg></div>
+            </article>
+            <div class="b-cols">
+              <section>
+                <h5>이번 주</h5>
+                <div class="b-row"><i>1</i><b>설탕의 양과 진하기는 다른 정보입니다</b><span>끝냄</span></div>
+                <div class="b-row"><i>2</i><b>분수의 이름과 실제 넓이를 구별합니다</b><span>끝냄</span></div>
+                <div class="b-row"><i>3</i><b>빨리 녹는 것과 많이 녹는 것은 다릅니다</b><span class="now">읽는 중</span></div>
+              </section>
+              <section>
+                <h5>선생님 피드백</h5>
+                <p class="b-quote">“조건이 달라지는 문장을 꼼꼼하게 찾았어요.”</p>
+                <p class="b-by">미리보기 선생님 · 어제</p>
+              </section>
+            </div>
+          </div>
+        </div></div>
+        <figcaption>학생 홈 · 가로 태블릿 1280×800 기준</figcaption>
+      </figure>
+      <figure><div class="frame" data-reading="rb"></div><figcaption>읽기 수업 · 명조 지문과 얇은 선</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ══════ C ══════ -->
+  <section class="dir" id="direction-c">
+    <aside class="info">
+      <div class="tag"><span class="letter">C</span></div>
+      <h2>말랑 놀이터</h2>
+      <p class="concept">캐릭터와 길 지도, 둥근 글자, 사탕 같은 색. 게임처럼 한 칸씩 나아갑니다.</p>
+      <dl>
+        <div><dt>색</dt><dd><div class="sw"><span style="background:#E6F1FF"></span><span style="background:#202D40"></span><span style="background:#FF7A59"></span><span style="background:#FFC83D"></span><span style="background:#3CCB9A"></span><span style="background:#DDF58A"></span></div>하늘색 바탕에 코랄, 노랑, 민트. 로고 색은 캐릭터에 씁니다.</dd></div>
+        <div><dt>글자</dt><dd>둥근 제목 서체와 고딕 본문.</dd></div>
+        <div><dt>그림</dt><dd>굵은 외곽선의 캐릭터와 스티커.</dd></div>
+        <div class="plus"><dt>잘 맞는 점</dt><dd>1~3학년의 첫 호감이 가장 큽니다. 어디까지 왔는지 한눈에 보입니다.</dd></div>
+        <div class="minus"><dt>걱정되는 점</dt><dd>5~6학년과 어른에게 유치해 보입니다. 캐릭터 표정과 자세를 수십 장 그려야 해서 제작 부담이 가장 큽니다. 글 읽기 집중을 흩뜨리기 쉽습니다.</dd></div>
+      </dl>
+    </aside>
+    <div class="mocks">
+      <figure>
+        <div class="frame"><div class="scr c">
+          <div class="c-top">
+            <span class="c-logo"><svg><use href="#rx"/></svg>Read&nbsp;<i>X</i></span>
+            <span class="c-tabs"><span class="on">오늘</span><span>읽기</span><span>모의고사</span><span>내 성장</span></span>
+            <span class="c-av"></span>
+          </div>
+          <div class="c-body">
+            <div class="c-path">
+              <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet">
+                <circle cx="560" cy="380" r="120" fill="#BFDAFF"/><circle cx="60" cy="40" r="90" fill="#DDEBFF"/>
+                <path d="M80 372C180 372 180 282 270 282S370 190 450 190 530 96 596 84" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+                <path d="M80 372C180 372 180 282 270 282S370 190 450 190 530 96 596 84" fill="none" stroke="#9CC3FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 14"/>
+                <g stroke="#202D40" stroke-width="4"><circle cx="80" cy="372" r="27" fill="#3CCB9A"/><circle cx="270" cy="282" r="27" fill="#3CCB9A"/><circle cx="450" cy="190" r="36" fill="#FF7A59"/><circle cx="596" cy="84" r="24" fill="#fff" stroke-dasharray="6 6"/></g>
+                <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M69 372l8 9 15-17"/><path d="M259 282l8 9 15-17"/></g>
+                <path d="M441 176l22 14-22 14z" fill="#fff"/>
+                <g font-size="17" fill="#202D40" text-anchor="middle"><text x="96" y="424">설탕의 양과 진하기</text><text x="282" y="334">분수의 이름과 넓이</text><text x="450" y="252">지금 여기!</text></g>
+                <g transform="translate(118 96)">
+                  <rect x="118" y="-52" width="262" height="76" rx="26" fill="#fff" stroke="#202D40" stroke-width="4"/><path d="M124 6l-22 18 30-4z" fill="#fff" stroke="#202D40" stroke-width="4" stroke-linejoin="round"/>
+                  <text x="140" y="-20" font-size="19" fill="#202D40">서윤아, 세 번째 글이야!</text><text x="140" y="6" font-size="19" fill="#202D40">오늘도 한 편 읽어 볼까?</text>
+                  <rect x="0" y="0" width="96" height="96" rx="28" fill="#DDF58A" stroke="#202D40" stroke-width="4"/>
+                  <circle cx="34" cy="42" r="6" fill="#202D40"/><circle cx="64" cy="42" r="6" fill="#202D40"/><path d="M36 62q13 12 26 0" fill="none" stroke="#202D40" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M-4 54l-16 10M100 54l16-12" stroke="#202D40" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="54" r="5" fill="#FF7A59" opacity=".6"/><circle cx="76" cy="54" r="5" fill="#FF7A59" opacity=".6"/>
+                </g>
+              </svg>
+            </div>
+            <div class="c-today">
+              <div class="c-card main">
+                <div class="c-tile"><svg viewBox="0 0 120 110"><g stroke="#202D40" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M34 14h52M40 14v40l-20 38a6 6 0 0 0 6 8h68a6 6 0 0 0 6-8L80 54V14" fill="#fff"/><path d="M31 72h58l11 20a6 6 0 0 1-6 8H26a6 6 0 0 1-6-8z" fill="#7FA2FF"/><rect x="50" y="78" width="12" height="12" fill="#fff"/><circle cx="74" cy="64" r="4" fill="#fff"/></g></svg></div>
+                <span class="c-k">오늘의 글 · 과학 · 10분</span>
+                <h4>빨리 녹는 것과 많이 녹는 것은 다릅니다</h4>
+                <span class="c-btn">이어서 읽기!</span>
+              </div>
+              <div class="c-card c-mini"><b>12</b>개의 낱말을 모았어요</div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption>학생 홈 · 가로 태블릿 1280×800 기준</figcaption>
+      </figure>
+      <figure><div class="frame" data-reading="rc"></div><figcaption>읽기 수업 · 굵은 외곽선과 둥근 버튼</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cmp">
+    <h2>한눈에 비교</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">A. 선명한 스튜디오</th><th scope="col">B. 잉크 매거진</th><th scope="col">C. 말랑 놀이터</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1~3학년의 첫인상</th><td><span class="lv g">좋음</span></td><td><span class="lv b">낮음</span></td><td><span class="lv g">가장 좋음</span></td></tr>
+          <tr><th scope="row">5~6학년과 어른의 신뢰</th><td><span class="lv g">좋음</span></td><td><span class="lv g">가장 좋음</span></td><td><span class="lv b">낮음</span></td></tr>
+          <tr><th scope="row">긴 글 읽기 집중</th><td><span class="lv g">좋음</span><small>읽기 화면만 장식을 뺌</small></td><td><span class="lv g">가장 좋음</span></td><td><span class="lv m">보통</span></td></tr>
+          <tr><th scope="row">그림을 만드는 부담</th><td><span class="lv g">적음</span><small>글마다 오브제 하나</small></td><td><span class="lv g">적음</span><small>도형 그래픽</small></td><td><span class="lv b">큼</span><small>캐릭터 수십 장</small></td></tr>
+          <tr><th scope="row">지금 화면과 달라 보이는 정도</th><td><span class="lv g">큼</span></td><td><span class="lv m">중간</span></td><td><span class="lv g">큼</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rec"><b>권장은 A입니다.</b> 여기에 읽기 수업 화면에는 B의 차분함(장식 없는 지문, 명조 선택 가능)을, 1~2학년 홈에는 C의 길 지도를 가져옵니다. 교사와 원장 화면은 A를 더 촘촘하게 쓴 버전으로 만듭니다.</p>
+    <p class="note">입체 오브제와 캐릭터는 방향을 보여 주기 위한 임시 그림입니다. 실제 에셋은 방향이 정해진 뒤 계획서의 에셋 단계에서 만듭니다.</p>
+  </section>
+</div>
+
+<template id="reading">
+  <div class="r-bar">
+    <span class="r-x"><svg class="ico"><use href="#i-x"/></svg></span>
+    <span class="r-ttl">빨리 녹는 것과 많이 녹는 것은 다릅니다</span>
+    <span class="r-stage"><span>✓ 시범 보기</span><span class="on">같이 해보기 2/3</span><span>스스로</span></span>
+    <span class="r-tool">가 글자 크기</span><span class="r-tool">저장됨</span>
+  </div>
+  <div class="r-body">
+    <div class="r-pass">
+      <span class="k">5학년 과학 · 용해와 용액</span>
+      <h4>빨리 녹는 것과 많이 녹는 것은 다릅니다</h4>
+      <p><i>1</i><span>설탕이 물에 고르게 녹는 현상을 용해라고 합니다. 녹는 물질은 용질, 녹이는 물질은 용매, 둘이 고르게 섞인 것은 용액이라고 합니다.</span></p>
+      <p><i>2</i><span>일정한 온도에서 일정한 양의 용매에 최대로 녹을 수 있는 용질의 양을 비교하면 용해도를 생각할 수 있습니다.</span></p>
+      <p><i>3</i><span><mark>젓거나 알갱이를 작게 하면 녹는 속도가 달라질 수 있습니다.</mark> 그러나 이미 충분히 녹아 더 녹지 않는 상태의 최대량을 젓는 것만으로 계속 늘리는 것은 아닙니다.</span></p>
+    </div>
+    <div class="r-act">
+      <span class="r-q">질문 2</span>
+      <h4>설탕물을 빨리 저으면 무엇이 달라지나요?</h4>
+      <span class="r-opt"><i>1</i>더 많은 설탕이 녹는다</span>
+      <span class="r-opt on"><i>2</i>녹는 속도가 빨라진다</span>
+      <span class="r-opt"><i>3</i>물의 온도가 올라간다</span>
+      <span class="r-ev"><b>내가 찾은 근거 · 3문단</b>젓거나 알갱이를 작게 하면 녹는 속도가 달라질 수 있습니다.</span>
+      <span class="r-go">근거와 함께 제출</span>
+    </div>
+  </div>
+</template>
+<script>
+  // 읽기 수업 시안은 뼈대가 같아서 한 번만 쓰고 세 방향에 복사한다.
+  document.querySelectorAll('[data-reading]').forEach(function (frame) {
+    var scr = document.createElement('div');
+    scr.className = 'scr r ' + frame.dataset.reading;
+    scr.appendChild(document.getElementById('reading').content.cloneNode(true));
+    frame.appendChild(scr);
+  });
+</script>
+</body>
+</html>

@@ -3,6 +3,8 @@ import { ArrowRight, BookOpenCheck, Clock3, ShieldCheck } from 'lucide-react';
 import { examApi, examDemo } from '../../services/examApi';
 import { examPath, examRoleLabels } from '../../services/examNavigation';
 import type { ExamDashboard, ExamRole, ExamUser } from '../../types/exam';
+import { Chip } from '../../ui';
+import '../../next/exam.css';
 
 const copy = {
   student: { title: '읽은 만큼, 스스로 확인해요', body: '배정된 모의고사를 풀고, 내 답의 근거와 다음 학습을 살펴봐요.', action: '나의 모의고사' },
@@ -32,11 +34,19 @@ export function ExamEntryCard({ role }: { role: ExamRole }) {
   const submitted = data?.attempts.filter(a => a.status !== 'in_progress').length || 0;
   const remaining = data?.followups.filter(f => !f.completedAt).length || 0;
   const stats = !data ? [] : role === 'teacher' ? [['배정 회차', data.assignments.length], ['제출 기록', submitted], ['응시 중', active]] : role === 'parent' ? [['공개 리포트', submitted], ['다음 학습', remaining]] : [['배정 회차', data.assignments.length], ['응시 중', active], ['다음 학습', remaining]];
-  return <section className="rx-exam-entry-card" aria-label={`${examRoleLabels[role]} 모의고사 연결`}>
-    <div className="rx-exam-entry-copy"><span className="rx-eyebrow"><BookOpenCheck size={16}/> READX ASSESSMENT{examDemo && " · 초5 1회차"}</span><h2>{text.title}</h2><p>{text.body}</p><div className="rx-exam-entry-facts">{examDemo && <><span><BookOpenCheck size={15}/> 6개 지문 · 24문항</span><span><Clock3 size={15}/> 45분</span></>}<span><ShieldCheck size={15}/> {examDemo ? "계정 없이 바로 체험" : "계정별 서버 저장"}</span></div></div>
-    <div className="rx-exam-entry-action">
-      {data && <><span className="rx-exam-account">{data.user.name} · {data.user.className}</span><dl>{stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></>}
-      <a className={`rx-button ${role === 'student' ? 'rx-button-gold' : 'rx-button-primary'}`} href={examPath(user?.role || role)}>{user && user.role !== role ? `${examRoleLabels[user.role]} 모의고사` : text.action}<ArrowRight size={17}/></a>
+  return <section className="xm-entry" aria-label={`${examRoleLabels[role]} 모의고사 연결`}>
+    <div className="xm-entry__copy">
+      <p className="xm-entry__eyebrow"><BookOpenCheck size={18} aria-hidden="true"/>문해력 모의고사{examDemo && " · 초5 1회차"}</p>
+      <h2>{text.title}</h2>
+      <p>{text.body}</p>
+      <div className="xm-entry__facts">
+        {examDemo && <><Chip><BookOpenCheck size={14} aria-hidden="true"/>6개 지문 · 24문항</Chip><Chip><Clock3 size={14} aria-hidden="true"/>45분</Chip></>}
+        <Chip><ShieldCheck size={14} aria-hidden="true"/>{examDemo ? "계정 없이 바로 체험" : "계정별 서버 저장"}</Chip>
+      </div>
+    </div>
+    <div className="xm-entry__action">
+      {data && <><p className="xm-entry__account">{data.user.name} · {data.user.className}</p><dl>{stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></>}
+      <a className="ui-btn ui-btn--soft" href={examPath(user?.role || role)}>{user && user.role !== role ? `${examRoleLabels[user.role]} 모의고사` : text.action}<ArrowRight size={18} aria-hidden="true"/></a>
       <small>{!loaded ? '계정과 기록을 확인하고 있어요.' : offline ? '서버 연결을 확인한 뒤 모의고사를 열어 주세요.' : !user ? examDemo ? '계정 없이 체험할 수 있습니다.' : '로그인하면 배정된 시험과 공개 리포트를 확인할 수 있습니다.' : user.role !== role ? `${examRoleLabels[user.role]} 계정이 연결되어 있습니다.` : examDemo ? '이 브라우저의 체험 기록' : '서버 기록 · 자동 업데이트'}</small>
     </div>
   </section>;

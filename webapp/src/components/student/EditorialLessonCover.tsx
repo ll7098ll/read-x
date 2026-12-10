@@ -1,7 +1,8 @@
 import React from "react";
 import readings from "../../data/editorialReadings.json";
-import "./editorial-lesson-cover.css";
+import "../../next/reading.css";
 
+/** 사진 표지가 있는 글의 표지. intro는 수업 첫머리의 그림과 한 줄 안내, shelf는 목록의 작은 그림이다. */
 export function EditorialLessonCover({ lessonId, variant = "intro", fallback = null }: {
   lessonId?: string;
   variant?: "intro" | "shelf";
@@ -10,7 +11,8 @@ export function EditorialLessonCover({ lessonId, variant = "intro", fallback = n
   const reading = readings.find(entry => entry.id === lessonId);
   if (!reading) return fallback;
   const image = <img
-    className={`editorial-lesson-cover editorial-lesson-cover--${variant}`}
+    className="rd-photo"
+    data-variant={variant}
     src={`${import.meta.env.BASE_URL || "/"}brand/editorial/${reading.image}`}
     width="1536"
     height="1024"
@@ -19,6 +21,6 @@ export function EditorialLessonCover({ lessonId, variant = "intro", fallback = n
     decoding="async"
   />;
   return variant === "intro"
-    ? <figure className="editorial-lesson-intro">{image}<figcaption><span>{reading.genre}</span> {reading.goal}</figcaption></figure>
+    ? <figure className="rd-intro">{image}<figcaption><b>{reading.genre}</b>{reading.goal}</figcaption></figure>
     : image;
 }
