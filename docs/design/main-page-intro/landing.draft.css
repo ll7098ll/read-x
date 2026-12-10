@@ -1,0 +1,129 @@
+/* 첫 화면(어른 대상 소개) 추가 스타일. 머리말 lp-. 공통 모양은 public.css(pb-)를 그대로 쓴다. */
+
+.lp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── 머리줄 구역 바로가기 ── */
+.lp-nav {
+  display: none;
+  gap: var(--s-1);
+}
+@media (min-width: 900px) {
+  .lp-nav {
+    display: flex;
+  }
+}
+.lp-nav button {
+  min-height: 40px;
+  padding: 0 var(--s-3);
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.lp-nav button:hover {
+  color: var(--text);
+  background: var(--surface-sunk);
+}
+.lp-nav button[aria-current="true"] {
+  color: var(--action);
+  background: var(--action-softer);
+}
+
+/* ── 첫 화면 ── */
+.lp-hero__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.lp-hero__points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lp-hero__points svg {
+  color: var(--ok);
+}
+.lp-hero__screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+}
+.lp-hero__screen figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* ── 숫자 띠 ── */
+.lp-facts {
+  scroll-margin-top: 96px;
+}
+.lp-facts__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  background: var(--line);
+}
+@container page (min-width: 900px) {
+  .lp-facts__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.lp-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--s-5);
+  background: var(--surface);
+}
+.lp-fact dt {
+  order: 2;
+  font-weight: 800;
+}
+.lp-fact__value {
+  order: 1;
+  font-size: var(--fs-32);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--action);
+}
+.lp-fact__hint {
+  order: 3;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+/* ── 함께하는 사람들: 4칸 ── */
+@container page (min-width: 760px) {
+  .lp-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container page (min-width: 1100px) {
+  .lp-roles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .lp-roles .pb-role {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .lp-roles .pb-role > svg {
+    align-self: flex-end;
+  }
+}
