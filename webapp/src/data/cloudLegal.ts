@@ -21,7 +21,7 @@ export type CloudLegalDocuments = {
 
 const operator = 'll7098ll';
 const operatorPage = 'https://github.com/ll7098ll';
-const contactPage = 'https://github.com/ll7098ll/read-x/issues';
+const contactEmail = 'll7098ll@gmail.com';
 
 const privacyPolicy = `${operator}(이하 '운영자')은 Read X 서비스(https://read-x.web.app, 이하 '서비스')를 운영하면서 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위해 다음과 같이 개인정보 처리방침을 둡니다.
 
@@ -90,8 +90,8 @@ const privacyPolicy = `${operator}(이하 '운영자')은 Read X 서비스(https
 11. 개인정보 보호책임자와 문의 창구
 - 개인정보 보호책임자: ${operator}(운영자)
 - 운영자 GitHub: ${operatorPage}
-- 문의 창구: ${contactPage}
-GitHub 이슈는 누구나 볼 수 있습니다. 이메일 주소, 이름 같은 개인정보는 적지 말고 요청의 종류(열람, 정정, 삭제 등)만 남겨 주세요. 운영자가 본인 확인 방법을 따로 안내합니다.
+- 문의 창구(이메일): ${contactEmail}
+요청할 때는 가입한 이메일 주소와 요청의 종류(열람, 정정, 삭제 등)를 적어 주세요. 운영자가 본인 확인 방법을 안내합니다.
 
 12. 권익침해 구제 방법
 개인정보 침해에 대한 상담이나 신고가 필요하면 다음 기관에 문의할 수 있습니다.
@@ -171,7 +171,7 @@ const terms = `제1조(목적)
 운영자는 개인정보 처리방침에 따라 이용자의 개인정보를 처리합니다. 개인정보 처리방침은 이 화면에서 볼 수 있습니다.
 
 제14조(문의와 분쟁 해결)
-① 서비스에 관한 문의와 요청은 문의 창구(${contactPage})로 해 주세요. GitHub 이슈는 누구나 볼 수 있으므로 개인정보는 적지 마세요.
+① 서비스에 관한 문의와 요청은 문의 창구(이메일 ${contactEmail})로 해 주세요.
 ② 이 이용조건은 대한민국 법률에 따라 해석하며, 서비스 이용과 관련한 분쟁은 「민사소송법」에 따른 관할 법원에서 해결합니다.
 
 부칙
