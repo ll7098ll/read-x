@@ -1,0 +1,80 @@
+name: Firebase
+
+# Rules are tested on every change. Deployment to the live read-x project only runs when started by hand.
+on:
+  push:
+    paths: ["firestore.rules", "firestore.indexes.json", "firebase.json", "webapp/tests/rules/**", ".github/workflows/firebase.yml"]
+  pull_request:
+    paths: ["firestore.rules", "firestore.indexes.json", "firebase.json", "webapp/tests/rules/**", ".github/workflows/firebase.yml"]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "배포 대상"
+        type: choice
+        options: ["rules-and-hosting", "rules", "hosting"]
+        default: "rules-and-hosting"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - name: Install locked dependencies
+        working-directory: webapp
+        run: npm ci
+      - name: Test Firestore security rules in the emulator
+        working-directory: webapp
+        run: npm run test:rules
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: firebase-production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - name: Install locked dependencies
+        working-directory: webapp
+        run: npm ci
+      - name: Build and verify the firebase site
+        if: inputs.target != 'rules'
+        working-directory: webapp
+        run: npm run build:firebase
+      - name: Write the deploy credential
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          test -n "$FIREBASE_SERVICE_ACCOUNT" || { echo "FIREBASE_SERVICE_ACCOUNT 시크릿이 없습니다."; exit 1; }
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-key.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-key.json" >> "$GITHUB_ENV"
+      # Rules go first so a new screen never reaches users before the rules that protect its data.
+      - name: Deploy Firestore rules and indexes
+        if: inputs.target != 'hosting'
+        working-directory: webapp
+        run: npx firebase deploy --only firestore --project read-x --non-interactive
+      - name: Deploy Hosting
+        if: inputs.target != 'rules'
+        working-directory: webapp
+        run: npx firebase deploy --only hosting --project read-x --non-interactive
+      - name: Remove the deploy credential
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-key.json"

@@ -35,6 +35,7 @@ import { FeatureExplorer } from './components/common/FeatureExplorer';
 import { readDemoOption } from './services/demoView';
 import { useStudentAssessment } from './store/useStudentAssessment';
 import { examDemo } from './services/examApi';
+import { firebaseMode } from './services/appMode';
 import { PublicPrivacyNotice } from './components/admin/PrivacyPanel';
 
 const atLegalNotice=()=>!examDemo&&window.location.hash==='#/legal';
@@ -197,7 +198,7 @@ export const App: React.FC = () => {
       <a className="rx-skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById("main-content")?.focus(); }}>
         본문으로 건너뛰기
       </a>
-      {!examRoute.active && activeRole !== "landing" && <DemoNotice />}
+      {!firebaseMode && !examRoute.active && activeRole !== "landing" && <DemoNotice />}
       {examRoute.active ? <ExamPortal key={examRoute.role || 'student'} requestedRole={examRoute.role}/> : activeRole === "landing" ? (
         <MainLandingPage totalDbSlots={totalDbSlots} />
       ) : (

@@ -2,14 +2,28 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import { ErrorBoundary } from "./components/common/ErrorBoundary";
+import { firebaseMode } from "./services/appMode";
 import "./index.css";
 import "./brand.css";
 import "./learning-journey.css";
 
+// Only the firebase build loads the SDK and requires an account before showing the product.
+const AuthGate = firebaseMode
+  ? React.lazy(() => import("./components/auth/FirebaseAuthGate"))
+  : null;
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ErrorBoundary>
-      <App />
+      {AuthGate ? (
+        <React.Suspense fallback={null}>
+          <AuthGate>
+            <App />
+          </AuthGate>
+        </React.Suspense>
+      ) : (
+        <App />
+      )}
     </ErrorBoundary>
   </React.StrictMode>,
 );
