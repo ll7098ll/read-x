@@ -80,7 +80,7 @@ class CurriculumContentTests(unittest.TestCase):
     def test_all_revisions_replace_active_text_without_changing_identity(self):
         corpus=read('passage_corpus.json')
         baseline={p['id']:p for p in read('revisions/baseline-v1.json')['passages']}
-        self.assertEqual(corpus['revisionCoverage'],dict(revised=144,total=144,levelVariants=432,practiceQuestions=720,challengeReplacements=80))
+        self.assertEqual(corpus['revisionCoverage'],dict(revised=144,total=144,levelVariants=432,practiceQuestions=720,challengeReplacements=124))
         for p in corpus['passages']:
             self.assertEqual(p['version'],2)
             self.assertEqual(p['purpose'],'practice')
