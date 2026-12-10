@@ -153,3 +153,18 @@
 .sh-studio .ui-page {
   padding-bottom: calc(var(--s-12) + env(safe-area-inset-bottom));
 }
+
+/* Firebase 계정의 기록 저장 상태. 화면 맨 위 오른쪽에 작게 둔다. */
+.sh-sync {
+  align-self: flex-end;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.sh-sync[data-state="error"] {
+  align-self: stretch;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 700;
+}

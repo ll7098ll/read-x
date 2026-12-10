@@ -2,6 +2,7 @@ import React, { useEffect, useId, useState } from "react";
 import { ArrowDown, ArrowRight, Check, Lightbulb, RotateCcw } from "lucide-react";
 import { Brand, Button, Chip, Disclosure, PublicShell, Segmented } from "../ui";
 import { masterData } from "../data/lessonCatalog";
+import { firebaseMode } from "../services/appMode";
 import { examApi, examDemo } from "../services/examApi";
 import { homePath, managementPath } from "../services/examNavigation";
 import type { ExamRole } from "../types/exam";
@@ -19,8 +20,9 @@ import "./landing.css";
  * 계획: docs/MAIN_PAGE_INTRO_PLAN_2026-12-10.md
  */
 
-/* 실제 계정 서버가 있을 때는 로그인 화면으로, 체험판에서는 체험 화면으로 들어간다. */
+/* 실제 계정 서버가 있을 때는 로그인 화면으로, 체험판에서는 체험 화면으로 들어간다. Firebase 빌드는 자체 로그인 화면으로 간다. */
 function enter(role: DemoRole) {
+  if (firebaseMode) { go("login"); return; }
   if (!examDemo && role === "director") { window.location.hash = managementPath("teacher"); return; }
   if (!examDemo && (role === "student" || role === "teacher" || role === "parent")) { window.location.hash = homePath(role as ExamRole); return; }
   go(role);
@@ -29,7 +31,8 @@ function enter(role: DemoRole) {
 /* 로그인한 사람은 소개를 거치지 않고 각자 홈으로 간다(실서버만). */
 function useSignedInRedirect() {
   useEffect(() => {
-    if (examDemo) return;
+    // Firebase 빌드에는 로컬 계정 서버가 없다. 로그인한 사람은 FirebaseAuthGate가 홈으로 보낸다.
+    if (examDemo || firebaseMode) return;
     let current = true;
     examApi<{ user?: { role?: string } | null }>("/session").then(s => {
       const role = s?.user?.role;
@@ -180,7 +183,7 @@ export function Landing() {
         <p>읽는 방법을 알면, 읽는 힘이 자랍니다.</p>
       </div>
       <nav aria-label="운영 및 자료 메뉴">
-        {!examDemo && <a href="#/legal">개인정보 처리방침·이용조건</a>}
+        {!examDemo && !firebaseMode && <a href="#/legal">개인정보 처리방침·이용조건</a>}
         <a href="#/features">전체 기능 · 수업 자료</a>
         <a href="#/brand">디자인 가이드</a>
         <button type="button" onClick={() => enter("director")}>학원 운영실</button>

@@ -15,6 +15,7 @@ import { SplitScreenStudio } from "../components/student/SplitScreenStudio";
 import { StudentAssessmentHub } from "../components/student/StudentAssessmentHub";
 import { NotFound, RoleShell, StudioFrame, demoStudentName, go, useDemoGrade, usePrefs, type Route } from "./shell";
 import { StudentHome } from "./StudentHome";
+import { useCloudAccount } from "./cloudAccount";
 import { ReadingLesson } from "./ReadingLesson";
 import { StudentLibrary, StudentRecord, StudentWords, type LibraryTab, type RecordTab, type WordsTab } from "./StudentPages";
 import { GalaxyExpeditionMap } from "../components/student/GalaxyExpeditionMap";
@@ -50,6 +51,7 @@ const toPractice = () => go("student/library/practice");
 export function StudentArea({ route }: { route: Route }) {
   const { page, args, query } = route;
   const [grade] = useDemoGrade();
+  const account = useCloudAccount();
   const [prefs, update] = usePrefs();
   const { activeGradeIdx, activeSlotId, customSlotsById, dynamicSubskillScores } = useCoursewareStore();
   const { activeGradeData, gradeSlots16, gradeCommon6, activeCommonSlot, resolutionError } =
@@ -76,7 +78,7 @@ export function StudentArea({ route }: { route: Route }) {
 
   const [current, sub] = menuScreen(route);
   return <RoleShell role="student" items={nav} current={current}>
-    {current === "home" ? <StudentHome grade={grade} name={demoStudentName} />
+    {current === "home" ? <StudentHome grade={grade} name={account?.name || demoStudentName} />
       : current === "library" ? (sub === "map"
         ? <GalaxyExpeditionMap onClose={toPractice} />
         : <StudentLibrary key={`${grade}-${sub}`} grade={grade} tab={tabOf(libraryTabs, sub)} slots={gradeSlots16} commons={gradeCommon6} />)

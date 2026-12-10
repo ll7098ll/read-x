@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { BookOpenText, ClipboardCheck, Bell, House, Info, LayoutGrid, LogOut, MessageSquareText, Settings, X } from "lucide-react";
-import { AppShell, Button, Chip, EmptyState, FocusShell, IconButton, Segmented, bandOfGrade, type NavItem } from "../ui";
+import { BookOpenText, Building2, ClipboardCheck, Bell, CreditCard, House, Info, LayoutGrid, LogOut, MessageSquareText, Settings, X } from "lucide-react";
+import { AppShell, Button, Chip, EmptyState, FocusShell, IconButton, Notice, Segmented, bandOfGrade, type NavItem } from "../ui";
 import { SceneShelf } from "../ui/art";
 import { examDemo } from "../services/examApi";
 import { examPath, homePath, isHomeRoute, isLearningRoute, isManagementRoute, isNotificationsRoute, learningHomePath, learningPath, managementPath, notificationPath, teacherReviewPath } from "../services/examNavigation";
 import { useCoursewareStore } from "../store/useCoursewareStore";
 import { useReadingWorkspace } from "../store/useReadingWorkspace";
 import type { ExamRole, ExamUser } from "../types/exam";
+import { cloudPaths, cloudRoleLabels, useCloudAccount, type CloudAccount } from "./cloudAccount";
 import "./shell.css";
 
 /** 모든 역할이 함께 쓰는 틀과 주소 도구. 화면 영역은 이 파일의 틀 안에 자기 메뉴와 화면을 넣는다. */
@@ -95,8 +96,23 @@ export function RoleShell({ role, items, current, onNavigate, children }: {
   role: DemoRole; items: NavItem[]; current: string; onNavigate?: (id: string) => void; children: React.ReactNode;
 }) {
   const [grade, setGrade] = useDemoGrade();
+  const account = useCloudAccount();
   const me = demoRoles.find(r => r.role === role)!;
   const withExam = role === "student" || role === "teacher" || role === "parent";
+  // Firebase 계정으로 들어오면 체험 안내와 역할 바꾸기 대신 내 계정 메뉴를 보여 준다.
+  if (account) return <AppShell tone={role === "student" ? "student" : "adult"} band={role === "student" ? bandOfGrade(account.grade || grade) : undefined}
+    items={items} current={current} onNavigate={onNavigate} home={`#/${account.role}`}
+    profile={cloudProfile(account)}
+    banner={<>
+      {role !== "student" && <Notice tone="sample" className="no-print"
+        action={<a className="ui-btn ui-btn--soft" href={cloudPaths.academy}>내 학원</a>}>
+        이 화면의 명단과 현황은 예시입니다. 실제 반과 초대는 내 학원에서, 시험 배정과 결과는 시험에서 관리합니다.
+      </Notice>}
+      <CloudSync account={account} />
+    </>}
+    menu={<CloudMenu account={account} />}>
+    {children}
+  </AppShell>;
   return <AppShell tone={role === "student" ? "student" : "adult"} band={role === "student" ? bandOfGrade(grade) : undefined}
     items={items} current={current} onNavigate={onNavigate} home="#/"
     profile={{ name: me.name, sub: role === "student" ? `${grade}학년 체험` : me.sub }}
@@ -118,6 +134,53 @@ export function RoleShell({ role, items, current, onNavigate, children }: {
       </ul>
       <p className="sh-note">체험 기록은 이 기기에만 저장돼요.</p>
     </>}>
+    {children}
+  </AppShell>;
+}
+
+const cloudProfile = (account: CloudAccount) => ({
+  name: account.name,
+  sub: account.role === "student" && account.grade ? `${account.grade}학년` : cloudRoleLabels[account.role],
+});
+
+/** 학습 기록을 계정에 올리는 상태. 올릴 것이 없을 때는 아무것도 그리지 않는다. */
+function CloudSync({ account }: { account: CloudAccount }) {
+  const sync = account.sync;
+  if (!sync || sync.state === "idle") return null;
+  return <p className="sh-sync no-print" data-state={sync.state} role="status">
+    {sync.state === "saved" ? "기록 저장됨" : sync.state === "saving" ? "기록 저장 중…" : sync.message || "계정에 저장하지 못했습니다. 연결되면 다시 시도합니다."}
+  </p>;
+}
+
+/** Firebase 계정의 내 메뉴: 시험, 학원, 요금제, 로그아웃. */
+function CloudMenu({ account }: { account: CloudAccount }) {
+  return <>
+    <p className="ui-pop__label">{cloudProfile(account).sub}</p>
+    <p className="sh-me"><b>{account.name}</b>{account.academyName && <span>{account.academyName}</span>}</p>
+    <ul className="sh-links">
+      <li><a href={cloudPaths.assignments}><ClipboardCheck size={18} aria-hidden="true" />시험</a></li>
+      <li><a href={cloudPaths.academy}><Building2 size={18} aria-hidden="true" />{account.academyName || !account.academyReady ? "내 학원" : "학원 연결하기"}</a></li>
+      <li><a href={cloudPaths.billing}><CreditCard size={18} aria-hidden="true" />요금제</a></li>
+      <li><a href="#/features"><LayoutGrid size={18} aria-hidden="true" />전체 기능</a></li>
+    </ul>
+    <Button variant="secondary" block onClick={account.signOut}><LogOut size={18} aria-hidden="true" />로그아웃</Button>
+  </>;
+}
+
+/** Firebase 계정의 학원·시험·요금제 화면이 쓰는 틀. 학습 화면(RoleShell)과 같은 메뉴 자리에 계정 메뉴를 둔다. */
+export function CloudShell({ current, children }: { current: "assignments" | "academy" | "billing"; children: React.ReactNode }) {
+  const account = useCloudAccount();
+  if (!account) return <>{children}</>;
+  const { role } = account;
+  const items: NavItem[] = [
+    { id: "learn", label: role === "student" ? "읽기 학습" : role === "parent" ? "배움 기록" : role === "director" ? "학원 현황" : "수업", icon: <BookOpenText size={22} />, href: `#/${role}` },
+    { id: "assignments", label: "시험", icon: <ClipboardCheck size={22} />, href: cloudPaths.assignments },
+    { id: "academy", label: "내 학원", icon: <Building2 size={22} />, href: cloudPaths.academy },
+    { id: "billing", label: "요금제", icon: <CreditCard size={22} />, href: cloudPaths.billing },
+  ];
+  return <AppShell tone={role === "student" ? "student" : "adult"} band={role === "student" && account.grade ? bandOfGrade(account.grade) : undefined}
+    items={items} current={current} home={`#/${role}`} profile={cloudProfile(account)}
+    banner={<CloudSync account={account} />} menu={<CloudMenu account={account} />}>
     {children}
   </AppShell>;
 }

@@ -4,6 +4,7 @@ import { Busy } from "./ui";
 import { ArtDefs } from "./ui/art";
 import { findLesson } from "./data/lessonCatalog";
 import { ExamPortal } from "./components/exam/ExamPortal";
+import { firebaseMode } from "./services/appMode";
 import { readDemoOption } from "./services/demoView";
 import { examDemo } from "./services/examApi";
 import { readExamRoute } from "./services/examNavigation";
@@ -30,7 +31,8 @@ const demoRoles = ["student", "parent", "teacher", "director", "admin"];
 /* 수업 하나를 여는 주소. 뒤에 수업 번호가 붙는다. */
 const slotModes = ["studio", "clinic", "common", "cbt_exam"];
 const plainModes = ["progressive", "journey", "assessment"];
-const atLegalNotice = () => !examDemo && window.location.hash === "#/legal";
+// 안내문은 로컬 계정 서버가 게시한 것을 불러오므로, 서버가 없는 체험판과 Firebase 빌드에서는 열지 않는다.
+const atLegalNotice = () => !examDemo && !firebaseMode && window.location.hash === "#/legal";
 const routeOf = (hash: string) => {
   const [role = "", page = "", id = ""] = hash.replace(/^#\/?/, "").split("?")[0].split("/");
   return { role, page, id };
