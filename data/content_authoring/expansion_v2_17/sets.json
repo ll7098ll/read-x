@@ -147,7 +147,7 @@
         },
         {
           "id": "PV2-G1-oral-02-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "예나가 빌리는 물건은 무엇인가요?",
           "evidence": [
             {
@@ -855,7 +855,7 @@
         },
         {
           "id": "PV2-G1-oral-02-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림을 넣을 봉투 색은 무엇인가요?",
           "evidence": [
             {
@@ -1268,7 +1268,7 @@
         },
         {
           "id": "PV2-G1-oral-02-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "한 사람에게 맡기는 그림은 몇 장인가요?",
           "evidence": [
             {
@@ -1719,7 +1719,7 @@
         },
         {
           "id": "PV2-G2-oral-01-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소미는 공을 어디에 담을까요?",
           "evidence": [
             {
@@ -2059,7 +2059,7 @@
         },
         {
           "id": "PV2-G2-oral-01-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도하가 쓰는 천은 어떤 천인가요?",
           "evidence": [
             {
@@ -2445,7 +2445,7 @@
         },
         {
           "id": "PV2-G2-oral-01-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "굵은 끈을 자른다고 직접 말한 사람은 누구인가요?",
           "evidence": [
             {
@@ -2835,7 +2835,7 @@
         },
         {
           "id": "PV2-G2-oral-01-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 북을 상자에 넣어 달라는 말을 들은 사람은 누구인가요?",
           "evidence": [
             {
@@ -3290,7 +3290,7 @@
         },
         {
           "id": "PV2-G3-oral-04-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오늘 연습 시간은 얼마인가요?",
           "evidence": [
             {
@@ -3671,7 +3671,7 @@
         },
         {
           "id": "PV2-G3-oral-04-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지한은 어느 곳도 살펴보자고 했나요?",
           "evidence": [
             {
@@ -4905,7 +4905,7 @@
         },
         {
           "id": "PV2-G4-oral-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "책갈피에서 먼저 보여 주는 것은 무엇인가요?",
           "evidence": [
             {
@@ -7384,7 +7384,7 @@
         },
         {
           "id": "PV2-G5-oral-01-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "준비대가 시작 십 분 전에 열렸다고 확인한 때는 언제인가요?",
           "evidence": [
             {

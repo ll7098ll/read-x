@@ -542,7 +542,7 @@
         },
         {
           "id": "PV2-G1-oral-02-S3-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "팻말을 어디에 넣는다고 했나요?",
           "evidence": [
             {
@@ -1392,7 +1392,7 @@
         },
         {
           "id": "PV2-G2-oral-01-S2-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "라희가 세우려는 물건은 무엇인가요?",
           "evidence": [
             {
@@ -1797,7 +1797,7 @@
         },
         {
           "id": "PV2-G2-oral-01-S3-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "주온이 이름 띠를 꺼낼 곳은 어디인가요?",
           "evidence": [
             {
@@ -2218,7 +2218,7 @@
         },
         {
           "id": "PV2-G2-oral-01-S5-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "윤서가 쪽지를 옮길 바구니의 색은 무엇인가요?",
           "evidence": [
             {
@@ -2255,7 +2255,7 @@
         },
         {
           "id": "PV2-G2-oral-01-S5-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소미가 글방 문 앞에 놓을 것은 무엇인가요?",
           "evidence": [
             {
@@ -3579,7 +3579,7 @@
         },
         {
           "id": "PV2-G3-oral-04-S5-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 음성에서 모임에 오기로 확인한 인원은 몇 명인가요?",
           "evidence": [
             {
