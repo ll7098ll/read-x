@@ -1146,7 +1146,7 @@
         },
         {
           "id": "PV2-G2-media-05-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "벤치의 그림 위쪽에 있는 장소는 어디인가요?",
           "evidence": [
             {
@@ -1188,7 +1188,7 @@
         },
         {
           "id": "PV2-G2-media-05-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "큰 문과 나무가 만나는 길의 이름을 쓰세요.",
           "evidence": [
             {
@@ -1331,7 +1331,7 @@
                 "end": "tree",
                 "open": true
               },
-              "imageDescription": "큰 문와 나무를 잇는 선; 열린 길"
+              "imageDescription": "큰 문과 나무를 잇는 선; 열린 길"
             },
             {
               "id": "b",
@@ -1353,7 +1353,7 @@
                 "end": "shed",
                 "open": true
               },
-              "imageDescription": "벤치와 도구 집를 잇는 선; 열린 길"
+              "imageDescription": "벤치와 도구 집을 잇는 선; 열린 길"
             },
             {
               "id": "note",
@@ -1362,10 +1362,10 @@
             }
           ],
           "id": "PV2-G2-media-05-S1-A-MP1",
-          "accessibleDescription": "마중 정원。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 큰 문。지도 위치 가로1칸·세로2칸 · 나무。지도 위치 가로3칸·세로2칸 · 벤치。지도 위치 가로3칸·세로1칸 · 도구 집。큰 문와 나무를 잇는 선; 열린 길 · 가 길。나무와 벤치를 잇는 선; 열린 길 · 나 길。벤치와 도구 집를 잇는 선; 열린 길 · 다 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "마중 정원。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 큰 문。지도 위치 가로1칸·세로2칸 · 나무。지도 위치 가로3칸·세로2칸 · 벤치。지도 위치 가로3칸·세로1칸 · 도구 집。큰 문과 나무를 잇는 선; 열린 길 · 가 길。나무와 벤치를 잇는 선; 열린 길 · 나 길。벤치와 도구 집을 잇는 선; 열린 길 · 다 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "e80274f91795f60b22ee1588c4ad7429f946f371a08afca9aafd72453b5b8612",
+      "mediaHash": "fe252a114d1cab1cc01acf90ce1063ad857cae90288c2c500e52cc5e7a7d4b17",
       "presentationOrder": [
         "PV2-G2-media-05-S1-A-Q1",
         "PV2-G2-media-05-S1-A-Q2",
@@ -1512,7 +1512,7 @@
         },
         {
           "id": "PV2-G2-media-05-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연못은 안내판의 그림 어느 쪽인가요?",
           "evidence": [
             {
@@ -1554,7 +1554,7 @@
         },
         {
           "id": "PV2-G2-media-05-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그네에 도착한 뒤 안내판과 작은 문 중 어느 곳을 다음에 지나나요?",
           "evidence": [
             {
@@ -1755,7 +1755,7 @@
                 "end": "swing",
                 "open": true
               },
-              "imageDescription": "작은 문와 그네를 잇는 선; 열린 길"
+              "imageDescription": "작은 문과 그네를 잇는 선; 열린 길"
             },
             {
               "id": "b",
@@ -1766,7 +1766,7 @@
                 "end": "sign",
                 "open": true
               },
-              "imageDescription": "그네와 안내판를 잇는 선; 열린 길"
+              "imageDescription": "그네와 안내판을 잇는 선; 열린 길"
             },
             {
               "id": "c",
@@ -1777,7 +1777,7 @@
                 "end": "pond",
                 "open": true
               },
-              "imageDescription": "안내판와 연못를 잇는 선; 열린 길"
+              "imageDescription": "안내판과 연못을 잇는 선; 열린 길"
             },
             {
               "id": "note",
@@ -1786,10 +1786,10 @@
             }
           ],
           "id": "PV2-G2-media-05-S4-A-MP1",
-          "accessibleDescription": "하늘 놀이터。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 작은 문。지도 위치 가로1칸·세로2칸 · 연못。지도 위치 가로3칸·세로3칸 · 그네。지도 위치 가로3칸·세로2칸 · 안내판。작은 문와 그네를 잇는 선; 열린 길 · 가 길。그네와 안내판를 잇는 선; 열린 길 · 나 길。안내판와 연못를 잇는 선; 열린 길 · 다 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "하늘 놀이터。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 작은 문。지도 위치 가로1칸·세로2칸 · 연못。지도 위치 가로3칸·세로3칸 · 그네。지도 위치 가로3칸·세로2칸 · 안내판。작은 문과 그네를 잇는 선; 열린 길 · 가 길。그네와 안내판을 잇는 선; 열린 길 · 나 길。안내판과 연못을 잇는 선; 열린 길 · 다 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "912babb1b2c4dd4687f6f5b9b75af7d0f72f8c0c399134cea046238cc2a3cd12",
+      "mediaHash": "e7af4af97178c0590b6ad26d2a9c66990481f689d19f5ad6e088a78ff95aad97",
       "presentationOrder": [
         "PV2-G2-media-05-S4-A-Q1",
         "PV2-G2-media-05-S4-A-Q2",
@@ -1934,7 +1934,7 @@
         },
         {
           "id": "PV2-G2-media-05-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도장을 찍을 곳은 어디인가요?",
           "evidence": [
             {
@@ -2002,7 +2002,7 @@
         },
         {
           "id": "PV2-G2-media-05-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "쉼터에서 그림의 오른쪽으로 선을 따라가면 어디인가요?",
           "evidence": [
             {
@@ -2255,7 +2255,7 @@
                 "end": "yard",
                 "open": true
               },
-              "imageDescription": "작은 문와 마당를 잇는 선; 열린 길"
+              "imageDescription": "작은 문과 마당을 잇는 선; 열린 길"
             },
             {
               "id": "b",
@@ -2266,7 +2266,7 @@
                 "end": "rest",
                 "open": true
               },
-              "imageDescription": "마당와 쉼터를 잇는 선; 열린 길"
+              "imageDescription": "마당과 쉼터를 잇는 선; 열린 길"
             },
             {
               "id": "c",
@@ -2288,7 +2288,7 @@
                 "end": "big",
                 "open": true
               },
-              "imageDescription": "꽃나무와 큰 문를 잇는 선; 열린 길"
+              "imageDescription": "꽃나무와 큰 문을 잇는 선; 열린 길"
             },
             {
               "id": "closed",
@@ -2299,7 +2299,7 @@
                 "end": "big",
                 "open": false
               },
-              "imageDescription": "마당와 큰 문를 잇는 선; 막힌 길·빗금 표시"
+              "imageDescription": "마당과 큰 문을 잇는 선; 막힌 길·빗금 표시"
             },
             {
               "id": "note",
@@ -2308,10 +2308,10 @@
             }
           ],
           "id": "PV2-G2-media-05-S6-A-MP1",
-          "accessibleDescription": "도장 마당。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 작은 문。지도 위치 가로2칸·세로3칸 · 마당。지도 위치 가로3칸·세로3칸 · 큰 문。지도 위치 가로2칸·세로1칸 · 쉼터。지도 위치 가로3칸·세로1칸 · 꽃나무。작은 문와 마당를 잇는 선; 열린 길 · 가 길。마당와 쉼터를 잇는 선; 열린 길 · 나 길。쉼터와 꽃나무를 잇는 선; 열린 길 · 다 길。꽃나무와 큰 문를 잇는 선; 열린 길 · 라 길。마당와 큰 문를 잇는 선; 막힌 길·빗금 표시 · 마 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "도장 마당。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 작은 문。지도 위치 가로2칸·세로3칸 · 마당。지도 위치 가로3칸·세로3칸 · 큰 문。지도 위치 가로2칸·세로1칸 · 쉼터。지도 위치 가로3칸·세로1칸 · 꽃나무。작은 문과 마당을 잇는 선; 열린 길 · 가 길。마당과 쉼터를 잇는 선; 열린 길 · 나 길。쉼터와 꽃나무를 잇는 선; 열린 길 · 다 길。꽃나무와 큰 문을 잇는 선; 열린 길 · 라 길。마당과 큰 문을 잇는 선; 막힌 길·빗금 표시 · 마 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "0bb7328e249822bd908d114eed7398875c056e8895d49301d1b671eb1b0732b5",
+      "mediaHash": "137261cf6a1a4bb0c36b847cf966166b65c8d889867fe1dc4b9803c61ba9991e",
       "presentationOrder": [
         "PV2-G2-media-05-S6-A-Q1",
         "PV2-G2-media-05-S6-A-Q2",
@@ -2450,7 +2450,7 @@
         },
         {
           "id": "PV2-G3-media-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림자 전시를 여는 곳을 쓰세요.",
           "evidence": [
             {
@@ -2484,7 +2484,7 @@
         },
         {
           "id": "PV2-G3-media-03-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "입구와 하늘 홀은 어느 길로 연결되나요?",
           "evidence": [
             {
@@ -2627,7 +2627,7 @@
                 "end": "hall",
                 "open": true
               },
-              "imageDescription": "입구와 하늘 홀를 잇는 선; 열린 길"
+              "imageDescription": "입구와 하늘 홀을 잇는 선; 열린 길"
             },
             {
               "id": "b",
@@ -2638,7 +2638,7 @@
                 "end": "room",
                 "open": true
               },
-              "imageDescription": "하늘 홀와 물결 방를 잇는 선; 열린 길"
+              "imageDescription": "하늘 홀과 물결 방을 잇는 선; 열린 길"
             },
             {
               "id": "c",
@@ -2649,7 +2649,7 @@
                 "end": "yard",
                 "open": true
               },
-              "imageDescription": "물결 방와 작은 뜰를 잇는 선; 열린 길"
+              "imageDescription": "물결 방과 작은 뜰을 잇는 선; 열린 길"
             },
             {
               "id": "note",
@@ -2658,7 +2658,7 @@
             }
           ],
           "id": "PV2-G3-media-03-S1-A-MP1",
-          "accessibleDescription": "물결 전시장。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로1칸·세로2칸 · 하늘 홀。지도 위치 가로3칸·세로2칸 · 물결 방。지도 위치 가로3칸·세로1칸 · 작은 뜰。입구와 하늘 홀를 잇는 선; 열린 길 · 가 길。하늘 홀와 물결 방를 잇는 선; 열린 길 · 나 길。물결 방와 작은 뜰를 잇는 선; 열린 길 · 다 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "물결 전시장。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로1칸·세로2칸 · 하늘 홀。지도 위치 가로3칸·세로2칸 · 물결 방。지도 위치 가로3칸·세로1칸 · 작은 뜰。입구와 하늘 홀을 잇는 선; 열린 길 · 가 길。하늘 홀과 물결 방을 잇는 선; 열린 길 · 나 길。물결 방과 작은 뜰을 잇는 선; 열린 길 · 다 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         },
         {
           "title": "전시실 안내",
@@ -2684,7 +2684,7 @@
           "accessibleDescription": "전시실 안내。전시 | 장소。종이배 | 물결 방。그림자 | 작은 뜰"
         }
       ],
-      "mediaHash": "3bc4eebec913e3f4e4194df58850c1630a0fb221dc8d59edcd72ed622f4f5f77",
+      "mediaHash": "0cc163495424b23796d7b3997f9bd6a5b78e66294362f9f447503db99ca287db",
       "presentationOrder": [
         "PV2-G3-media-03-S1-A-Q1",
         "PV2-G3-media-03-S1-A-Q2",
@@ -3093,7 +3093,7 @@
                 "end": "yard",
                 "open": true
               },
-              "imageDescription": "입구와 느티 뜰를 잇는 선; 열린 길"
+              "imageDescription": "입구와 느티 뜰을 잇는 선; 열린 길"
             },
             {
               "id": "b",
@@ -3104,7 +3104,7 @@
                 "end": "stage",
                 "open": false
               },
-              "imageDescription": "느티 뜰와 바깥 무대를 잇는 선; 막힌 길·빗금 표시"
+              "imageDescription": "느티 뜰과 바깥 무대를 잇는 선; 막힌 길·빗금 표시"
             },
             {
               "id": "c",
@@ -3115,7 +3115,7 @@
                 "end": "hall",
                 "open": true
               },
-              "imageDescription": "입구와 자료실를 잇는 선; 열린 길"
+              "imageDescription": "입구와 자료실을 잇는 선; 열린 길"
             },
             {
               "id": "d",
@@ -3126,7 +3126,7 @@
                 "end": "inside",
                 "open": true
               },
-              "imageDescription": "자료실와 작은 극장를 잇는 선; 열린 길"
+              "imageDescription": "자료실과 작은 극장을 잇는 선; 열린 길"
             },
             {
               "id": "note",
@@ -3135,7 +3135,7 @@
             }
           ],
           "id": "PV2-G3-media-03-S4-A-MP1",
-          "accessibleDescription": "느티 전시 마당。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로2칸·세로3칸 · 느티 뜰。지도 위치 가로3칸·세로3칸 · 바깥 무대。지도 위치 가로1칸·세로1칸 · 자료실。지도 위치 가로3칸·세로1칸 · 작은 극장。입구와 느티 뜰를 잇는 선; 열린 길 · 가 길。느티 뜰와 바깥 무대를 잇는 선; 막힌 길·빗금 표시 · 나 길。입구와 자료실를 잇는 선; 열린 길 · 다 길。자료실와 작은 극장를 잇는 선; 열린 길 · 라 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "느티 전시 마당。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로2칸·세로3칸 · 느티 뜰。지도 위치 가로3칸·세로3칸 · 바깥 무대。지도 위치 가로1칸·세로1칸 · 자료실。지도 위치 가로3칸·세로1칸 · 작은 극장。입구와 느티 뜰을 잇는 선; 열린 길 · 가 길。느티 뜰과 바깥 무대를 잇는 선; 막힌 길·빗금 표시 · 나 길。입구와 자료실을 잇는 선; 열린 길 · 다 길。자료실과 작은 극장을 잇는 선; 열린 길 · 라 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         },
         {
           "title": "종이 극 안내",
@@ -3166,7 +3166,7 @@
           "accessibleDescription": "종이 극 안내。날씨 | 공연 장소。비가 오지 않음 | 바깥 무대。비가 옴 | 작은 극장。작은 글씨: 두 장소 모두 오후 두 시 시작"
         }
       ],
-      "mediaHash": "e7effa793f41eb4be26c154838a555ce5109a943e865e6e08363c73aa7de2ec6",
+      "mediaHash": "3c8601dae69626361e0c847a675ffbf1afd70a03375f7dbdea68a873a8c1a7fc",
       "presentationOrder": [
         "PV2-G3-media-03-S4-A-Q1",
         "PV2-G3-media-03-S4-A-Q2",
@@ -3322,7 +3322,7 @@
         },
         {
           "id": "PV2-G3-media-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지도에는 있어도 두 활동을 하는 데 꼭 지날 필요가 없는 장소는 어디인가요?",
           "evidence": [
             {
@@ -3364,7 +3364,7 @@
         },
         {
           "id": "PV2-G3-media-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "정리대에서 판화 방 사이에 있는 장소를 찾아 쓰세요.",
           "evidence": [
             {
@@ -3646,7 +3646,7 @@
                 "end": "hall",
                 "open": true
               },
-              "imageDescription": "정리대와 노란 홀를 잇는 선; 열린 길"
+              "imageDescription": "정리대와 노란 홀을 잇는 선; 열린 길"
             },
             {
               "id": "c",
@@ -3657,7 +3657,7 @@
                 "end": "print",
                 "open": true
               },
-              "imageDescription": "노란 홀와 판화 방를 잇는 선; 열린 길"
+              "imageDescription": "노란 홀과 판화 방을 잇는 선; 열린 길"
             },
             {
               "id": "d",
@@ -3677,7 +3677,7 @@
             }
           ],
           "id": "PV2-G3-media-03-S6-A-MP1",
-          "accessibleDescription": "글빛 작업동。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로1칸·세로2칸 · 정리대。지도 위치 가로2칸·세로2칸 · 노란 홀。지도 위치 가로3칸·세로2칸 · 판화 방。지도 위치 가로1칸·세로1칸 · 쉼터。입구와 정리대를 잇는 선; 열린 길 · 가 길。정리대와 노란 홀를 잇는 선; 열린 길 · 나 길。노란 홀와 판화 방를 잇는 선; 열린 길 · 다 길。정리대와 쉼터를 잇는 선; 열린 길 · 라 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "글빛 작업동。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로1칸·세로2칸 · 정리대。지도 위치 가로2칸·세로2칸 · 노란 홀。지도 위치 가로3칸·세로2칸 · 판화 방。지도 위치 가로1칸·세로1칸 · 쉼터。입구와 정리대를 잇는 선; 열린 길 · 가 길。정리대와 노란 홀을 잇는 선; 열린 길 · 나 길。노란 홀과 판화 방을 잇는 선; 열린 길 · 다 길。정리대와 쉼터를 잇는 선; 열린 길 · 라 길。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         },
         {
           "title": "오늘의 작업 안내",
@@ -3703,7 +3703,7 @@
           "accessibleDescription": "오늘의 작업 안내。쓴 종이 반납 | 정리대。글자 찍기 | 판화 방。체험 때 가져갈 것 | 이름표"
         }
       ],
-      "mediaHash": "bce6111ffbc49c84a4981764909b72a0ebaa0fe8b2b64e76cefd357d5b23806d",
+      "mediaHash": "d20749b85177fc3acaa286c7e68267f2299696f50654727d77a3a47992761c76",
       "presentationOrder": [
         "PV2-G3-media-03-S6-A-Q1",
         "PV2-G3-media-03-S6-A-Q2",
@@ -3842,7 +3842,7 @@
         },
         {
           "id": "PV2-G4-media-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소품 모둠은 상자에 무엇을 붙이나요?",
           "evidence": [
             {
@@ -4510,7 +4510,7 @@
         },
         {
           "id": "PV2-G4-media-07-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 안내에 공통으로 들어갈 장소와 요일은 무엇인가요?",
           "evidence": [
             {
@@ -4968,7 +4968,7 @@
         },
         {
           "id": "PV2-G5-media-04-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "전체 12명에서 답한 7명을 빼면 몇 명의 답을 아직 모르는지 쓰세요.",
           "evidence": [
             {
@@ -5336,7 +5336,7 @@
         },
         {
           "id": "PV2-G5-media-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "설문에 답했지만 오후 연장을 원하지 않은 사람은 몇 명인가요?",
           "evidence": [
             {

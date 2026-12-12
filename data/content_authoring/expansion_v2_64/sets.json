@@ -536,7 +536,7 @@
         },
         {
           "id": "PV2-G1-literature-10-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "손에 든 것은 무엇인가요?",
           "evidence": [
             {
@@ -2032,7 +2032,7 @@
         },
         {
           "id": "PV2-G1-literature-10-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오늘 화분을 건넨 사람은 누구인가요?",
           "evidence": [
             {
@@ -2100,7 +2100,7 @@
         },
         {
           "id": "PV2-G1-literature-10-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "식탁 옆에는 무엇을 두었나요?",
           "evidence": [
             {
@@ -2426,7 +2426,7 @@
         },
         {
           "id": "PV2-G2-literature-10-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소담이 처음 만들려던 것은 무엇인가요?",
           "evidence": [
             {
@@ -3519,7 +3519,7 @@
         },
         {
           "id": "PV2-G2-literature-10-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "친구의 손은 어느 쪽에서 올라왔나요?",
           "evidence": [
             {
@@ -3869,7 +3869,7 @@
         },
         {
           "id": "PV2-G2-literature-10-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "받침 위 조각은 어떤 모양인가요?",
           "evidence": [
             {
@@ -3937,7 +3937,7 @@
         },
         {
           "id": "PV2-G2-literature-10-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "예겸이는 발을 움직인 뒤 어디를 가리켰나요?",
           "evidence": [
             {
@@ -4245,7 +4245,7 @@
         },
         {
           "id": "PV2-G2-literature-10-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "앞에 그린 물건은 누가 좋아하나요?",
           "evidence": [
             {
@@ -4675,7 +4675,7 @@
         },
         {
           "id": "PV2-G3-literature-10-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "친구가 건넨 물건은 무엇인가요?",
           "evidence": [
             {
@@ -5034,7 +5034,7 @@
         },
         {
           "id": "PV2-G3-literature-10-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "언제 바람이 찾아왔나요?",
           "evidence": [
             {
@@ -5068,7 +5068,7 @@
         },
         {
           "id": "PV2-G3-literature-10-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바람이 만지고 가는 것으로 나타낸 것은?",
           "evidence": [
             {
@@ -5406,7 +5406,7 @@
         },
         {
           "id": "PV2-G3-literature-10-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지후는 줄 끝을 누구에게 주었나요?",
           "evidence": [
             {
@@ -5759,7 +5759,7 @@
         },
         {
           "id": "PV2-G3-literature-10-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "하윤은 어디에서 돌아섰나요?",
           "evidence": [
             {
@@ -6047,7 +6047,7 @@
         },
         {
           "id": "PV2-G3-literature-10-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림은 처음 어느 모서리에 놓였나요?",
           "evidence": [
             {
@@ -6081,7 +6081,7 @@
         },
         {
           "id": "PV2-G3-literature-10-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "화자는 무엇을 뒤집었나요?",
           "evidence": [
             {
@@ -6115,7 +6115,7 @@
         },
         {
           "id": "PV2-G3-literature-10-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "동생이 한 몸짓은 무엇인가요?",
           "evidence": [
             {
@@ -6481,7 +6481,7 @@
         },
         {
           "id": "PV2-G3-literature-10-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "짐을 더 실을 수 있는 곳은 어디였나요?",
           "evidence": [
             {
@@ -6583,7 +6583,7 @@
         },
         {
           "id": "PV2-G3-literature-10-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막 동작에서 지율은 어디를 쓸었나요?",
           "evidence": [
             {
@@ -6891,7 +6891,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어떤 계절의 겉옷인가요?",
           "evidence": [
             {
@@ -6925,7 +6925,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "주머니에서 집은 물건은 무엇인가요?",
           "evidence": [
             {
@@ -7302,7 +7302,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "친구가 헝겊을 꺼낸 곳은 어디인가요?",
           "evidence": [
             {
@@ -8003,7 +8003,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "시완은 처음 어디에서 들었나요?",
           "evidence": [
             {
@@ -8071,7 +8071,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막에 실제로 계단을 오른 사람은?",
           "evidence": [
             {
@@ -8429,7 +8429,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어느 부분이 먼저 희어졌나요?",
           "evidence": [
             {
@@ -8463,7 +8463,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "화자가 손을 댄 곳은 어디인가요?",
           "evidence": [
             {
@@ -8497,7 +8497,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S5-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "등불에서 멀어질 때 발끝은 어떻게 되나요?",
           "evidence": [
             {
@@ -8863,7 +8863,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "화자는 열을 몸의 어느 부분으로 느꼈나요?",
           "evidence": [
             {
@@ -8897,7 +8897,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "뜨거움을 무엇의 느낌에 견주었나요?",
           "evidence": [
             {
@@ -8965,7 +8965,7 @@
         },
         {
           "id": "PV2-G4-literature-07-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "닫히는 문은 화자의 어느 쪽에 있나요?",
           "evidence": [
             {
@@ -9324,7 +9324,7 @@
         },
         {
           "id": "PV2-G5-literature-09-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "미오는 마지막에 무엇을 내려놓았나요?",
           "evidence": [
             {
@@ -10378,7 +10378,7 @@
         },
         {
           "id": "PV2-G5-literature-09-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "손잡이의 연결 자국은 어떤 빛이었나요?",
           "evidence": [
             {
@@ -10658,7 +10658,7 @@
         },
         {
           "id": "PV2-G5-literature-09-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "단우는 왜 오기로 했나요?",
           "evidence": [
             {
@@ -11037,7 +11037,7 @@
         },
         {
           "id": "PV2-G5-literature-09-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "유림은 처음 무엇부터 챙겼나요?",
           "evidence": [
             {
@@ -11071,7 +11071,7 @@
         },
         {
           "id": "PV2-G5-literature-09-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "현민이 가리킨 것은 무엇인가요?",
           "evidence": [
             {
@@ -11105,7 +11105,7 @@
         },
         {
           "id": "PV2-G5-literature-09-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "손잡이에는 무슨 어려움이 있었나요?",
           "evidence": [
             {
@@ -11173,7 +11173,7 @@
         },
         {
           "id": "PV2-G5-literature-09-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "둘이 숨을 고르기로 한 곳은 어디인가요?",
           "evidence": [
             {
@@ -11479,7 +11479,7 @@
         },
         {
           "id": "PV2-G6-literature-05-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "성우가 다시 주운 것은 무엇인가요?",
           "evidence": [
             {
@@ -11847,7 +11847,7 @@
         },
         {
           "id": "PV2-G6-literature-05-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "하진은 무엇을 보고 박자를 세려고 하나요?",
           "evidence": [
             {
@@ -12131,7 +12131,7 @@
         },
         {
           "id": "PV2-G6-literature-05-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 사람은 언제까지 텃밭을 덮기로 했나요?",
           "evidence": [
             {
@@ -12165,7 +12165,7 @@
         },
         {
           "id": "PV2-G6-literature-05-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나리가 한 손에서 벗은 장갑은 어디에 놓였나요?",
           "evidence": [
             {
@@ -12482,7 +12482,7 @@
         },
         {
           "id": "PV2-G6-literature-05-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도하에게 글을 다시 가져올 수 있냐고 물은 사람은?",
           "evidence": [
             {
@@ -12516,7 +12516,7 @@
         },
         {
           "id": "PV2-G6-literature-05-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "옛 표에는 무엇이 잘못 적혀 있었나요?",
           "evidence": [
             {
@@ -12550,7 +12550,7 @@
         },
         {
           "id": "PV2-G6-literature-05-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도하가 받침에 잠깐 올린 것은 무엇인가요?",
           "evidence": [
             {
@@ -12908,7 +12908,7 @@
         {
           "id": "PV2-G6-literature-05-S5-A-Q3",
           "kind": "explanation",
-          "prompt": "가율은 언제 먼저 시작하자고 했나요?",
+          "prompt": "가율은 무엇을 빼고 먼저 시작하라고 했나요?",
           "evidence": [
             {
               "materialId": "PV2-G6-literature-05-S5-A",
@@ -12921,14 +12921,14 @@
           ],
           "acceptableResponses": "예시와 말이 달라도 작품의 행동·표현과 답이 이어지면 수용한다. 직접 제시된 일과 짐작한 일은 구별한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "자기 대목을 건너뛰고 먼저 하라고 했어요.",
+          "expectedAnswer": "자기(가율) 대목을 빼고 먼저 시작하라고 했어요.",
           "rubric": [
             {
-              "criterion": "가율은 언제 먼저 시작하자고 했나요?",
+              "criterion": "가율은 무엇을 빼고 먼저 시작하라고 했나요?",
               "levels": {
                 "0": "가율이 돌아오기를 기다리라고 함",
                 "1": "시작하라고만 함",
-                "2": "자기 대목을 건너뛰고 먼저 하라고 했어요."
+                "2": "자기(가율) 대목을 빼고 먼저 시작하라고 했어요."
               }
             }
           ],

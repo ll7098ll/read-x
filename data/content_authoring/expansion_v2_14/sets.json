@@ -124,7 +124,7 @@
         },
         {
           "id": "PV2-G1-language-08-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "혼자 읽기에서 두 사람이 함께 쓰는 물건은 무엇인가요?",
           "evidence": [
             {
@@ -438,7 +438,7 @@
         },
         {
           "id": "PV2-G1-language-08-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다솔이가 흔드는 물건을 적으세요.",
           "evidence": [
             {
@@ -1463,7 +1463,7 @@
         },
         {
           "id": "PV2-G3-language-06-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 문장에서 도윤이가 무엇을 했는지 알려 주는 말은 무엇인가요?",
           "evidence": [
             {

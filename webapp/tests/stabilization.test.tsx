@@ -6,6 +6,7 @@ import './learningJourney.test';
 import './readingScaffold.test';
 import './progressiveReading.test';
 import './corpusRevision.test';
+import './shortPractice.test';
 import './curriculumIntegration.test';
 import './miniExam.test';
 import './annotationExperience.test';

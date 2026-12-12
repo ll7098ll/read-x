@@ -183,7 +183,7 @@
         },
         {
           "id": "PV2-G1-writing-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종이에 무엇을 그렸나요?",
           "evidence": [
             {
@@ -217,7 +217,7 @@
         },
         {
           "id": "PV2-G1-writing-07-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이름을 쓴 일은 처음·가운데·끝 중 어느 칸에 놓을까요?",
           "evidence": [
             {
@@ -483,7 +483,7 @@
         },
         {
           "id": "PV2-G1-writing-07-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 그림에서 쓰는 재료는?",
           "evidence": [
             {
@@ -517,7 +517,7 @@
         },
         {
           "id": "PV2-G1-writing-07-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종이를 오린 뒤에는 어떤 무늬를 그리나요?",
           "evidence": [
             {
@@ -818,7 +818,7 @@
         },
         {
           "id": "PV2-G1-writing-07-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림은 왜 떨어졌나요?",
           "evidence": [
             {
@@ -852,7 +852,7 @@
         },
         {
           "id": "PV2-G1-writing-07-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림을 받은 사람은?",
           "evidence": [
             {
@@ -1153,7 +1153,7 @@
         },
         {
           "id": "PV2-G1-writing-07-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "물길을 가로막고 있던 것은?",
           "evidence": [
             {
@@ -1504,7 +1504,7 @@
         },
         {
           "id": "PV2-G1-writing-07-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "맨 먼저 찾은 곳은?",
           "evidence": [
             {
@@ -1538,7 +1538,7 @@
         },
         {
           "id": "PV2-G1-writing-07-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "창가를 함께 본 사람은?",
           "evidence": [
             {
@@ -1988,7 +1988,7 @@
         },
         {
           "id": "PV2-G1-writing-07-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "누가 문에 안내를 붙였나요?",
           "evidence": [
             {
@@ -2343,7 +2343,7 @@
         },
         {
           "id": "PV2-G2-writing-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "줄은 어느 색인가요?",
           "evidence": [
             {
@@ -2643,7 +2643,7 @@
         },
         {
           "id": "PV2-G2-writing-03-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 번 본 물건은?",
           "evidence": [
             {
@@ -2677,7 +2677,7 @@
         },
         {
           "id": "PV2-G2-writing-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "점심 뒤의 천은 어느 쪽을 향했나요?",
           "evidence": [
             {
@@ -3030,7 +3030,7 @@
         },
         {
           "id": "PV2-G2-writing-03-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "걷는 모습을 보았나요?",
           "evidence": [
             {
@@ -3315,7 +3315,7 @@
         },
         {
           "id": "PV2-G2-writing-03-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "“배고파서”는 어느 글에서 나왔나요?",
           "evidence": [
             {
@@ -3608,7 +3608,7 @@
         },
         {
           "id": "PV2-G2-writing-03-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어떤 색 바구니였나요?",
           "evidence": [
             {
@@ -3642,7 +3642,7 @@
         },
         {
           "id": "PV2-G2-writing-03-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "누가 바구니를 비워 세었나요?",
           "evidence": [
             {
@@ -3676,7 +3676,7 @@
         },
         {
           "id": "PV2-G2-writing-03-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "위에서 본 사람은 안을 뒤졌나요?",
           "evidence": [
             {
@@ -4012,7 +4012,7 @@
         },
         {
           "id": "PV2-G2-writing-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 쉬는 시간에 책상에서 본 모양은?",
           "evidence": [
             {
@@ -4046,7 +4046,7 @@
         },
         {
           "id": "PV2-G2-writing-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "점심 뒤 밝은 자리는 어디까지 닿았나요?",
           "evidence": [
             {
@@ -4423,7 +4423,7 @@
         },
         {
           "id": "PV2-G3-writing-10-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "안내자가 먼저 따라간 글자는?",
           "evidence": [
             {
@@ -5664,7 +5664,7 @@
         },
         {
           "id": "PV2-G3-writing-10-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 모형에 같은 것을 쓴 부분은?",
           "evidence": [
             {
@@ -5698,7 +5698,7 @@
         },
         {
           "id": "PV2-G3-writing-10-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "좁은 입구에서 걸린 횟수는?",
           "evidence": [
             {
@@ -5732,7 +5732,7 @@
         },
         {
           "id": "PV2-G3-writing-10-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바퀴의 크기를 바꾸어 얻은 결과가 있나요?",
           "evidence": [
             {
@@ -6505,7 +6505,7 @@
         },
         {
           "id": "PV2-G4-writing-02-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나머지 두 개는 언제 고치기로 했나요?",
           "evidence": [
             {
@@ -6747,7 +6747,7 @@
         },
         {
           "id": "PV2-G4-writing-02-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공지는 언제 붙였나요?",
           "evidence": [
             {
@@ -6815,7 +6815,7 @@
         },
         {
           "id": "PV2-G4-writing-02-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "장소를 바꾸는 날은?",
           "evidence": [
             {
@@ -7393,7 +7393,7 @@
         },
         {
           "id": "PV2-G4-writing-02-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "기록한 시간은 모두 몇 분인가요?",
           "evidence": [
             {
@@ -7724,7 +7724,7 @@
         },
         {
           "id": "PV2-G4-writing-02-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오전에 실제로 걸은 길의 끝점은?",
           "evidence": [
             {
@@ -7758,7 +7758,7 @@
         },
         {
           "id": "PV2-G4-writing-02-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오후 통제 시작 시각은?",
           "evidence": [
             {
@@ -8116,7 +8116,7 @@
         },
         {
           "id": "PV2-G4-writing-02-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "접수표에 이름이 있나요?",
           "evidence": [
             {
@@ -8150,7 +8150,7 @@
         },
         {
           "id": "PV2-G4-writing-02-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "파란 가방 중 수선을 끝낸 수는?",
           "evidence": [
             {
@@ -8184,7 +8184,7 @@
         },
         {
           "id": "PV2-G4-writing-02-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "검은 가방의 결과 칸은 어땠나요?",
           "evidence": [
             {
@@ -8527,7 +8527,7 @@
         },
         {
           "id": "PV2-G5-writing-05-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "줄에는 무엇이 나타나 있나요?",
           "evidence": [
             {
@@ -8819,7 +8819,7 @@
         },
         {
           "id": "PV2-G5-writing-05-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 자리의 의자에는 정오에 무엇이 없었나요?",
           "evidence": [
             {
@@ -8853,7 +8853,7 @@
         },
         {
           "id": "PV2-G5-writing-05-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "의자를 옮긴 곳의 위에는 무엇이 있나요?",
           "evidence": [
             {
@@ -9483,7 +9483,7 @@
         },
         {
           "id": "PV2-G5-writing-05-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "실제로 문이 열린 횟수는?",
           "evidence": [
             {
@@ -9858,7 +9858,7 @@
         },
         {
           "id": "PV2-G5-writing-05-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "목요일 실물은 어디에 놓이나요?",
           "evidence": [
             {
@@ -10665,7 +10665,7 @@
         },
         {
           "id": "PV2-G6-writing-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가상 관찰에서 처음에 빛을 비춘 물건은?",
           "evidence": [
             {
@@ -10699,7 +10699,7 @@
         },
         {
           "id": "PV2-G6-writing-07-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "되돌아 나온 빛은 어디를 밝게 했나요?",
           "evidence": [
             {
@@ -11007,7 +11007,7 @@
         },
         {
           "id": "PV2-G6-writing-07-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "수증기는 물의 어떤 상태인가요?",
           "evidence": [
             {
@@ -11041,7 +11041,7 @@
         },
         {
           "id": "PV2-G6-writing-07-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오전에 표시한 것은?",
           "evidence": [
             {
@@ -11470,7 +11470,7 @@
         },
         {
           "id": "PV2-G6-writing-07-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소리 파동이 귀에 닿으면 떨리는 곳은?",
           "evidence": [
             {
@@ -11835,7 +11835,7 @@
         },
         {
           "id": "PV2-G6-writing-07-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이동하는 것은 무엇이라고 설명하나요?",
           "evidence": [
             {
@@ -12205,7 +12205,7 @@
         },
         {
           "id": "PV2-G6-writing-07-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "밀도를 견줄 때 같게 놓는 것은?",
           "evidence": [
             {
@@ -12239,7 +12239,7 @@
         },
         {
           "id": "PV2-G6-writing-07-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "얼음과 액체 물 중 어느 쪽의 밀도가 작나요?",
           "evidence": [
             {
@@ -12715,7 +12715,7 @@
         },
         {
           "id": "PV2-G6-writing-07-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "액체 물이 먼저 바뀌는 상태는?",
           "evidence": [
             {
@@ -12749,7 +12749,7 @@
         },
         {
           "id": "PV2-G6-writing-07-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공기가 충분히 식은 곳에서 다시 생길 수 있는 것은?",
           "evidence": [
             {

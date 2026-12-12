@@ -145,7 +145,7 @@
         },
         {
           "id": "PV2-G1-language-05-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림 하나에 있는 꽃 부분은 무엇인가요?",
           "evidence": [
             {
@@ -455,7 +455,7 @@
         },
         {
           "id": "PV2-G1-language-05-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공을 집는 데 무엇을 구부렸나요?",
           "evidence": [
             {
@@ -489,7 +489,7 @@
         },
         {
           "id": "PV2-G1-language-05-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "세 말과 다른 몸 부분에서 이름을 가져온 말은?",
           "evidence": [
             {
@@ -731,7 +731,7 @@
         },
         {
           "id": "PV2-G1-language-05-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가 그림의 이름은?",
           "evidence": [
             {
@@ -799,7 +799,7 @@
         },
         {
           "id": "PV2-G1-language-05-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나 그림에서 책은 어떤 모양으로 두나요?",
           "evidence": [
             {
@@ -1079,7 +1079,7 @@
         },
         {
           "id": "PV2-G1-language-05-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "발자국이 생기기 전에 발은 어땠나요?",
           "evidence": [
             {
@@ -1405,7 +1405,7 @@
         },
         {
           "id": "PV2-G1-language-05-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 낱말에서 함께 나오는 글자를 써요.",
           "evidence": [
             {
@@ -1712,7 +1712,7 @@
         },
         {
           "id": "PV2-G1-language-05-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "물통에서 돌려 여는 것은?",
           "evidence": [
             {
@@ -1746,7 +1746,7 @@
         },
         {
           "id": "PV2-G1-language-05-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나의 물은 무엇이 와서 생겼나요?",
           "evidence": [
             {
@@ -1780,7 +1780,7 @@
         },
         {
           "id": "PV2-G1-language-05-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다에서 물이 나오는 곳은?",
           "evidence": [
             {
@@ -1814,7 +1814,7 @@
         },
         {
           "id": "PV2-G1-language-05-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빗물에서 ‘물’은 어느 쪽에 있나요?",
           "evidence": [
             {
@@ -2406,7 +2406,7 @@
         },
         {
           "id": "PV2-G2-language-02-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지수는 어디에서 고양이를 보았나요?",
           "evidence": [
             {
@@ -2440,7 +2440,7 @@
         },
         {
           "id": "PV2-G2-language-02-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나 표시에서 ‘가’가 앞의 어느 말에서 잘못 떨어졌나요?",
           "evidence": [
             {
@@ -2681,7 +2681,7 @@
         },
         {
           "id": "PV2-G2-language-02-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "놀이 카드에서 무엇을 골라요?",
           "evidence": [
             {
@@ -2715,7 +2715,7 @@
         },
         {
           "id": "PV2-G2-language-02-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가방 앞에서는 어디에 넣어요?",
           "evidence": [
             {
@@ -2994,7 +2994,7 @@
         },
         {
           "id": "PV2-G2-language-02-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "찾는 물건의 색은?",
           "evidence": [
             {
@@ -3355,7 +3355,7 @@
         },
         {
           "id": "PV2-G2-language-02-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "카드 나에서 운동장 중 앞에 남은 것은?",
           "evidence": [
             {
@@ -3679,7 +3679,7 @@
         },
         {
           "id": "PV2-G2-language-02-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 안내에서 어느 색 공을 찾아요?",
           "evidence": [
             {
@@ -3713,7 +3713,7 @@
         },
         {
           "id": "PV2-G2-language-02-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공을 찾는 곳은?",
           "evidence": [
             {
@@ -3781,7 +3781,7 @@
         },
         {
           "id": "PV2-G2-language-02-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어느 물건에 공을 넣어요?",
           "evidence": [
             {
@@ -4385,7 +4385,7 @@
         },
         {
           "id": "PV2-G3-language-10-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그대로 들어가지 않은 물건의 폭은 어땠나요?",
           "evidence": [
             {
@@ -4673,7 +4673,7 @@
         },
         {
           "id": "PV2-G3-language-10-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오전에 붓 말고 무엇을 더 놓았나요?",
           "evidence": [
             {
@@ -4707,7 +4707,7 @@
         },
         {
           "id": "PV2-G3-language-10-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오후에는 어느 곳으로 그림을 옮겼나요?",
           "evidence": [
             {
@@ -5021,7 +5021,7 @@
         },
         {
           "id": "PV2-G3-language-10-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "수혁은 종이 위에 무엇을 얹었나요?",
           "evidence": [
             {
@@ -5321,7 +5321,7 @@
         },
         {
           "id": "PV2-G3-language-10-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "참고 상황에서 진열장을 옮기기 좋은 까닭은?",
           "evidence": [
             {
@@ -5389,7 +5389,7 @@
         },
         {
           "id": "PV2-G3-language-10-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "비가 오는 날 지키려는 것은?",
           "evidence": [
             {
@@ -5684,7 +5684,7 @@
         },
         {
           "id": "PV2-G3-language-10-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "잘 움직인 것은 어느 고리인가요?",
           "evidence": [
             {
@@ -5752,7 +5752,7 @@
         },
         {
           "id": "PV2-G3-language-10-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "걸린 곳을 먼저 알린 사람은?",
           "evidence": [
             {
@@ -5821,7 +5821,7 @@
         {
           "id": "PV2-G3-language-10-S6-A-Q6",
           "kind": "revision",
-          "prompt": "양쪽 고리를 “그래서”로 비교하던 글을 고쳐요.",
+          "prompt": "다음 글에서 “그래서”를 알맞은 말로 바꾸어 한 문장으로 고쳐요. “납작한 고리는 움직였어요. 그래서 달 모양 고리는 걸렸어요.”",
           "evidence": [
             {
               "materialId": "PV2-G3-language-10-S6-A",
@@ -5845,7 +5845,7 @@
           "expectedAnswer": "납작한 고리는 움직였지만 달 모양 고리는 걸렸어요.",
           "rubric": [
             {
-              "criterion": "양쪽 고리를 “그래서”로 비교하던 글을 고쳐요.",
+              "criterion": "다음 글에서 “그래서”를 알맞은 말로 바꾸어 한 문장으로 고쳐요. “납작한 고리는 움직였어요. 그래서 달 모양 고리는 걸렸어요.”",
               "levels": {
                 "0": "한 고리가 다른 고리 때문에 걸렸다고 함",
                 "1": "고리 이름만 씀",
@@ -6115,7 +6115,7 @@
         },
         {
           "id": "PV2-G4-language-06-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "무슨 색 표인가요?",
           "evidence": [
             {
@@ -6413,7 +6413,7 @@
         },
         {
           "id": "PV2-G4-language-06-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이 물건을 들기 편하게 붙여 둔 것은?",
           "evidence": [
             {
@@ -6447,7 +6447,7 @@
         },
         {
           "id": "PV2-G4-language-06-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "문장 속 움직임이나 상태를 말하는 말을 찾아요.",
           "evidence": [
             {
@@ -6603,7 +6603,7 @@
       "paragraphs": [
         {
           "id": "PV2-G4-language-06-S3-A-p1",
-          "text": "첫 기록. “소미가 무늬 본을 책상에 놓았어요.” 책상 위에는 무늬를 따라 그릴 데 쓰는 본이 놓여 있어요.",
+          "text": "첫 기록. “소미가 무늬 본을 책상에 놓았어요.” 책상 위에는 무늬를 따라 그리는 데 쓰는 본이 놓여 있어요.",
           "sentences": [
             {
               "id": "PV2-G4-language-06-S3-A-p1-s1",
@@ -6611,7 +6611,7 @@
             },
             {
               "id": "PV2-G4-language-06-S3-A-p1-s2",
-              "text": "“소미가 무늬 본을 책상에 놓았어요.” 책상 위에는 무늬를 따라 그릴 데 쓰는 본이 놓여 있어요."
+              "text": "“소미가 무늬 본을 책상에 놓았어요.” 책상 위에는 무늬를 따라 그리는 데 쓰는 본이 놓여 있어요."
             }
           ]
         },
@@ -6630,8 +6630,8 @@
           ]
         }
       ],
-      "charCount": 123,
-      "contentHash": "1c2ad9fc740299f2ab66a99db2e1ececc57b639adb7611df498cadd99e501b13",
+      "charCount": 124,
+      "contentHash": "4751ec579eb859ac189d3a51a5663e8fe793ce52bd8bd23a2d950d89a3549c4e",
       "textDemand": {
         "format": "자체 집필한 가상 상황·메모·대화·문장",
         "gradeCondition": "여러 문단·생략 관계·조건과 예외. 자료 대응과 범위 차이를 근거로 설명하고 수정.",
@@ -6707,7 +6707,7 @@
         },
         {
           "id": "PV2-G4-language-06-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 기록의 장소는?",
           "evidence": [
             {
@@ -6741,7 +6741,7 @@
         },
         {
           "id": "PV2-G4-language-06-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 번째에 본을 들어 올린 사람은?",
           "evidence": [
             {
@@ -7055,7 +7055,7 @@
         },
         {
           "id": "PV2-G4-language-06-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "예빈이가 모형을 가렸던 물건은?",
           "evidence": [
             {
@@ -7445,7 +7445,7 @@
         },
         {
           "id": "PV2-G4-language-06-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "선우는 무엇을 가지고 자리를 알렸나요?",
           "evidence": [
             {
@@ -7479,7 +7479,7 @@
         },
         {
           "id": "PV2-G4-language-06-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나 후보에서 주연이 옮긴 것은?",
           "evidence": [
             {
@@ -7830,7 +7830,7 @@
         },
         {
           "id": "PV2-G4-language-06-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "깃발을 옮긴 곳은?",
           "evidence": [
             {
@@ -8231,7 +8231,7 @@
         },
         {
           "id": "PV2-G5-language-09-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "붙인 표에는 어떤 정보가 있나요?",
           "evidence": [
             {
@@ -8265,7 +8265,7 @@
         },
         {
           "id": "PV2-G5-language-09-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "당일에 무엇을 더 놓으려고 하나요?",
           "evidence": [
             {
@@ -8564,7 +8564,7 @@
         },
         {
           "id": "PV2-G5-language-09-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "시간을 적을 나무 판에는 무엇이 달렸나요?",
           "evidence": [
             {
@@ -8598,7 +8598,7 @@
         },
         {
           "id": "PV2-G5-language-09-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "접수 순서를 적었다고 처음 말한 사람은?",
           "evidence": [
             {
@@ -8897,7 +8897,7 @@
         },
         {
           "id": "PV2-G5-language-09-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "전화로 알려 준 사람은?",
           "evidence": [
             {
@@ -9204,7 +9204,7 @@
         },
         {
           "id": "PV2-G5-language-09-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "표를 뒤집어 보았던 사람은?",
           "evidence": [
             {
@@ -9555,7 +9555,7 @@
         },
         {
           "id": "PV2-G5-language-09-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "표가 처음 있다고 말한 곳은?",
           "evidence": [
             {
@@ -9589,7 +9589,7 @@
         },
         {
           "id": "PV2-G5-language-09-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "옮겨진 곳으로 메모에 적힌 곳은?",
           "evidence": [
             {
@@ -9623,7 +9623,7 @@
         },
         {
           "id": "PV2-G5-language-09-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 친구는 표 옮기는 장면을 보았나요?",
           "evidence": [
             {
@@ -9961,7 +9961,7 @@
         },
         {
           "id": "PV2-G5-language-09-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "윗서랍의 무엇이 부러졌나요?",
           "evidence": [
             {
@@ -10029,7 +10029,7 @@
         },
         {
           "id": "PV2-G5-language-09-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어떤 종이는 아랫서랍에 두었나요?",
           "evidence": [
             {
@@ -10389,7 +10389,7 @@
         },
         {
           "id": "PV2-G6-language-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 사람이 들기 전에 무엇을 접어요?",
           "evidence": [
             {
@@ -10423,7 +10423,7 @@
         },
         {
           "id": "PV2-G6-language-07-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어느 곳을 두 사람이 들기로 했나요?",
           "evidence": [
             {
@@ -11039,7 +11039,7 @@
         },
         {
           "id": "PV2-G6-language-07-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "담당자는 무엇을 먼저 찍나요?",
           "evidence": [
             {
@@ -11387,7 +11387,7 @@
         },
         {
           "id": "PV2-G6-language-07-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "물을 떨어뜨린 횟수는?",
           "evidence": [
             {
@@ -11809,7 +11809,7 @@
         },
         {
           "id": "PV2-G6-language-07-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가 초고에서 꼭 해야 한다는 뜻을 강조하는 낱말은?",
           "evidence": [
             {
@@ -12206,7 +12206,7 @@
         },
         {
           "id": "PV2-G6-language-07-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "담당자는 번호를 어느 판에 붙였나요?",
           "evidence": [
             {

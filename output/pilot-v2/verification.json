@@ -81,7 +81,7 @@
     "G1_S6-B_literal_choice": true,
     "G1_S6-B_oral_reference": true
   },
-  "contentSnapshotHash": "e928db7c2fac0ccc2ad7af03689d236031f27b735cf66c8c7437f6b591c2dfbd",
+  "contentSnapshotHash": "f1337b9bccea43a93cfcc5da71e5422fa725bc84ec48f4ee9cf1c99da0244e9d",
   "curriculumSourceCheckedSets": 99,
   "factualSourceCheckedDraftSets": 0,
   "factualAnchors": 0,
@@ -100,6 +100,9 @@
   "oralReadingTasks": 12,
   "readingWordReferences": 71,
   "writingProductionProtocolSets": 0,
+  "literaryInterpretationProtocolSets": 0,
+  "mediaReadingProtocolSets": 0,
+  "mediaPanelCount": 0,
   "questionKinds": {
     "single_choice": 144,
     "matching": 51,

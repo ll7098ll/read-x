@@ -1644,7 +1644,7 @@
         },
         {
           "id": "PV2-G1-literature-01-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "준이 안고 온 물건은 무엇인가요?",
           "evidence": [
             {

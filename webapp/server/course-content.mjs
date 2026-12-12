@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
-import { courseLessonIds as ids, courseOrder, courseNames, gradeProfiles } from '../shared/learning-config.mjs';
+import { courseLessonIds as ids, courseOrder, courseNames, gradeProfiles, legacyGradeProfiles } from '../shared/learning-config.mjs';
 import { gradeChecks } from './grade-checks.mjs';
 import { reviewCourseCheck } from './assessment-review.mjs';
+import { authoredChecks } from './assessment-2026-12/index.mjs';
 export { courseOrder, courseNames };
-export const coursePolicy = 'g16-course-3';
+export const coursePolicy = 'g16-course-4';
 // Every row is a separate authored source family. Diagnostics and teaching texts are excluded.
 // title, source paragraphs, question, correct option, three distractors, required paragraph indexes
 const bank = {
@@ -68,16 +69,22 @@ const bank = {
  ['발표 자료 수정','발표 약속: 조사 대상과 결과를 함께 말한다.\n조사 기록: 우리 반 10명 중 6명이 걸어서 등교했다.','기록과 약속에 맞는 발표 문장은?','조사한 우리 반 10명 중 6명이 걸어서 왔습니다',['전교생이 모두 걸어서 왔습니다','우리 반 누구도 걷지 않습니다','조사한 사람 수는 알 수 없습니다'],[0]]
  ]
 };
-export function courseBundle(grade,course,lessons,{reviewed=true}={}){
+export function courseBundle(grade,course,lessons,{reviewed=true,version=coursePolicy}={}){
+ if(![coursePolicy,'g16-course-3'].includes(version))throw new Error('지원하지 않는 코스 버전입니다: '+version);
  if(!ids[grade]||!courseOrder.includes(course))throw new Error('지원하지 않는 코스입니다.');
  const training=ids[grade].slice(courseOrder.indexOf(course)*3,courseOrder.indexOf(course)*3+3).map(id=>lessons.find(l=>l.id==='corpus-v2:'+id));
  if(training.some(l=>!l))throw new Error('코스 수업 자료가 부족합니다.');
+ if(version===coursePolicy){
+  const bundle={grade,course,name:courseNames[course],profile:gradeProfiles[grade],training,checks:authoredChecks(grade,course),policyVersion:version};
+  return {...bundle,hash:createHash('sha256').update(JSON.stringify(bundle)).digest('hex')};
+ }
+ // 승인된 옛 계획은 저장한 checkBank로 채점한다. 아래는 g16-course-3 자료의 재현·대조용이다.
  const checks=gradeChecks(grade,course)||bank[course].map((row,i)=>{
   const [title,text,prompt,correct,foils,evidence]=row,options=[correct,...foils],offset=i%4;
   const required = course==='integrate' ? [0,1] : i===5 ? course==='evidence'?[3]:course==='connect'?[0,1,2]:['words','evaluate'].includes(course)?[0,1]:evidence : evidence;
   return {id:`${course}-check-${i}`,familyId:`course-source:${course}:${i}`,title,paragraphs:text.split('\n'),prompt,options:options.slice(offset).concat(options.slice(0,offset)),answer:(4-offset)%4,evidence:required,
    rubric:`${courseNames[course]}: 정답과 본문 근거를 연결해 이유를 설명했는지 확인합니다. ${course==='integrate'?'서로 다른 자료의 조건을 모두 반영해야 합니다.':''}`,grade,oralAllowed:false,version:1};
  });
- const bundle={grade,course,name:courseNames[course],profile:gradeProfiles[grade],training,checks:reviewed?checks.map((q,i)=>reviewCourseCheck(grade,course,q,i)):checks,policyVersion:coursePolicy};
+ const bundle={grade,course,name:courseNames[course],profile:legacyGradeProfiles[grade],training,checks:reviewed?checks.map((q,i)=>reviewCourseCheck(grade,course,q,i)):checks,policyVersion:version};
  return {...bundle,hash:createHash('sha256').update(JSON.stringify(bundle)).digest('hex')};
 }

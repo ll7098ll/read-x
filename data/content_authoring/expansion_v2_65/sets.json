@@ -186,7 +186,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S1-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지안이가 손에 든 것은 무엇인가요?",
           "evidence": [
             {
@@ -811,7 +811,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S3-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "화분을 옮긴 곳은 어디인가요?",
           "evidence": [
             {
@@ -845,7 +845,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S3-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 화분 안에는 무엇만 있었나요?",
           "evidence": [
             {
@@ -879,7 +879,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S3-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막 이름표에 뭐라고 쓰였나요?",
           "evidence": [
             {
@@ -1154,7 +1154,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S4-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "구슬이 떨어진 곳은 어디인가요?",
           "evidence": [
             {
@@ -1188,7 +1188,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S4-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소희는 무엇을 펴서 구슬을 보여 주었나요?",
           "evidence": [
             {
@@ -1222,7 +1222,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S4-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "끝에 두 아이는 어디로 나왔나요?",
           "evidence": [
             {
@@ -1519,7 +1519,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S5-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "누리가 잡은 상자는 어떤 색인가요?",
           "evidence": [
             {
@@ -1587,7 +1587,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S5-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "걸상을 옮긴 사람은 누구인가요?",
           "evidence": [
             {
@@ -1931,7 +1931,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S6-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "보미가 그리던 길은 무슨 색인가요?",
           "evidence": [
             {
@@ -2033,7 +2033,7 @@
         },
         {
           "id": "PV2-G1-literature-04-S6-B-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "상자의 뚜껑은 어땠나요?",
           "evidence": [
             {
@@ -2337,7 +2337,7 @@
         },
         {
           "id": "PV2-G2-literature-05-S1-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바람개비를 처음 돌린 곳은?",
           "evidence": [
             {
@@ -2731,7 +2731,7 @@
         },
         {
           "id": "PV2-G2-literature-05-S2-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "시가 시작할 때 학교에서 무엇이 끝났나요?",
           "evidence": [
             {
@@ -3074,7 +3074,7 @@
         },
         {
           "id": "PV2-G2-literature-05-S3-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "벽에 먼저 종이 인형을 비춘 사람은?",
           "evidence": [
             {
@@ -3142,7 +3142,7 @@
         },
         {
           "id": "PV2-G2-literature-05-S3-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막에 이준이는 인형을 어디에 세웠나요?",
           "evidence": [
             {
@@ -3419,7 +3419,7 @@
         },
         {
           "id": "PV2-G2-literature-05-S4-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "둘이 함께 지은 것은 무엇이에요?",
           "evidence": [
             {
@@ -3856,7 +3856,7 @@
         },
         {
           "id": "PV2-G2-literature-05-S5-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "누가 새 종이를 가져왔나요?",
           "evidence": [
             {
@@ -3890,7 +3890,7 @@
         },
         {
           "id": "PV2-G2-literature-05-S5-B-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새 종이는 마지막에 어느 쪽에 있나요?",
           "evidence": [
             {
@@ -4177,7 +4177,7 @@
         },
         {
           "id": "PV2-G2-literature-05-S6-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "별이가 끈을 묶던 것은 무엇인가요?",
           "evidence": [
             {
@@ -4245,7 +4245,7 @@
         },
         {
           "id": "PV2-G2-literature-05-S6-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "정민이는 처음 어디에 앉았나요?",
           "evidence": [
             {
@@ -4971,7 +4971,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S2-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가람은 장면의 처음에 무엇을 접었나요?",
           "evidence": [
             {
@@ -5005,7 +5005,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S2-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다음 선을 그은 사람은 누구인가요?",
           "evidence": [
             {
@@ -5285,7 +5285,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S3-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도경이 처음 말한 길은?",
           "evidence": [
             {
@@ -5319,7 +5319,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S3-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "웅덩이가 생긴 까닭은?",
           "evidence": [
             {
@@ -5353,7 +5353,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S3-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도경이 옮긴 돌은 몇 개인가요?",
           "evidence": [
             {
@@ -5698,7 +5698,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S4-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "발판을 닦은 물건은?",
           "evidence": [
             {
@@ -5732,7 +5732,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S4-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "화자는 어디로 나왔나요?",
           "evidence": [
             {
@@ -6080,7 +6080,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S5-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "재시아는 희원의 어느 자리에 있었나요?",
           "evidence": [
             {
@@ -6114,7 +6114,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S5-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "희원이 사용한 도구는?",
           "evidence": [
             {
@@ -6474,7 +6474,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S6-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "해수의 그림을 붙일 쪽은?",
           "evidence": [
             {
@@ -6508,7 +6508,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S6-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이진이 아직 찾지 못한 것은?",
           "evidence": [
             {
@@ -6542,7 +6542,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S6-B-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이진이 접은 그림을 둔 곳은?",
           "evidence": [
             {
@@ -6883,7 +6883,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "비는 어느 곳으로 들이쳤나요?",
           "evidence": [
             {
@@ -7553,7 +7553,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음에 오른쪽에는 어떤 별을 붙였나요?",
           "evidence": [
             {
@@ -7587,7 +7587,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 별은 마지막에 왼쪽의 어디에 올려 두었나요?",
           "evidence": [
             {
@@ -7621,7 +7621,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "민수가 마지막에 하람에게 건넨 것은?",
           "evidence": [
             {
@@ -7904,7 +7904,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "송이는 처음 무엇을 잡으려고 팔을 내렸나요?",
           "evidence": [
             {
@@ -7972,7 +7972,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막에 바닥 그림은 어떻게 됐나요?",
           "evidence": [
             {
@@ -8309,7 +8309,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "달휘가 가지고 온 물건은?",
           "evidence": [
             {
@@ -8377,7 +8377,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S5-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "사유는 무엇을 종이에 옮겨 적었나요?",
           "evidence": [
             {
@@ -8722,7 +8722,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "인주는 무엇을 든 채 고개를 젖혔나요?",
           "evidence": [
             {
@@ -8756,7 +8756,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "시윤은 인주의 자리에서 무엇을 보았나요?",
           "evidence": [
             {
@@ -8790,7 +8790,7 @@
         },
         {
           "id": "PV2-G4-literature-03-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바닥에 놓여 있던 물건은?",
           "evidence": [
             {
@@ -9136,7 +9136,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S1-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "사흘 전 상자가 긁은 것은 무엇인가요?",
           "evidence": [
             {
@@ -9521,7 +9521,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S2-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지난 토요일 한진은 어디서 기다렸나요?",
           "evidence": [
             {
@@ -9849,7 +9849,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S3-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "화요일에 여정은 이름 대신 무엇을 남겼나요?",
           "evidence": [
             {
@@ -10189,7 +10189,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S4-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "짧은 골목으로 바로 가면 어디에 더 빨리 가나요?",
           "evidence": [
             {
@@ -10257,7 +10257,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S4-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "서혁이 그림에 표시한 기둥 무늬는 어떤 모양인가요?",
           "evidence": [
             {
@@ -10578,7 +10578,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S5-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 장면은 어느 곳인가요?",
           "evidence": [
             {
@@ -10646,7 +10646,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S5-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어제 한오가 악보에 더 찍은 것은?",
           "evidence": [
             {
@@ -10680,7 +10680,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S5-B-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "여림은 마지막에 리본을 푼 뒤 무엇을 넣었나요?",
           "evidence": [
             {
@@ -10946,7 +10946,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S6-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "현재의 장소는 어디인가요?",
           "evidence": [
             {
@@ -11048,7 +11048,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S6-B-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "창틀 안으로 보이는 것은?",
           "evidence": [
             {
@@ -11082,7 +11082,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S6-B-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "현재 닦는 데 쓴 것은 무엇인가요?",
           "evidence": [
             {
@@ -12422,7 +12422,7 @@
         },
         {
           "id": "PV2-G6-literature-07-S4-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "선 하나를 그은 바닥은?",
           "evidence": [
             {
@@ -12456,7 +12456,7 @@
         },
         {
           "id": "PV2-G6-literature-07-S4-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "선 끝을 먼저 지운 것은?",
           "evidence": [
             {
@@ -12791,7 +12791,7 @@
         },
         {
           "id": "PV2-G6-literature-07-S5-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 나무에 꽂혀 있던 바늘은 몇 개인가요?",
           "evidence": [
             {
@@ -12859,7 +12859,7 @@
         },
         {
           "id": "PV2-G6-literature-07-S5-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "미루는 바늘을 무엇에 싸서 가방에 넣었나요?",
           "evidence": [
             {
@@ -13160,7 +13160,7 @@
         },
         {
           "id": "PV2-G6-literature-07-S6-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "잔에서 부러지거나 없는 부분은 무엇인가요?",
           "evidence": [
             {
@@ -13228,7 +13228,7 @@
         },
         {
           "id": "PV2-G6-literature-07-S6-B-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "유원이 잔을 옮겨 둔 위치는?",
           "evidence": [
             {
@@ -13296,7 +13296,7 @@
         },
         {
           "id": "PV2-G6-literature-07-S6-B-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "현서가 주워 온 것은 무엇인가요?",
           "evidence": [
             {

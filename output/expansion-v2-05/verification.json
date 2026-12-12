@@ -22,7 +22,7 @@
   "nearDuplicateCandidates": [],
   "numericChecks": {},
   "readingChecks": {},
-  "contentSnapshotHash": "fa276cd7e95ff816a5a663b061f3ef431d7aa9bee0736f5074c971d6061634cd",
+  "contentSnapshotHash": "a95493a50fb2b230acefd6c886be77f0dc3b631b534c4b156dc91072030a93f3",
   "curriculumSourceCheckedSets": 12,
   "factualSourceCheckedDraftSets": 0,
   "factualAnchors": 0,
@@ -42,12 +42,15 @@
   "readingWordReferences": 0,
   "writingProductionProtocolSets": 0,
   "literaryInterpretationProtocolSets": 0,
+  "mediaReadingProtocolSets": 0,
+  "mediaPanelCount": 0,
   "questionKinds": {
-    "explanation": 55,
+    "explanation": 54,
     "single_choice": 24,
     "matching": 10,
     "evidence_selection": 12,
-    "ordering": 1
+    "ordering": 1,
+    "short_answer": 1
   },
   "progress": {
     "scope": "6수행의 선언한 단계·자료 공급",

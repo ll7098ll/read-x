@@ -1,0 +1,209 @@
+{
+  "reviewVersion": "assessment-editorial-2026-12-10-v1",
+  "versions": {
+    "diagnostic": "g16-placement-5",
+    "checks": "g16-course-4",
+    "comparedWith": [
+      "g16-placement-4",
+      "g16-course-3"
+    ]
+  },
+  "method": "AI 문항별 편집 검토·본문 대조 + 자동 무결성 검사",
+  "humanTeacherApproval": false,
+  "empiricalDifficultyCalibrated": false,
+  "reviewed": 460,
+  "diagnostic": 172,
+  "checks": 288,
+  "contentRevised": 460,
+  "evidenceRevised": 435,
+  "positionRebalanced": 172,
+  "explanationsAdded": 460,
+  "byGrade": [
+    {
+      "grade": 1,
+      "items": 70,
+      "diagnostic": 22,
+      "checks": 48,
+      "newTexts": 70,
+      "paragraphChecks": 42,
+      "paragraphCheckRange": [
+        150,
+        250
+      ],
+      "choices": 3,
+      "longestCorrect": 18,
+      "multipleChoice": 66,
+      "checkAnswerPositions": [
+        16,
+        16,
+        16
+      ],
+      "difficulty": {
+        "입문": 21,
+        "기본": 34,
+        "도전": 15
+      },
+      "longestPassageChars": 212
+    },
+    {
+      "grade": 2,
+      "items": 70,
+      "diagnostic": 22,
+      "checks": 48,
+      "newTexts": 70,
+      "paragraphChecks": 46,
+      "paragraphCheckRange": [
+        250,
+        400
+      ],
+      "choices": 3,
+      "longestCorrect": 13,
+      "multipleChoice": 66,
+      "checkAnswerPositions": [
+        16,
+        16,
+        16
+      ],
+      "difficulty": {
+        "입문": 18,
+        "기본": 46,
+        "도전": 6
+      },
+      "longestPassageChars": 331
+    },
+    {
+      "grade": 3,
+      "items": 80,
+      "diagnostic": 32,
+      "checks": 48,
+      "newTexts": 80,
+      "paragraphChecks": 46,
+      "paragraphCheckRange": [
+        400,
+        600
+      ],
+      "choices": 4,
+      "longestCorrect": 7,
+      "multipleChoice": 76,
+      "checkAnswerPositions": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "difficulty": {
+        "입문": 27,
+        "기본": 53,
+        "도전": 0
+      },
+      "longestPassageChars": 446
+    },
+    {
+      "grade": 4,
+      "items": 80,
+      "diagnostic": 32,
+      "checks": 48,
+      "newTexts": 80,
+      "paragraphChecks": 48,
+      "paragraphCheckRange": [
+        500,
+        800
+      ],
+      "choices": 4,
+      "longestCorrect": 16,
+      "multipleChoice": 76,
+      "checkAnswerPositions": [
+        12,
+        11,
+        13,
+        12
+      ],
+      "difficulty": {
+        "입문": 20,
+        "기본": 59,
+        "도전": 1
+      },
+      "longestPassageChars": 576
+    },
+    {
+      "grade": 5,
+      "items": 80,
+      "diagnostic": 32,
+      "checks": 48,
+      "newTexts": 80,
+      "paragraphChecks": 44,
+      "paragraphCheckRange": [
+        600,
+        1000
+      ],
+      "choices": 5,
+      "longestCorrect": 6,
+      "multipleChoice": 76,
+      "checkAnswerPositions": [
+        10,
+        10,
+        9,
+        10,
+        9
+      ],
+      "difficulty": {
+        "입문": 15,
+        "기본": 60,
+        "도전": 5
+      },
+      "longestPassageChars": 757
+    },
+    {
+      "grade": 6,
+      "items": 80,
+      "diagnostic": 32,
+      "checks": 48,
+      "newTexts": 80,
+      "paragraphChecks": 48,
+      "paragraphCheckRange": [
+        700,
+        1200
+      ],
+      "choices": 5,
+      "longestCorrect": 23,
+      "multipleChoice": 76,
+      "checkAnswerPositions": [
+        10,
+        9,
+        10,
+        10,
+        9
+      ],
+      "difficulty": {
+        "입문": 14,
+        "기본": 64,
+        "도전": 2
+      },
+      "longestPassageChars": 847
+    }
+  ],
+  "openIssues": [],
+  "notes": [
+    {
+      "grade": 3,
+      "message": "checks.integrate.4: 모든 문단이 필수 근거"
+    },
+    {
+      "grade": 4,
+      "message": "checks.integrate.5: 모든 문단이 필수 근거"
+    },
+    {
+      "grade": 5,
+      "message": "checks.integrate.3: 모든 문단이 필수 근거"
+    },
+    {
+      "grade": 6,
+      "message": "checks.connect.7: 모든 문단이 필수 근거"
+    },
+    {
+      "grade": 6,
+      "message": "checks.integrate.4: 모든 문단이 필수 근거"
+    }
+  ],
+  "passed": true
+}

@@ -134,7 +134,7 @@
         },
         {
           "id": "PV2-G1-information-14-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기 글을 보고 목소리를 낮출 곳은 어디인가요?",
           "evidence": [
             {

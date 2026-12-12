@@ -11,6 +11,8 @@ import {
   useReadingStorageStatus,
 } from "../../store/useReadingWorkspace";
 import "../../next/admin.css";
+import { goalDisplayName } from "../../data/goalNames";
+import { LessonFigures } from "./LessonFigures";
 
 export interface CatalogPassage {
   id: string;
@@ -131,10 +133,13 @@ function PassageView({
           </p>
           <h2>{p.title}</h2>
           {p.paragraphs.map((text, i) => (
-            <p className="am-cur-paper__para" key={i}>
-              <small className="num">{String(i + 1).padStart(2, "0")}</small>
-              <span>{text.replace(/<[^>]*>/g, "")}</span>
-            </p>
+            <div key={i}>
+              <p className="am-cur-paper__para">
+                <small className="num">{String(i + 1).padStart(2, "0")}</small>
+                <span>{text.replace(/<[^>]*>/g, "")}</span>
+              </p>
+              <LessonFigures text={text} />
+            </div>
           ))}
           {p.table && (
             <TableWrap label={p.table.caption}>
@@ -163,7 +168,7 @@ function PassageView({
         <aside className="am-cur-side">
           <div>
             <p className="am-h">이 글에서 연습할 읽기</p>
-            <h3>{p.goalName || "본문의 근거를 찾아 설명하기"}</h3>
+            <h3>{goalDisplayName(p.goalIds[0], p.goalName || "본문의 근거를 찾아 설명하기")}</h3>
             <p className="am-fine">{p.goalIds.join(" · ")}</p>
           </div>
           {p.diagnostic ? (

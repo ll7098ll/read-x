@@ -1798,26 +1798,26 @@
         {
           "id": "PV2-G3-oral-04-S3-A-Q3",
           "kind": "matching",
-          "prompt": "안쪽 방 / 오늘 준비 시간을 각 친구의 말과 연결하세요.",
+          "prompt": "민정과 하준이 말한 까닭을 각각 연결하세요. (창가가 밝아 그림자가 잘 안 보임 / 상자를 정리할 시간이 필요함)",
           "evidence": [
             {
               "materialId": "PV2-G3-oral-04-S3-A",
               "version": 1,
-              "paragraphId": "PV2-G3-oral-04-S3-A-p2",
-              "sentenceId": "PV2-G3-oral-04-S3-A-p2-s1",
-              "quote": "안쪽 방에는 상자가 많아",
-              "start": 4,
+              "paragraphId": "PV2-G3-oral-04-S3-A-p1",
+              "sentenceId": "PV2-G3-oral-04-S3-A-p1-s1",
+              "quote": "창가가 밝아서 그림자가 잘 보이지 않았어",
+              "start": 10,
               "evidenceKind": "audio",
               "assetId": "PV2-G3-oral-04-S3-A-A1",
-              "turnIndex": 1
+              "turnIndex": 0
             },
             {
               "materialId": "PV2-G3-oral-04-S3-A",
               "version": 1,
               "paragraphId": "PV2-G3-oral-04-S3-A-p2",
-              "sentenceId": "PV2-G3-oral-04-S3-A-p2-s2",
-              "quote": "오늘은 준비 시간이 짧다는",
-              "start": 0,
+              "sentenceId": "PV2-G3-oral-04-S3-A-p2-s1",
+              "quote": "정리할 시간이 필요해",
+              "start": 18,
               "evidenceKind": "audio",
               "assetId": "PV2-G3-oral-04-S3-A-A1",
               "turnIndex": 1
@@ -1825,14 +1825,14 @@
           ],
           "acceptableResponses": "같은 뜻의 다른 말·보완대체 의사소통을 수용하고 지원 형태를 기록한다. 정답 문장 암송·목소리 크기·말의 빠르기·시선만으로 점수를 정하지 않는다. 실제 들은 말·첫 발화·상대 응답·후속 발화를 구별한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "안쪽 방:민정의 제안이며 상자 정리 시간 필요 / 오늘:하준이 준비 시간이 짧다고 설명",
+          "expectedAnswer": "민정:창가가 밝아 그림자가 잘 안 보임 / 하준:상자를 정리할 시간이 필요함",
           "rubric": [
             {
-              "criterion": "안쪽 방 / 오늘 준비 시간을 각 친구의 말과 연결하세요.",
+              "criterion": "민정과 하준이 말한 까닭을 각각 연결하세요. (창가가 밝아 그림자가 잘 안 보임 / 상자를 정리할 시간이 필요함)",
               "levels": {
-                "0": "안쪽 방은 이미 비어 있다고 함",
+                "0": "두 친구의 까닭을 서로 바꾸어 연결함",
                 "1": "한 조건만 연결함",
-                "2": "안쪽 방:민정의 제안이며 상자 정리 시간 필요 / 오늘:하준이 준비 시간이 짧다고 설명"
+                "2": "민정:창가가 밝아 그림자가 잘 안 보임 / 하준:상자를 정리할 시간이 필요함"
               }
             }
           ],

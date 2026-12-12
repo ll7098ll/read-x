@@ -37,7 +37,7 @@ with sync_playwright() as p:
         assert 'formSnapshot' not in r
         assert len(r['form']['questions'])==(6 if grade<=2 else 12)
         assert all('explanation' not in q and 'optionReasons' not in q for q in r['form']['questions'])
-        assert len(r['form']['questions'][0]['options'])==(3 if grade<=2 else 4)
+        assert len(r['form']['questions'][0]['options'])==(3 if grade<=2 else 4 if grade<=4 else 5)
         for phase,full in enumerate(forms[str(grade)]):
             for q in full['questions']:
                 if q['id'] in r['answers']:continue
@@ -54,7 +54,7 @@ with sync_playwright() as p:
                     for i in range(2):
                         page.get_by_role('checkbox',name='말로 설명하고 선생님이 기록해요',exact=True).check()
                         # first checkbox is the oral request; all remaining checkboxes are paragraph evidence.
-                        for checkbox in page.locator('.placement-diagnostic fieldset input[type=checkbox]').all()[1:]:checkbox.check()
+                        for checkbox in page.locator('.ln-ask input[type=checkbox]').all()[1:]:checkbox.check()
                         page.get_by_role('button',name='이 답 저장',exact=True).click()
                         expect(page.get_by_text('서버에 저장된 답이에요.',exact=True)).to_be_visible()
                         if i==0:page.get_by_role('button',name='다음 문제',exact=True).click()
@@ -64,6 +64,7 @@ with sync_playwright() as p:
         page.screenshot(path=str(out/f'g{grade}-diagnostic-mobile.png'),full_page=True)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         tp.goto(origin+'/#/teacher/classes')
+        tp.get_by_role('tab',name='진단과 학습 계획').click()
         tp.get_by_role('button',name='진단 현황 새로고침',exact=True).click()
         tp.get_by_label('진단 학생',exact=True).select_option(sid)
         if grade==1:
@@ -87,7 +88,7 @@ with sync_playwright() as p:
         tp.get_by_label('계획·이동 승인 의견').fill('학년별 수업과 확인 자료를 검토했습니다.')
         tp.get_by_role('checkbox',name='수업과 확인 자료의 적합성을 검토했습니다.').check()
         tp.get_by_role('button',name='4주 계획 시작',exact=True).click()
-        expect(tp.locator('.course-sessions > li')).to_have_count(8)
+        expect(tp.locator('.ln-sessions .ln-session')).to_have_count(8)
         record=api(ctx,'/learning/course')['course'];plan=record['plan']
         assert plan['grade']==grade
         assert plan['course']==('evaluate' if grade>=5 else 'connect')
@@ -105,18 +106,18 @@ with sync_playwright() as p:
         page.wait_for_load_state('networkidle')
         (out/f'g{grade}-before-check.txt').write_text(page.locator('body').inner_text(),encoding='utf-8')
         page.get_by_role('button',name='새 글에서 독립 확인하기',exact=True).click()
-        player=page.locator('.course-player');key=full['checks'][0]
+        player=page.locator('section[aria-label="확인 활동"]');key=full['checks'][0]
         player.get_by_role('radio').nth(key['answer']).check()
         for i in key['evidence']:player.get_by_role('checkbox').nth(i).check()
         if grade==1:player.get_by_role('checkbox',name='말로 설명하고 선생님이 기록해요',exact=True).check()
         else:player.get_by_label('근거와 연결한 내 설명').fill('글의 정보와 조건을 근거로 판단했습니다.')
         player.get_by_role('button',name='확인 답안 제출',exact=True).click()
         expect(player.get_by_text('선생님이 설명을 검토하고 있어요.')).to_be_visible()
-        expect(player.locator('.assessment-guide')).to_have_count(0)
+        expect(player.locator('.ln-guide')).to_have_count(0)
         assert 'feedback' not in api(ctx,'/learning/course')['course']['plan']['checks'][0]
-        tp.reload();tp.get_by_label('진단 학생',exact=True).select_option(sid)
-        row=tp.locator('.course-check-row').first;row.locator('summary').first.click()
-        guide=row.locator('.assessment-guide');guide.locator('summary').click()
+        tp.reload();tp.get_by_role('tab',name='진단과 학습 계획').click();tp.get_by_label('진단 학생',exact=True).select_option(sid)
+        row=tp.locator('.ln-row').first;row.locator('summary').first.click()
+        guide=row.locator('.ln-guide');guide.locator('summary').click()
         expect(guide.get_by_text(key['explanation'],exact=True).first).to_be_visible()
         expect(guide.get_by_text('본문 근거',exact=True)).to_be_visible()
         if grade==1:
@@ -130,9 +131,9 @@ with sync_playwright() as p:
         assert record['plan']['attainment']['successes']==1
         assert record['plan']['checks'][0]['feedback']['explanation']==key['explanation']
         page.reload()
-        expect(page.locator('.course-journey').get_by_text('나의 4주 학습 계획',exact=True)).to_be_visible()
+        expect(page.locator('.ln-journey').get_by_text('나의 4주 학습 계획',exact=True)).to_be_visible()
         page.get_by_role('button',name='답안·의견 보기',exact=True).click()
-        released=page.locator('.course-player .assessment-guide');released.locator('summary').click()
+        released=page.locator('section[aria-label="확인 활동"] .ln-guide');released.locator('summary').click()
         expect(released.get_by_text(key['explanation'],exact=True).first).to_be_visible()
         page.screenshot(path=str(out/f'g{grade}-plan-mobile.png'),full_page=True)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

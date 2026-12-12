@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "contentSnapshotHash": "a9ad999ca066ec1407b07e090409508610f0c5427aefaf08e33bb23ed2f95378",
+  "contentSnapshotHash": "680a0c3532b5167ef128050b11f4ff43f68ad034414f5f370b60f8a8d9e109c5",
   "editions": {
     "학생용_문제집.html": {
       "sets": 18,
@@ -44,7 +44,7 @@
       "curriculumScopePanels": 18,
       "questionScopeNotes": 78,
       "draftRevisionNotes": 0,
-      "sha256": "e5ac33cc7a91612949f20669db44317e57ee7029f1ea5fdd210e831d97d41ecf",
+      "sha256": "9018ea7e91cae1ff2fd08851411d1687119242f75c191c1d76591e155b566971",
       "writingSituationBlocks": 0,
       "writingObservationForms": 0,
       "mediaPanels": 0,

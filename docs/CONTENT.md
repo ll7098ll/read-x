@@ -5,16 +5,20 @@
 | 자산 | 기준 경로 | 의미 |
 | --- | --- | --- |
 | 목표 위계 | `textbook_reference/`와 루트 마스터 JSON | 기존 교과서 516개 하위기능 목표 기반 |
-| 초기 슬롯 | `data/item_bank/`, `webapp/src/data/commercialMasterData.json` | 설명문 96 + 공통 기초 36 = 132슬롯 |
+| 초기 슬롯 | `data/item_bank/`, `webapp/src/data/commercialMasterData.json` | 설명문 96 + 공통 기초 36 = 132슬롯. 보관 자료(`archived`)이며 새 수업의 기준으로 쓰지 않는다 |
 | 교육과정 | `data/curriculum_2022/` | 성취기준·교과 개념·배치 원장·개정 지문 |
 | 개정 읽기 | `data/curriculum_2022/revisions/` | 144지문·432개 수준별 변형·720개 기본 연습 문항 |
 | 확인용 새 글 | `data/curriculum_2022/check_passages/` | 1~6학년 정규 목표 96개 × 독립 확인 B·전이 확인 C = 192편. 모두 초안, 미게시 |
-| 확장 원고 | `data/content_authoring/` | 제작분별 원고·편집 이력·README |
+| 확장 원고 | `data/content_authoring/` | 제작분별 원고·편집 이력·README. 낱말·문장·짧은 글 중심의 **짧은 연습**이며 학년 수준 읽기 자료로 소개하지 않는다. 이 가운데 109세트를 `short_practice/selection.json`으로 골라 학생 서재의 "국어 짧은 연습"에 싣는다. 원고나 목록을 고치면 `python -X utf8 scripts/build_short_practice.py`를 다시 실행한다 |
 | 표지·상황 그림 | `webapp/src/ui/art.tsx`, `art-extra.tsx` | 직접 그린 SVG. 검수용 `docs/design/art-gallery/index.html` |
-| 교재 전달본 | `output/pilot-v2/`, `output/expansion-v2-*/` | 학생/교사 HTML·활동지·검증 결과 |
+| 교재 전달본 | `output/pilot-v2/`, `output/expansion-v2-*/` | 학생/교사 HTML·활동지·검증 결과. 공개 ZIP은 `scripts/build_workbook_release.py`로 직전 릴리스에 고친 원고를 옮겨 만든다 |
 | 자료실 입력 | `outputs/01a138a0-43ff-7451-bf36-fcef9c677ac6/curriculum-library.html` | 앱 빌드가 읽는 HTML 입력 |
 
 2026-11-18 공급 보고서 기준 국어 V2는 대표 제작분과 확장 01~10를 합해 **342자료·1,478문항·72기능**이다. 승인 자료 0, 학생 보정 자료 0이며 기존 batch03·계획·버전 이력은 이 합계에서 제외한다.
+
+2026-12-10에 지문·문항 전체를 학년 수준과 원래 목표에 비추어 검수했다. 결과와 수정 순서는 [지문·문항 전체 검수와 보완·수정 계획](PASSAGE_ITEM_AUDIT_AND_REVISION_PLAN_2026-12-10.md)을 따르며, 수치는 `python -I -X utf8 scripts/audit_grade_fit.py`로 다시 센다. 이 검수는 AI 검수이며 교사 승인이 아니다.
+
+같은 날 개정 읽기 144편을 이 계획에 따라 고쳤다. 원고의 원본은 `data/curriculum_2022/revisions/grade-{학년}.json`이다. 고친 뒤에는 `python -I -X utf8 scripts/check_reading_lessons.py`로 검사하고 `webapp`에서 `npm run prepare:content`로 앱 자료를 다시 만든다. 교사 검수와 학생 보정은 아직 하지 않았다.
 
 확인용 새 글은 [폴더 안내](../data/curriculum_2022/check_passages/README.md)와 [검수 대기 목록](../data/curriculum_2022/check_passages/REVIEW_QUEUE.md)을 따르며 `python -I -X utf8 scripts/check_g12_check_passages.py`로 검사한다. `passage_corpus.json`은 바꾸지 않았다. 다음에 만들 글·그림·음성의 범위와 순서는 [글·에셋 추가 계획](CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md)에 제안으로 적었다.
 

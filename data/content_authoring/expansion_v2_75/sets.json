@@ -145,7 +145,7 @@
         },
         {
           "id": "PV2-G3-language-05-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "맨 아래의 종이는 무슨 색인가요?",
           "evidence": [
             {
@@ -442,7 +442,7 @@
         },
         {
           "id": "PV2-G3-language-05-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "예지가 쓴 도구는 무엇인가요?",
           "evidence": [
             {
@@ -476,7 +476,7 @@
         },
         {
           "id": "PV2-G3-language-05-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 사람이 생각한 길이가 꼭 같았나요?",
           "evidence": [
             {
@@ -717,7 +717,7 @@
         },
         {
           "id": "PV2-G3-language-05-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "발자국이 찍힌 곳은?",
           "evidence": [
             {
@@ -751,7 +751,7 @@
         },
         {
           "id": "PV2-G3-language-05-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다른 장면에서 띄어 보이는 것은?",
           "evidence": [
             {
@@ -1027,7 +1027,7 @@
         },
         {
           "id": "PV2-G3-language-05-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 닿은 물방울의 색은?",
           "evidence": [
             {
@@ -1061,7 +1061,7 @@
         },
         {
           "id": "PV2-G3-language-05-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 파랗게 보인 부분은?",
           "evidence": [
             {
@@ -1389,7 +1389,7 @@
         },
         {
           "id": "PV2-G3-language-05-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 쪽이 된 잎에는 어떤 일을 했나요?",
           "evidence": [
             {
@@ -1726,7 +1726,7 @@
         },
         {
           "id": "PV2-G3-language-05-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "칼끝으로 쉽게 자르지 못한 것은?",
           "evidence": [
             {
@@ -1760,7 +1760,7 @@
         },
         {
           "id": "PV2-G3-language-05-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "별이가 들은 것은 무엇의 소리인가요?",
           "evidence": [
             {
@@ -1794,7 +1794,7 @@
         },
         {
           "id": "PV2-G3-language-05-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바뀌는 소리의 특징은?",
           "evidence": [
             {
@@ -2119,7 +2119,7 @@
         },
         {
           "id": "PV2-G4-language-12-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "판은 무엇으로 만들었나요?",
           "evidence": [
             {
@@ -2153,7 +2153,7 @@
         },
         {
           "id": "PV2-G4-language-12-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "판은 두껍다고 했나요?",
           "evidence": [
             {
@@ -2443,7 +2443,7 @@
         },
         {
           "id": "PV2-G4-language-12-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "방문객은 예약표를 찾았나요?",
           "evidence": [
             {
@@ -2477,7 +2477,7 @@
         },
         {
           "id": "PV2-G4-language-12-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "예약표는 벽에서 어느 높이에 있나요?",
           "evidence": [
             {
@@ -2727,7 +2727,7 @@
         },
         {
           "id": "PV2-G4-language-12-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연우는 언제 일을 했나요?",
           "evidence": [
             {
@@ -2761,7 +2761,7 @@
         },
         {
           "id": "PV2-G4-language-12-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "병에 넣은 것은?",
           "evidence": [
             {
@@ -3056,7 +3056,7 @@
         },
         {
           "id": "PV2-G4-language-12-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "전시실은 어느 층 쪽인가요?",
           "evidence": [
             {
@@ -3090,7 +3090,7 @@
         },
         {
           "id": "PV2-G4-language-12-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "의자를 옮기는 일의 목적은?",
           "evidence": [
             {
@@ -3394,7 +3394,7 @@
         },
         {
           "id": "PV2-G4-language-12-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "질문한 때는?",
           "evidence": [
             {
@@ -3462,7 +3462,7 @@
         },
         {
           "id": "PV2-G4-language-12-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다른 자리의 사람에게도 질문했나요?",
           "evidence": [
             {
@@ -3804,7 +3804,7 @@
         },
         {
           "id": "PV2-G4-language-12-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바깥 작업대에는 어떤 조각이 놓이나요?",
           "evidence": [
             {
@@ -3838,7 +3838,7 @@
         },
         {
           "id": "PV2-G4-language-12-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "천 상자는 몇 개 놓여 있나요?",
           "evidence": [
             {
@@ -4244,7 +4244,7 @@
         },
         {
           "id": "PV2-G5-language-04-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "힘을 받은 물건은?",
           "evidence": [
             {
@@ -4616,7 +4616,7 @@
         },
         {
           "id": "PV2-G5-language-04-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "수학 메모에서 각의 크기를 나타낼 때 쓸 수 있는 단위는?",
           "evidence": [
             {
@@ -4896,7 +4896,7 @@
         },
         {
           "id": "PV2-G5-language-04-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "읽은 책이 돌아갈 곳은?",
           "evidence": [
             {
@@ -4930,7 +4930,7 @@
         },
         {
           "id": "PV2-G5-language-04-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "물 일부가 공기 중으로 갈 때의 상태는?",
           "evidence": [
             {
@@ -5242,7 +5242,7 @@
         },
         {
           "id": "PV2-G5-language-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "같은 힘으로 더 좁게 누르면 압력은?",
           "evidence": [
             {
@@ -5276,7 +5276,7 @@
         },
         {
           "id": "PV2-G5-language-04-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "친구들은 태경에게 무엇을 바꾸라고 했나요?",
           "evidence": [
             {
@@ -5612,7 +5612,7 @@
         },
         {
           "id": "PV2-G5-language-04-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "과학 글에서 미끄러지는 데 닿은 것은?",
           "evidence": [
             {
@@ -5646,7 +5646,7 @@
         },
         {
           "id": "PV2-G5-language-04-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모둠의 의견이 달랐던 일은?",
           "evidence": [
             {
@@ -6008,7 +6008,7 @@
         },
         {
           "id": "PV2-G5-language-04-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "1층에 놓은 것은?",
           "evidence": [
             {
@@ -6042,7 +6042,7 @@
         },
         {
           "id": "PV2-G5-language-04-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "먼저 꾸민 층은?",
           "evidence": [
             {
@@ -6076,7 +6076,7 @@
         },
         {
           "id": "PV2-G5-language-04-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지층을 이룰 수 있는 물질의 예는?",
           "evidence": [
             {
@@ -6434,7 +6434,7 @@
         },
         {
           "id": "PV2-G6-language-02-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도우미가 처음 놓친 것은?",
           "evidence": [
             {
@@ -6468,7 +6468,7 @@
         },
         {
           "id": "PV2-G6-language-02-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다시 찾은 곳은?",
           "evidence": [
             {
@@ -6702,7 +6702,7 @@
         },
         {
           "id": "PV2-G6-language-02-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가방 안을 덮는 것은?",
           "evidence": [
             {
@@ -6736,7 +6736,7 @@
         },
         {
           "id": "PV2-G6-language-02-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모둠이 끝내 정하지 못한 것은?",
           "evidence": [
             {
@@ -7009,7 +7009,7 @@
         },
         {
           "id": "PV2-G6-language-02-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어떤 물건이 옆으로 굴렀나요?",
           "evidence": [
             {
@@ -7645,7 +7645,7 @@
         },
         {
           "id": "PV2-G6-language-02-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도현이 만드는 물건은?",
           "evidence": [
             {
@@ -7679,7 +7679,7 @@
         },
         {
           "id": "PV2-G6-language-02-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "재인은 무엇을 보기 좋게 맞췄나요?",
           "evidence": [
             {
@@ -8035,7 +8035,7 @@
         },
         {
           "id": "PV2-G6-language-02-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오늘 손으로 씻는 것은?",
           "evidence": [
             {
@@ -8069,7 +8069,7 @@
         },
         {
           "id": "PV2-G6-language-02-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "시설에서 큰 천을 빨 때 쓰는 것은?",
           "evidence": [
             {

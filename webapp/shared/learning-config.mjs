@@ -5,10 +5,12 @@ export const courseNames={words:'뜻 익히기',evidence:'단서 짚기',connect
 export const gradeProfiles=Object.fromEntries(learningGrades.map(grade=>[grade,{
  grade,commonCount:grade<=2?6:12,branchCount:grade<=2?6:8,explanationCount:2,
  totalCount:grade<=2?14:22,estimatedMinutes:grade<=2?'15~20':'25~35',
- oralAllowed:grade<=2,choiceCount:grade<=2?3:4,
+ oralAllowed:grade<=2,choiceCount:grade<=2?3:grade<=4?4:5,
  explanationPrompt:grade<=2?'글을 보고 왜 그렇게 생각했는지 짧게 쓰거나 선생님에게 말해 주세요.':'두 가지 이상의 정보와 근거를 연결해 설명해 주세요.',
  editorialFocus:grade===1?'생활 낱말·짧은 문장·행동의 앞뒤':grade===2?'문장 연결·생활 규칙·간단한 조건':grade===3?'문단의 중심·비교·인과':grade===4?'문단 사이 관계·조건·예외':grade===5?'추상어·자료 비교·근거의 범위':'복합 조건·자료의 충돌·판단의 한계'
 } ]));
+// g16-placement-4·g16-course-3까지의 자료는 5·6학년도 4지였다. 옛 판본을 다시 만들 때만 쓴다.
+export const legacyGradeProfiles=Object.fromEntries(learningGrades.map(grade=>[grade,{...gradeProfiles[grade],choiceCount:grade<=2?3:4}]));
 export const courseLessonIds={
  1:['P22-G1-S1-01','P22-G1-S1-02','passage:G1-EXP-V1-1:001','P22-G1-S2-02','passage:G1-EXP-V1-2:001','passage:G1-EXP-V1-4:001','P22-G1-S2-01','passage:G1-EXP-V1-3:001','passage:G1-EXP-V2-2:001','passage:G1-EXP-V2-1:001','passage:G1-EXP-V3-1:001','passage:G1-EXP-V2-4:001','passage:G1-EXP-W2:001','passage:G1-EXP-V2-3:001','passage:G1-EXP-W4:001','passage:G1-EXP-V3-3:001','passage:G1-EXP-W1:001','passage:G1-EXP-W5:001'],
  2:['P22-G2-S1-02','passage:G2-EXP-V1-2:001','passage:G2-EXP-V1-4:001','P22-G2-S2-01','passage:G2-EXP-V1-1:001','passage:G2-EXP-V1-3:001','P22-G2-S1-01','passage:G2-EXP-V2-2:001','passage:G2-EXP-V2-3:001','passage:G2-EXP-V2-1:001','passage:G2-EXP-V3-2:001','passage:G2-EXP-V3-3:001','P22-G2-S2-02','passage:G2-EXP-V2-4:001','passage:G2-EXP-W4:001','passage:G2-EXP-V3-1:001','passage:G2-EXP-W1:001','passage:G2-EXP-W5:001'],

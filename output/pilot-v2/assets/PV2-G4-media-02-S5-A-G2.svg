@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:description>검토할 초안 · 축6부터 / 세로축 단위 권, 같은 간격의 눈금: 6, 8, 10, 12 / 월: 8권 / 화: 10권</dc:description>
+    <dc:description>검토할 초안 · 축 6부터 / 세로축 단위 권, 같은 간격의 눈금: 6, 8, 10, 12 / 월: 8권 / 화: 10권</dc:description>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -565,8 +565,8 @@ z
    </g>
   </g>
   <g id="text_10">
-   <!-- 검토할 초안 · 축6부터 -->
-   <g style="fill: #193e50" transform="translate(175.084531 30.664531) scale(0.17 -0.17)">
+   <!-- 검토할 초안 · 축 6부터 -->
+   <g style="fill: #193e50" transform="translate(172.09625 30.664531) scale(0.17 -0.17)">
     <defs>
      <path id="MalgunGothicBold-2a3" d="M 4769 2053 
 L 4769 3284 
@@ -894,9 +894,10 @@ z
     <use xlink:href="#MalgunGothicBold-15b" transform="translate(570.3125 0)"/>
     <use xlink:href="#MalgunGothicBold-3" transform="translate(596.484375 0)"/>
     <use xlink:href="#MalgunGothicBold-9b2" transform="translate(631.640625 0)"/>
-    <use xlink:href="#MalgunGothicBold-18" transform="translate(731.640625 0)"/>
-    <use xlink:href="#MalgunGothicBold-652" transform="translate(789.59375 0)"/>
-    <use xlink:href="#MalgunGothicBold-a5b" transform="translate(889.59375 0)"/>
+    <use xlink:href="#MalgunGothicBold-3" transform="translate(731.640625 0)"/>
+    <use xlink:href="#MalgunGothicBold-18" transform="translate(766.796875 0)"/>
+    <use xlink:href="#MalgunGothicBold-652" transform="translate(824.75 0)"/>
+    <use xlink:href="#MalgunGothicBold-a5b" transform="translate(924.75 0)"/>
    </g>
   </g>
   <g id="text_11">

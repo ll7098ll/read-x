@@ -355,7 +355,7 @@ export interface SlotLessonPackage {
   real_csat_test: RealCsatTest;
   prescription_clinic: PrescriptionClinic;
   commercial: CommercialEnrichment;
-  status?: 'draft' | 'reviewed' | 'published';
+  status?: 'draft' | 'reviewed' | 'published' | 'archived';
   version?: number;
   updated_at?: string;
 }
@@ -382,7 +382,7 @@ export interface CommonRemedialSlot {
   correct: string;
   feedback: string;
   ox_items: VaccineItem[];
-  status?: 'draft' | 'reviewed' | 'published';
+  status?: 'draft' | 'reviewed' | 'published' | 'archived';
 }
 
 export interface GradeData {

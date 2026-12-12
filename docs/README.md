@@ -15,6 +15,7 @@
 - [Read X UI/UX 제로베이스 개편: 조사와 계획](<UIUX_ZERO_BASE_REDESIGN_PLAN_2026-12-08.md>) — `docs/UIUX_ZERO_BASE_REDESIGN_PLAN_2026-12-08.md`
 - [Read X 메인페이지 계획](<MAIN_PAGE_INTRO_PLAN_2026-12-10.md>) — `docs/MAIN_PAGE_INTRO_PLAN_2026-12-10.md`
 - [글·에셋 추가 계획](<CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md>) — `docs/CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md`
+- [지문·문항 전체 검수와 보완·수정 계획](<PASSAGE_ITEM_AUDIT_AND_REVISION_PLAN_2026-12-10.md>) — `docs/PASSAGE_ITEM_AUDIT_AND_REVISION_PLAN_2026-12-10.md`
 - [확인용 새 글 (독립 확인 B · 전이 확인 C)](<../data/curriculum_2022/check_passages/README.md>) — `data/curriculum_2022/check_passages/README.md`
 - [확인용 새 글 검수 대기 목록](<../data/curriculum_2022/check_passages/REVIEW_QUEUE.md>) — `data/curriculum_2022/check_passages/REVIEW_QUEUE.md`
 
@@ -73,6 +74,7 @@
 - [ReadX-Ray 학원과 공부방용 제품 개발 계획](<ACADEMY_PRODUCT_ROADMAP_2026-10-14.md>) — `docs/ACADEMY_PRODUCT_ROADMAP_2026-10-14.md`
 - [초1~6 학년별 진단·배치·4주 학습·성취 확인](<ALL_GRADE_LEARNING_IMPLEMENTATION_2026-11-17.md>) — `docs/ALL_GRADE_LEARNING_IMPLEMENTATION_2026-11-17.md`
 - [초1~6 진단·성취 확인 자료 편집 검수](<ASSESSMENT_EDITORIAL_REVIEW_2026-11-17.md>) — `docs/ASSESSMENT_EDITORIAL_REVIEW_2026-11-17.md`
+- [초1~6 진단·성취 확인 자료 전면 개정](<ASSESSMENT_EDITORIAL_REVIEW_2026-12-10.md>) — `docs/ASSESSMENT_EDITORIAL_REVIEW_2026-12-10.md`
 - [승인된 파일럿 보정의 실제 진단·배치·자료 선정 적용](<CALIBRATION_APPLICATION_2026-11-18.md>) — `docs/CALIBRATION_APPLICATION_2026-11-18.md`
 - [교사 검수·수업 파일럿·문항 난도 보정](<CLASSROOM_PILOT_IMPLEMENTATION_2026-11-18.md>) — `docs/CLASSROOM_PILOT_IMPLEMENTATION_2026-11-18.md`
 - [ReadX-Ray 학원용 제품 상용화 점검](<COMMERCIAL_READINESS_AUDIT_2026-10-14.md>) — `docs/COMMERCIAL_READINESS_AUDIT_2026-10-14.md`

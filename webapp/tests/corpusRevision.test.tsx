@@ -10,6 +10,8 @@ import { createProgressiveRun, editProgressiveResponse, submitProgressiveRespons
 import { ProgressiveLessonPlayer, ProgressiveLessonView, ProgressiveReadingStudio } from "../src/components/student/ProgressiveReadingStudio";
 import { CorpusReadingStudio } from "../src/components/student/CorpusReadingStudio";
 import { useReadingWorkspace } from "../src/store/useReadingWorkspace";
+import { lessonFigures } from '../src/data/lessonFigures';
+import figureLessons from '../src/data/corpusLessons.generated.json';
 
 test("분실물 안내 표지는 해당 판본의 첫 시범에만 표시한다", () => {
   const target = corpusLessons.find(lesson => lesson.sourcePassageId === "P22-G3-S1-02")!;
@@ -27,7 +29,7 @@ test("분실물 안내 표지는 해당 판본의 첫 시범에만 표시한다"
   assert.doesNotMatch(render(other, initial), cover);
 });
 
-test("144편·432수준의 분량, 근거, 720기본문항과 80도전 교체 문항을 검증한다",()=>{
+test("144편·432수준의 분량, 근거, 720기본문항과 124편의 도전 교체 문항을 검증한다",()=>{
   assert.equal(corpusLessons.length,144);
   assert.deepEqual([1,2,3,4,5,6].map(g=>corpusLessons.filter(l=>l.grade===g).length),[20,20,26,26,26,26]);
   const uniqueQuestions=new Set<string>();
@@ -47,9 +49,12 @@ test("144편·432수준의 분량, 근거, 720기본문항과 80도전 교체 �
         uniqueQuestions.add(q.id);
         assert.ok(q.evidence.length && q.evidence.every(id=>p.paragraphs.some(p=>p.id===id)),q.id);
         assert.equal(q.hints.length,3);
-        if(i<4){assert.equal(q.responseKind,"explanation");assert.equal(q.options.length,0);}
+        if(q.responseKind==="explanation"){
+          assert.equal(q.options.length,0);assert.equal(q.answer,-1);
+          assert.ok(q.rubric && q.rubric.length>=(q.taskKind==="writing"?3:2),q.id);
+        }
         else {
-          assert.ok(q.scenario && q.scenario.length>20);
+          if(i===4) assert.ok(q.scenario && q.scenario.length>20,q.id);
           assert.equal(q.options.length,lesson.grade<=2?3:lesson.grade<=4?4:5);
           assert.equal(new Set(q.options).size,q.options.length);
           assert.equal(q.optionReasons.length,q.options.length);
@@ -58,13 +63,17 @@ test("144편·432수준의 분량, 근거, 720기본문항과 80도전 교체 �
       }
       for(const m of lesson.model) assert.ok(p.paragraphs.find(p=>p.id===m.paragraph)?.sentences[0].text.includes(m.quote));
       if(level==="challenge" && original.levelQuestions?.challenge){
-        const q=lesson.questions[3];
-        assert.notEqual(q.id,original.questions[3].id);
-        assert.ok(q.evidence.some(id=>original.layers.challenge.some(p=>p.id===id)),q.id);
+        const baseIds=new Set(original.questions.map(q=>q.id)),added=lesson.questions.filter(q=>!baseIds.has(q.id));
+        assert.ok(added.length,original.id);
+        assert.ok(added.some(q=>q.evidence.some(id=>original.layers.challenge.some(p=>p.id===id))),original.id);
       }
     }
   }
-  assert.equal(replacements,80);assert.equal(uniqueQuestions.size,800);
+  assert.equal(replacements,124);assert.equal(uniqueQuestions.size,867);
+  // 쓰기 목표 30편은 모두 직접 쓰는 과제가 있다.
+  const writing=corpusLessons.filter(l=>/-EXP-W\d:/.test(l.id));
+  assert.equal(writing.length,30);
+  for(const l of writing) assert.ok(l.questions.some(q=>q.taskKind==="writing"),l.id);
 });
 
 test("기존 96개 수업 주소 모두 원래 학년·지문 식별자를 유지해 개정본에 연결된다",()=>{
@@ -112,10 +121,10 @@ test("432개 수준에서 선택한 문항과 본문을 렌더하고 응답 전 
   for(const original of corpusLessons)for(const level of readingLevels){
     const lesson=progressiveLessonAtLevel(original,level),q=lesson.questions[3];
     useReadingWorkspace.getState().save(`${lesson.id}-${level}`,"progressive-v1",{...createProgressiveRun(),phase:"questions",index:3,reached:3});
-    const html=renderToStaticMarkup(<ProgressiveLessonPlayer lesson={original} level={level}/>);
+    const html=renderToStaticMarkup(<ProgressiveLessonPlayer lesson={original} level={level}/>).replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/&amp;/g,"&");
     assert.ok(html.includes(q.prompt),q.id);
     assert.ok(!html.includes(q.explanation),q.id);
-    assert.ok(!html.includes('type="radio"'),q.id);
+    assert.equal(html.includes(`type="radio" class="sr-only" name="${q.id}"`),q.responseKind!=="explanation",q.id);
     assert.ok(!html.includes("NaN"));
     // 낱말 풀이 버튼이 글 사이에 들어가므로 태그를 걷어낸 글자로 본문을 확인한다.
     assert.ok(html.replace(/<[^>]*>/g,"").includes(original.layers.supported[0].text));
@@ -143,10 +152,23 @@ test("자료실에서 고른 수준은 이전 수업의 수준 선호보다 우�
 test("사고구술은 사례 소개 문장 대신 실제 수치·조건에 표시하고 충분한 직접 근거를 인정한다",()=>{
   const speed=corpusLessons.find(l=>l.sourcePassageId==="P22-G6-S1-01")!;
   assert.ok(speed.model[0].quote.includes("20미터를 10초"));
-  const ecology=revisedLessonForSlot("G5-EXP-V2-2")!;
-  assert.ok(ecology.model[1].quote.includes("오염이나 서식 공간 변화"));
-  const q=ecology.questions[1];
-  let run=editProgressiveResponse({...createProgressiveRun(),phase:"questions",index:1,reached:1},q.id,{reason:"같은 시기에 오염도 있었다면 한 원인으로 단정하기 어렵습니다.",evidence:[ecology.layers.supported[2].id]});
-  run=submitProgressiveResponse(run,ecology,"standard",q.id,"direct","now");
-  assert.ok(canAdvanceProgressive(run,ecology));
+  const fossil=revisedLessonForSlot("G5-EXP-V2-2")!;
+  assert.ok(fossil.model[1].quote.includes("계속 쌓여 두꺼운 층"));
+  const q=fossil.questions[0];
+  let run=editProgressiveResponse({...createProgressiveRun(),phase:"questions",index:0,reached:0},q.id,{reason:"뼈와 이빨, 껍데기는 단단해서 잘 썩지 않습니다.",evidence:q.evidence});
+  run=submitProgressiveResponse(run,fossil,"standard",q.id,"direct","now");
+  assert.ok(canAdvanceProgressive(run,fossil));
+});
+
+test('본문의 표·그래프는 한 문단에만 붙고 값이 그 수업의 글과 같다', () => {
+  const lessons = figureLessons as unknown as { id: string; layers: Record<string, { text: string }[]> }[];
+  for (const f of lessonFigures) {
+    const hits = lessons.flatMap(l => Object.values(l.layers).flat().filter(p => p.text.includes(f.match)).map(p => ({ l, p })));
+    assert.equal(hits.length, 1, f.match);
+    const whole = Object.values(hits[0].l.layers).flat().map(p => p.text).join('\n');
+    if (f.kind === 'table') for (const cell of f.rows.flat()) assert.ok(hits[0].p.text.includes(cell), `${f.caption}: ${cell}`);
+    if (f.kind === 'picto') for (const [name, n] of f.rows) assert.match(hits[0].p.text, new RegExp(`${name} ${f.icon}{${n}}(?!${f.icon})`));
+    if (f.kind === 'line') for (const v of f.series.flatMap(s => s.values)) assert.match(whole, new RegExp(`(?<!\\d)${v}(센티미터|마리)`));
+    if (f.kind === 'bars') for (const [name, v] of f.rows) assert.match(whole, new RegExp(`${name} ${v}${f.unit}`));
+  }
 });

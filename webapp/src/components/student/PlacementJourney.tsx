@@ -10,6 +10,7 @@ import { courseNames as courses, gradeProfiles, learningGrades } from '../../../
 import { Busy, Button, Card, Checkbox, Chip, Disclosure, Field, Notice, Select, TextArea } from '../../ui';
 import { Choice, Fail, Group, Passage, Sub } from '../../next/learningParts';
 import '../../next/learning.css';
+import { LessonFigures } from '../common/LessonFigures';
 const levels={supported:'도움글',standard:'기준글',challenge:'도전글'};
 /** onLead: 이 카드가 지금 화면의 주요 버튼을 쓰고 있는지 바깥 목록에 알려 준다(학생 화면에서 파랑 버튼을 하나로 두기 위한 값). */
 export function PlacementJourney({user,onStart,onChanged,onOpenRun,onLead}:any){
@@ -131,7 +132,7 @@ function Review({record:r,busy,act,onApproved}:any){
   <Field label="첫 수업"><Select aria-label="첫 수업" disabled={busy} value={preview?.lesson.id||''} onChange={e=>{const id=e.target.value;setPreview(null);setChecked(false);if(id)void act(async()=>setPreview(await examApi(`/learning/catalog/${id}`)));}}><option value="">추천 기능에 맞는 수업 선택</option>{r.candidates.filter(l=>l.course===course).map(l=><option key={l.id} value={l.id}>{l.title}</option>)}</Select></Field>
  </div>
  {preview&&<Disclosure open summary="첫 수업 본문·시범·문항 검토"><div className="ln-review">
-  {['supported','standard','challenge'].slice(0,['supported','standard','challenge'].indexOf(level)+1).flatMap(l=>preview.lesson.layers[l]).map(p=><p key={p.id}>{p.text}</p>)}
+  {['supported','standard','challenge'].slice(0,['supported','standard','challenge'].indexOf(level)+1).flatMap(l=>preview.lesson.layers[l]).map(p=><div key={p.id}><p>{p.text}</p><LessonFigures text={p.text}/></div>)}
   {preview.lesson.model.map((m,i)=><p key={i}>생각 시범: {m.thought}</p>)}
   {(preview.lesson.levelQuestions?.[level]||preview.lesson.questions).map(q=><article key={q.id}><h4>{q.prompt}</h4><ol>{q.options.map((o,i)=><li key={i} data-answer={i===q.answer||undefined}>{o}{i===q.answer?' ✓':''}</li>)}</ol><p>{q.explanation}</p><p>근거: {q.evidence.join(', ')}</p></article>)}
  </div></Disclosure>}

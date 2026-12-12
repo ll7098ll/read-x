@@ -163,7 +163,7 @@
         },
         {
           "id": "PV2-G1-writing-01-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어떤 그림을 찾나요?",
           "evidence": [
             {
@@ -754,7 +754,7 @@
         },
         {
           "id": "PV2-G1-writing-01-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "편지를 넣을 곳의 상자는 모두 몇 개 있나요?",
           "evidence": [
             {
@@ -788,7 +788,7 @@
         },
         {
           "id": "PV2-G1-writing-01-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "형은 그림 편지를 넣는 곳을 알아요?",
           "evidence": [
             {
@@ -822,7 +822,7 @@
         },
         {
           "id": "PV2-G1-writing-01-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "옮길 상자의 색은?",
           "evidence": [
             {
@@ -1073,7 +1073,7 @@
         },
         {
           "id": "PV2-G1-writing-01-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "먼저 글을 바로 알아들은 사람은?",
           "evidence": [
             {
@@ -1438,7 +1438,7 @@
         },
         {
           "id": "PV2-G1-writing-01-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "집게가 있는 곳은 어떤 자리예요?",
           "evidence": [
             {
@@ -1788,7 +1788,7 @@
         },
         {
           "id": "PV2-G1-writing-01-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "장소를 옮긴 까닭은?",
           "evidence": [
             {
@@ -1822,7 +1822,7 @@
         },
         {
           "id": "PV2-G1-writing-01-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "복도 끝의 그림은 어떤 동물인가요?",
           "evidence": [
             {
@@ -1856,7 +1856,7 @@
         },
         {
           "id": "PV2-G1-writing-01-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "파란 통은 어느 쪽에 있나요?",
           "evidence": [
             {
@@ -1890,7 +1890,7 @@
         },
         {
           "id": "PV2-G1-writing-01-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "민도가 못 들은 것은?",
           "evidence": [
             {
@@ -2207,7 +2207,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림을 말리는 줄은 어디에 생겼나요?",
           "evidence": [
             {
@@ -2241,7 +2241,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림을 말린 뒤 줄에 둘 것은?",
           "evidence": [
             {
@@ -2495,7 +2495,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "보람이 이미 아는 곳은?",
           "evidence": [
             {
@@ -2529,7 +2529,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모이는 시각을 적은 종이는 누가 갖고 있나요?",
           "evidence": [
             {
@@ -2814,7 +2814,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 장소는 어느 곳이었나요?",
           "evidence": [
             {
@@ -2848,7 +2848,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바뀌지 않은 것은 무엇인가요?",
           "evidence": [
             {
@@ -3125,7 +3125,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림을 어디에 걸었나요?",
           "evidence": [
             {
@@ -3448,7 +3448,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다음 짝이 알아야 하는 것은?",
           "evidence": [
             {
@@ -3482,7 +3482,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "쪽지를 넣을 곳은 어디인가요?",
           "evidence": [
             {
@@ -3866,7 +3866,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "입구에서 어떤 그림을 따라가나요?",
           "evidence": [
             {
@@ -3900,7 +3900,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "손이 닿기 어려웠던 곳은?",
           "evidence": [
             {
@@ -3934,7 +3934,7 @@
         },
         {
           "id": "PV2-G2-writing-02-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "길을 찾고 있는 사람은 누구인가요?",
           "evidence": [
             {
@@ -4247,7 +4247,7 @@
         },
         {
           "id": "PV2-G3-writing-05-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종이 띠는 어떤 모양으로 굽혀요?",
           "evidence": [
             {
@@ -4858,7 +4858,7 @@
         },
         {
           "id": "PV2-G3-writing-05-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오전에 처음 붙인 곳은?",
           "evidence": [
             {
@@ -5520,7 +5520,7 @@
         },
         {
           "id": "PV2-G3-writing-05-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 길이 닿는 곳은?",
           "evidence": [
             {
@@ -5912,7 +5912,7 @@
         },
         {
           "id": "PV2-G3-writing-05-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소리를 못 들은 자리는 어디인가요?",
           "evidence": [
             {
@@ -5946,7 +5946,7 @@
         },
         {
           "id": "PV2-G3-writing-05-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 바꾸지 않고 남겨 둔 것은?",
           "evidence": [
             {
@@ -6014,7 +6014,7 @@
         },
         {
           "id": "PV2-G3-writing-05-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "시험 뒤 뒷줄에서 무슨 대답을 했나요?",
           "evidence": [
             {
@@ -6669,7 +6669,7 @@
         },
         {
           "id": "PV2-G4-writing-04-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "대여할 때 표시의 모양은?",
           "evidence": [
             {
@@ -6984,7 +6984,7 @@
         },
         {
           "id": "PV2-G4-writing-04-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빨간 선은 천판의 어디에 있나요?",
           "evidence": [
             {
@@ -7018,7 +7018,7 @@
         },
         {
           "id": "PV2-G4-writing-04-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "천판은 쓴 뒤 어디에 걸어요?",
           "evidence": [
             {
@@ -7319,7 +7319,7 @@
         },
         {
           "id": "PV2-G4-writing-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공방에서 빌릴 수 있는 종류는?",
           "evidence": [
             {
@@ -7353,7 +7353,7 @@
         },
         {
           "id": "PV2-G4-writing-04-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가는 선에 쓸 붓은 어디서 준비해요?",
           "evidence": [
             {
@@ -7658,7 +7658,7 @@
         },
         {
           "id": "PV2-G4-writing-04-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "전시를 볼 수 있는 때는?",
           "evidence": [
             {
@@ -8798,7 +8798,7 @@
         },
         {
           "id": "PV2-G5-writing-06-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "멀리서 먼저 보이는 것은?",
           "evidence": [
             {
@@ -8832,7 +8832,7 @@
         },
         {
           "id": "PV2-G5-writing-06-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가까이에서 보이는 모양 속 정보는?",
           "evidence": [
             {
@@ -9160,7 +9160,7 @@
         },
         {
           "id": "PV2-G5-writing-06-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가 방의 카드에서 쉽게 짚게 한 것은?",
           "evidence": [
             {
@@ -9512,7 +9512,7 @@
         },
         {
           "id": "PV2-G5-writing-06-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "표를 몇 개 놓았나요?",
           "evidence": [
             {
@@ -9546,7 +9546,7 @@
         },
         {
           "id": "PV2-G5-writing-06-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어느 표에서 세 사람이 이름을 맞게 읽었나요?",
           "evidence": [
             {
@@ -10277,7 +10277,7 @@
         },
         {
           "id": "PV2-G5-writing-06-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이 방은 어디에 있나요?",
           "evidence": [
             {
@@ -10311,7 +10311,7 @@
         },
         {
           "id": "PV2-G5-writing-06-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "고치기 전 물건은 어디에서 살펴요?",
           "evidence": [
             {
@@ -10733,7 +10733,7 @@
         },
         {
           "id": "PV2-G6-writing-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "입장 수를 기록한 사람은?",
           "evidence": [
             {
@@ -10767,7 +10767,7 @@
         },
         {
           "id": "PV2-G6-writing-03-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "대기만 하고 들어오지 않은 사람은 입장표에 있나요?",
           "evidence": [
             {
@@ -11071,7 +11071,7 @@
         },
         {
           "id": "PV2-G6-writing-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나 공지는 누가 올렸나요?",
           "evidence": [
             {
@@ -11372,7 +11372,7 @@
         },
         {
           "id": "PV2-G6-writing-03-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "전시 목록을 작성하며 센 때는?",
           "evidence": [
             {
@@ -11406,7 +11406,7 @@
         },
         {
           "id": "PV2-G6-writing-03-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "설문 답을 낸 사람은 몇 명인가요?",
           "evidence": [
             {
@@ -11440,7 +11440,7 @@
         },
         {
           "id": "PV2-G6-writing-03-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "누가 모든 그림을 보았는지는 기록됐나요?",
           "evidence": [
             {
@@ -11713,7 +11713,7 @@
         },
         {
           "id": "PV2-G6-writing-03-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "관찰표에서 살핀 날은?",
           "evidence": [
             {
@@ -12062,7 +12062,7 @@
         },
         {
           "id": "PV2-G6-writing-03-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "집계는 어느 때를 다루나요?",
           "evidence": [
             {
@@ -12470,7 +12470,7 @@
         },
         {
           "id": "PV2-G6-writing-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "관리 담당자가 기록을 본 때는?",
           "evidence": [
             {
@@ -12538,7 +12538,7 @@
         },
         {
           "id": "PV2-G6-writing-03-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 글을 읽기 어렵다고 한 쪽지는?",
           "evidence": [
             {

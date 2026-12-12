@@ -138,7 +138,7 @@
         },
         {
           "id": "PV2-G1-language-10-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 물어보는 말의 마지막에 어떤 표시가 있나요?",
           "evidence": [
             {
@@ -1038,7 +1038,7 @@
         },
         {
           "id": "PV2-G1-language-10-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이안은 누구에게 같이 접자고 말했나요?",
           "evidence": [
             {
@@ -1758,7 +1758,7 @@
         },
         {
           "id": "PV2-G1-language-10-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "동생이 고를 카드에는 어떤 색이 있나요?",
           "evidence": [
             {
@@ -1860,7 +1860,7 @@
         },
         {
           "id": "PV2-G1-language-10-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "할머니가 확인할 책상은 어떻게 생겼나요?",
           "evidence": [
             {
@@ -2198,7 +2198,7 @@
         },
         {
           "id": "PV2-G2-language-06-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "깎기 전 지오의 연필 끝은 어땠나요?",
           "evidence": [
             {
@@ -2232,7 +2232,7 @@
         },
         {
           "id": "PV2-G2-language-06-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 그릇에 넣는 것은 무엇인가요?",
           "evidence": [
             {
@@ -2508,7 +2508,7 @@
         },
         {
           "id": "PV2-G2-language-06-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모자의 어느 부분이 햇빛을 가렸나요?",
           "evidence": [
             {
@@ -2822,7 +2822,7 @@
         },
         {
           "id": "PV2-G2-language-06-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "짝은 수수께끼를 풀 때 힌트를 몇 가지 줬나요?",
           "evidence": [
             {
@@ -3106,7 +3106,7 @@
         },
         {
           "id": "PV2-G2-language-06-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "온유가 자리에 앉은 뒤 움직인 것은 무엇인가요?",
           "evidence": [
             {
@@ -3901,7 +3901,7 @@
         },
         {
           "id": "PV2-G2-language-06-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "사진을 찍은 친구는 누구인가요?",
           "evidence": [
             {
@@ -5164,7 +5164,7 @@
         },
         {
           "id": "PV2-G3-language-11-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나별이는 자기 이름을 어느 곳에서 찾았나요?",
           "evidence": [
             {
@@ -5437,7 +5437,7 @@
         },
         {
           "id": "PV2-G3-language-11-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가 상자에는 카드가 다 합해 몇 장 있었나요?",
           "evidence": [
             {
@@ -5824,7 +5824,7 @@
         },
         {
           "id": "PV2-G3-language-11-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 깃발에서 줄무늬 사이에 있는 칸은 무슨 색인가요?",
           "evidence": [
             {
@@ -5858,7 +5858,7 @@
         },
         {
           "id": "PV2-G3-language-11-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 깃발에서 초록색을 칠하는 곳은 어디인가요?",
           "evidence": [
             {
@@ -6267,7 +6267,7 @@
         },
         {
           "id": "PV2-G4-language-02-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "현서는 카드에 무슨 색을 적었나요?",
           "evidence": [
             {
@@ -7609,7 +7609,7 @@
         },
         {
           "id": "PV2-G4-language-02-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "천으로 만들었지만 가방으로 쓰지 않는 물건은 무엇인가요?",
           "evidence": [
             {
@@ -7948,7 +7948,7 @@
         },
         {
           "id": "PV2-G4-language-02-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 도서관에서 책과 낱장 글을 함께 부르는 말은 무엇인가요?",
           "evidence": [
             {
@@ -8050,7 +8050,7 @@
         },
         {
           "id": "PV2-G4-language-02-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "긴 선반에서 찾는 것 말고 입구 바구니에서 찾는 읽을거리는 어느 종류인가요?",
           "evidence": [
             {
@@ -8393,7 +8393,7 @@
         },
         {
           "id": "PV2-G5-language-10-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 시작 신호가 된 일은 무엇인가요?",
           "evidence": [
             {
@@ -8427,7 +8427,7 @@
         },
         {
           "id": "PV2-G5-language-10-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "움직인 작은 기차는 어디에서 보았나요?",
           "evidence": [
             {
@@ -8712,7 +8712,7 @@
         },
         {
           "id": "PV2-G5-language-10-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가 상자의 작품 이름을 읽을 수 있었던 자리는 어디였나요?",
           "evidence": [
             {
@@ -9739,7 +9739,7 @@
         },
         {
           "id": "PV2-G5-language-10-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "기준선을 넘은 수가 늘어난 까닭으로 띠를 붙인 일을 직접 가리키게 만든 표현은 무엇인가요?",
           "evidence": [
             {
@@ -10525,7 +10525,7 @@
         },
         {
           "id": "PV2-G6-language-09-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 결과를 읽기로 한 장소는 어디인가요?",
           "evidence": [
             {
@@ -10559,7 +10559,7 @@
         },
         {
           "id": "PV2-G6-language-09-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "큰 선반에서는 무엇을 꺼냈나요?",
           "evidence": [
             {
@@ -10848,7 +10848,7 @@
         },
         {
           "id": "PV2-G6-language-09-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림엽서는 어디에 모였나요?",
           "evidence": [
             {
@@ -10882,7 +10882,7 @@
         },
         {
           "id": "PV2-G6-language-09-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "보낸 사람 이름은 엽서 어디에 썼나요?",
           "evidence": [
             {
@@ -11162,7 +11162,7 @@
         },
         {
           "id": "PV2-G6-language-09-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오전에 새로 바꾼 배경막은 무슨 색인가요?",
           "evidence": [
             {
@@ -11864,7 +11864,7 @@
         },
         {
           "id": "PV2-G6-language-09-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "밤에 오른쪽 선반에 두었다고 확인한 것은 무엇인가요?",
           "evidence": [
             {
@@ -11898,7 +11898,7 @@
         },
         {
           "id": "PV2-G6-language-09-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "밤 기록에서 북과 함께 넣었던 물건은 무엇인가요?",
           "evidence": [
             {

@@ -146,7 +146,7 @@
         },
         {
           "id": "PV2-G1-language-09-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 누가 벌레를 쫓나요?",
           "evidence": [
             {
@@ -1388,7 +1388,7 @@
         },
         {
           "id": "PV2-G1-language-09-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "‘동그란 것만’이라는 말에 맞지 않는 모양은 어떤 것인가요?",
           "evidence": [
             {
@@ -1687,7 +1687,7 @@
         },
         {
           "id": "PV2-G1-language-09-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연은 무엇으로 만들었나요?",
           "evidence": [
             {
@@ -1721,7 +1721,7 @@
         },
         {
           "id": "PV2-G1-language-09-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "노란 줄을 단 곳은 어디인가요?",
           "evidence": [
             {
@@ -1755,7 +1755,7 @@
         },
         {
           "id": "PV2-G1-language-09-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연을 넘겨받은 사람은 누구인가요?",
           "evidence": [
             {
@@ -2394,7 +2394,7 @@
         },
         {
           "id": "PV2-G2-language-12-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "꺼낸 물병을 어디에 두었나요?",
           "evidence": [
             {
@@ -2682,7 +2682,7 @@
         },
         {
           "id": "PV2-G2-language-12-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 도장을 찍은 종이는 크기가 어떠했나요?",
           "evidence": [
             {
@@ -3000,7 +3000,7 @@
         },
         {
           "id": "PV2-G2-language-12-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지난번 비가 그친 뒤에 바깥 놀이터는 어땠나요?",
           "evidence": [
             {
@@ -3034,7 +3034,7 @@
         },
         {
           "id": "PV2-G2-language-12-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바깥 놀이터가 닫혀 있는 동안 오늘 쪽지에서 들어갈 수 있다고 한 곳은 어디인가요?",
           "evidence": [
             {
@@ -3314,7 +3314,7 @@
         },
         {
           "id": "PV2-G2-language-12-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "천은 어떤 색인가요?",
           "evidence": [
             {
@@ -3689,7 +3689,7 @@
         },
         {
           "id": "PV2-G2-language-12-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림은 무엇으로 만들었나요?",
           "evidence": [
             {
@@ -3723,7 +3723,7 @@
         },
         {
           "id": "PV2-G2-language-12-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "창을 가린 물건은 무엇인가요?",
           "evidence": [
             {
@@ -3757,7 +3757,7 @@
         },
         {
           "id": "PV2-G2-language-12-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "등을 놓은 곳은 어디인가요?",
           "evidence": [
             {
@@ -4094,7 +4094,7 @@
         },
         {
           "id": "PV2-G3-language-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 배를 띄운 사람은 누구인가요?",
           "evidence": [
             {
@@ -4128,7 +4128,7 @@
         },
         {
           "id": "PV2-G3-language-07-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "해나는 무엇으로 대야를 닦았나요?",
           "evidence": [
             {
@@ -4668,7 +4668,7 @@
         },
         {
           "id": "PV2-G3-language-07-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "판이 흔들리기 바로 전에 무엇을 켰나요?",
           "evidence": [
             {
@@ -4702,7 +4702,7 @@
         },
         {
           "id": "PV2-G3-language-07-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소라는 판의 어느 쪽을 눌렀나요?",
           "evidence": [
             {
@@ -5043,7 +5043,7 @@
         },
         {
           "id": "PV2-G3-language-07-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "담이 막은 것은 무엇인가요?",
           "evidence": [
             {
@@ -5388,7 +5388,7 @@
         },
         {
           "id": "PV2-G3-language-07-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소리의 크기를 높인 사람은 어떤 일을 맡았나요?",
           "evidence": [
             {
@@ -5782,7 +5782,7 @@
         },
         {
           "id": "PV2-G3-language-07-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종이띠를 붙인 곳은 판의 어디인가요?",
           "evidence": [
             {
@@ -5892,7 +5892,7 @@
         },
         {
           "id": "PV2-G3-language-07-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "메모에서 빠져서 읽는 사람이 모를 수 있던 만든 사람의 이름은 무엇인가요?",
           "evidence": [
             {
@@ -6184,7 +6184,7 @@
         },
         {
           "id": "PV2-G4-language-04-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 해인이는 언제 지우개를 다시 받기로 했나요?",
           "evidence": [
             {
@@ -6218,7 +6218,7 @@
         },
         {
           "id": "PV2-G4-language-04-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "선율은 가방을 누구에게 건넸나요?",
           "evidence": [
             {
@@ -6494,7 +6494,7 @@
         },
         {
           "id": "PV2-G4-language-04-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "서랍 안에 넣어 둔 것은 무엇인가요?",
           "evidence": [
             {
@@ -6808,7 +6808,7 @@
         },
         {
           "id": "PV2-G4-language-04-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "방의 문을 여는 때는 언제인가요?",
           "evidence": [
             {
@@ -7119,7 +7119,7 @@
         },
         {
           "id": "PV2-G4-language-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "보라는 그림 속 어느 부분의 색을 살폈나요?",
           "evidence": [
             {
@@ -7498,7 +7498,7 @@
         },
         {
           "id": "PV2-G4-language-04-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새 바퀴의 크기는 낡은 바퀴와 어떻게 비교되나요?",
           "evidence": [
             {
@@ -7532,7 +7532,7 @@
         },
         {
           "id": "PV2-G4-language-04-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바꾸지 않은 쪽의 바퀴는 어느 것인가요?",
           "evidence": [
             {
@@ -7854,7 +7854,7 @@
         },
         {
           "id": "PV2-G4-language-04-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "낮은 안내대에서 빌릴 수 있는 것은 무엇인가요?",
           "evidence": [
             {
@@ -8302,7 +8302,7 @@
         },
         {
           "id": "PV2-G5-language-12-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 창 옆에 놓을 물건은 무엇으로 한정했나요?",
           "evidence": [
             {
@@ -8904,7 +8904,7 @@
         },
         {
           "id": "PV2-G5-language-12-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "선아가 이 말을 처음 한 날은 언제인가요?",
           "evidence": [
             {
@@ -9950,7 +9950,7 @@
         },
         {
           "id": "PV2-G5-language-12-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "접수 기록에서 열두 사람은 언제 색실을 골랐나요?",
           "evidence": [
             {
@@ -10988,7 +10988,7 @@
         },
         {
           "id": "PV2-G6-language-08-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "현장 메모에서 두 사람을 만난 친구의 이름은 무엇인가요?",
           "evidence": [
             {
@@ -11056,7 +11056,7 @@
         },
         {
           "id": "PV2-G6-language-08-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "은하가 그림을 가지고 간 곳은 어디인가요?",
           "evidence": [
             {
@@ -11290,7 +11290,7 @@
         },
         {
           "id": "PV2-G6-language-08-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "기록에서 사용한 악기는 무엇인가요?",
           "evidence": [
             {
@@ -11664,7 +11664,7 @@
         },
         {
           "id": "PV2-G6-language-08-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "동쪽 준비실의 바닥은 어떤 상태인가요?",
           "evidence": [
             {
@@ -11740,7 +11740,7 @@
         },
         {
           "id": "PV2-G6-language-08-S5-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 후보 모두 언급한 준비실은 어느 쪽인가요?",
           "evidence": [
             {
@@ -12048,7 +12048,7 @@
         },
         {
           "id": "PV2-G6-language-08-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "안내판은 무엇으로 만들었나요?",
           "evidence": [
             {
@@ -12116,7 +12116,7 @@
         },
         {
           "id": "PV2-G6-language-08-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "정리팀에서 반납 안내판을 맡은 사람은 누구인가요?",
           "evidence": [
             {
@@ -12150,7 +12150,7 @@
         },
         {
           "id": "PV2-G6-language-08-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "안내대의 어느 칸을 비워 두어야 하나요?",
           "evidence": [
             {

@@ -164,7 +164,7 @@
         },
         {
           "id": "PV2-G1-oral-04-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연습에서 왜 그늘에 앉자고 했나요?",
           "evidence": [
             {
@@ -551,7 +551,7 @@
         },
         {
           "id": "PV2-G1-oral-04-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "민나가 놓은 의자는 몇 개인가요?",
           "evidence": [
             {
@@ -588,7 +588,7 @@
         },
         {
           "id": "PV2-G1-oral-04-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 의자는 서로 어떻게 놓였나요?",
           "evidence": [
             {
@@ -908,7 +908,7 @@
         },
         {
           "id": "PV2-G1-oral-04-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "남희가 곧 칠 것은 무엇인가요?",
           "evidence": [
             {
@@ -1339,7 +1339,7 @@
         },
         {
           "id": "PV2-G1-oral-04-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "별이 있는 쪽에 가려면 어느 곳을 돌아가요?",
           "evidence": [
             {
@@ -1696,7 +1696,7 @@
         },
         {
           "id": "PV2-G1-oral-04-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림을 거는 데 쓰는 손잡이는 몇 개인가요?",
           "evidence": [
             {
@@ -2190,7 +2190,7 @@
         },
         {
           "id": "PV2-G1-oral-04-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지오는 어떤 인형을 들어 보았나요?",
           "evidence": [
             {
@@ -2264,7 +2264,7 @@
         },
         {
           "id": "PV2-G1-oral-04-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 친구 가운데 놓아 두고 보는 일을 하고 싶은 사람은 누구예요?",
           "evidence": [
             {
@@ -2301,7 +2301,7 @@
         },
         {
           "id": "PV2-G1-oral-04-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지오가 나무 인형을 들어 보았을 때 몸의 어디가 아팠나요?",
           "evidence": [
             {
@@ -2629,7 +2629,7 @@
         },
         {
           "id": "PV2-G2-oral-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연습 안내에서 물건을 볼 때 먼저 말할 것은 무엇인가요?",
           "evidence": [
             {
@@ -2666,7 +2666,7 @@
         },
         {
           "id": "PV2-G2-oral-03-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그 봉투는 무엇을 넣는 데 쓰려고 하나요?",
           "evidence": [
             {
@@ -3019,7 +3019,7 @@
         },
         {
           "id": "PV2-G2-oral-03-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도희가 찾는 물건은 무엇으로 매단다고 했나요?",
           "evidence": [
             {
@@ -3056,7 +3056,7 @@
         },
         {
           "id": "PV2-G2-oral-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다빈이 펼친 그림은 몇 장인가요?",
           "evidence": [
             {
@@ -3454,7 +3454,7 @@
         },
         {
           "id": "PV2-G2-oral-03-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "현수가 떠서 옮기려는 물건은 무엇인가요?",
           "evidence": [
             {
@@ -3528,7 +3528,7 @@
         },
         {
           "id": "PV2-G2-oral-03-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지오가 통에서 보인다고 들은 것의 색은 무엇인가요?",
           "evidence": [
             {
@@ -3889,7 +3889,7 @@
         },
         {
           "id": "PV2-G2-oral-03-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "샘의 말에서 물건을 들 사람은 몇 명인가요?",
           "evidence": [
             {
@@ -4881,7 +4881,7 @@
         },
         {
           "id": "PV2-G2-oral-03-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연주는 고리 외에 어떤 부분의 위치를 물었나요?",
           "evidence": [
             {
@@ -5690,7 +5690,7 @@
         },
         {
           "id": "PV2-G3-oral-01-S2-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "녹음하고 있던 글은 무엇인가요?",
           "evidence": [
             {
@@ -6096,7 +6096,7 @@
         },
         {
           "id": "PV2-G3-oral-01-S3-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "정리할 물건은 무엇이에요?",
           "evidence": [
             {
@@ -6502,7 +6502,7 @@
         },
         {
           "id": "PV2-G3-oral-01-S4-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 악보를 쌓아 둔 곳은 어디인가요?",
           "evidence": [
             {
@@ -6539,7 +6539,7 @@
         },
         {
           "id": "PV2-G3-oral-01-S4-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "손님이 들어오자마자 앉아 무엇을 하나요?",
           "evidence": [
             {
@@ -6922,7 +6922,7 @@
         },
         {
           "id": "PV2-G3-oral-01-S5-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "쉬는 시간에 모은 그림의 수는 얼마예요?",
           "evidence": [
             {
@@ -7433,7 +7433,7 @@
         },
         {
           "id": "PV2-G3-oral-01-S6-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "색 표를 처음부터 몇 장 골라요?",
           "evidence": [
             {
@@ -7886,7 +7886,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "녹음으로 남기고 싶은 소리는 무엇인가요?",
           "evidence": [
             {
@@ -7923,7 +7923,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "수리하는 곳은 어떤 부분인가요?",
           "evidence": [
             {
@@ -8247,7 +8247,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "엽서는 몇 장을 걸 예정인가요?",
           "evidence": [
             {
@@ -8321,7 +8321,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지금 엽서는 어떤 상태인가요?",
           "evidence": [
             {
@@ -8726,7 +8726,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "벽 앞에 남겨 둘 자리는 몇 칸인가요?",
           "evidence": [
             {
@@ -9093,7 +9093,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모형을 빌린 두 곳은 어디인가요?",
           "evidence": [
             {
@@ -9543,7 +9543,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "북쪽에서는 어느 때에 이름표를 살폈나요?",
           "evidence": [
             {
@@ -9580,7 +9580,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "북쪽에서 몇 개의 이름이 읽혔나요?",
           "evidence": [
             {
@@ -10068,7 +10068,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공작실의 낮은 의자는 몇 개라고 들었나요?",
           "evidence": [
             {
@@ -10142,7 +10142,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "주미가 말리려는 깃발은 몇 장인가요?",
           "evidence": [
             {
@@ -10179,7 +10179,7 @@
         },
         {
           "id": "PV2-G4-oral-01-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도구 담당의 말에서 창가 탁자에 한 번에 펼칠 수 있는 깃발의 가장 큰 수는 얼마인가요?",
           "evidence": [
             {
@@ -11389,7 +11389,7 @@
         },
         {
           "id": "PV2-G5-oral-03-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 책에서 비교에 쓰인 잎 그림은 크기가 어떻게 되나요?",
           "evidence": [
             {
@@ -11463,7 +11463,7 @@
         },
         {
           "id": "PV2-G5-oral-03-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "발표에서 다음 모둠이 먼저 전하고 싶은 것은 무엇인가요?",
           "evidence": [
             {
@@ -12898,7 +12898,7 @@
         },
         {
           "id": "PV2-G5-oral-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "판을 실제로 놓아 본 곳은 어디인가요?",
           "evidence": [
             {
@@ -12935,7 +12935,7 @@
         },
         {
           "id": "PV2-G5-oral-03-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가 모둠은 몇 장을 동시에 보여 주고 싶나요?",
           "evidence": [
             {
@@ -13433,7 +13433,7 @@
         },
         {
           "id": "PV2-G6-oral-01-S1-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "전시 학생은 예전에 천을 어디에 끼웠다고 했나요?",
           "evidence": [
             {
@@ -13780,7 +13780,7 @@
         },
         {
           "id": "PV2-G6-oral-01-S2-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "끝자리에서 낭독을 들었다고 한 친구는 몇 명인가요?",
           "evidence": [
             {
@@ -13817,7 +13817,7 @@
         },
         {
           "id": "PV2-G6-oral-01-S2-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "저번에 낭독 중에 손님이 기다린 뒤 어디로 갔나요?",
           "evidence": [
             {
@@ -15091,7 +15091,7 @@
         },
         {
           "id": "PV2-G6-oral-01-S5-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "손짓으로 안내할 때 다시 물은 사람은 몇 명인가요?",
           "evidence": [
             {
@@ -15591,7 +15591,7 @@
         },
         {
           "id": "PV2-G6-oral-01-S6-B-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도장을 쓰는 자리에는 한 번에 몇 명까지 들어가나요?",
           "evidence": [
             {
@@ -15628,7 +15628,7 @@
         },
         {
           "id": "PV2-G6-oral-01-S6-B-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모임에서 설명할 사람은 몇 명인가요?",
           "evidence": [
             {

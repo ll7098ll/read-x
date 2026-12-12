@@ -178,7 +178,7 @@
         },
         {
           "id": "PV2-G1-literature-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 비가 오자 연우는 무엇을 신었나요?",
           "evidence": [
             {
@@ -212,7 +212,7 @@
         },
         {
           "id": "PV2-G1-literature-03-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림 속 두 사람이 들고 있는 것은 무엇인가요?",
           "evidence": [
             {
@@ -1165,7 +1165,7 @@
         },
         {
           "id": "PV2-G1-literature-03-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "목도리는 무슨 색인가요?",
           "evidence": [
             {
@@ -1515,7 +1515,7 @@
         },
         {
           "id": "PV2-G1-literature-03-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "예나는 누구에게 인사를 했나요?",
           "evidence": [
             {
@@ -1549,7 +1549,7 @@
         },
         {
           "id": "PV2-G1-literature-03-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 등이 켜진 다음 예나는 막을 어떻게 했나요?",
           "evidence": [
             {
@@ -1633,7 +1633,7 @@
         },
         {
           "id": "PV2-G1-literature-03-S5-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "관객이 한 행동은 무엇인가요?",
           "evidence": [
             {
@@ -1899,7 +1899,7 @@
         },
         {
           "id": "PV2-G1-literature-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "깃발은 무슨 색인가요?",
           "evidence": [
             {
@@ -2001,7 +2001,7 @@
         },
         {
           "id": "PV2-G1-literature-03-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "배가 닿자 누나는 무슨 소리를 냈나요?",
           "evidence": [
             {
@@ -2331,7 +2331,7 @@
         },
         {
           "id": "PV2-G2-literature-01-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 물을 마신 사람은 누구인가요?",
           "evidence": [
             {
@@ -2365,7 +2365,7 @@
         },
         {
           "id": "PV2-G2-literature-01-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아이는 책 뒤에 그려진 무슨 그림을 보았나요?",
           "evidence": [
             {
@@ -2634,7 +2634,7 @@
         },
         {
           "id": "PV2-G2-literature-01-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다빈이 손에 쥔 것은 무엇인가요?",
           "evidence": [
             {
@@ -2707,7 +2707,7 @@
         },
         {
           "id": "PV2-G2-literature-01-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "막이 오를 때 먼저 무대 앞으로 간 사람은 누구예요?",
           "evidence": [
             {
@@ -2962,7 +2962,7 @@
         },
         {
           "id": "PV2-G2-literature-01-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "하진이가 처음 가방을 푼 때는 언제인가요?",
           "evidence": [
             {
@@ -3650,7 +3650,7 @@
         },
         {
           "id": "PV2-G2-literature-01-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종혁이가 서 있던 때는 주위가 어떻게 변하고 있었나요?",
           "evidence": [
             {
@@ -4020,7 +4020,7 @@
         },
         {
           "id": "PV2-G2-literature-01-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "꽃시장에 간 날은 무슨 요일인가요?",
           "evidence": [
             {
@@ -6551,7 +6551,7 @@
         },
         {
           "id": "PV2-G3-literature-04-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다음 날 처음 만난 아이가 들고 있는 것은 무엇인가요?",
           "evidence": [
             {
@@ -6894,7 +6894,7 @@
         },
         {
           "id": "PV2-G4-literature-05-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 다음 날 친구가 가져오는 열매는 몇 개인가요?",
           "evidence": [
             {
@@ -6928,7 +6928,7 @@
         },
         {
           "id": "PV2-G4-literature-05-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "무진은 민래에게 다시 건네기 전에 양말을 어떻게 했나요?",
           "evidence": [
             {
@@ -7218,7 +7218,7 @@
         },
         {
           "id": "PV2-G4-literature-05-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 사람은 어디에서 손잡이가 바닥에 닿는 소리를 듣나요?",
           "evidence": [
             {
@@ -7260,7 +7260,7 @@
         },
         {
           "id": "PV2-G4-literature-05-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "수레를 함께 움직일 때 뒤에서 민 사람은 누구인가요?",
           "evidence": [
             {
@@ -7666,7 +7666,7 @@
         },
         {
           "id": "PV2-G4-literature-05-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아이는 흙을 떠내려고 무엇을 가져왔나요?",
           "evidence": [
             {
@@ -8442,7 +8442,7 @@
         },
         {
           "id": "PV2-G4-literature-05-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음에 문을 열었을 때 맞은편 판은 어떻게 되었나요?",
           "evidence": [
             {
@@ -8476,7 +8476,7 @@
         },
         {
           "id": "PV2-G4-literature-05-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "민우는 판이 넘어지기 전에 무엇으로 받쳤나요?",
           "evidence": [
             {
@@ -8871,7 +8871,7 @@
         },
         {
           "id": "PV2-G4-literature-05-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫날 하율은 옆 의자에 무엇을 놓아 두었나요?",
           "evidence": [
             {
@@ -9696,7 +9696,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "운동장에 그은 줄은 모두 몇 개였나요?",
           "evidence": [
             {
@@ -10111,7 +10111,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "예전 엽서에는 무엇이 그려져 있었나요?",
           "evidence": [
             {
@@ -10529,7 +10529,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작년 민규가 겨울옷의 터진 곳을 가린 데 쓴 것은 무엇인가요?",
           "evidence": [
             {
@@ -10597,7 +10597,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오늘 형이 마지막에 민규에게 가까이 옮겨 준 것은 무엇인가요?",
           "evidence": [
             {
@@ -11639,7 +11639,7 @@
         },
         {
           "id": "PV2-G5-literature-04-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막에 손님이 내민 물건은 무엇인가요?",
           "evidence": [
             {
@@ -12721,7 +12721,7 @@
         },
         {
           "id": "PV2-G6-literature-10-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "길이 다시 보이도록 천 한쪽을 든 사람은 누구인가요?",
           "evidence": [
             {
@@ -14161,7 +14161,7 @@
         },
         {
           "id": "PV2-G6-literature-10-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "누리가 기억한 일에는 누가 나무계단에서 고양이를 기다렸나요?",
           "evidence": [
             {

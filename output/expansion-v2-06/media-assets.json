@@ -1,5 +1,5 @@
 {
-  "contentSnapshotHash": "c17c4260043cc35a7ae891aa53341a3b7cbb0d3d79091e7b0e0e7c1c8b7864e0",
+  "contentSnapshotHash": "1713500f7adb25e70a9d048f0e37eb49cd1ff3ce24a9508171a72e1a909bc9e5",
   "assets": [
     {
       "id": "PV2-G1-media-01-S2-A-MP1",
@@ -519,8 +519,8 @@
       "id": "PV2-G3-media-06-S3-A-MP1",
       "materialId": "PV2-G3-media-06-S3-A",
       "png": "output/expansion-v2-06/media/PV2-G3-media-06-S3-A-MP1.png",
-      "pngHash": "46c2ddff5469c581786af0dbc21b303979bc9a76ccc54dab71e1a9e2e2ec3278",
-      "panelDataHash": "2b46e5a8b4b54dda81376bd27d93e6616182e197b68fe79bce59e1112a24fb3c",
+      "pngHash": "54457dc6ee6872ad30c2af2c1763435e89ddeea68213db3c79348e551e8094e2",
+      "panelDataHash": "b25b8cf0b2e07df45859922e824df44b1c7ed3fd9f29dc4a5866e72a85a0d171",
       "width": 1280,
       "height": 634,
       "renderedElements": [
@@ -568,7 +568,7 @@
         },
         {
           "id": "date",
-          "text": "작성: 11월16일",
+          "text": "작성: 11월 16일",
           "box": [
             54,
             374,
@@ -579,17 +579,17 @@
           "style": "body",
           "lines": [
             [
-              "작성: 11월16일"
+              "작성: 11월 16일"
             ]
           ],
           "cells": [
-            "작성: 11월16일"
+            "작성: 11월 16일"
           ],
           "icon": null
         },
         {
           "id": "event",
-          "text": "11월21일 오전10시 · 운동장 입구",
+          "text": "11월 21일 오전 10시 · 운동장 입구",
           "box": [
             54,
             484,
@@ -600,11 +600,11 @@
           "style": "body",
           "lines": [
             [
-              "11월21일 오전10시 · 운동장 입구"
+              "11월 21일 오전 10시 · 운동장 입구"
             ]
           ],
           "cells": [
-            "11월21일 오전10시 · 운동장 입구"
+            "11월 21일 오전 10시 · 운동장 입구"
           ],
           "icon": null
         }
@@ -614,8 +614,8 @@
       "id": "PV2-G3-media-06-S3-A-MP2",
       "materialId": "PV2-G3-media-06-S3-A",
       "png": "output/expansion-v2-06/media/PV2-G3-media-06-S3-A-MP2.png",
-      "pngHash": "69cbdd37795760825ce138c02ef3ae999ab8ef8b5637fc4f6255860120501c82",
-      "panelDataHash": "aef18dd1b9e8b5fcea84ef8ee6034abc8634a5c49de919c890858e9d4a814770",
+      "pngHash": "c59a0802479e30040bc42ed35e1bcbcefc94b2cceaf00c364e1c6b46572a77a4",
+      "panelDataHash": "ff8b419d5567ab72dc9a8571636c8224e1f3106e8db22c793d0799c8d833ec22",
       "width": 1280,
       "height": 744,
       "renderedElements": [
@@ -663,7 +663,7 @@
         },
         {
           "id": "date",
-          "text": "수정: 11월18일",
+          "text": "수정: 11월 18일",
           "box": [
             54,
             374,
@@ -674,17 +674,17 @@
           "style": "body",
           "lines": [
             [
-              "수정: 11월18일"
+              "수정: 11월 18일"
             ]
           ],
           "cells": [
-            "수정: 11월18일"
+            "수정: 11월 18일"
           ],
           "icon": null
         },
         {
           "id": "event",
-          "text": "11월21일 오전10시 · 체육관 입구",
+          "text": "11월 21일 오전 10시 · 체육관 입구",
           "box": [
             54,
             484,
@@ -695,11 +695,11 @@
           "style": "body",
           "lines": [
             [
-              "11월21일 오전10시 · 체육관 입구"
+              "11월 21일 오전 10시 · 체육관 입구"
             ]
           ],
           "cells": [
-            "11월21일 오전10시 · 체육관 입구"
+            "11월 21일 오전 10시 · 체육관 입구"
           ],
           "icon": null
         },
@@ -730,8 +730,8 @@
       "id": "PV2-G3-media-06-S5-A-MP1",
       "materialId": "PV2-G3-media-06-S5-A",
       "png": "output/expansion-v2-06/media/PV2-G3-media-06-S5-A-MP1.png",
-      "pngHash": "d8910a8422d740ba888344fbbf31a40acba0a51bee671f4e8482db763a9f4da1",
-      "panelDataHash": "9dc28152b4201030cf9f88852ad5b3d5b6559a986e711e327acd54c72ffe2259",
+      "pngHash": "025fabf7bd9be9eac14ac11249581a3a968809ef0047ed12327223c6b1028a9b",
+      "panelDataHash": "bc40ecd81ee5451ec009a502c0e3403436818e7c291b49c138e13c458a0fb684",
       "width": 1280,
       "height": 520,
       "renderedElements": [
@@ -758,7 +758,7 @@
         },
         {
           "id": "date",
-          "text": "작성: 11월12일",
+          "text": "작성: 11월 12일",
           "box": [
             54,
             260,
@@ -769,17 +769,17 @@
           "style": "body",
           "lines": [
             [
-              "작성: 11월12일"
+              "작성: 11월 12일"
             ]
           ],
           "cells": [
-            "작성: 11월12일"
+            "작성: 11월 12일"
           ],
           "icon": null
         },
         {
           "id": "event",
-          "text": "모임 T08 · 11월22일 오후1시",
+          "text": "모임 T08 · 11월 22일 오후 1시",
           "box": [
             54,
             370,
@@ -790,11 +790,11 @@
           "style": "body",
           "lines": [
             [
-              "모임 T08 · 11월22일 오후1시"
+              "모임 T08 · 11월 22일 오후 1시"
             ]
           ],
           "cells": [
-            "모임 T08 · 11월22일 오후1시"
+            "모임 T08 · 11월 22일 오후 1시"
           ],
           "icon": null
         }
@@ -804,14 +804,14 @@
       "id": "PV2-G3-media-06-S5-A-MP2",
       "materialId": "PV2-G3-media-06-S5-A",
       "png": "output/expansion-v2-06/media/PV2-G3-media-06-S5-A-MP2.png",
-      "pngHash": "ddd612dcfd829d9edb2417eba5588dc8db1c5225f66f651af221bfa591d2653f",
-      "panelDataHash": "46c5603caf7b5c99311b3ab9e36a631dbc7d1636e713279175c9553a39546e7f",
+      "pngHash": "87a24e76c5835fd7a4a14bac316091a5af0b08e0348df760ce287c8082b07ed4",
+      "panelDataHash": "961ea257b1b21d387c0296ea5321ae50663f53d3a484f1f1b5144de1796c6231",
       "width": 1280,
       "height": 524,
       "renderedElements": [
         {
           "id": "date",
-          "text": "수정: 11월16일",
+          "text": "수정: 11월 16일",
           "box": [
             54,
             150,
@@ -822,17 +822,17 @@
           "style": "body",
           "lines": [
             [
-              "수정: 11월16일"
+              "수정: 11월 16일"
             ]
           ],
           "cells": [
-            "수정: 11월16일"
+            "수정: 11월 16일"
           ],
           "icon": null
         },
         {
           "id": "event",
-          "text": "모임 T08 · 11월22일 오후2시",
+          "text": "모임 T08 · 11월 22일 오후 2시",
           "box": [
             54,
             260,
@@ -843,17 +843,17 @@
           "style": "header",
           "lines": [
             [
-              "모임 T08 · 11월22일 오후2시"
+              "모임 T08 · 11월 22일 오후 2시"
             ]
           ],
           "cells": [
-            "모임 T08 · 11월22일 오후2시"
+            "모임 T08 · 11월 22일 오후 2시"
           ],
           "icon": null
         },
         {
           "id": "change",
-          "text": "가의 시작 시각을 오후2시로 바꿉니다. 다른 내용은 그대로입니다.",
+          "text": "가의 시작 시각을 오후 2시로 바꿉니다. 다른 내용은 그대로입니다.",
           "box": [
             54,
             374,
@@ -864,11 +864,11 @@
           "style": "body",
           "lines": [
             [
-              "가의 시작 시각을 오후2시로 바꿉니다. 다른 내용은 그대로입니다."
+              "가의 시작 시각을 오후 2시로 바꿉니다. 다른 내용은 그대로입니다."
             ]
           ],
           "cells": [
-            "가의 시작 시각을 오후2시로 바꿉니다. 다른 내용은 그대로입니다."
+            "가의 시작 시각을 오후 2시로 바꿉니다. 다른 내용은 그대로입니다."
           ],
           "icon": null
         }
@@ -878,14 +878,14 @@
       "id": "PV2-G3-media-06-S5-A-MP3",
       "materialId": "PV2-G3-media-06-S5-A",
       "png": "output/expansion-v2-06/media/PV2-G3-media-06-S5-A-MP3.png",
-      "pngHash": "b528abf8adedaa2f6409fbed5218b5a0c2b4fc7760a98e001edd421a7e5f737e",
-      "panelDataHash": "24c39a7e0dccd11c19f3d2b21b819bf2aa7847ad53824d4d42289a85d088d036",
+      "pngHash": "69ce20409098b81be358e0338e44675eb464cba9aae144df8f585eec0dc450d3",
+      "panelDataHash": "8bcf4041197f0196772c2b08dcaa1868d2a989d96a555d3a6c72ba4151d10ded",
       "width": 1280,
       "height": 524,
       "renderedElements": [
         {
           "id": "post",
-          "text": "사진을 올린 날: 11월18일",
+          "text": "사진을 올린 날: 11월 18일",
           "box": [
             54,
             150,
@@ -896,17 +896,17 @@
           "style": "header",
           "lines": [
             [
-              "사진을 올린 날: 11월18일"
+              "사진을 올린 날: 11월 18일"
             ]
           ],
           "cells": [
-            "사진을 올린 날: 11월18일"
+            "사진을 올린 날: 11월 18일"
           ],
           "icon": null
         },
         {
           "id": "photo",
-          "text": "사진 속 글: 작성 11월12일 · T08 · 11월22일 오후1시",
+          "text": "사진 속 글: 작성 11월 12일 · T08 · 11월 22일 오후 1시",
           "box": [
             54,
             264,
@@ -917,11 +917,11 @@
           "style": "body",
           "lines": [
             [
-              "사진 속 글: 작성 11월12일 · T08 · 11월22일 오후1시"
+              "사진 속 글: 작성 11월 12일 · T08 · 11월 22일 오후 1시"
             ]
           ],
           "cells": [
-            "사진 속 글: 작성 11월12일 · T08 · 11월22일 오후1시"
+            "사진 속 글: 작성 11월 12일 · T08 · 11월 22일 오후 1시"
           ],
           "icon": null
         },
@@ -1245,8 +1245,8 @@
       "id": "PV2-G5-media-05-S3-A-MP1",
       "materialId": "PV2-G5-media-05-S3-A",
       "png": "output/expansion-v2-06/media/PV2-G5-media-05-S3-A-MP1.png",
-      "pngHash": "564dfbdeb809bf79146ad5d031713387d545de3e0d063c15da1f3bfee23d90bd",
-      "panelDataHash": "a331a179fe7ab5304ebf1603116c5b42b7b903e97d6139df4697ed2838897ccf",
+      "pngHash": "e14056ec6207ecba469809d93aef702d0f83e7ed04017ad4fdba24c1e508525a",
+      "panelDataHash": "f1aca5b1f0c79afc4b39736c8be014fa3fea65028fa8149a8af36f36397f5f29",
       "width": 1280,
       "height": 854,
       "renderedElements": [
@@ -1294,7 +1294,7 @@
         },
         {
           "id": "date",
-          "text": "작성: 11월12일",
+          "text": "작성: 11월 12일",
           "box": [
             54,
             374,
@@ -1305,11 +1305,11 @@
           "style": "body",
           "lines": [
             [
-              "작성: 11월12일"
+              "작성: 11월 12일"
             ]
           ],
           "cells": [
-            "작성: 11월12일"
+            "작성: 11월 12일"
           ],
           "icon": null
         },
@@ -1336,7 +1336,7 @@
         },
         {
           "id": "event",
-          "text": "11월23일 오전9시 시작",
+          "text": "11월 23일 오전 9시 시작",
           "box": [
             54,
             594,
@@ -1347,11 +1347,11 @@
           "style": "body",
           "lines": [
             [
-              "11월23일 오전9시 시작"
+              "11월 23일 오전 9시 시작"
             ]
           ],
           "cells": [
-            "11월23일 오전9시 시작"
+            "11월 23일 오전 9시 시작"
           ],
           "icon": null
         },
@@ -1382,8 +1382,8 @@
       "id": "PV2-G5-media-05-S3-A-MP2",
       "materialId": "PV2-G5-media-05-S3-A",
       "png": "output/expansion-v2-06/media/PV2-G5-media-05-S3-A-MP2.png",
-      "pngHash": "27e8f669eece11be14b4aa84b6844c82a7cdb3e87b8e13b6d2f0405c79f0de2e",
-      "panelDataHash": "614fa181b385672fb1396e9b5c14a33befbac860bb9068ff2c814fb565f89314",
+      "pngHash": "54068b486d539eb9b2aa8bcccc01deeb3ca625a8ebba6ad75f8e2c03f1d76b88",
+      "panelDataHash": "6c875769468c1c5d8e5258cae7d31fbdf103eaf1dbcf0abfa5c05a3468d2e689",
       "width": 1280,
       "height": 854,
       "renderedElements": [
@@ -1431,7 +1431,7 @@
         },
         {
           "id": "date",
-          "text": "수정: 11월17일",
+          "text": "수정: 11월 17일",
           "box": [
             54,
             374,
@@ -1442,11 +1442,11 @@
           "style": "body",
           "lines": [
             [
-              "수정: 11월17일"
+              "수정: 11월 17일"
             ]
           ],
           "cells": [
-            "수정: 11월17일"
+            "수정: 11월 17일"
           ],
           "icon": null
         },
@@ -1473,7 +1473,7 @@
         },
         {
           "id": "event",
-          "text": "11월23일 오전10시 시작",
+          "text": "11월 23일 오전 10시 시작",
           "box": [
             54,
             594,
@@ -1484,11 +1484,11 @@
           "style": "body",
           "lines": [
             [
-              "11월23일 오전10시 시작"
+              "11월 23일 오전 10시 시작"
             ]
           ],
           "cells": [
-            "11월23일 오전10시 시작"
+            "11월 23일 오전 10시 시작"
           ],
           "icon": null
         },
@@ -1519,14 +1519,14 @@
       "id": "PV2-G5-media-05-S3-A-MP3",
       "materialId": "PV2-G5-media-05-S3-A",
       "png": "output/expansion-v2-06/media/PV2-G5-media-05-S3-A-MP3.png",
-      "pngHash": "9f96a230c35d17bb6d2047905da8e2c9f8ac7fa3fbbe240e5145031ad57c79dd",
-      "panelDataHash": "cf38da1c18fc1faa5e71ba5c55256040345ef8630cb8d2d28192f908d3a8f611",
+      "pngHash": "5e1722d70c211cc66ea4aa89ed25dcf7f15177f1762d91ea2ebc3c2e6d4805d2",
+      "panelDataHash": "1eba4d9c12531e53c25bcc7aeeb0126444594fc05ece2f07933178fa5a75902f",
       "width": 1280,
       "height": 524,
       "renderedElements": [
         {
           "id": "date",
-          "text": "게시: 11월18일",
+          "text": "게시: 11월 18일",
           "box": [
             54,
             150,
@@ -1537,11 +1537,11 @@
           "style": "body",
           "lines": [
             [
-              "게시: 11월18일"
+              "게시: 11월 18일"
             ]
           ],
           "cells": [
-            "게시: 11월18일"
+            "게시: 11월 18일"
           ],
           "icon": null
         },
@@ -1568,7 +1568,7 @@
         },
         {
           "id": "summary",
-          "text": "종이탐험은 초1~6이 오전9시에 시작해요.",
+          "text": "종이탐험은 초1~6이 오전 9시에 시작해요.",
           "box": [
             54,
             374,
@@ -1579,11 +1579,11 @@
           "style": "body",
           "lines": [
             [
-              "종이탐험은 초1~6이 오전9시에 시작해요."
+              "종이탐험은 초1~6이 오전 9시에 시작해요."
             ]
           ],
           "cells": [
-            "종이탐험은 초1~6이 오전9시에 시작해요."
+            "종이탐험은 초1~6이 오전 9시에 시작해요."
           ],
           "icon": null
         }
@@ -1593,14 +1593,14 @@
       "id": "PV2-G5-media-05-S5-A-MP1",
       "materialId": "PV2-G5-media-05-S5-A",
       "png": "output/expansion-v2-06/media/PV2-G5-media-05-S5-A-MP1.png",
-      "pngHash": "a910992463c50a65711b76f1e49f59dba55e9614c831f90e9ed7711e9b08795a",
-      "panelDataHash": "1f1b490a7b3b037d81fd4896a8445225113ba01e46bd8433f3f5e1840767cc15",
+      "pngHash": "ffcd652e3eaa7e58b6c489d65043a920356d2e9474d54724e1b02eb156437ac7",
+      "panelDataHash": "61b6b0c9889b9aa3153fe6bcc5aa114288618b6ebc92cc1ea2d6235aa4dbb7ec",
       "width": 1280,
       "height": 524,
       "renderedElements": [
         {
           "id": "date",
-          "text": "게시: 2026년11월15일",
+          "text": "게시: 2026년 11월 15일",
           "box": [
             54,
             150,
@@ -1611,11 +1611,11 @@
           "style": "body",
           "lines": [
             [
-              "게시: 2026년11월15일"
+              "게시: 2026년 11월 15일"
             ]
           ],
           "cells": [
-            "게시: 2026년11월15일"
+            "게시: 2026년 11월 15일"
           ],
           "icon": null
         },
@@ -1667,14 +1667,14 @@
       "id": "PV2-G5-media-05-S5-A-MP2",
       "materialId": "PV2-G5-media-05-S5-A",
       "png": "output/expansion-v2-06/media/PV2-G5-media-05-S5-A-MP2.png",
-      "pngHash": "579cff6205bd9b22d7350dec8841eaec0eccaa798ccc395165ad1584eda3ca7d",
-      "panelDataHash": "756bc95253ef3d4133a16fe22333c7021b4b65245d7590a629c640d0f7d2250e",
+      "pngHash": "622bc1ddebbab3c1440cfc42e5ee52c81d834f638a9c4e7b6ec269b08e857d69",
+      "panelDataHash": "4feaced879fc6ebe516f4517332f4d139521c3a07d99fc0c909a38bae2ed6a3f",
       "width": 1280,
       "height": 524,
       "renderedElements": [
         {
           "id": "date",
-          "text": "게시: 2026년11월16일",
+          "text": "게시: 2026년 11월 16일",
           "box": [
             54,
             150,
@@ -1685,11 +1685,11 @@
           "style": "body",
           "lines": [
             [
-              "게시: 2026년11월16일"
+              "게시: 2026년 11월 16일"
             ]
           ],
           "cells": [
-            "게시: 2026년11월16일"
+            "게시: 2026년 11월 16일"
           ],
           "icon": null
         },
@@ -1741,14 +1741,14 @@
       "id": "PV2-G5-media-05-S5-A-MP3",
       "materialId": "PV2-G5-media-05-S5-A",
       "png": "output/expansion-v2-06/media/PV2-G5-media-05-S5-A-MP3.png",
-      "pngHash": "3c43bbca0bb087e0db64513d5705140688198f741aa8ff29defe35c437c9bf32",
-      "panelDataHash": "b24385809384c84a3c53cd74f6d23de24810ea2f6359ea4578800f8be5a9c9be",
+      "pngHash": "5b018e5e4ca6c530d7cc5e741c0b5a8a85d95c30fc40a286d441dd456ab6295a",
+      "panelDataHash": "d3e5880fb0c2fc86ab68dca10e0472075fda3261f5e30b163f5400fa2dc6feb1",
       "width": 1280,
       "height": 524,
       "renderedElements": [
         {
           "id": "date",
-          "text": "게시: 2026년11월18일",
+          "text": "게시: 2026년 11월 18일",
           "box": [
             54,
             150,
@@ -1759,11 +1759,11 @@
           "style": "body",
           "lines": [
             [
-              "게시: 2026년11월18일"
+              "게시: 2026년 11월 18일"
             ]
           ],
           "cells": [
-            "게시: 2026년11월18일"
+            "게시: 2026년 11월 18일"
           ],
           "icon": null
         },
@@ -1815,8 +1815,8 @@
       "id": "PV2-G6-media-03-S4-A-MP1",
       "materialId": "PV2-G6-media-03-S4-A",
       "png": "output/expansion-v2-06/media/PV2-G6-media-03-S4-A-MP1.png",
-      "pngHash": "0b3d3524e89b6cdf0cb918ca34df727577ca37058d3518d424d2d0d17e2e6efa",
-      "panelDataHash": "f5270a734ccdd1559fb178db891163dc3d2a6f0a91ccd08830ef0cea8a654a8e",
+      "pngHash": "391ac8d5e229cd1b1f6c26efbb3a47c8522f429451e3043e9f9e9c8bb3716fb2",
+      "panelDataHash": "41bce32dec456efcc674eb737a7ce7089575d8bf64e196c3ac0bf8fae4c90636",
       "width": 1280,
       "height": 666,
       "renderedElements": [
@@ -1885,7 +1885,7 @@
         },
         {
           "id": "when",
-          "text": "11월23일 · 오후1시~4시",
+          "text": "11월 23일 · 오후 1시~4시",
           "box": [
             54,
             516,
@@ -1896,11 +1896,11 @@
           "style": "body",
           "lines": [
             [
-              "11월23일 · 오후1시~4시"
+              "11월 23일 · 오후 1시~4시"
             ]
           ],
           "cells": [
-            "11월23일 · 오후1시~4시"
+            "11월 23일 · 오후 1시~4시"
           ],
           "icon": null
         }
@@ -1910,8 +1910,8 @@
       "id": "PV2-G6-media-03-S4-A-MP2",
       "materialId": "PV2-G6-media-03-S4-A",
       "png": "output/expansion-v2-06/media/PV2-G6-media-03-S4-A-MP2.png",
-      "pngHash": "f51cb3359320cae57892a2d2062ed49b170b9152b9a40516e3e5645ab8d1134f",
-      "panelDataHash": "b4763f98cff2ca72daba6ae11fd0a1fa40e5486bf13fd0e8d337ba8ddbc7af2f",
+      "pngHash": "1863949547dadf4d6c06121b40af74ce67c4d50c298b69c71d4d4c027ec77647",
+      "panelDataHash": "ebe19e0e83e13271913d87c2430c36058846ff66b1145c421956fb2f2eda91cf",
       "width": 1280,
       "height": 634,
       "renderedElements": [
@@ -1980,7 +1980,7 @@
         },
         {
           "id": "when",
-          "text": "11월23일 · 오후1시~4시",
+          "text": "11월 23일 · 오후 1시~4시",
           "box": [
             54,
             484,
@@ -1991,11 +1991,11 @@
           "style": "body",
           "lines": [
             [
-              "11월23일 · 오후1시~4시"
+              "11월 23일 · 오후 1시~4시"
             ]
           ],
           "cells": [
-            "11월23일 · 오후1시~4시"
+            "11월 23일 · 오후 1시~4시"
           ],
           "icon": null
         }

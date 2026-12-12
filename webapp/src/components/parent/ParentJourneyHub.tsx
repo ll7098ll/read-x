@@ -10,6 +10,7 @@ import { useLearningJourney } from "../../store/useLearningJourney";
 import { JOURNEY_SLOT, JOURNEY_GOAL } from "../../data/learningJourney";
 import type { GradeData, SubskillMeta } from "../../types/courseware";
 import "../../next/parent.css";
+import { goalDisplayName } from '../../data/goalNames';
 
 /* 이 기기의 학생 화면에서 직접 쓴 초안: 읽기 수업의 초안과 생각 수업의 문장. */
 function useDrafts() {
@@ -38,7 +39,7 @@ function ParentPractice({ gradeData }: { gradeData: GradeData }) {
         <article className="pa-tile">
           <BookOpen size={22} aria-hidden="true" />
           <h3>지금 연습하는 것</h3>
-          <p>{gradeData.sub_skill_name}</p>
+          <p>{goalDisplayName(gradeData.slot_id, gradeData.sub_skill_name)}</p>
           <small>{gradeData.real_csat_test.passage_title}</small>
         </article>
         <article className="pa-tile">

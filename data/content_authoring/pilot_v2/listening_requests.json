@@ -1,7 +1,7 @@
 {
   "reportName": "listening-synthesis-result",
   "purpose": "듣기 자료와 첫 읽기 뒤 사용하는 읽기 모델의 음성 초안. 발음·쉼·속도 청취 검토 및 교사·학생 검증 대기.",
-  "sourceSnapshotHash": "e928db7c2fac0ccc2ad7af03689d236031f27b735cf66c8c7437f6b591c2dfbd",
+  "sourceSnapshotHash": "f1337b9bccea43a93cfcc5da71e5422fa725bc84ec48f4ee9cf1c99da0244e9d",
   "requests": [
     {
       "id": "PV2-G3-oral-02-S1-A-A1",

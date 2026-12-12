@@ -1059,7 +1059,7 @@
         },
         {
           "id": "PV2-G1-media-01-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "문 바깥 표지에 어떤 물건의 그림이 있나요?",
           "evidence": [
             {
@@ -1093,7 +1093,7 @@
         },
         {
           "id": "PV2-G1-media-01-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "문 바깥 표지에서 젖은 물건을 접은 다음 어디에 두나요?",
           "evidence": [
             {
@@ -1161,7 +1161,7 @@
         },
         {
           "id": "PV2-G1-media-01-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "표지대로 하려면 물이 있는 바닥에서 어떤 행동을 하지 않나요?",
           "evidence": [
             {
@@ -1725,7 +1725,7 @@
         },
         {
           "id": "PV2-G2-media-03-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지호가 빌린 물건은 무엇인가요?",
           "evidence": [
             {
@@ -2090,7 +2090,7 @@
         },
         {
           "id": "PV2-G2-media-03-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아예 0개라고 적힌 퍼즐은 어느 것인가요?",
           "evidence": [
             {
@@ -2383,7 +2383,7 @@
         },
         {
           "id": "PV2-G2-media-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "그림자를 보는 곳은 어느 방인가요?",
           "evidence": [
             {
@@ -2828,7 +2828,7 @@
         },
         {
           "id": "PV2-G3-media-06-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종이배 모임은 어느 곳에서 하나요?",
           "evidence": [
             {
@@ -3135,7 +3135,7 @@
         },
         {
           "id": "PV2-G3-media-06-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "수정 공지의 준비물은 무엇인가요?",
           "evidence": [
             {
@@ -3845,7 +3845,7 @@
         },
         {
           "id": "PV2-G3-media-06-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫 공지는 준비물로 무엇을 말하나요?",
           "evidence": [
             {
@@ -3913,7 +3913,7 @@
         },
         {
           "id": "PV2-G3-media-06-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 공지는 두 날에 어느 방으로 오라고 했나요?",
           "evidence": [
             {
@@ -4304,7 +4304,7 @@
         },
         {
           "id": "PV2-G4-media-04-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나에서 나눠 준다고 한 물건은 무엇인가요?",
           "evidence": [
             {
@@ -4903,7 +4903,7 @@
         },
         {
           "id": "PV2-G4-media-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오전이 끝날 때 지도를 센 자리의 이름은 무엇인가요?",
           "evidence": [
             {
@@ -5712,7 +5712,7 @@
         },
         {
           "id": "PV2-G5-media-05-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "반납하라고 한 물건은 무엇인가요?",
           "evidence": [
             {
@@ -6058,7 +6058,7 @@
         },
         {
           "id": "PV2-G5-media-05-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공연 장소를 바꾸기 전에는 어디였나요?",
           "evidence": [
             {
@@ -6474,7 +6474,7 @@
         },
         {
           "id": "PV2-G5-media-05-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다는 어떤 요일의 시각을 적었나요?",
           "evidence": [
             {
@@ -6863,7 +6863,7 @@
         },
         {
           "id": "PV2-G5-media-05-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "원문을 새로 작성하고 고친 담당은 어느 곳인가요?",
           "evidence": [
             {
@@ -7666,7 +7666,7 @@
         },
         {
           "id": "PV2-G6-media-03-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바퀴를 고치는 모습을 볼 수 있는 장소는 어디인가요?",
           "evidence": [
             {
@@ -7700,7 +7700,7 @@
         },
         {
           "id": "PV2-G6-media-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "포스터에서 순서표를 받으라고 한 곳은 어디인가요?",
           "evidence": [
             {
@@ -8403,7 +8403,7 @@
         },
         {
           "id": "PV2-G6-media-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나에서 받을 수 있는 책은 어떤 책인가요?",
           "evidence": [
             {

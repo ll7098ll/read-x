@@ -182,7 +182,7 @@
         },
         {
           "id": "PV2-G1-literature-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 두 장소를 모두 어떻게 지나가나요?",
           "evidence": [
             {
@@ -510,7 +510,7 @@
         },
         {
           "id": "PV2-G1-literature-07-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "깡통이 두드린 것은 무엇인가요?",
           "evidence": [
             {
@@ -544,7 +544,7 @@
         },
         {
           "id": "PV2-G1-literature-07-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나는 수건을 어디에 폈나요?",
           "evidence": [
             {
@@ -875,7 +875,7 @@
         },
         {
           "id": "PV2-G1-literature-07-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 신발은 어디로 내려오나요?",
           "evidence": [
             {
@@ -1729,7 +1729,7 @@
         },
         {
           "id": "PV2-G2-literature-04-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "봉투에 엽서를 넣은 사람은 누구인가요?",
           "evidence": [
             {
@@ -2353,7 +2353,7 @@
         },
         {
           "id": "PV2-G2-literature-04-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소나기가 왔을 때 큰 우산을 가진 사람은 누구였나요?",
           "evidence": [
             {
@@ -2455,7 +2455,7 @@
         },
         {
           "id": "PV2-G2-literature-04-S5-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 사람은 마지막에 어디로 갔나요?",
           "evidence": [
             {
@@ -3214,7 +3214,7 @@
         },
         {
           "id": "PV2-G3-literature-01-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "하린에게 창고 옆 작은 바닥을 가리킨 인물은 누구인가요?",
           "evidence": [
             {
@@ -4239,7 +4239,7 @@
         },
         {
           "id": "PV2-G3-literature-01-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "접어 든 천의 색은 무엇인가요?",
           "evidence": [
             {
@@ -4273,7 +4273,7 @@
         },
         {
           "id": "PV2-G3-literature-01-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아침에 멀리서 보인 문의 색은 무엇인가요?",
           "evidence": [
             {
@@ -4341,7 +4341,7 @@
         },
         {
           "id": "PV2-G3-literature-01-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "저녁에 먼저 걸어가기로 한 인물은 누구인가요?",
           "evidence": [
             {
@@ -5419,7 +5419,7 @@
         },
         {
           "id": "PV2-G4-literature-06-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "천막 너머에 마주 보이는 것은 무엇인가요?",
           "evidence": [
             {
@@ -5901,7 +5901,7 @@
         },
         {
           "id": "PV2-G4-literature-06-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 종이의 어느 부분이 나란해졌나요?",
           "evidence": [
             {
@@ -5935,7 +5935,7 @@
         },
         {
           "id": "PV2-G4-literature-06-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "동생은 두 종이 사이를 무엇으로 가렸나요?",
           "evidence": [
             {
@@ -6982,7 +6982,7 @@
         },
         {
           "id": "PV2-G5-literature-02-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가람은 처음 쓰고 온 이름표를 결국 어디에 넣었나요?",
           "evidence": [
             {

@@ -13,8 +13,10 @@ import { useReadingWorkspace } from "../store/useReadingWorkspace";
 import type { CommonRemedialSlot, SlotLessonPackage, VocabNote } from "../types/courseware";
 import { openSlot, slotTitle, useAssignedWork, useGradeLessons, useMyDrafts, useMyRecord, type AssignedTask, type LessonCard, type LessonState } from "./data";
 import { AnswerList, BookTile, LessonTile, TaskRows, stateChip } from "./parts";
+import { ShortPractice } from "./ShortPractice";
 import { go } from "./shell";
 import "./student.css";
+import { goalDisplayName } from "../data/goalNames";
 
 /** 학생의 서재·낱말·기록. 화면마다 탭으로 묶음을 나누고, 탭마다 주소가 있다(#/student/library/practice 등). */
 
@@ -146,6 +148,8 @@ function LibraryPractice({ grade, commons }: { grade: number; commons: CommonRem
       </ul>
     </section>}
 
+    <ShortPractice grade={grade} />
+
     <section aria-labelledby="practice-more">
       <div className="sp-head"><h2 id="practice-more" className="ui-section-title">더 해 보기</h2></div>
       <ul className="sp-more">
@@ -166,7 +170,7 @@ function LibraryLessons({ slots, query, onClear }: { slots: SlotLessonPackage[];
   const items = useMemo(() => slots.map(s => {
     const title = slotTitle(s.slot_id, s.real_csat_test.passage_title, custom);
     const coverText = `${s.curriculum_concept.subject} ${s.curriculum_concept.concept} ${title}`;
-    return { id: s.slot_id, title, coverText, tone: coverFor(coverText).subject, subject: plainSubject(s.curriculum_concept.subject), skill: s.sub_skill_name };
+    return { id: s.slot_id, title, coverText, tone: coverFor(coverText).subject, subject: plainSubject(s.curriculum_concept.subject), skill: goalDisplayName(s.slot_id, s.sub_skill_name) };
   }), [slots, custom]);
   const shown = items.filter(i => (i.title + i.skill).includes(query.trim()));
 

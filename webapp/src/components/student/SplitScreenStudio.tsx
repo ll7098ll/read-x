@@ -11,6 +11,7 @@ import { speakKoreanText, stopKoreanSpeech } from '../../utils/ttsEngine';
 import type { GradeData, VocabNote, HighlightColorType, ClueNoteItem } from '../../types/courseware';
 import { GraphicOrganizerBuilder, WritingWorkbench } from '../tei';
 import '../../next/studio.css';
+import { goalDisplayName } from '../../data/goalNames';
 
 interface SplitScreenStudioProps {
   gradeData: GradeData;
@@ -383,7 +384,7 @@ export const SplitScreenStudio: React.FC<SplitScreenStudioProps> = ({ gradeData 
         <section className="st-activity" aria-label="생각 활동">
           <div className="st-goal">
             <p className="st-eyebrow">오늘 연습할 생각</p>
-            <h2>{gradeData.sub_skill_name}</h2>
+            <h2>{goalDisplayName(gradeData.slot_id, gradeData.sub_skill_name)}</h2>
             <p>글에서 단서를 찾고, 그렇게 생각한 이유를 내 말로 설명해 봐요.</p>
             <Disclosure summary="함께 생각하는 안내 보기">
               <ol className="st-guide">

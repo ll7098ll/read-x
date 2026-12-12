@@ -154,7 +154,7 @@
         },
         {
           "id": "PV2-G1-oral-01-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연습 안내에서 아린이가 걸어 줄 것은 무엇인가요?",
           "evidence": [
             {
@@ -872,7 +872,7 @@
         },
         {
           "id": "PV2-G1-oral-01-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "큰 그릇에는 무엇이 있나요?",
           "evidence": [
             {
@@ -1313,7 +1313,7 @@
         },
         {
           "id": "PV2-G1-oral-01-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지안이 발 옆에 놓일 큰 물건은 무엇인가요?",
           "evidence": [
             {
@@ -2074,7 +2074,7 @@
         },
         {
           "id": "PV2-G1-oral-01-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "긴 상자에 들어 있는 분필은 어떤 색인가요?",
           "evidence": [
             {
@@ -2937,7 +2937,7 @@
         },
         {
           "id": "PV2-G2-oral-04-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "울퉁불퉁한 돌길은 어디에 있나요?",
           "evidence": [
             {
@@ -3740,7 +3740,7 @@
         },
         {
           "id": "PV2-G2-oral-04-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "친구가 새 종이를 내밀 때 하윤은 뭐라고 했나요?",
           "evidence": [
             {
@@ -4549,7 +4549,7 @@
         },
         {
           "id": "PV2-G2-oral-04-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아영이가 유리 뒤에서 보고 싶은 것은 무엇인가요?",
           "evidence": [
             {
@@ -4623,7 +4623,7 @@
         },
         {
           "id": "PV2-G2-oral-04-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다경은 어느 곳에서 둘이 나란히 본다고 했나요?",
           "evidence": [
             {
@@ -5022,7 +5022,7 @@
         },
         {
           "id": "PV2-G3-oral-01-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연습 안내에서 비가 와서 어디로 모임을 옮기나요?",
           "evidence": [
             {
@@ -5434,7 +5434,7 @@
         },
         {
           "id": "PV2-G3-oral-01-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새 상자의 줄은 무슨 색인가요?",
           "evidence": [
             {
@@ -7065,7 +7065,7 @@
         },
         {
           "id": "PV2-G3-oral-01-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "언제 사진을 보기로 했나요?",
           "evidence": [
             {
@@ -7878,7 +7878,7 @@
         },
         {
           "id": "PV2-G4-oral-04-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "민도가 고른 탁자는 높이가 어떠한가요?",
           "evidence": [
             {
@@ -8304,7 +8304,7 @@
         },
         {
           "id": "PV2-G4-oral-04-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 단희가 시작을 알리려 울리는 종은 몇 번인가요?",
           "evidence": [
             {
@@ -9064,7 +9064,7 @@
         },
         {
           "id": "PV2-G4-oral-04-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "무엇을 읽으려고 진욱이 그늘의 쓰임을 말했나요?",
           "evidence": [
             {
@@ -9543,7 +9543,7 @@
         },
         {
           "id": "PV2-G4-oral-04-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "다시 오는 사람이 특히 확인할 새 방은 어디인가요?",
           "evidence": [
             {
@@ -9955,7 +9955,7 @@
         },
         {
           "id": "PV2-G5-oral-04-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연습 안내에서 길을 비우기 위해 판 대신 어디에 글을 놓나요?",
           "evidence": [
             {
@@ -11560,7 +11560,7 @@
         },
         {
           "id": "PV2-G5-oral-04-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "쉬운 문제를 이미 해 본 친구는 몇 명 나왔나요?",
           "evidence": [
             {
@@ -12860,7 +12860,7 @@
         },
         {
           "id": "PV2-G6-oral-01-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "접수 담당이 말한 열두 명은 언제 용지를 가져갔나요?",
           "evidence": [
             {
@@ -12897,7 +12897,7 @@
         },
         {
           "id": "PV2-G6-oral-01-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아홉 명은 만든 물건을 어디에 냈나요?",
           "evidence": [
             {
@@ -13253,7 +13253,7 @@
         },
         {
           "id": "PV2-G6-oral-01-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "시간을 잰 것은 어느 곳에 닿을 때까지인가요?",
           "evidence": [
             {
@@ -14528,7 +14528,7 @@
         },
         {
           "id": "PV2-G6-oral-01-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "운영표의 종료 시각은 몇 시였나요?",
           "evidence": [
             {

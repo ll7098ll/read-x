@@ -140,7 +140,7 @@
         },
         {
           "id": "PV2-G1-language-04-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연습에서 함께 같은 첫소리로 시작한 낱말 두 개를 말하거나 적어요.",
           "evidence": [
             {
@@ -177,7 +177,7 @@
         },
         {
           "id": "PV2-G1-language-04-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연습에서 첫소리가 달랐던 낱말은 무엇인가요?",
           "evidence": [
             {
@@ -434,7 +434,7 @@
         },
         {
           "id": "PV2-G1-language-04-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "둘째 낱말을 들은 대로 말하거나 적어요.",
           "evidence": [
             {
@@ -816,7 +816,7 @@
         },
         {
           "id": "PV2-G1-language-04-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가의 첫째에서 들은 낱말을 말해요.",
           "evidence": [
             {
@@ -853,7 +853,7 @@
         },
         {
           "id": "PV2-G1-language-04-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나의 기준 낱말과 첫소리가 같은 낱말을 하나만 말하거나 적어요.",
           "evidence": [
             {
@@ -1179,7 +1179,7 @@
         },
         {
           "id": "PV2-G1-language-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "친구가 처음 고른 번호는?",
           "evidence": [
             {
@@ -1216,7 +1216,7 @@
         },
         {
           "id": "PV2-G1-language-04-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "셋째에서는 어느 낱말이 들렸나요?",
           "evidence": [
             {
@@ -1550,7 +1550,7 @@
         },
         {
           "id": "PV2-G1-language-04-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "유리가 고른 번호는 무엇이었나요?",
           "evidence": [
             {
@@ -1587,7 +1587,7 @@
         },
         {
           "id": "PV2-G1-language-04-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "셋째 낱말을 들은 대로 말해요.",
           "evidence": [
             {
@@ -1981,7 +1981,7 @@
         },
         {
           "id": "PV2-G1-language-04-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가의 셋째 낱말은?",
           "evidence": [
             {
@@ -2018,7 +2018,7 @@
         },
         {
           "id": "PV2-G1-language-04-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나의 둘째 낱말은?",
           "evidence": [
             {
@@ -2151,7 +2151,7 @@
         },
         {
           "id": "PV2-G1-language-04-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가와 나에서 고른 낱말 두 개를 차례로 말하거나 적어요.",
           "evidence": [
             {
@@ -2472,7 +2472,7 @@
         },
         {
           "id": "PV2-G2-language-04-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "보기 세 낱말 중 끝에 모두 들리는 같은 소리는?",
           "evidence": [
             {
@@ -2755,7 +2755,7 @@
         },
         {
           "id": "PV2-G2-language-04-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "기준 낱말에서 비교한 음절은 앞쪽인가요, 뒤쪽인가요?",
           "evidence": [
             {
@@ -2851,7 +2851,7 @@
         },
         {
           "id": "PV2-G2-language-04-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "첫째 보기와 가운데 소리가 같은 쪽은 기준 낱말의 앞인가요, 뒤인가요?",
           "evidence": [
             {
@@ -3140,7 +3140,7 @@
         },
         {
           "id": "PV2-G2-language-04-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가에서 끝이 ㄴ으로 들리는 번호는?",
           "evidence": [
             {
@@ -3177,7 +3177,7 @@
         },
         {
           "id": "PV2-G2-language-04-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나에서 첫째에 들리는 낱말은?",
           "evidence": [
             {
@@ -3503,7 +3503,7 @@
         },
         {
           "id": "PV2-G2-language-04-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "둘째의 끝에서 나는 소리는?",
           "evidence": [
             {
@@ -3881,7 +3881,7 @@
         },
         {
           "id": "PV2-G2-language-04-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "누리가 같다고 한 번호는?",
           "evidence": [
             {
@@ -3918,7 +3918,7 @@
         },
         {
           "id": "PV2-G2-language-04-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이 묶음의 둘째가 끝나는 소리는?",
           "evidence": [
             {
@@ -4315,7 +4315,7 @@
         },
         {
           "id": "PV2-G2-language-04-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가의 두 낱말에서 바뀌지 않은 끝소리는?",
           "evidence": [
             {
@@ -4363,7 +4363,7 @@
         },
         {
           "id": "PV2-G2-language-04-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나의 첫째 낱말의 끝소리는?",
           "evidence": [
             {
@@ -4496,7 +4496,7 @@
         },
         {
           "id": "PV2-G2-language-04-S6-A-Q6",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가의 둘째와 나의 둘째를 들은 차례대로 말하거나 적어요.",
           "evidence": [
             {

@@ -848,7 +848,7 @@
         },
         {
           "id": "PV2-G1-literature-06-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "떨어진 귀를 토끼 곁에 주워 놓은 사람은 누구인가요?",
           "evidence": [
             {
@@ -6044,7 +6044,7 @@
         },
         {
           "id": "PV2-G3-literature-03-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "영묵이 지도를 접고 넣은 곳은 어디인가요?",
           "evidence": [
             {

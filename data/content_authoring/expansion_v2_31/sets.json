@@ -204,7 +204,7 @@
         },
         {
           "id": "PV2-G1-information-03-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빗자루에서 솔이 있는 곳은 어디인가요?",
           "evidence": [
             {
@@ -453,7 +453,7 @@
         },
         {
           "id": "PV2-G1-information-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "땅속에서 작은 동물이 움직이는 소리를 알아차리는 부분은 어디인가요?",
           "evidence": [
             {
@@ -790,7 +790,7 @@
         },
         {
           "id": "PV2-G1-information-03-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "서우가 콩을 뜨고 난 뒤 숟가락 위에 무엇이 남았나요?",
           "evidence": [
             {
@@ -1080,7 +1080,7 @@
         },
         {
           "id": "PV2-G1-information-03-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "상자 가에서 맑은 판이 있는 곳은 어디예요?",
           "evidence": [
             {
@@ -1427,7 +1427,7 @@
         },
         {
           "id": "PV2-G1-information-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "동그란 이름표의 가장자리를 만지면 어떤 느낌이 나요?",
           "evidence": [
             {
@@ -1461,7 +1461,7 @@
         },
         {
           "id": "PV2-G1-information-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 이름표 앞에 모두 써 있는 것은 무엇인가요?",
           "evidence": [
             {
@@ -1816,7 +1816,7 @@
         },
         {
           "id": "PV2-G2-information-09-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 가방 밖으로 떨어진 것은 무엇인가요?",
           "evidence": [
             {
@@ -2400,7 +2400,7 @@
         },
         {
           "id": "PV2-G2-information-09-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가온은 인형의 어느 쪽에 있었나요?",
           "evidence": [
             {
@@ -3075,7 +3075,7 @@
         },
         {
           "id": "PV2-G2-information-09-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "방 안쪽에 있는 물자국은 무슨 모양인가요?",
           "evidence": [
             {
@@ -4099,7 +4099,7 @@
         },
         {
           "id": "PV2-G3-information-07-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모형의 본을 만들 때 지후가 실제로 누른 물건은 무엇인가요?",
           "evidence": [
             {
@@ -4396,7 +4396,7 @@
         },
         {
           "id": "PV2-G3-information-07-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "갯벌을 덮었던 바닷물이 내려갈 때 바닥은 어떻게 되나요?",
           "evidence": [
             {
@@ -4818,7 +4818,7 @@
         },
         {
           "id": "PV2-G3-information-07-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "정씨가 빗자루를 세운 곳은 어디인가요?",
           "evidence": [
             {
@@ -5219,7 +5219,7 @@
         },
         {
           "id": "PV2-G4-information-10-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "책상 가에서 흔들어 소리를 내는 모형은 무엇인가요?",
           "evidence": [
             {
@@ -5484,7 +5484,7 @@
         },
         {
           "id": "PV2-G4-information-10-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "둘째 목록에서 이름이 나온 두 동물은 무엇인가요?",
           "evidence": [
             {
@@ -6166,7 +6166,7 @@
         },
         {
           "id": "PV2-G4-information-10-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "새 목록에서 아직 고칠 것이 있는 물건은 무엇인가요?",
           "evidence": [
             {
@@ -7232,7 +7232,7 @@
         },
         {
           "id": "PV2-G5-information-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가의 관찰에서 깃발이 향한 방향은 무엇인가요?",
           "evidence": [
             {
@@ -7522,7 +7522,7 @@
         },
         {
           "id": "PV2-G5-information-03-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "입구가 넓다고 기록된 길은 어디인가요?",
           "evidence": [
             {
@@ -8303,7 +8303,7 @@
         },
         {
           "id": "PV2-G5-information-03-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "현우는 어떤 책을 빌렸나요?",
           "evidence": [
             {

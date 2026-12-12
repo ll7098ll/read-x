@@ -1,7 +1,7 @@
 {
   "passed": true,
   "requestFile": "data/content_authoring/expansion_v2_07/listening_requests.json",
-  "requestHash": "55bd51e56b13cf5d9c2fcb04474f2dd9e873b1a5fe122428b235a6593ca11b81",
+  "requestHash": "045bc40aa913c7ed22d4b880b5c54fbd3e793642e57dfb0ff495eab8efe919d0",
   "assets": [
     {
       "id": "PV2-G1-oral-02-S2-A-A1",
@@ -227,7 +227,7 @@
   "authoredAudioSets": 12,
   "authoredListeningSets": 12,
   "authoredReadingModelSets": 0,
-  "contentSnapshotHash": "1fa6fdabf883fdd521b815b0ce7ef0b7bdf76f36ced94d67beed2b115c317c49",
+  "contentSnapshotHash": "465d3e794c2472c4ce1fc057cca6643ebeb0504dc587423ad744308e00128460",
   "limits": [
     "WAV 구조·길이·무음 여부를 확인했다. 발음·쉼·속도의 청취 확인과 수업 적합성은 검토 대기다."
   ]

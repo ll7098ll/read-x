@@ -5,6 +5,6 @@
     "textHash": "rejected_as_expected",
     "fileHash": "rejected_as_expected"
   },
-  "contentSnapshotHash": "e928db7c2fac0ccc2ad7af03689d236031f27b735cf66c8c7437f6b591c2dfbd",
+  "contentSnapshotHash": "f1337b9bccea43a93cfcc5da71e5422fa725bc84ec48f4ee9cf1c99da0244e9d",
   "scope": "메타데이터만 바꾼 잘못된 보고서를 거부하는지 확인. 실제 대본·WAV는 수정하지 않음."
 }

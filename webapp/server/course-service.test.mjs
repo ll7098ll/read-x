@@ -145,12 +145,12 @@ test('existing grade-4 diagnostics and approved check snapshots retain their ori
  const check=(await f.student('/learning/course/check/start',{planId:record.plan.id,purpose:'independent'})).check;assert.equal(check.content.prompt,'이전 승인 버전의 질문');assert.equal((await f.student('/learning/course')).course.plan.policyVersion,'g34-course-1');
 });
 test('a course check already presented in a pilot is skipped as independent mastery evidence',async t=>{
- const f=await fixture(t),r=await f.initialize(),p=r.plan;
+ const f=await fixture(t),r=await f.initialize(),p=r.plan,bank=courseBundle(p.grade,p.course,lessons).checks;
  for(const tr of p.training)await train(f,tr.assignmentId);
  const db=new DatabaseSync(f.dbPath),state=JSON.parse(db.prepare('SELECT body FROM exam_state').get().body),student=state.users.find(s=>s.id===f.studentId);
- db.prepare('INSERT INTO pilot_runs VALUES(?,?,?)').run(student.tenantId+':pilot-seen',student.tenantId,JSON.stringify({id:'pilot-seen',studentId:f.studentId,teacherId:'synthetic',items:[{key:'pilot-first',familyId:'course-source:connect:0'}],presented:{'pilot-first':Date.now()}}));db.close();
+ db.prepare('INSERT INTO pilot_runs VALUES(?,?,?)').run(student.tenantId+':pilot-seen',student.tenantId,JSON.stringify({id:'pilot-seen',studentId:f.studentId,teacherId:'synthetic',items:[{key:'pilot-first',familyId:bank[0].familyId}],presented:{'pilot-first':Date.now()}}));db.close();
  const check=(await f.student('/learning/course/check/start',{planId:p.id,purpose:'independent'})).check;
- assert.equal(check.content.familyId,'course-source:connect:1');
+ assert.equal(check.content.familyId,bank[1].familyId);
 });
 
 test('editorial keys stay private until teacher review, then released feedback matches the approved snapshot',async t=>{
@@ -173,7 +173,7 @@ test('version-2 common diagnostic keeps its original branch and approved checks 
  const db=new DatabaseSync(f.dbPath),row=db.prepare('SELECT id,body FROM learning_placements').get(),old=JSON.parse(row.body);
  Object.assign(old,{version:'g16-placement-2',formSnapshot:placementFormAtVersion(4,null,'g16-placement-2'),status:'in_progress',branch:null,answers:{},revision:0});delete old.assignmentId;delete old.decision;
  db.prepare('UPDATE learning_placements SET body=? WHERE id=?').run(JSON.stringify(old),row.id);
- const courseRow=db.prepare('SELECT id,body FROM learning_courses').get(),course=JSON.parse(courseRow.body),bank=courseBundle(4,'interpret',lessons,{reviewed:false}).checks;
+ const courseRow=db.prepare('SELECT id,body FROM learning_courses').get(),course=JSON.parse(courseRow.body),bank=courseBundle(4,'interpret',lessons,{reviewed:false,version:'g16-course-3'}).checks;
  course.plan.policyVersion='g16-course-2';course.plan.checkBank=[bank[3],...bank.filter((_,i)=>i!==3)];db.prepare('UPDATE learning_courses SET body=? WHERE id=?').run(JSON.stringify(course),courseRow.id);db.close();
  let placement=(await f.student('/learning/placement')).placement;
  for(const q of old.formSnapshot.questions)placement=(await f.student('/learning/placement/answer',{questionId:q.id,choice:q.answer,revision:placement.revision})).placement;
@@ -246,4 +246,24 @@ test('immutable confirmation, wrong answers cannot be teacher-promoted, save/res
  await assert.rejects(f.other('/learning/course/activate',{studentId:f.studentId}),/담당 재원/);
  await assert.rejects(f.parent('/learning/course'),/학생과 담당 교사/);
  assert.equal((await f.other('/learning/course')).course,null);
+});
+
+for(const version of ['g16-placement-3','g16-placement-4'])test(`${version} 응시와 g16-course-3 계획은 새 판본 뒤에도 당시 자료로 이어지고 채점된다`,async t=>{
+ const grade=5,f=await fixture(t,grade,'evaluate'),r=await f.initialize(),p=r.plan;
+ const db=new DatabaseSync(f.dbPath),row=db.prepare('SELECT id,body FROM learning_placements').get(),old=JSON.parse(row.body);
+ // 저장된 판본이 없는 공통 단계 응시: 버전만으로 글과 정답을 다시 만들어야 한다.
+ Object.assign(old,{version,status:'in_progress',branch:null,answers:{},revision:0});for(const k of ['formSnapshot','branchForms','assignmentId','decision'])delete old[k];
+ db.prepare('UPDATE learning_placements SET body=? WHERE id=?').run(JSON.stringify(old),row.id);
+ const courseRow=db.prepare('SELECT id,body FROM learning_courses').get(),course=JSON.parse(courseRow.body),bank=courseBundle(grade,'evaluate',lessons,{version:'g16-course-3'}).checks;
+ course.plan.policyVersion='g16-course-3';course.plan.checkBank=bank;db.prepare('UPDATE learning_courses SET body=? WHERE id=?').run(JSON.stringify(course),courseRow.id);db.close();
+ let placement=(await f.student('/learning/placement')).placement;const common=placementFormAtVersion(grade,null,version);
+ assert.deepEqual(placement.form,JSON.parse(JSON.stringify(publicForm(common))));assert.ok(common.questions.every(q=>q.options.length===4));
+ for(const q of common.questions)placement=(await f.student('/learning/placement/answer',{questionId:q.id,choice:q.answer,revision:placement.revision})).placement;
+ placement=(await f.student('/learning/placement/submit',{revision:placement.revision})).placement;
+ assert.equal(placement.branch,'extend');assert.deepEqual(placement.form,JSON.parse(JSON.stringify(publicForm(placementFormAtVersion(grade,'extend',version)))));
+ for(const tr of p.training)await train(f,tr.assignmentId);
+ const c=(await f.student('/learning/course/check/start',{planId:p.id,purpose:'independent'})).check;
+ assert.equal(c.content.id,bank[0].id);assert.deepEqual(c.content.options,bank[0].options);
+ const submitted=(await f.student('/learning/course/check/submit',{checkId:c.id,revision:0,answer:{choice:bank[0].answer,evidence:bank[0].evidence,reason:'당시 자료의 근거로 설명했습니다.'}})).check;
+ assert.equal(submitted.choiceMatch,true);assert.equal(submitted.evidenceMatch,true);assert.equal((await f.student('/learning/course')).course.plan.policyVersion,'g16-course-3');
 });

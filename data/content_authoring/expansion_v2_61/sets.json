@@ -178,7 +178,7 @@
         },
         {
           "id": "PV2-G1-literature-09-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 나를 보고 웃는다고 한 물건은 무엇인가요?",
           "evidence": [
             {
@@ -212,7 +212,7 @@
         },
         {
           "id": "PV2-G1-literature-09-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "빨간 우편함이 서 있는 곳은 어디인가요?",
           "evidence": [
             {
@@ -553,7 +553,7 @@
         },
         {
           "id": "PV2-G1-literature-09-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "신발의 코가 향하는 곳은 어디인가요?",
           "evidence": [
             {
@@ -874,7 +874,7 @@
         },
         {
           "id": "PV2-G1-literature-09-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "바람이 오던 자리에 무엇이 비쳤나요?",
           "evidence": [
             {
@@ -1198,7 +1198,7 @@
         },
         {
           "id": "PV2-G1-literature-09-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "골목에 웅크린 것은 누구인가요?",
           "evidence": [
             {
@@ -1266,7 +1266,7 @@
         },
         {
           "id": "PV2-G1-literature-09-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "시에서 먼저 눈을 감는 것은 무엇인가요?",
           "evidence": [
             {
@@ -1612,7 +1612,7 @@
         },
         {
           "id": "PV2-G1-literature-09-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "슬리퍼가 세고 있던 소리는 어떤 소리인가요?",
           "evidence": [
             {
@@ -1646,7 +1646,7 @@
         },
         {
           "id": "PV2-G1-literature-09-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "슬리퍼의 코는 어느 쪽으로 움직였나요?",
           "evidence": [
             {
@@ -2450,7 +2450,7 @@
         },
         {
           "id": "PV2-G2-literature-02-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 종이 연을 잡은 사람은 누구예요?",
           "evidence": [
             {
@@ -2484,7 +2484,7 @@
         },
         {
           "id": "PV2-G2-literature-02-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "예림이 처음에 가지러 간 물건은 무엇인가요?",
           "evidence": [
             {
@@ -2774,7 +2774,7 @@
         },
         {
           "id": "PV2-G2-literature-02-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가게 앞에서 미호가 맡은 냄새는 무엇인가요?",
           "evidence": [
             {
@@ -3070,7 +3070,7 @@
         },
         {
           "id": "PV2-G2-literature-02-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 친구가 극을 하러 온 곳은 어디인가요?",
           "evidence": [
             {
@@ -3742,7 +3742,7 @@
         },
         {
           "id": "PV2-G2-literature-02-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "윤대는 보통 언제 할머니와 나무함을 열었나요?",
           "evidence": [
             {
@@ -3810,7 +3810,7 @@
         },
         {
           "id": "PV2-G2-literature-02-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "열쇠는 무슨 빛이었나요?",
           "evidence": [
             {
@@ -4108,7 +4108,7 @@
         },
         {
           "id": "PV2-G2-literature-02-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "솜이는 누구에게 연필을 돌려주려 했나요?",
           "evidence": [
             {
@@ -4210,7 +4210,7 @@
         },
         {
           "id": "PV2-G2-literature-02-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "잎의 색은 무엇인가요?",
           "evidence": [
             {
@@ -4532,7 +4532,7 @@
         },
         {
           "id": "PV2-G3-literature-09-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 먼저 나가려던 아이는 누구와 걸음을 맞췄나요?",
           "evidence": [
             {
@@ -4566,7 +4566,7 @@
         },
         {
           "id": "PV2-G3-literature-09-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지환과 수아가 함께 만든 모양은 무엇인가요?",
           "evidence": [
             {
@@ -5290,7 +5290,7 @@
         },
         {
           "id": "PV2-G3-literature-09-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막 줄에는 누구 몫의 수건이 나왔나요?",
           "evidence": [
             {
@@ -6385,7 +6385,7 @@
         },
         {
           "id": "PV2-G3-literature-09-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "큰 판에 그려진 것은 무엇인가요?",
           "evidence": [
             {
@@ -6419,7 +6419,7 @@
         },
         {
           "id": "PV2-G3-literature-09-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "소라는 그날 왜 오지 못했나요?",
           "evidence": [
             {
@@ -6453,7 +6453,7 @@
         },
         {
           "id": "PV2-G3-literature-09-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "사진을 찍는 사람은 어느 수까지 세나요?",
           "evidence": [
             {
@@ -7463,7 +7463,7 @@
         },
         {
           "id": "PV2-G4-literature-04-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아이의 그림에는 누가 있었나요?",
           "evidence": [
             {
@@ -7531,7 +7531,7 @@
         },
         {
           "id": "PV2-G4-literature-04-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "노란 자리에 있는 표시는 몇 개였나요?",
           "evidence": [
             {
@@ -8683,7 +8683,7 @@
         },
         {
           "id": "PV2-G4-literature-04-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "봉투에 처음 적은 것은 무엇인가요?",
           "evidence": [
             {
@@ -9164,7 +9164,7 @@
         },
         {
           "id": "PV2-G5-literature-10-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공연에서 처음 크게 울린 악기는 무엇인가요?",
           "evidence": [
             {
@@ -9461,7 +9461,7 @@
         },
         {
           "id": "PV2-G5-literature-10-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "사회자가 처음 주민의 말을 적은 곳은 어디인가요?",
           "evidence": [
             {
@@ -9764,7 +9764,7 @@
         },
         {
           "id": "PV2-G5-literature-10-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음 사진을 보고 지호가 알아본 사람은 누구인가요?",
           "evidence": [
             {
@@ -9832,7 +9832,7 @@
         },
         {
           "id": "PV2-G5-literature-10-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "낡은 기록에 처음 만들었다고 적힌 이름은 몇 사람이었나요?",
           "evidence": [
             {
@@ -11067,7 +11067,7 @@
         },
         {
           "id": "PV2-G5-literature-10-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "송이 없이 처음 문을 잠근 사람은 누구인가요?",
           "evidence": [
             {
@@ -11424,7 +11424,7 @@
         },
         {
           "id": "PV2-G6-literature-08-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 얼굴을 찡그릴 때 무슨 일이 있었나요?",
           "evidence": [
             {

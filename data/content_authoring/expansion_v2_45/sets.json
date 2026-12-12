@@ -118,7 +118,7 @@
         },
         {
           "id": "PV2-G1-media-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 모자는 어느 칸에 있나요?",
           "evidence": [
             {
@@ -152,7 +152,7 @@
         },
         {
           "id": "PV2-G1-media-03-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가운데 칸에 있는 물건은 무엇인가요?",
           "evidence": [
             {
@@ -457,7 +457,7 @@
         },
         {
           "id": "PV2-G1-media-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "낮은 상자에 놓는 그림의 양말 색은 무엇이에요?",
           "evidence": [
             {
@@ -735,7 +735,7 @@
         },
         {
           "id": "PV2-G1-media-03-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "분홍 모둠은 무엇을 준비하나요?",
           "evidence": [
             {
@@ -769,7 +769,7 @@
         },
         {
           "id": "PV2-G1-media-03-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "“짧은 통”이 적힌 줄의 물건은 무엇인가요?",
           "evidence": [
             {
@@ -1069,7 +1069,7 @@
         },
         {
           "id": "PV2-G1-media-03-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "초록 천을 둘 곳은 어디인가요?",
           "evidence": [
             {
@@ -1103,7 +1103,7 @@
         },
         {
           "id": "PV2-G1-media-03-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 상자에 둘 천은 무슨 색이에요?",
           "evidence": [
             {
@@ -1448,7 +1448,7 @@
         },
         {
           "id": "PV2-G1-media-03-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "보라 단추를 둘 곳은 어디인가요?",
           "evidence": [
             {
@@ -1800,7 +1800,7 @@
         },
         {
           "id": "PV2-G1-media-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "『우산을 쓴 오리』는 몇 번 책인가요?",
           "evidence": [
             {
@@ -1834,7 +1834,7 @@
         },
         {
           "id": "PV2-G1-media-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아리는 어느 요일에 책을 돌려주나요?",
           "evidence": [
             {
@@ -1868,7 +1868,7 @@
         },
         {
           "id": "PV2-G1-media-03-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "창 아래의 물건은 상자와 바구니 중 어느 쪽인가요?",
           "evidence": [
             {
@@ -2219,7 +2219,7 @@
         },
         {
           "id": "PV2-G2-media-07-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 배를 놓는 곳은 어디인가요?",
           "evidence": [
             {
@@ -2556,7 +2556,7 @@
         },
         {
           "id": "PV2-G2-media-07-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "오늘 첫 열차가 출발하는 때는 언제인가요?",
           "evidence": [
             {
@@ -2590,7 +2590,7 @@
         },
         {
           "id": "PV2-G2-media-07-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가의 체험에서 무엇을 접는다고 했나요?",
           "evidence": [
             {
@@ -2870,7 +2870,7 @@
         },
         {
           "id": "PV2-G2-media-07-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "두 글에 공통으로 어떤 그림이 있나요?",
           "evidence": [
             {
@@ -2912,7 +2912,7 @@
         },
         {
           "id": "PV2-G2-media-07-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가에서 무엇을 꾸미는 체험을 부르나요?",
           "evidence": [
             {
@@ -3210,7 +3210,7 @@
         },
         {
           "id": "PV2-G2-media-07-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가에서 무엇의 사진을 보라고 하나요?",
           "evidence": [
             {
@@ -3602,7 +3602,7 @@
         },
         {
           "id": "PV2-G2-media-07-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "어느 글에서 “모두”를 큰 글씨로 적었나요?",
           "evidence": [
             {
@@ -3904,7 +3904,7 @@
         },
         {
           "id": "PV2-G2-media-07-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "포스터에서는 언제 만난다고 했나요?",
           "evidence": [
             {
@@ -3938,7 +3938,7 @@
         },
         {
           "id": "PV2-G2-media-07-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "줄은 입구 어디에 서나요?",
           "evidence": [
             {
@@ -3972,7 +3972,7 @@
         },
         {
           "id": "PV2-G2-media-07-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "창은 무엇의 모양인가요?",
           "evidence": [
             {
@@ -4006,7 +4006,7 @@
         },
         {
           "id": "PV2-G2-media-07-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "창을 본 뒤 뒤쪽 친구에게 무엇을 해야 하나요?",
           "evidence": [
             {
@@ -4329,7 +4329,7 @@
         },
         {
           "id": "PV2-G3-media-04-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 보기에서 연필을 놓은 줄에는 연필이 몇 자루인가요?",
           "evidence": [
             {
@@ -4363,7 +4363,7 @@
         },
         {
           "id": "PV2-G3-media-04-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "나에서 저녁에는 작은 종을 몇 번 울렸나요?",
           "evidence": [
             {
@@ -4628,7 +4628,7 @@
         },
         {
           "id": "PV2-G3-media-04-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작업 마당에 드나드는 문은 모두 몇 곳이라고 했나요?",
           "evidence": [
             {
@@ -4976,7 +4976,7 @@
         },
         {
           "id": "PV2-G3-media-04-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "꼬리에 쓸 종이는 무슨 색인가요?",
           "evidence": [
             {
@@ -5692,7 +5692,7 @@
         },
         {
           "id": "PV2-G3-media-04-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "회색 모둠이 붙인 여우 그림은 몇 장인가요?",
           "evidence": [
             {
@@ -5726,7 +5726,7 @@
         },
         {
           "id": "PV2-G3-media-04-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "아직 세지 않은 것은 어느 모둠인가요?",
           "evidence": [
             {
@@ -5760,7 +5760,7 @@
         },
         {
           "id": "PV2-G3-media-04-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가의 작은 글은 어느 모둠 발표를 옮겼다고 했나요?",
           "evidence": [
             {
@@ -6118,7 +6118,7 @@
         },
         {
           "id": "PV2-G3-media-04-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "불빛을 빌리는 사람이 가지고 있는 표는 무엇인가요?",
           "evidence": [
             {
@@ -6152,7 +6152,7 @@
         },
         {
           "id": "PV2-G3-media-04-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종이 그림 카드는 입구 어느 쪽에서 받나요?",
           "evidence": [
             {
@@ -6560,7 +6560,7 @@
         },
         {
           "id": "PV2-G4-media-03-S1-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가운데에서 오른쪽 길 끝에 있는 그림은 무엇인가요?",
           "evidence": [
             {
@@ -6745,7 +6745,7 @@
                 "end": "wash",
                 "open": true
               },
-              "imageDescription": "가운데와 붓 그림를 잇는 선; 열린 길"
+              "imageDescription": "가운데와 붓 그림을 잇는 선; 열린 길"
             },
             {
               "id": "right",
@@ -6756,7 +6756,7 @@
                 "end": "story",
                 "open": true
               },
-              "imageDescription": "가운데와 책 그림를 잇는 선; 열린 길"
+              "imageDescription": "가운데와 책 그림을 잇는 선; 열린 길"
             },
             {
               "id": "note",
@@ -6765,10 +6765,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S1-A-MP2",
-          "accessibleDescription": "나 · 체험 마루 안내 지도。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로1칸·세로2칸 · 가운데。지도 위치 가로1칸·세로1칸 · 붓 그림。지도 위치 가로2칸·세로2칸 · 책 그림。입구와 가운데를 잇는 선; 열린 길 · 열림。가운데와 붓 그림를 잇는 선; 열린 길 · 열림。가운데와 책 그림를 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "나 · 체험 마루 안내 지도。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로1칸·세로2칸 · 가운데。지도 위치 가로1칸·세로1칸 · 붓 그림。지도 위치 가로2칸·세로2칸 · 책 그림。입구와 가운데를 잇는 선; 열린 길 · 열림。가운데와 붓 그림을 잇는 선; 열린 길 · 열림。가운데와 책 그림을 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "7039096e3fb220aec4c9cf81c04998fe3f04f71c3699da27ece9ced9089244dd",
+      "mediaHash": "fd5b8161b35f5e1475520456212fd36080ce78390789831c2f6719f5d048bc68",
       "presentationOrder": [
         "PV2-G4-media-03-S1-A-Q1",
         "PV2-G4-media-03-S1-A-Q2",
@@ -6975,7 +6975,7 @@
         },
         {
           "id": "PV2-G4-media-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "낮은 담에서 오른쪽으로 바로 이어진 곳은 어디인가요?",
           "evidence": [
             {
@@ -7203,7 +7203,7 @@
                 "end": "center",
                 "open": true
               },
-              "imageDescription": "마당와 안내대를 잇는 선; 열린 길"
+              "imageDescription": "마당과 안내대를 잇는 선; 열린 길"
             },
             {
               "id": "mid2",
@@ -7214,7 +7214,7 @@
                 "end": "cup",
                 "open": false
               },
-              "imageDescription": "안내대와 물잔 그림를 잇는 선; 막힌 길·빗금 표시"
+              "imageDescription": "안내대와 물잔 그림을 잇는 선; 막힌 길·빗금 표시"
             },
             {
               "id": "up",
@@ -7225,7 +7225,7 @@
                 "end": "up1",
                 "open": true
               },
-              "imageDescription": "마당와 나무 옆를 잇는 선; 열린 길"
+              "imageDescription": "마당과 나무 옆을 잇는 선; 열린 길"
             },
             {
               "id": "upper1",
@@ -7236,7 +7236,7 @@
                 "end": "up2",
                 "open": true
               },
-              "imageDescription": "나무 옆와 낮은 담를 잇는 선; 열린 길"
+              "imageDescription": "나무 옆과 낮은 담을 잇는 선; 열린 길"
             },
             {
               "id": "upper2",
@@ -7247,7 +7247,7 @@
                 "end": "up3",
                 "open": true
               },
-              "imageDescription": "낮은 담와 큰 화분를 잇는 선; 열린 길"
+              "imageDescription": "낮은 담과 큰 화분을 잇는 선; 열린 길"
             },
             {
               "id": "down",
@@ -7258,7 +7258,7 @@
                 "end": "cup",
                 "open": true
               },
-              "imageDescription": "큰 화분와 물잔 그림를 잇는 선; 열린 길"
+              "imageDescription": "큰 화분과 물잔 그림을 잇는 선; 열린 길"
             },
             {
               "id": "note",
@@ -7267,10 +7267,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S2-A-MP2",
-          "accessibleDescription": "나 · 마당에서 보는 길。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로2칸 · 마당。지도 위치 가로2칸·세로2칸 · 안내대。지도 위치 가로3칸·세로2칸 · 물잔 그림。지도 위치 가로1칸·세로1칸 · 나무 옆。지도 위치 가로2칸·세로1칸 · 낮은 담。지도 위치 가로3칸·세로1칸 · 큰 화분。마당와 안내대를 잇는 선; 열린 길 · 열림。안내대와 물잔 그림를 잇는 선; 막힌 길·빗금 표시 · 막힘。마당와 나무 옆를 잇는 선; 열린 길 · 열림。나무 옆와 낮은 담를 잇는 선; 열린 길 · 열림。낮은 담와 큰 화분를 잇는 선; 열린 길 · 열림。큰 화분와 물잔 그림를 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "나 · 마당에서 보는 길。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로2칸 · 마당。지도 위치 가로2칸·세로2칸 · 안내대。지도 위치 가로3칸·세로2칸 · 물잔 그림。지도 위치 가로1칸·세로1칸 · 나무 옆。지도 위치 가로2칸·세로1칸 · 낮은 담。지도 위치 가로3칸·세로1칸 · 큰 화분。마당과 안내대를 잇는 선; 열린 길 · 열림。안내대와 물잔 그림을 잇는 선; 막힌 길·빗금 표시 · 막힘。마당과 나무 옆을 잇는 선; 열린 길 · 열림。나무 옆과 낮은 담을 잇는 선; 열린 길 · 열림。낮은 담과 큰 화분을 잇는 선; 열린 길 · 열림。큰 화분과 물잔 그림을 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "5e0cbb76eecd12dced4c6a3eb8ad2c8b6af486a7a79e0595b58191d13eba5fb4",
+      "mediaHash": "72b94a6a6ddf7eff4dbe1a6f8295fea7d1b244be1da6bf7951316259d85c0bc4",
       "presentationOrder": [
         "PV2-G4-media-03-S2-A-Q1",
         "PV2-G4-media-03-S2-A-Q2",
@@ -7420,7 +7420,7 @@
         },
         {
           "id": "PV2-G4-media-03-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "종을 돌려주는 물건은 무엇인가요?",
           "evidence": [
             {
@@ -7454,7 +7454,7 @@
         },
         {
           "id": "PV2-G4-media-03-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "꺾이는 곳에서 오른쪽 선 끝에는 무엇이 있나요?",
           "evidence": [
             {
@@ -7703,7 +7703,7 @@
                 "end": "bell",
                 "open": true
               },
-              "imageDescription": "입구와 종 그림를 잇는 선; 열린 길"
+              "imageDescription": "입구와 종 그림을 잇는 선; 열린 길"
             },
             {
               "id": "next",
@@ -7714,7 +7714,7 @@
                 "end": "turn",
                 "open": true
               },
-              "imageDescription": "종 그림와 꺾이는 곳를 잇는 선; 열린 길"
+              "imageDescription": "종 그림과 꺾이는 곳을 잇는 선; 열린 길"
             },
             {
               "id": "read",
@@ -7725,7 +7725,7 @@
                 "end": "book",
                 "open": true
               },
-              "imageDescription": "꺾이는 곳와 책 그림를 잇는 선; 열린 길"
+              "imageDescription": "꺾이는 곳과 책 그림을 잇는 선; 열린 길"
             },
             {
               "id": "window",
@@ -7736,7 +7736,7 @@
                 "end": "end",
                 "open": true
               },
-              "imageDescription": "꺾이는 곳와 창가를 잇는 선; 열린 길"
+              "imageDescription": "꺾이는 곳과 창가를 잇는 선; 열린 길"
             },
             {
               "id": "note",
@@ -7745,10 +7745,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S3-A-MP3",
-          "accessibleDescription": "다 · 긴 복도 지도。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로1칸·세로2칸 · 종 그림。지도 위치 가로2칸·세로2칸 · 꺾이는 곳。지도 위치 가로2칸·세로1칸 · 책 그림。지도 위치 가로3칸·세로2칸 · 창가。입구와 종 그림를 잇는 선; 열린 길 · 열림。종 그림와 꺾이는 곳를 잇는 선; 열린 길 · 열림。꺾이는 곳와 책 그림를 잇는 선; 열린 길 · 열림。꺾이는 곳와 창가를 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "다 · 긴 복도 지도。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로1칸·세로2칸 · 종 그림。지도 위치 가로2칸·세로2칸 · 꺾이는 곳。지도 위치 가로2칸·세로1칸 · 책 그림。지도 위치 가로3칸·세로2칸 · 창가。입구와 종 그림을 잇는 선; 열린 길 · 열림。종 그림과 꺾이는 곳을 잇는 선; 열린 길 · 열림。꺾이는 곳과 책 그림을 잇는 선; 열린 길 · 열림。꺾이는 곳과 창가를 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "6bc1bcccf07b3da5021754ee0d941479418b8fff8a9f39549c87169fe2802200",
+      "mediaHash": "d9fce30d56dadd3867c649629aac60a97db37444753cabc17f4b73873ea210cc",
       "presentationOrder": [
         "PV2-G4-media-03-S3-A-Q1",
         "PV2-G4-media-03-S3-A-Q2",
@@ -7959,7 +7959,7 @@
         },
         {
           "id": "PV2-G4-media-03-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "안쪽 문은 지도에서 안내대의 위와 아래 중 어디인가요?",
           "evidence": [
             {
@@ -8169,7 +8169,7 @@
                 "end": "mid",
                 "open": true
               },
-              "imageDescription": "현관와 안내대를 잇는 선; 열린 길"
+              "imageDescription": "현관과 안내대를 잇는 선; 열린 길"
             },
             {
               "id": "inside_path",
@@ -8180,7 +8180,7 @@
                 "end": "mid",
                 "open": true
               },
-              "imageDescription": "안쪽 문와 안내대를 잇는 선; 열린 길"
+              "imageDescription": "안쪽 문과 안내대를 잇는 선; 열린 길"
             },
             {
               "id": "left",
@@ -8191,7 +8191,7 @@
                 "end": "talk",
                 "open": true
               },
-              "imageDescription": "안내대와 말풍선 그림를 잇는 선; 열린 길"
+              "imageDescription": "안내대와 말풍선 그림을 잇는 선; 열린 길"
             },
             {
               "id": "right",
@@ -8202,7 +8202,7 @@
                 "end": "clay",
                 "open": true
               },
-              "imageDescription": "안내대와 작업 방를 잇는 선; 열린 길"
+              "imageDescription": "안내대와 작업 방을 잇는 선; 열린 길"
             },
             {
               "id": "note",
@@ -8211,10 +8211,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S4-A-MP2",
-          "accessibleDescription": "나 · 안을 위에서 본 지도。작은 글씨: 그림의 위 ↑。지도 위치 가로2칸·세로3칸 · 현관。지도 위치 가로2칸·세로2칸 · 안내대。지도 위치 가로2칸·세로1칸 · 안쪽 문。지도 위치 가로1칸·세로2칸 · 말풍선 그림。지도 위치 가로3칸·세로2칸 · 작업 방。현관와 안내대를 잇는 선; 열린 길 · 열림。안쪽 문와 안내대를 잇는 선; 열린 길 · 열림。안내대와 말풍선 그림를 잇는 선; 열린 길 · 열림。안내대와 작업 방를 잇는 선; 열린 길 · 열림。작은 글씨: 두 아이는 얼굴이 향한 쪽을 앞이라고 해요."
+          "accessibleDescription": "나 · 안을 위에서 본 지도。작은 글씨: 그림의 위 ↑。지도 위치 가로2칸·세로3칸 · 현관。지도 위치 가로2칸·세로2칸 · 안내대。지도 위치 가로2칸·세로1칸 · 안쪽 문。지도 위치 가로1칸·세로2칸 · 말풍선 그림。지도 위치 가로3칸·세로2칸 · 작업 방。현관과 안내대를 잇는 선; 열린 길 · 열림。안쪽 문과 안내대를 잇는 선; 열린 길 · 열림。안내대와 말풍선 그림을 잇는 선; 열린 길 · 열림。안내대와 작업 방을 잇는 선; 열린 길 · 열림。작은 글씨: 두 아이는 얼굴이 향한 쪽을 앞이라고 해요."
         }
       ],
-      "mediaHash": "48a2d1fe256888d72b0824ed353157ba89c3ab2bef2bb423484a167ed312b17f",
+      "mediaHash": "ab605ef6631511d14e975c6421ac1123120ab3cbf05e776f499aed300787622a",
       "presentationOrder": [
         "PV2-G4-media-03-S4-A-Q1",
         "PV2-G4-media-03-S4-A-Q2",
@@ -8379,7 +8379,7 @@
         },
         {
           "id": "PV2-G4-media-03-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도자기 마루 바로 오른쪽에는 무엇이 표시됐나요?",
           "evidence": [
             {
@@ -8686,7 +8686,7 @@
                 "end": "outside",
                 "open": true
               },
-              "imageDescription": "도자기 마루와 바깥 물병를 잇는 선; 열린 길"
+              "imageDescription": "도자기 마루와 바깥 물병을 잇는 선; 열린 길"
             },
             {
               "id": "direct",
@@ -8697,7 +8697,7 @@
                 "end": "hall",
                 "open": false
               },
-              "imageDescription": "바깥 물병와 복도를 잇는 선; 막힌 길·빗금 표시"
+              "imageDescription": "바깥 물병과 복도를 잇는 선; 막힌 길·빗금 표시"
             },
             {
               "id": "door",
@@ -8708,7 +8708,7 @@
                 "end": "gate",
                 "open": true
               },
-              "imageDescription": "도자기 마루와 큰 문를 잇는 선; 열린 길"
+              "imageDescription": "도자기 마루와 큰 문을 잇는 선; 열린 길"
             },
             {
               "id": "through",
@@ -8719,7 +8719,7 @@
                 "end": "hall",
                 "open": true
               },
-              "imageDescription": "큰 문와 복도를 잇는 선; 열린 길"
+              "imageDescription": "큰 문과 복도를 잇는 선; 열린 길"
             },
             {
               "id": "sink",
@@ -8730,7 +8730,7 @@
                 "end": "inside",
                 "open": true
               },
-              "imageDescription": "복도와 안쪽 물병를 잇는 선; 열린 길"
+              "imageDescription": "복도와 안쪽 물병을 잇는 선; 열린 길"
             },
             {
               "id": "note",
@@ -8739,10 +8739,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S5-A-MP2",
-          "accessibleDescription": "나 · 큰 문과 바깥길。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 도자기 마루。지도 위치 가로2칸·세로3칸 · 바깥 물병。지도 위치 가로1칸·세로2칸 · 큰 문。지도 위치 가로2칸·세로2칸 · 복도。지도 위치 가로2칸·세로1칸 · 안쪽 물병。도자기 마루와 바깥 물병를 잇는 선; 열린 길 · 열림。바깥 물병와 복도를 잇는 선; 막힌 길·빗금 표시 · 막힘。도자기 마루와 큰 문를 잇는 선; 열린 길 · 열림。큰 문와 복도를 잇는 선; 열린 길 · 열림。복도와 안쪽 물병를 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "나 · 큰 문과 바깥길。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 도자기 마루。지도 위치 가로2칸·세로3칸 · 바깥 물병。지도 위치 가로1칸·세로2칸 · 큰 문。지도 위치 가로2칸·세로2칸 · 복도。지도 위치 가로2칸·세로1칸 · 안쪽 물병。도자기 마루와 바깥 물병을 잇는 선; 열린 길 · 열림。바깥 물병과 복도를 잇는 선; 막힌 길·빗금 표시 · 막힘。도자기 마루와 큰 문을 잇는 선; 열린 길 · 열림。큰 문과 복도를 잇는 선; 열린 길 · 열림。복도와 안쪽 물병을 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "be2abed56af3e3eff0a6856b5a8724416b6eb287f2c4d96166e70f359bc174e4",
+      "mediaHash": "14aa89bf27db5b404d8c4545e63c8942011f1c3be8bffa7a8358584b5084533b",
       "presentationOrder": [
         "PV2-G4-media-03-S5-A-Q1",
         "PV2-G4-media-03-S5-A-Q2",
@@ -8928,7 +8928,7 @@
         },
         {
           "id": "PV2-G4-media-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "잃어버린 짐을 물어볼 곳에는 어떤 그림이 있나요?",
           "evidence": [
             {
@@ -8962,7 +8962,7 @@
         },
         {
           "id": "PV2-G4-media-03-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "지도에서 작은 벽 왼쪽에 어느 그림이 있나요?",
           "evidence": [
             {
@@ -9279,7 +9279,7 @@
                 "end": "middle",
                 "open": true
               },
-              "imageDescription": "입구와 작은 벽를 잇는 선; 열린 길"
+              "imageDescription": "입구와 작은 벽을 잇는 선; 열린 길"
             },
             {
               "id": "drink",
@@ -9290,7 +9290,7 @@
                 "end": "water",
                 "open": true
               },
-              "imageDescription": "작은 벽와 물병 그림를 잇는 선; 열린 길"
+              "imageDescription": "작은 벽과 물병 그림을 잇는 선; 열린 길"
             },
             {
               "id": "main",
@@ -9302,7 +9302,7 @@
                 "open": true,
                 "conditional": true
               },
-              "imageDescription": "작은 벽와 말풍선 그림를 잇는 선; 시간 안내를 확인할 길"
+              "imageDescription": "작은 벽과 말풍선 그림을 잇는 선; 시간 안내를 확인할 길"
             },
             {
               "id": "garden_route",
@@ -9313,7 +9313,7 @@
                 "end": "garden",
                 "open": true
               },
-              "imageDescription": "입구와 뒤뜰를 잇는 선; 열린 길"
+              "imageDescription": "입구와 뒤뜰을 잇는 선; 열린 길"
             },
             {
               "id": "back",
@@ -9324,7 +9324,7 @@
                 "end": "talk",
                 "open": true
               },
-              "imageDescription": "뒤뜰와 말풍선 그림를 잇는 선; 열린 길"
+              "imageDescription": "뒤뜰과 말풍선 그림을 잇는 선; 열린 길"
             },
             {
               "id": "note",
@@ -9333,7 +9333,7 @@
             }
           ],
           "id": "PV2-G4-media-03-S6-A-MP2",
-          "accessibleDescription": "나 · 천막 복도의 길。작은 글씨: 그림의 위 ↑。지도 위치 가로2칸·세로3칸 · 입구。지도 위치 가로2칸·세로2칸 · 작은 벽。지도 위치 가로1칸·세로2칸 · 물병 그림。지도 위치 가로3칸·세로2칸 · 말풍선 그림。지도 위치 가로3칸·세로3칸 · 뒤뜰。입구와 작은 벽를 잇는 선; 열린 길 · 열림。작은 벽와 물병 그림를 잇는 선; 열린 길 · 열림。작은 벽와 말풍선 그림를 잇는 선; 시간 안내를 확인할 길 · 시간 확인。입구와 뒤뜰를 잇는 선; 열린 길 · 열림。뒤뜰와 말풍선 그림를 잇는 선; 열린 길 · 열림。작은 글씨: 시간 확인이라고 쓴 연결선은 다의 안내를 함께 확인해요."
+          "accessibleDescription": "나 · 천막 복도의 길。작은 글씨: 그림의 위 ↑。지도 위치 가로2칸·세로3칸 · 입구。지도 위치 가로2칸·세로2칸 · 작은 벽。지도 위치 가로1칸·세로2칸 · 물병 그림。지도 위치 가로3칸·세로2칸 · 말풍선 그림。지도 위치 가로3칸·세로3칸 · 뒤뜰。입구와 작은 벽을 잇는 선; 열린 길 · 열림。작은 벽과 물병 그림을 잇는 선; 열린 길 · 열림。작은 벽과 말풍선 그림을 잇는 선; 시간 안내를 확인할 길 · 시간 확인。입구와 뒤뜰을 잇는 선; 열린 길 · 열림。뒤뜰과 말풍선 그림을 잇는 선; 열린 길 · 열림。작은 글씨: 시간 확인이라고 쓴 연결선은 다의 안내를 함께 확인해요."
         },
         {
           "title": "다 · 공연 날 덧붙인 안내",
@@ -9354,7 +9354,7 @@
           "accessibleDescription": "다 · 공연 날 덧붙인 안내。공연이 끝나면 작은 벽과 말풍선 그림 사이의 길을 막아요.。그 뒤에는 입구에서 뒤뜰을 지나 말풍선 그림으로 갈 수 있어요."
         }
       ],
-      "mediaHash": "bda560aede4e1d5fe3cb06b72159386ea60c384ccd910cd7fc8659616b6fb780",
+      "mediaHash": "35b7e22ebbc4376313fbe2b351088c9559f33bf551ee091ee137b48fa2d3aa3b",
       "presentationOrder": [
         "PV2-G4-media-03-S6-A-Q1",
         "PV2-G4-media-03-S6-A-Q2",
@@ -11970,7 +11970,7 @@
         },
         {
           "id": "PV2-G6-media-04-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "이 표에서 고무공을 빌린 횟수는 얼마인가요?",
           "evidence": [
             {
@@ -12331,7 +12331,7 @@
         },
         {
           "id": "PV2-G6-media-04-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "하고 싶다는 줄에 기록된 수는 얼마인가요?",
           "evidence": [
             {

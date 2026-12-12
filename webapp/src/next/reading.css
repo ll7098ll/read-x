@@ -124,6 +124,7 @@
   min-width: 0;
 }
 .rd-para__body > p {
+  white-space: pre-line; /* 본문 안의 표와 계획표는 줄을 바꿔 보여 준다 */
   max-width: var(--passage-measure);
   font-size: calc(var(--passage-size) * var(--passage-scale));
   line-height: var(--passage-leading);

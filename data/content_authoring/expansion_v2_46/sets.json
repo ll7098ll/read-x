@@ -159,7 +159,7 @@
         },
         {
           "id": "PV2-G1-oral-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "함께 들은 예에서 가방에는 무엇이 달렸나요?",
           "evidence": [
             {
@@ -544,7 +544,7 @@
         },
         {
           "id": "PV2-G1-oral-03-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가온은 그림을 어디에서 꺼냈나요?",
           "evidence": [
             {
@@ -581,7 +581,7 @@
         },
         {
           "id": "PV2-G1-oral-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "가온이 찾는 그림 속 물건은 어떻게 움직이나요?",
           "evidence": [
             {
@@ -1393,7 +1393,7 @@
         },
         {
           "id": "PV2-G1-oral-03-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "놀이방 안에는 무엇을 높이 쌓았나요?",
           "evidence": [
             {
@@ -1430,7 +1430,7 @@
         },
         {
           "id": "PV2-G1-oral-03-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "민들레는 줄이 그어진 표지를 어디에 붙였나요?",
           "evidence": [
             {
@@ -1808,7 +1808,7 @@
         },
         {
           "id": "PV2-G1-oral-03-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "주희는 무엇을 찾고 있나요?",
           "evidence": [
             {
@@ -2273,7 +2273,7 @@
         },
         {
           "id": "PV2-G1-oral-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "유선이 말한 물건은 몸의 어디에 쓰나요?",
           "evidence": [
             {
@@ -2384,7 +2384,7 @@
         },
         {
           "id": "PV2-G1-oral-03-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "유선은 그림을 몇 장 안내해 달라고 했나요?",
           "evidence": [
             {
@@ -3100,7 +3100,7 @@
         },
         {
           "id": "PV2-G2-oral-02-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "작은 북을 먼저 쓰는 사람은 누구예요?",
           "evidence": [
             {
@@ -3137,7 +3137,7 @@
         },
         {
           "id": "PV2-G2-oral-02-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "사용하는 사람이 없다고 한 북은 어느 북이에요?",
           "evidence": [
             {
@@ -3530,7 +3530,7 @@
         },
         {
           "id": "PV2-G2-oral-02-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "태이는 작업이 끝난 물건을 어디에 놓으려고 하나요?",
           "evidence": [
             {
@@ -3567,7 +3567,7 @@
         },
         {
           "id": "PV2-G2-oral-02-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "상자에는 별 크기가 몇 가지인가요?",
           "evidence": [
             {
@@ -4257,7 +4257,7 @@
         },
         {
           "id": "PV2-G2-oral-02-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "무슨 놀이를 하려고 깃발에 모이나요?",
           "evidence": [
             {
@@ -4294,7 +4294,7 @@
         },
         {
           "id": "PV2-G2-oral-02-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "깃발은 어떤 색이에요?",
           "evidence": [
             {
@@ -4331,7 +4331,7 @@
         },
         {
           "id": "PV2-G2-oral-02-S5-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "도희는 깃발을 아직 못 찾았나요?",
           "evidence": [
             {
@@ -4688,7 +4688,7 @@
         },
         {
           "id": "PV2-G2-oral-02-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "손님이 갈 곳은 어디예요?",
           "evidence": [
             {
@@ -4725,7 +4725,7 @@
         },
         {
           "id": "PV2-G2-oral-02-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "파란 문을 썼던 날은 언제인가요?",
           "evidence": [
             {
@@ -5161,7 +5161,7 @@
         },
         {
           "id": "PV2-G3-oral-03-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연습 발표에서 모형을 세우려고 바닥에 붙인 것은 무엇인가요?",
           "evidence": [
             {
@@ -5605,7 +5605,7 @@
         },
         {
           "id": "PV2-G3-oral-03-S2-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "녹음 모둠이 다시 녹음한 부분은 어디인가요?",
           "evidence": [
             {
@@ -5998,7 +5998,7 @@
         },
         {
           "id": "PV2-G3-oral-03-S3-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "마지막에 달았다고 한 것은 무엇인가요?",
           "evidence": [
             {
@@ -6317,7 +6317,7 @@
         },
         {
           "id": "PV2-G3-oral-03-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "우진이가 녹음했다고 한 말소리 외의 소리를 하나 말해요.",
           "evidence": [
             {
@@ -6354,7 +6354,7 @@
         },
         {
           "id": "PV2-G3-oral-03-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "세유는 녹음기에 처음 무슨 글씨가 켜져 있었다고 했나요?",
           "evidence": [
             {
@@ -6391,7 +6391,7 @@
         },
         {
           "id": "PV2-G3-oral-03-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "정지 글씨 뒤에 바뀐 글씨는 무엇인가요?",
           "evidence": [
             {
@@ -6718,7 +6718,7 @@
         },
         {
           "id": "PV2-G3-oral-03-S5-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "금요일 아침에 벽의 그림을 몇 장 보았나요?",
           "evidence": [
             {
@@ -6755,7 +6755,7 @@
         },
         {
           "id": "PV2-G3-oral-03-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "점심에 남은 그림을 본 곳은 어디인가요?",
           "evidence": [
             {
@@ -7163,7 +7163,7 @@
         },
         {
           "id": "PV2-G3-oral-03-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "기록 당번이 날짜 막대를 두라는 곳은 어디인가요?",
           "evidence": [
             {
@@ -7237,7 +7237,7 @@
         },
         {
           "id": "PV2-G3-oral-03-S6-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "잎과 길이를 견주게 놓는 물건은 무엇인가요?",
           "evidence": [
             {
@@ -7626,7 +7626,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S1-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "연습 안내에서 이미 알려 준 장소는 어디인가요?",
           "evidence": [
             {
@@ -7981,7 +7981,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "친구들이 쓸 표의 색은 무엇인가요?",
           "evidence": [
             {
@@ -8018,7 +8018,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "주머니에 지금 들어 있는 표는 몇 장인가요?",
           "evidence": [
             {
@@ -8374,7 +8374,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "조명 담당이 먼저 세울 것은 무엇인가요?",
           "evidence": [
             {
@@ -8411,7 +8411,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S3-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "배역 담당은 인형마다 몇 번 먼저 움직여 본다고 했나요?",
           "evidence": [
             {
@@ -8767,7 +8767,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "공방 선생님은 종이로 무엇을 하려나요?",
           "evidence": [
             {
@@ -8804,7 +8804,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S4-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "단아가 말한 작은 종이의 크기는 어느 정도예요?",
           "evidence": [
             {
@@ -8841,7 +8841,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S4-A-Q4",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "큰 종이의 얇기는 어떻게 들었나요?",
           "evidence": [
             {
@@ -9197,7 +9197,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S5-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "고리 여섯 개를 처음 두었던 곳은 어디인가요?",
           "evidence": [
             {
@@ -9602,7 +9602,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S6-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "낭독은 어디에서 하기로 했나요?",
           "evidence": [
             {
@@ -9639,7 +9639,7 @@
         },
         {
           "id": "PV2-G4-oral-02-S6-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "안내 학생이 말한 손님은 몇 명인가요?",
           "evidence": [
             {
@@ -10423,7 +10423,7 @@
         },
         {
           "id": "PV2-G5-oral-02-S2-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "손 인형 읽기에 끝까지 있었던 사람은 몇 명인가요?",
           "evidence": [
             {
@@ -10812,7 +10812,7 @@
         },
         {
           "id": "PV2-G5-oral-02-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "판을 한 장 놓은 날에는 천막 어디에 있었나요?",
           "evidence": [
             {
@@ -12990,7 +12990,7 @@
         },
         {
           "id": "PV2-G6-oral-03-S2-A-Q3",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "모든 자리에 있는 것은 무엇이라고 했나요?",
           "evidence": [
             {
@@ -13388,7 +13388,7 @@
         },
         {
           "id": "PV2-G6-oral-03-S3-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "자료를 화면으로 본 장소는 어디인가요?",
           "evidence": [
             {
@@ -13823,7 +13823,7 @@
         },
         {
           "id": "PV2-G6-oral-03-S4-A-Q2",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "처음에는 어느 자리에서 이름이 잘 안 들린다는 말이 있었나요?",
           "evidence": [
             {
@@ -14894,7 +14894,7 @@
         },
         {
           "id": "PV2-G6-oral-03-S6-A-Q5",
-          "kind": "explanation",
+          "kind": "short_answer",
           "prompt": "낮 공연에 앉아야 한다고 알려 온 사람은 몇 명인가요?",
           "evidence": [
             {

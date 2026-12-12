@@ -68,5 +68,8 @@ def save(grade):
     expected={p['id'] for p in BASE['passages'] if p['grade']==grade}
     assert {r['sourcePassageId'] for r in rows}==expected,expected-{r['sourcePassageId'] for r in rows}
     path=ROOT/f'data/curriculum_2022/revisions/grade-{grade}.json'
+    # 2026-12-10 개정부터 grade-*.json이 원본이다. 옛 원고로 덮어쓰지 않는다.
+    if path.exists() and '"standardIds"' in path.read_text(encoding='utf-8'):
+        raise SystemExit(f'{path.name}은 이미 직접 개정한 원본입니다. 이 스크립트로 덮어쓰지 않습니다.')
     path.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'Grade {grade}: {len(rows)} passages / {len(rows)*5} tasks authored')

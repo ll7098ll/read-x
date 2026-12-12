@@ -50,7 +50,7 @@ test('overview preserves first answers, distinguishes missing and zero, and uses
   assert.equal(student.totals.firstChoice.denominator,choices);assert.equal(student.totals.firstChoice.numerator,choices-1);
   assert.equal(student.totals.firstEvidence.numerator,4);assert.equal(student.totals.firstEvidence.denominator,5);
   assert.equal(student.totals.hints.numerator,1);assert.equal(student.totals.hints.denominator,5);
-  assert.equal(student.totals.firstChoice.percent,0);assert.equal(student.totals.revisions,1);assert.equal(student.totals.teacherExplanation.percent,null);
+  assert.equal(student.totals.firstChoice.percent,Math.round((choices-1)/choices*1000)/10);assert.equal(student.totals.revisions,1);assert.equal(student.totals.teacherExplanation.percent,null);
   assert.equal(before.totals.firstChoice.percent,null);assert.equal(before.records[0].runId,null);
   assert.ok(!JSON.stringify(before).includes('공개 전에는 보이지 않아야 하는 응답'));
   let published=await f.teacher(`/learning/runs/${r.run.id}/review`,{revision:r.run.revision,reviews:r.reviews,note:'공개 의견',publish:true});

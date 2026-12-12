@@ -386,7 +386,8 @@ export const useCoursewareStore = create<CoursewareState>()(
           return true;
         }
         const lesson = get().customSlotsById[task.slotId] || findLesson(task.slotId);
-        if (!lesson || lesson.status !== 'published') return false;
+        // 초기 132슬롯은 보관 자료(archived)다. 체험판 과제 시연에서만 계속 열어 준다.
+        if (!lesson || (lesson.status !== 'published' && lesson.status !== 'archived')) return false;
         if ('real_csat_test' in lesson) {
           try { if (normalizeSlotPackage(lesson).slot_id !== task.slotId) return false; } catch { return false; }
         }
