@@ -3,6 +3,7 @@
 대부분의 묶음은 문제집을 만드는 원래 도구가 저장소에 없다. 그래서
 - output/에 새로 만든 HTML이 있는 묶음은 prepare-workbooks.mjs로 다시 준비하고
 - 나머지 묶음은 직전 릴리스의 HTML에서 원고와 달라진 글과 응답 유형 이름만 바꾼다.
+- output/<묶음>/media-assets.json에서 그림 파일이 바뀐 자료 그림은 scripts/media_v2_assets.py로 다시 그려 바꿔 끼운다.
 
 사용: python -X utf8 scripts/build_workbook_release.py --base <푼 릴리스 폴더> --since <직전 릴리스 때의 커밋> --out <새 ZIP>
 """
@@ -101,6 +102,39 @@ def patch_batch(folder, batch, since):
     return labels, used
 
 
+def redraw_media(stage, batch, since):
+    """그림 기록에서 파일이 바뀐 자료 그림을 다시 그려 교재의 그림 주소를 바꾼다."""
+    record = f"output/{batch['id']}/media-assets.json"
+    if not (ROOT / record).exists():
+        return 0
+    shown = subprocess.run(['git', 'show', f'{since}:{record}'], cwd=ROOT, capture_output=True)
+    if shown.returncode:
+        return 0
+    old = {a['id']: a for a in json.loads(shown.stdout.decode('utf-8'))['assets']}
+    new = json.loads((ROOT / record).read_text(encoding='utf-8'))['assets']
+    swaps = {old[a['id']]['pngHash']: a for a in new if a['id'] in old and old[a['id']]['pngHash'] != a['pngHash']}
+    if not swaps:
+        return 0
+    import sys
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import media_v2_assets
+    panels = {p['id']: p for s in json.loads((ROOT / batch['source']).read_text(encoding='utf-8'))['sets'] for p in s.get('mediaPanels', [])}
+    for asset in swaps.values():
+        path = stage / 'assets' / f"{asset['pngHash']}.png"
+        media_v2_assets.render_panel(panels[asset['id']], path)
+        if digest(path.read_bytes()) != asset['pngHash']:
+            raise ValueError(f"{asset['id']}: 다시 그린 그림이 그림 기록과 다릅니다.")
+    for page in stage.rglob('*.html'):
+        text = page.read_bytes().decode('utf-8')
+        changed = text
+        for before, asset in swaps.items():
+            changed = re.sub(rf'height="\d+"(?=[^>]*{before}\.png)', f'height="{asset["height"]}"', changed)
+            changed = changed.replace(f'{before}.png', f"{asset['pngHash']}.png")
+        if changed != text:
+            page.write_bytes(changed.encode('utf-8'))
+    return len(swaps)
+
+
 def articles(path, owners):
     """한 교재의 세트를 {세트 ID: (나눈 조각 번호, 세트 HTML, 뒤에 붙은 나머지)}로 돌려준다."""
     parts = split_sets(path.read_bytes().decode('utf-8'))
@@ -191,12 +225,13 @@ def main():
                 raise ValueError(f'직전 릴리스 파일이 검증 목록과 다릅니다: {path}')
         fresh = rebuild(stage, [b for b in batches if b['id'] in REBUILT], temp)
         index['batches'] = [fresh.get(b['id'], b) for b in index['batches']]
-        labels, missing = 0, []
+        labels, missing, redrawn = 0, [], 0
         for b in batches:
             if b['id'] not in REBUILT:
                 n, used = patch_batch(stage / b['id'], b, args.since)
                 labels += n
                 missing += [(b['id'], *k) for k, c in used.items() if not c]
+                redrawn += redraw_media(stage, b, args.since)
         owners = {s['id']: b['id'] for b in batches for s in json.loads((ROOT / b['source']).read_text(encoding='utf-8'))['sets']}
         copies = sync_copies(args.base, stage, owners)
         pages = sorted(p for p in stage.rglob('*.html'))
@@ -221,7 +256,7 @@ def main():
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.external_attr = 0o644 << 16
                 archive.writestr(info, p.read_bytes())
-    print(f"묶음 {len(index['batches'])}, 교재 {index['files']}, 음성 {index['audioFiles']}, 그림 {index['imageFiles']}, 바꾼 유형 이름 {labels}, 고친 모음집 사본 {copies}")
+    print(f"묶음 {len(index['batches'])}, 교재 {index['files']}, 음성 {index['audioFiles']}, 그림 {index['imageFiles']}, 바꾼 유형 이름 {labels}, 고친 모음집 사본 {copies}, 다시 그린 그림 {redrawn}")
     print(f'교재에 나오지 않아 바꿀 곳이 없던 글 {len(missing)}개')
     for row in missing:
         print('  ', *[str(v)[:90] for v in row], sep=' | ')

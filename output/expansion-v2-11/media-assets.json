@@ -1,5 +1,5 @@
 {
-  "contentSnapshotHash": "268ac9e3b8d9c92c31be08f014136c3e3084baec76e9e33ee1389d7c33e6d879",
+  "contentSnapshotHash": "b1f6868a4e2dcdc1c364a1094843fb8e4cf6277d735cfdec6d0ddd21588ef40d",
   "assets": [
     {
       "id": "PV2-G1-media-06-S2-A-MP1",
@@ -294,7 +294,7 @@
       "materialId": "PV2-G2-media-05-S2-A",
       "png": "output/expansion-v2-11/media/PV2-G2-media-05-S2-A-MP1.png",
       "pngHash": "ac5391832763cb9a97f1a478122b21157aa34b2289fcd81e993ea47707addcec",
-      "panelDataHash": "e17ed146c4bfddc0165cfcf6ca545ce7af32a8d9e7e87fbe93d49e620fe37765",
+      "panelDataHash": "94c82c7b87df5776c9d6b5eff5d322723dcbe37ee9d553d438ff50aab85f4af2",
       "width": 1280,
       "height": 1022,
       "renderedElements": [
@@ -542,7 +542,7 @@
       "materialId": "PV2-G2-media-05-S3-A",
       "png": "output/expansion-v2-11/media/PV2-G2-media-05-S3-A-MP1.png",
       "pngHash": "af7434c3f02c7a3250f8cd7fc02e26f7e8b1f9df8e68a3ecdee86b7dd11bac89",
-      "panelDataHash": "f6ed2d3cc2fa124476a23e27e14dea4fb6799b723b4c4aef17d9541c057804ee",
+      "panelDataHash": "c204382760c49e1447285a050a0f776466a0f074fad898ec353ee4e748821fce",
       "width": 1280,
       "height": 1022,
       "renderedElements": [
@@ -847,7 +847,7 @@
       "materialId": "PV2-G2-media-05-S5-A",
       "png": "output/expansion-v2-11/media/PV2-G2-media-05-S5-A-MP1.png",
       "pngHash": "198929df51698b7e9aacdf75b8a5b9df7ebf6a4a3115c97539a8b9c3ae543cb1",
-      "panelDataHash": "eccac710027562678a63ce7d65f942c60657fb21cafb5e8307629c27f5767be7",
+      "panelDataHash": "7cb30a188c236cb961efdb661003c1f780ef301e18b086708cb5e6d918fd4f4a",
       "width": 1280,
       "height": 1022,
       "renderedElements": [
@@ -1131,7 +1131,7 @@
       "materialId": "PV2-G3-media-03-S2-A",
       "png": "output/expansion-v2-11/media/PV2-G3-media-03-S2-A-MP1.png",
       "pngHash": "78b1297a28f2038a167d3bcbc334691b706644e5a4cca1cd411fba9ac90ea90a",
-      "panelDataHash": "73d7fe748495a5b7a0b1fb1da236320e00e7b807e973e5817e6f499196db7e10",
+      "panelDataHash": "c4be2516d7d64994be44af6d49a28fb38e9f9cf2a373a350db1bf61629ad263b",
       "width": 1280,
       "height": 1022,
       "renderedElements": [
@@ -1547,7 +1547,7 @@
       "materialId": "PV2-G3-media-03-S3-A",
       "png": "output/expansion-v2-11/media/PV2-G3-media-03-S3-A-MP1.png",
       "pngHash": "59edc3b4ee878bb6527953112477757b0e273548fe733152ca4cc5223070066a",
-      "panelDataHash": "fb3764f0c00a23c2d328b61c97aafe9414b35ec9537ce5d520c2f73b85942c5d",
+      "panelDataHash": "e80faea9fecccb03bdbe901826ecd22b66504909bfc2ae243957dc9d9200c158",
       "width": 1280,
       "height": 1022,
       "renderedElements": [
@@ -2040,7 +2040,7 @@
       "materialId": "PV2-G3-media-03-S5-A",
       "png": "output/expansion-v2-11/media/PV2-G3-media-03-S5-A-MP1.png",
       "pngHash": "98ee743db43d4f5def52ef8fa49953d73f15da2c976d4162abaf9c3e9b8874a9",
-      "panelDataHash": "372524ff6ad1e9378ad9cf34fd25995eb736b0cc1806ef08dec304c53149bcd6",
+      "panelDataHash": "c63314eab6a1ba9ef30a8a1f1986f492893027cb2dccbbcb3a357b469da7660c",
       "width": 1280,
       "height": 1022,
       "renderedElements": [
@@ -2881,8 +2881,8 @@
       "id": "PV2-G5-media-04-S2-A-MP1",
       "materialId": "PV2-G5-media-04-S2-A",
       "png": "output/expansion-v2-11/media/PV2-G5-media-04-S2-A-MP1.png",
-      "pngHash": "f3db3a722aeb83a04693c6d180974dfe3e694d30df17c656a3a30d5d5a1ea49c",
-      "panelDataHash": "48e90c553f92c1ec5588acf60f2f49271e80c627d4ecd8f7f85688983cf2c489",
+      "pngHash": "c2a09936b2c627adc09caf1374fb5718b3ef6e3c1a365fabba7994cc47dade7f",
+      "panelDataHash": "20d50ae88c18d308b6b33f72999b9fc885ede0aaa06ab7f44bf5fed931471297",
       "width": 1280,
       "height": 586,
       "renderedElements": [
@@ -2909,7 +2909,7 @@
         },
         {
           "id": "yes",
-          "text": "응답10명 중 편리함: 9명",
+          "text": "응답 10명 중 편리함: 9명",
           "box": [
             54,
             252,
@@ -2920,17 +2920,17 @@
           "style": "body",
           "lines": [
             [
-              "응답10명 중 편리함: 9명"
+              "응답 10명 중 편리함: 9명"
             ]
           ],
           "cells": [
-            "응답10명 중 편리함: 9명"
+            "응답 10명 중 편리함: 9명"
           ],
           "icon": null
         },
         {
           "id": "no",
-          "text": "응답10명 중 불편함: 1명",
+          "text": "응답 10명 중 불편함: 1명",
           "box": [
             54,
             350,
@@ -2941,11 +2941,11 @@
           "style": "body",
           "lines": [
             [
-              "응답10명 중 불편함: 1명"
+              "응답 10명 중 불편함: 1명"
             ]
           ],
           "cells": [
-            "응답10명 중 불편함: 1명"
+            "응답 10명 중 불편함: 1명"
           ],
           "icon": null
         },
@@ -3144,14 +3144,14 @@
       "id": "PV2-G5-media-04-S3-A-MP2",
       "materialId": "PV2-G5-media-04-S3-A",
       "png": "output/expansion-v2-11/media/PV2-G5-media-04-S3-A-MP2.png",
-      "pngHash": "1c211ee91a57e9c8efda1b43c7daa16c201a9e01c0c0407d2d3c1ad5e4033a8f",
-      "panelDataHash": "97311966c4c33db25fd38eaa3569dd67cf0d65c07f25c2525320da612a1ae382",
+      "pngHash": "adbca76fa2e51d62ad3c7cc9c73078c0c765058f2e41538c7d86b7c9aafc6ddf",
+      "panelDataHash": "3ccff4ccbf5770792c42a7622c7ef1e55dae6474f3ea8579ff7721b19ec1b8bb",
       "width": 1280,
       "height": 414,
       "renderedElements": [
         {
           "id": "result",
-          "text": "응답20명 중18명이 재미있음에 표시했습니다.",
+          "text": "응답 20명 중 18명이 재미있음에 표시했습니다.",
           "box": [
             54,
             150,
@@ -3162,11 +3162,11 @@
           "style": "header",
           "lines": [
             [
-              "응답20명 중18명이 재미있음에 표시했습니다."
+              "응답 20명 중 18명이 재미있음에 표시했습니다."
             ]
           ],
           "cells": [
-            "응답20명 중18명이 재미있음에 표시했습니다."
+            "응답 20명 중 18명이 재미있음에 표시했습니다."
           ],
           "icon": null
         },
@@ -3197,10 +3197,10 @@
       "id": "PV2-G5-media-04-S5-A-MP1",
       "materialId": "PV2-G5-media-04-S5-A",
       "png": "output/expansion-v2-11/media/PV2-G5-media-04-S5-A-MP1.png",
-      "pngHash": "2641e418d84e83aab9eea9de97f8c593f14dc3c9ec59e609364c80cc5ce0ddb8",
-      "panelDataHash": "0c6a255851b2af75898a332ba3bbcdaef4cbbfdcf831b32311c73b02685c31ce",
+      "pngHash": "b600bd76cee1fc649fc44586caf332ab51ef78905bffd005ec668775295199cc",
+      "panelDataHash": "48968d3018268e5f2f9c49c99047683e212b0135e043a72db0e2bbead9efe603",
       "width": 1280,
-      "height": 488,
+      "height": 542,
       "renderedElements": [
         {
           "id": "question",
@@ -3225,7 +3225,7 @@
         },
         {
           "id": "users",
-          "text": "사용자12명에게 질문 / 편리함9명·불편함3명",
+          "text": "사용자 12명에게 질문 / 편리함 9명·불편함 3명",
           "box": [
             54,
             252,
@@ -3236,32 +3236,33 @@
           "style": "body",
           "lines": [
             [
-              "사용자12명에게 질문 / 편리함9명·불편함3명"
+              "사용자 12명에게 질문 / 편리함 9명·불편함 3명"
             ]
           ],
           "cells": [
-            "사용자12명에게 질문 / 편리함9명·불편함3명"
+            "사용자 12명에게 질문 / 편리함 9명·불편함 3명"
           ],
           "icon": null
         },
         {
           "id": "others",
-          "text": "전체30명 중 미사용18명은 질문 대상에서 제외 / 미사용 이유 미확인",
+          "text": "전체 30명 중 미사용 18명은 질문 대상에서 제외 / 미사용 이유 미확인",
           "box": [
             54,
             350,
             1172,
-            90
+            144
           ],
           "fontPx": 36,
           "style": "body",
           "lines": [
             [
-              "전체30명 중 미사용18명은 질문 대상에서 제외 / 미사용 이유 미확인"
+              "전체 30명 중 미사용 18명은 질문 대상에서 제외 / 미사용 이유",
+              "미확인"
             ]
           ],
           "cells": [
-            "전체30명 중 미사용18명은 질문 대상에서 제외 / 미사용 이유 미확인"
+            "전체 30명 중 미사용 18명은 질문 대상에서 제외 / 미사용 이유 미확인"
           ],
           "icon": null
         }
@@ -3304,14 +3305,14 @@
       "id": "PV2-G6-media-06-S2-A-MP1",
       "materialId": "PV2-G6-media-06-S2-A",
       "png": "output/expansion-v2-11/media/PV2-G6-media-06-S2-A-MP1.png",
-      "pngHash": "fcd83d47ed5a9849d88145ddc039dcd571082390bd0b7a564b09b347873956ec",
-      "panelDataHash": "fbcdf2516dd253c0a74285868db63197eb587c316b48f0caa125ba5edb486a40",
+      "pngHash": "f0353214a22bc5c846eff88e6ead2defb18458e00cc37ad64ccbc9e2a1eb912c",
+      "panelDataHash": "fa4c07dd3f841a980a429b67be4f31e8eb2e13ad00b6bbbb3615ab2fac499947",
       "width": 1280,
       "height": 586,
       "renderedElements": [
         {
           "id": "scope",
-          "text": "측정: 반납 접수 시작~종료 / 같은 종류5묶음씩",
+          "text": "측정: 반납 접수 시작~종료 / 같은 종류 5묶음씩",
           "box": [
             54,
             150,
@@ -3322,11 +3323,11 @@
           "style": "header",
           "lines": [
             [
-              "측정: 반납 접수 시작~종료 / 같은 종류5묶음씩"
+              "측정: 반납 접수 시작~종료 / 같은 종류 5묶음씩"
             ]
           ],
           "cells": [
-            "측정: 반납 접수 시작~종료 / 같은 종류5묶음씩"
+            "측정: 반납 접수 시작~종료 / 같은 종류 5묶음씩"
           ],
           "icon": null
         },
@@ -3548,14 +3549,14 @@
       "id": "PV2-G6-media-06-S3-A-MP2",
       "materialId": "PV2-G6-media-06-S3-A",
       "png": "output/expansion-v2-11/media/PV2-G6-media-06-S3-A-MP2.png",
-      "pngHash": "109c1fe97b5f07982e80baf61c6d4218880757f66eb277b711517ca86cf49bd7",
-      "panelDataHash": "b9fff89c41d86be756e313476e28bad761994a5cf9acf2a06ed223b38f9b72fc",
+      "pngHash": "849b25fc7625c98bd1e35c2e98e9cd7481ad0f9a0034946d75b05d5504a769d2",
+      "panelDataHash": "23d329fb22d1f62388f68433d3450e4dac170524f929094cec62d57bf15a93fb",
       "width": 1280,
       "height": 340,
       "renderedElements": [
         {
           "id": "headline",
-          "text": "제출한20명 전원 신청 완료!",
+          "text": "제출한 20명 전원 신청 완료!",
           "box": [
             54,
             150,
@@ -3566,11 +3567,11 @@
           "style": "large",
           "lines": [
             [
-              "제출한20명 전원 신청 완료!"
+              "제출한 20명 전원 신청 완료!"
             ]
           ],
           "cells": [
-            "제출한20명 전원 신청 완료!"
+            "제출한 20명 전원 신청 완료!"
           ],
           "icon": null
         }
@@ -3580,14 +3581,14 @@
       "id": "PV2-G6-media-06-S5-A-MP1",
       "materialId": "PV2-G6-media-06-S5-A",
       "png": "output/expansion-v2-11/media/PV2-G6-media-06-S5-A-MP1.png",
-      "pngHash": "7dfbcd3d8a5e645f2f170f61dea0a60668fc4473ef34a6c9878eaf9904ea7802",
-      "panelDataHash": "677ac7802580e6b52ea5bc72b87097b8f893180b69f805192cd84e9d4d7355c8",
+      "pngHash": "5b316910e191d10766ef8f27296280b35ea197cb82266604aedcf46c9a13d5f7",
+      "panelDataHash": "06a2334ef96482c48f0f267d8dd9be621f18dcdb409c67be68d7aeb39155385a",
       "width": 1280,
       "height": 676,
       "renderedElements": [
         {
           "id": "scope",
-          "text": "참여: 같은12명 / 완료 활동은 같은 기준으로 기록",
+          "text": "참여: 같은 12명 / 완료 활동은 같은 기준으로 기록",
           "box": [
             54,
             150,
@@ -3598,11 +3599,11 @@
           "style": "header",
           "lines": [
             [
-              "참여: 같은12명 / 완료 활동은 같은 기준으로 기록"
+              "참여: 같은 12명 / 완료 활동은 같은 기준으로 기록"
             ]
           ],
           "cells": [
-            "참여: 같은12명 / 완료 활동은 같은 기준으로 기록"
+            "참여: 같은 12명 / 완료 활동은 같은 기준으로 기록"
           ],
           "icon": null
         },
