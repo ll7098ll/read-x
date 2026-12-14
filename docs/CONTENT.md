@@ -9,6 +9,7 @@
 | 교육과정 | `data/curriculum_2022/` | 성취기준·교과 개념·배치 원장·개정 지문 |
 | 개정 읽기 | `data/curriculum_2022/revisions/` | 144지문·432개 수준별 변형·720개 기본 연습 문항 |
 | 확인용 새 글 | `data/curriculum_2022/check_passages/` | 1~6학년 정규 목표 96개 × 독립 확인 B·전이 확인 C = 192편. 모두 초안, 미게시 |
+| 학년별 모의고사 | `webapp/shared/g5-01.mjs`, `webapp/shared/exam-forms/` | 초1~6 수능형 모의고사 1·2회 = 12종·224문항·새 글 확인 60개(2026-12-14). 교사 검토 전 시범 자료로 개발 서버, 체험판, Firebase 모드의 시험 배정에서 쓴다. 원고는 `kit.mjs`의 틀로 쓰고 `node scripts/check-exam-form.mjs shared/exam-forms/g1-01.mjs`처럼 검사한다 |
 | 확장 원고 | `data/content_authoring/` | 제작분별 원고·편집 이력·README. 낱말·문장·짧은 글 중심의 **짧은 연습**이며 학년 수준 읽기 자료로 소개하지 않는다. 이 가운데 109세트를 `short_practice/selection.json`으로 골라 학생 서재의 "국어 짧은 연습"에 싣는다. 원고나 목록을 고치면 `python -X utf8 scripts/build_short_practice.py`를 다시 실행한다 |
 | 표지·상황 그림 | `webapp/src/ui/art.tsx`, `art-extra.tsx` | 직접 그린 SVG. 검수용 `docs/design/art-gallery/index.html` |
 | 교재 전달본 | `output/pilot-v2/`, `output/expansion-v2-*/` | 학생/교사 HTML·활동지·검증 결과. 공개 ZIP은 `scripts/build_workbook_release.py`로 직전 릴리스에 고친 원고를 옮겨 만든다 |

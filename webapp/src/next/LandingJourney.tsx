@@ -92,7 +92,7 @@ function CheckPreview() {
     </Card>
     <div className="lp-pv__col">
       <p className="lp-pv__top"><Chip tone="ink">문해력 모의고사</Chip></p>
-      <BookTile coverText="문해력 모의고사" title="초5 문해력 모의고사 1회" meta="20문항 · 40분" href="#/student/exams" />
+      <BookTile coverText="문해력 모의고사" title="초1~6 문해력 모의고사" meta="학년별 12~24문항 · 20~45분" href="#/student/exams" />
     </div>
   </div>;
 }

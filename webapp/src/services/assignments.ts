@@ -2,22 +2,11 @@ import {
   Timestamp, collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where,
 } from 'firebase/firestore';
 import { auth, db } from './firebase';
-import { miniExamForms } from '../data/miniExams';
-import { miniItems } from './miniExam';
+import { gradeExam, type Answers, type AssignableExam } from './assignableExams';
 import { attemptId, type AssignmentDoc, type AttemptDoc } from '../types/cloud';
 import type { Membership, WithId } from './academy';
-import type { MiniExamForm } from '../types/miniExam';
 
-/** Exams a teacher can give out. They ship inside the app, so their answer keys are not secret. */
-export const assignableExams = miniExamForms;
-export const examForm = (contentId: string): MiniExamForm | undefined => miniExamForms.find(form => form.id === contentId);
-
-export type Answers = Record<string, number>;
-/** Counts correct answers. Runs in the learner's browser, so the stored score is not tamper-proof. */
-export function gradeExam(form: MiniExamForm, answers: Answers) {
-  const items = miniItems(form);
-  return { score: items.filter(({ question }) => answers[question.id] === question.answer).length, maxScore: items.length };
-}
+export { assignableExams, examForm, examItems, gradeExam, gradeMockExams, type Answers, type AssignableExam } from './assignableExams';
 
 const myUid = () => { const uid = auth.currentUser?.uid; if (!uid) throw new Error('signed out'); return uid; };
 const withIds = <T,>(docs: { id: string; data: () => unknown }[]) => docs.map(d => ({ id: d.id, ...(d.data() as T) }));
@@ -62,7 +51,7 @@ export async function openAttempt(academyId: string, assignment: WithId<Assignme
 }
 export const saveAnswers = (academyId: string, assignmentId: string, answers: Answers) =>
   updateDoc(doc(attempts(academyId), attemptId(assignmentId, myUid())), { answers, updatedAt: serverTimestamp() });
-export const submitAttempt = (academyId: string, assignmentId: string, form: MiniExamForm, answers: Answers) =>
+export const submitAttempt = (academyId: string, assignmentId: string, form: AssignableExam, answers: Answers) =>
   updateDoc(doc(attempts(academyId), attemptId(assignmentId, myUid())), {
     answers, ...gradeExam(form, answers), status: 'submitted', submittedAt: serverTimestamp(), updatedAt: serverTimestamp(),
   });

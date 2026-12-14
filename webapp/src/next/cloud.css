@@ -85,6 +85,29 @@
   max-width: var(--passage-measure);
   font-size: var(--fs-17);
   line-height: 1.85;
+  white-space: pre-line; /* 시는 행을 나누어 보여 준다 */
+}
+.cl-passage__label {
+  display: block;
+  font-size: 0.85em;
+  font-weight: 800;
+}
+.cl-passage caption {
+  padding-bottom: var(--s-2);
+  text-align: left;
+  font-weight: 700;
+}
+.cl-scenario {
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-size: var(--fs-small);
+}
+.cl-scenario b {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: var(--fs-13);
+  color: var(--text-2);
 }
 .cl-questions {
   display: flex;

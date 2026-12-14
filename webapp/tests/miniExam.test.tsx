@@ -7,6 +7,7 @@ import { answerMiniQuestion, createMiniAttempt, goalProgress, kstDay, miniHistor
 import { ASSESSMENT_STORAGE_KEY, assessmentStorage, useAssessmentStorageStatus, useStudentAssessment, validateAssessmentSnapshot } from '../src/store/useStudentAssessment';
 import { AssessmentEntryCards, MiniExamPlayer, MiniExamResult, StudentAssessmentHub } from '../src/components/student/StudentAssessmentHub';
 import type { MiniExamAttempt, TransferAttempt } from '../src/types/miniExam';
+import { assignableExams, examForm, examItems, gradeExam, gradeMockExams } from '../src/services/assignableExams';
 import { useCoursewareStore } from '../src/store/useCoursewareStore';
 
 const at = Date.parse('2026-10-15T02:00:00Z');
@@ -169,4 +170,22 @@ test('저장 실패를 알리고 현재 응답을 보존하며 다음 정상 저
   assert.equal(useAssessmentStorageStatus.getState().error, '');
   assert.equal(validateAssessmentSnapshot({attempts:[],remediations:[],checks:[{learnerId:'local-practice',id:'bad',choice:1,evidence:[],fresh:true,startedAt:at,check:{grade:5,paragraphs:[null]}}]}), false);
   clean();
+});
+
+test('배정할 수 있는 시험지는 식별자가 겹치지 않고 정답대로 채점된다', () => {
+  assert.equal(new Set(assignableExams.map(f => f.id)).size, assignableExams.length);
+  assert.equal(assignableExams.length, 14);
+  // 학년마다 1회, 2회 순서로 놓인다.
+  assert.deepEqual(gradeMockExams.map(f => f.id), [1, 2, 3, 4, 5, 6].flatMap(grade => [`g${grade}-01`, `g${grade}-02`]));
+  assert.deepEqual(gradeMockExams.map(f => f.grade), [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
+  for (const f of miniExamForms) assert.equal(examForm(f.id), f);
+  for (const f of assignableExams) {
+    const items = examItems(f);
+    assert.equal(new Set(items.map(i => i.question.id)).size, items.length, f.id);
+    for (const { question: q } of items) assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, q.id);
+    const key = Object.fromEntries(items.map(i => [i.question.id, i.question.answer]));
+    assert.deepEqual(gradeExam(f, key), { score: items.length, maxScore: items.length });
+    assert.deepEqual(gradeExam(f, { ...key, [items[0].question.id]: (items[0].question.answer + 1) % items[0].question.options.length }), { score: items.length - 1, maxScore: items.length });
+    assert.deepEqual(gradeExam(f, {}), { score: 0, maxScore: items.length });
+  }
 });
