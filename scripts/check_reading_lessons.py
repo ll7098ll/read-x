@@ -4,7 +4,7 @@
 기준: docs/PASSAGE_ITEM_AUDIT_AND_REVISION_PLAN_2026-12-10.md 5-1, 6절.
 
 실행:
-  python -I -X utf8 scripts/check_reading_lessons.py              # 6개 학년 파일 전부
+  python -I -X utf8 scripts/check_reading_lessons.py              # 6개 학년 파일 + additions/ 새 글 전부
   python -I -X utf8 scripts/check_reading_lessons.py FILE [FILE]  # 지정한 원고 파일(지문 배열 JSON)만
   --ids ID,ID   지정한 지문만 지문 단위 규칙을 본다(학년 묶음 비율 규칙은 건너뛴다)
   --report      오류가 있어도 종료 코드 0 (현황 보기용)
@@ -219,6 +219,8 @@ def main(argv):
     files = [a for a in argv if a.endswith(".json")]
     if not files:
         files = [str(ROOT / f"data/curriculum_2022/revisions/grade-{g}.json") for g in range(1, 7)]
+        # 2026-12-14 추가 계획의 새 글(옛 기준 원고 없음). 같은 규칙으로 따로 묶어 본다.
+        files += [str(f) for g in range(1, 7) if (f := ROOT / f"data/curriculum_2022/additions/grade-{g}.json").exists()]
     std = standards()
     out = []
     for f in files:

@@ -1,6 +1,58 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+
+const LEVELS=["supported","standard","challenge"];
+
+// 2026-12-14 글·문항 추가 계획 4-2: 옛 기준 원고가 없는 새 정규 수업 글. revisions/와 같은 형식이고
+// data/curriculum_2022/additions/grade-{학년}.json에 둔다. 모두 초안이며 교사 검토 전이다.
+async function readAdditions(revisionDirectory,taken){
+  const directory=path.join(revisionDirectory,"..","additions");
+  const lessons=[];
+  for(let grade=1;grade<=6;grade++){
+    const source=path.join(directory,`grade-${grade}.json`);
+    if(!existsSync(source)) continue;
+    for(const lesson of JSON.parse(await readFile(source,"utf8"))){
+      if(lesson.grade!==grade) throw new Error(`Addition grade mismatch: ${lesson.id}`);
+      if(taken.has(lesson.sourcePassageId)) throw new Error(`Duplicate addition ID: ${lesson.id}`);
+      taken.add(lesson.sourcePassageId);
+      if(lesson.editorialReview?.teacherReview!=="pending" || lesson.addition?.state!=="draft") throw new Error(`Addition must stay a draft: ${lesson.id}`);
+      validateLesson(lesson);
+      lessons.push(lesson);
+    }
+  }
+  return lessons;
+}
+
+function validateLesson(lesson){
+  const core=lesson.layers.supported;
+  if(lesson.questions.length!==5 || LEVELS.some(l=>!lesson.layers[l]?.length)) throw new Error(`Incomplete revision: ${lesson.id}`);
+  for(const q of lesson.questions){
+    if(!q.evidence.length || q.evidence.some(id=>!core.some(p=>p.id===id))) throw new Error(`Missing evidence: ${q.id}`);
+    if(q.responseKind!=="explanation" && (!q.options[q.answer] || q.optionReasons.length!==q.options.length || (q.skill==="새 상황 적용" && !q.scenario))) throw new Error(`Invalid choice question: ${q.id}`);
+  }
+  for(const model of lesson.model) if(!core.find(p=>p.id===model.paragraph)?.text.includes(model.quote)) throw new Error(`Missing model anchor: ${lesson.id}`);
+  for(const [level,questions] of Object.entries(lesson.levelQuestions || {})) {
+    const paragraphs=LEVELS.slice(0,LEVELS.indexOf(level)+1).flatMap(l=>lesson.layers[l]);
+    if(questions.length!==5) throw new Error(`Invalid level tasks: ${lesson.id}`);
+    for(const q of questions) if(q.evidence.some(id=>!paragraphs.some(p=>p.id===id))) throw new Error(`Missing level evidence: ${q.id}`);
+  }
+}
+
+function additionPassage(lesson){
+  const readingVariants=Object.fromEntries(LEVELS.map((level,i)=>[level,LEVELS.slice(0,i+1).flatMap(l=>lesson.layers[l].map(p=>p.text))]));
+  const cut=lesson.concept.indexOf(" · ");
+  if(cut<1) throw new Error(`Invalid concept label: ${lesson.id}`);
+  return {id:lesson.sourcePassageId,version:1,grade:lesson.grade,subject:lesson.concept.slice(0,cut),conceptNames:[lesson.concept.slice(cut+3)],
+    goalIds:lesson.goalIds,standardIds:lesson.standardIds||[],purpose:"practice",title:lesson.title,paragraphs:readingVariants.standard,readingVariants,
+    charCount:readingVariants.standard.join(" ").length,readabilityState:"editorial_draft_not_calibrated",reviewState:"needs_review",publicationState:"unpublished",
+    provenance:{authorship:"본 프로젝트용 신규 집필 초안",date:"2026-12-14",plan:"docs/PASSAGE_ITEM_ADDITION_PLAN_2026-12-14.md",factualReview:"needs_review"},
+    batch:"addition-2026-12-14",origin:"신규 집필",revisedLessonId:lesson.id,editorialReview:lesson.editorialReview,
+    contentHash:createHash("sha256").update(readingVariants.standard.join("\n")).digest("hex"),
+    diagnostic:{purpose:"scaffolded_practice",items:lesson.questions},
+    teacherThinkingModel:{evidenceQuote:lesson.model[0].quote,reasoning:lesson.model[0].thought}};
+}
 
 export async function compileCorpus(root, app) {
   const directory = path.join(root, "data/curriculum_2022/revisions");
@@ -46,8 +98,11 @@ export async function compileCorpus(root, app) {
       teacherThinkingModel:{evidenceQuote:lesson.model[0].quote,reasoning:lesson.model[0].thought}};
   });
   const challengeReplacements=lessons.filter(l=>l.levelQuestions?.challenge).length;
-  const corpus={...baseline,version:2,revisionCoverage:{revised:lessons.length,total:baseline.passages.length,levelVariants:lessons.length*3,practiceQuestions:lessons.length*5,challengeReplacements},passages};
-  await writeFile(path.join(app,"src/data/corpusLessons.generated.json"),JSON.stringify(lessons));
+  const additions=await readAdditions(directory,new Set(lessons.map(l=>l.sourcePassageId)));
+  passages.push(...additions.map(additionPassage));
+  const corpus={...baseline,version:2,revisionCoverage:{revised:lessons.length,total:baseline.passages.length,levelVariants:lessons.length*3,practiceQuestions:lessons.length*5,challengeReplacements},
+    additionCoverage:{added:additions.length,levelVariants:additions.length*3,practiceQuestions:additions.length*5,byGrade:Object.fromEntries([1,2,3,4,5,6].map(g=>[g,additions.filter(l=>l.grade===g).length]))},passages};
+  await writeFile(path.join(app,"src/data/corpusLessons.generated.json"),JSON.stringify([...lessons,...additions]));
   await writeFile(path.join(root,"data/curriculum_2022/passage_corpus.json"),JSON.stringify(corpus,null,2)+"\n");
   return corpus;
 }

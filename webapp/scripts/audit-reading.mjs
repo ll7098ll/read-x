@@ -9,7 +9,8 @@ const corpus = JSON.parse(await readFile(path.join(app, "../data/curriculum_2022
 const baseline = JSON.parse(await readFile(path.join(app,"../data/curriculum_2022/revisions/baseline-v1.json"),"utf8"));
 const revised = JSON.parse(await readFile(path.join(app,"src/data/corpusLessons.generated.json"),"utf8"));
 const passages = corpus.passages.map(p => ({ id: p.id, grade: p.grade, title: p.title,
-  baselineChars: assessPassage(baseline.passages.find(b=>b.id===p.id).paragraphs,p.grade).chars,
+  // 2026-12-14 추가 글은 옛 기준 원고가 없어 기준 분량을 지금 기준글로 센다.
+  baselineChars: assessPassage((baseline.passages.find(b=>b.id===p.id)||p).paragraphs,p.grade).chars,
   assessment: Object.fromEntries(readingLevels.map(l => [l, assessPassage(p.readingVariants[l], p.grade, l)])),
   teacherReview:p.editorialReview.teacherReview,studentCalibration:p.editorialReview.studentCalibration,
   factualSources:p.editorialReview.factualSources,editorialChanges:p.editorialReview.changes }));
@@ -38,7 +39,7 @@ await writeFile(path.join(destination,"corpus-revision-audit.json"),JSON.stringi
   coverage:corpus.revisionCoverage,uniqueQuestionCount:questions.size,
   explanationQuestions:[...questions.values()].filter(q=>q.responseKind==="explanation").length,
   applicationQuestions:[...questions.values()].filter(q=>q.scenario).length,
-  changedPassages:corpus.passages.filter(p=>p.contentHash!==baseline.passages.find(b=>b.id===p.id).contentHash).length,
+  changedPassages:corpus.passages.filter(p=>baseline.passages.some(b=>b.id===p.id&&b.contentHash!==p.contentHash)).length,additionCoverage:corpus.additionCoverage,
   preservedBaseline:"data/curriculum_2022/revisions/baseline-v1.json",byGrade,levelSummary,passages
 },null,2));
 console.table(byGrade);
