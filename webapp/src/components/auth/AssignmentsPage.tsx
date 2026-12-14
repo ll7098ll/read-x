@@ -2,12 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useAcademy } from '../../store/useAcademy';
 import { listClasses, listMembers, readMember, type Membership, type WithId } from '../../services/academy';
 import {
-  assignableExams, createAssignment, deleteAssignment, examForm, listAssignments, listAttemptsForAssignment, listAttemptsOfStudent,
-  openAttempt, saveAnswers, saveFeedback, setResultsReleased, submitAttempt, type Answers,
+  assignableExams, createAssignment, deleteAssignment, examForm, examItems, gradeMockExams, listAssignments, listAttemptsForAssignment, listAttemptsOfStudent,
+  openAttempt, saveAnswers, saveFeedback, setResultsReleased, submitAttempt, type Answers, type AssignableExam,
 } from '../../services/assignments';
-import { miniItems } from '../../services/miniExam';
 import type { AssignmentDoc, AttemptDoc, ClassDoc, MemberDoc } from '../../types/cloud';
-import type { MiniExamForm } from '../../types/miniExam';
 import { Busy, Button, Card, Chip, Dialog, Field, Notice, PageHeader, Select, TableWrap, TextInput, useImmersive } from '../../ui';
 import { CloudShell } from '../../next/shell';
 import '../../next/account.css';
@@ -31,12 +29,12 @@ function useAction() {
 }
 
 /** Answers checked against the key, with explanations. Shown only after the teacher releases results. */
-function ExamResult({ form, attempt }: { form: MiniExamForm; attempt: AttemptDoc }) {
+function ExamResult({ form, attempt }: { form: AssignableExam; attempt: AttemptDoc }) {
   const answers = attempt.answers as Answers;
   return <div className="cl-result">
     <p className="cl-score"><strong className="num">{attempt.score}</strong> / {attempt.maxScore}문항 정답</p>
     {attempt.feedback && <Notice tone="ok" title="선생님 말씀">{attempt.feedback}</Notice>}
-    <ol>{miniItems(form).map(({ passage, question }) => { const choice = answers[question.id]; const correct = choice === question.answer; return <li key={question.id}>
+    <ol>{examItems(form).map(({ passage, question }) => { const choice = answers[question.id]; const correct = choice === question.answer; return <li key={question.id}>
       <p><Chip tone={correct ? 'ok' : choice === undefined ? 'warn' : 'danger'}>{correct ? '정답' : choice === undefined ? '답하지 않음' : '오답'}</Chip> <small>{passage.title}</small></p>
       <p className="cl-result__prompt">{question.prompt}</p>
       {!correct && choice !== undefined && <p className="ac-quiet">내가 고른 답: {question.options[choice]}</p>}
@@ -46,7 +44,7 @@ function ExamResult({ form, attempt }: { form: MiniExamForm; attempt: AttemptDoc
   </div>;
 }
 
-function TakeExam({ academyId, assignment, form, initial, onDone }: { academyId: string; assignment: WithId<AssignmentDoc>; form: MiniExamForm; initial: Answers; onDone: () => void }) {
+function TakeExam({ academyId, assignment, form, initial, onDone }: { academyId: string; assignment: WithId<AssignmentDoc>; form: AssignableExam; initial: Answers; onDone: () => void }) {
   const [answers, setAnswers] = useState<Answers>(initial), [passageIndex, setPassageIndex] = useState(0);
   const [saved, setSaved] = useState<'saved' | 'saving' | 'error'>('saved');
   const { busy, error, run } = useAction();
@@ -65,8 +63,10 @@ function TakeExam({ academyId, assignment, form, initial, onDone }: { academyId:
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => void save(), 1500);
   };
-  const total = miniItems(form).length, answered = Object.keys(answers).length;
+  const total = examItems(form).length, answered = Object.keys(answers).length;
   const passage = form.passages[passageIndex];
+  // 문항 번호는 지문이 바뀌어도 시험지 전체에서 이어진다.
+  const firstNumber = form.passages.slice(0, passageIndex).reduce((count, p) => count + p.questions.length, 0);
   const [confirming, setConfirming] = useState(false);
   // 푸는 동안에는 메뉴를 숨겨 지문과 문항만 보이게 한다.
   useImmersive(true);
@@ -87,10 +87,16 @@ function TakeExam({ academyId, assignment, form, initial, onDone }: { academyId:
     </Dialog>
     <nav className="cl-passages" aria-label="지문">{form.passages.map((p, i) => <Button key={p.id} variant={i === passageIndex ? 'secondary' : 'soft'} aria-current={i === passageIndex} onClick={() => setPassageIndex(i)}>지문 {i + 1}</Button>)}</nav>
     <div className="cl-exam__grid">
-      <Card className="cl-passage" title={passage.title}>{passage.paragraphs.map(p => <p key={p.id}>{p.text}</p>)}</Card>
+      <Card className="cl-passage" title={passage.title}>
+        {passage.paragraphs.map(p => <p key={p.id}>{p.label && <strong className="cl-passage__label">{p.label}</strong>}{p.text}</p>)}
+        {passage.table && <TableWrap label={passage.table.caption}><table className="ui-table"><caption>{passage.table.caption}</caption>
+          <thead><tr>{passage.table.columns.map((column, i) => <th key={i} scope="col">{column}</th>)}</tr></thead>
+          <tbody>{passage.table.rows.map((row, i) => <tr key={i}><th scope="row">{row[0]}</th>{row.slice(1).map((cell, j) => <td key={j}>{cell}</td>)}</tr>)}</tbody>
+        </table></TableWrap>}
+      </Card>
       <div className="cl-questions">{passage.questions.map((q, i) => <Card key={q.id}><fieldset className="cl-question" disabled={busy}>
-        <legend>{i + 1}. {q.prompt}</legend>
-        {q.scenario && <p className="ac-quiet">{q.scenario}</p>}
+        <legend>{firstNumber + i + 1}. {q.prompt}</legend>
+        {q.scenario && <div className="cl-scenario"><b>보기</b><p>{q.scenario}</p></div>}
         {q.options.map((option, choice) => <label className="cl-option" key={choice}>
           <input type="radio" name={q.id} checked={answers[q.id] === choice} onChange={() => choose(q.id, choice)}/><span>{option}</span></label>)}
       </fieldset></Card>)}
@@ -106,7 +112,7 @@ function TakeExam({ academyId, assignment, form, initial, onDone }: { academyId:
 function StudentAssignments({ membership }: { membership: Membership }) {
   const { academyId, member } = membership;
   const [assignments, setAssignments] = useState<WithId<AssignmentDoc>[] | null>(null), [attempts, setAttempts] = useState<WithId<AttemptDoc>[]>([]);
-  const [taking, setTaking] = useState<{ assignment: WithId<AssignmentDoc>; form: MiniExamForm; answers: Answers } | null>(null), [openResult, setOpenResult] = useState('');
+  const [taking, setTaking] = useState<{ assignment: WithId<AssignmentDoc>; form: AssignableExam; answers: Answers } | null>(null), [openResult, setOpenResult] = useState('');
   const { busy, error, run } = useAction();
   const reload = useCallback(async () => {
     const [a, t] = await Promise.all([listAssignments(membership), listAttemptsOfStudent(academyId, member.uid)]);
@@ -178,7 +184,7 @@ function AssignmentResults({ academyId, assignment, students }: { academyId: str
       </tr>; })}
     </tbody></table></TableWrap>}
     {form && !!submitted.length && <><h3 className="ac-h">문항별 정답률 ({submitted.length}명 제출)</h3><ol className="cl-rates">
-      {miniItems(form).map(({ question }) => { const right = submitted.filter(t => (t.answers as Answers)[question.id] === question.answer).length; return <li key={question.id}>
+      {examItems(form).map(({ question }) => { const right = submitted.filter(t => (t.answers as Answers)[question.id] === question.answer).length; return <li key={question.id}>
         <span>{question.prompt}</span><strong className="num">{Math.round(right / submitted.length * 100)}%</strong></li>; })}
     </ol></>}
   </div>;
@@ -206,7 +212,9 @@ function StaffAssignments({ membership }: { membership: Membership }) {
           <fieldset className="ac-set" disabled={busy}>
             <div className="ui-form__row">
               <Field label="반"><Select name="class" required defaultValue=""><option value="" disabled>선택</option>{classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</Select></Field>
-              <Field label="시험지"><Select name="exam" required defaultValue=""><option value="" disabled>선택</option>{assignableExams.map(f => <option key={f.id} value={f.id}>{f.title}</option>)}</Select></Field>
+              <Field label="시험지"><Select name="exam" required defaultValue=""><option value="" disabled>선택</option>
+                {[...new Set(assignableExams.map(f => f.grade))].sort().map(grade => <optgroup key={grade} label={`초${grade}`}>{assignableExams.filter(f => f.grade === grade).map(f => <option key={f.id} value={f.id}>{f.title} · {examItems(f).length}문항</option>)}</optgroup>)}
+              </Select></Field>
             </div>
             <div className="ui-form__row">
               <Field label="제목(비우면 시험지 이름)"><TextInput name="title" maxLength={100}/></Field>
@@ -215,7 +223,9 @@ function StaffAssignments({ membership }: { membership: Membership }) {
             <div className="ui-form__actions"><Button type="submit">배정하기</Button></div>
           </fieldset>
         </form>}
-      <p className="ac-quiet">지금 배정할 수 있는 시험지는 초등 5·6학년용 {assignableExams.length}종입니다.</p>
+      <p className="ac-quiet">{gradeMockExams.length
+        ? `배정할 수 있는 시험지는 초1~6 수능형 모의고사 ${gradeMockExams.length}종(학년마다 1·2회)과 초5·6 미니 모의고사 ${assignableExams.length - gradeMockExams.length}종입니다. 모두 교사 검토 전 시범 자료이니, 배정하기 전에 내용을 살펴봐 주세요.`
+        : `지금 배정할 수 있는 시험지는 초등 5·6학년용 ${assignableExams.length}종입니다.`}</p>
     </Card>
     {!assignments && !error && <Busy label="배정한 시험을 불러오고 있습니다…"/>}
     {assignments && !assignments.length && <Notice>아직 배정한 시험이 없습니다.</Notice>}

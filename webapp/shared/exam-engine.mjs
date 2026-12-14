@@ -1,6 +1,7 @@
 import { upgradeOrganization, canTeachClass, classForStudents, activeAccount, organizationRoute, assignmentEnrollments, hasAssignmentEnrollment } from './organization.mjs';
 import { currentPolicy, publicPolicy, privacyRoute, refreshPrivacy } from './privacy.mjs';
 import { exam, allItems, publicForm, transfers } from './g5-01.mjs';
+import { pilotForms } from './exam-forms/index.mjs';
 import {restrictionIds} from './processing-restrictions.mjs';
 import {scoreAttempt,gradingState,examItemRules,planCorrection,correctionImpact} from './exam-grading.mjs';
 import {ACCESS_META} from './access-meta.mjs';
@@ -58,7 +59,7 @@ function verifyExpectedAnswers(items,expected){
     if(!Object.hasOwn(expected,id)||!validChoice(item,expected[id]))fail(400,'마지막으로 확인한 문항과 선택지를 다시 확인해 주세요.');
 }
 
-export function createExamEngine({ demo = false, allowSetup = true, privacyMode = 'enforced', randomBytes, randomUUID, hash, passwordHash, passwordOK, secureCookie = false, extensionRoute, security, examForms = [exam],commissioning=false,requireLegalDocuments=false,requireLearnerActivation=false } = {}) {
+export function createExamEngine({ demo = false, allowSetup = true, privacyMode = 'enforced', randomBytes, randomUUID, hash, passwordHash, passwordOK, secureCookie = false, extensionRoute, security, examForms = [exam, ...pilotForms],commissioning=false,requireLegalDocuments=false,requireLearnerActivation=false } = {}) {
   const forms = new Map(examForms.map(form => [form.id, form]));
   const cookieName=commissioning?'readx_commissioning':'readx_exam';
   const findForm = (id, version, contentHash) => {
@@ -145,12 +146,19 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
       excluded, reviewedAt: f.reviewedAt, completedAt: f.completedAt, reflection: f.reflection, result: f.completedAt ? { choice: f.choice, evidence: f.evidence, correct: f.correct, answer: t.answer, explanation: t.explanation, expectedEvidence: t.evidence } : null,
       transfer: f.reviewedAt || u.role === 'teacher' ? { id: t.id, title: t.title, text: t.text, prompt: t.prompt, options: t.options } : undefined, fresh: f.fresh, teacherReview: f.teacherReview };
   };
-  const demoAssignment = (s, tenantId, at) => {
-    const people = s.users.filter(u => u.tenantId === tenantId);
-    const a = { id: randomUUID(), tenantId, createdBy: people.find(u => u.role === 'teacher').id,
-      title: '초5 1회차 · 모의고사 체험', form: structuredClone(exam),
-      studentIds: [people.find(u => u.role === 'student').id], opensAt: at - 60000, closesAt: at + 90 * 86400000, createdAt: at };
-    s.assignments.push(a); return a;
+  // 체험에서는 학년마다 첫 회차를 하나씩 미리 배정한다. 나머지 회차는 체험 선생님 화면에서 배정해 볼 수 있다.
+  const demoForms = [...forms.values()].filter((form, i, all) => all.findIndex(other => other.grade === form.grade) === i).sort((a, b) => a.grade - b.grade);
+  const demoAssignments = (s, guest, at) => {
+    const people = s.users.filter(u => u.tenantId === guest.tenantId);
+    // 학년별 시험지가 생기기 전에 만든 체험 기록에는 초5 1회만 배정되어 있다.
+    guest.demoForms ??= s.assignments.some(a => a.tenantId === guest.tenantId) ? [exam.id] : [];
+    for (const form of demoForms) {
+      if (guest.demoForms.includes(form.id)) continue;
+      s.assignments.push({ id: randomUUID(), tenantId: guest.tenantId, createdBy: people.find(u => u.role === 'teacher').id,
+        title: `초${form.grade} 1회차 · 모의고사 체험`, form: structuredClone(form),
+        studentIds: [people.find(u => u.role === 'student').id], opensAt: at - 60000, closesAt: at + 90 * 86400000, createdAt: at });
+      guest.demoForms.push(form.id);
+    }
   };
   const demoUser = (s, req, res, path, method, at) => {
     const role = req.headers['x-readx-demo-role'] || 'student';
@@ -166,8 +174,8 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
       const next = randomBytes(32).toString('hex'); guest = { tenantId, expiresAt: at + 30 * 86400000 };
       s.sessions[hash(next)] = guest;
       res.setHeader('Set-Cookie', `readx_exam_demo=${next}; Path=/api/exam-demo; HttpOnly; SameSite=Strict; Max-Age=2592000${secureCookie ? '; Secure' : ''}`);
-      demoAssignment(s, tenantId, at);
     }
+    demoAssignments(s, guest, at);
     return s.users.find(u => u.tenantId === guest.tenantId && u.role === role);
   };
   const route = (s, req, res, body, at) => {

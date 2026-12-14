@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 학습 | 진단→배치→첫 수업→4주 8회 계획→성취 확인→교사 다음 단계 검토 | [전 학년 학습](ALL_GRADE_LEARNING_IMPLEMENTATION_2026-11-17.md) |
 | 평가 | 진단 172개·성취 확인 288개 과제 전면 개정(AI 집필·검토, 교사 검토 전), 교사/학생 자료 | [개정 기록](ASSESSMENT_EDITORIAL_REVIEW_2026-12-10.md) |
+| 모의고사 | 초1~6 수능형 모의고사 1·2회 12종·224문항(2026-12-14, AI 집필·교사 검토 전). 개발 서버·체험판·Firebase 모드 배정에서 쓰고, 계정 서버의 운영 모드는 승인된 비공개 시험지만 읽는다 | [모의고사 계획](GRADE_MOCK_EXAM_FULL_PRODUCT_PLAN_2026-10-24.md), [변경 기록](../CHANGELOG.md) |
 | 파일럿 | 교사 검수·관찰·문항 분석과 승인 보정의 반별 적용 | [파일럿](CLASSROOM_PILOT_IMPLEMENTATION_2026-11-18.md), [보정 적용](CALIBRATION_APPLICATION_2026-11-18.md) |
 | 서버 | Node.js HTTP + SQLite, 계정·반·배정·제출·결과 공개 | [구조](ARCHITECTURE.md) |
 | 운영 | MFA·초안 보호·접속기록·권리 요청·처리정지·삭제·보존·복구 | [운영 이력](README.md#운영-구현-이력) |

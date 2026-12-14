@@ -8,7 +8,7 @@ import '../../next/exam.css';
 
 const copy = {
   student: { title: '읽은 만큼, 스스로 확인해요', body: '배정된 모의고사를 풀고, 내 답의 근거와 다음 학습을 살펴봐요.', action: '나의 모의고사' },
-  teacher: { title: '수업에서 평가, 다음 지도까지', body: '초5 1회차를 배정하고 문항별 응답을 살펴보세요. 지도 의견은 보호자 리포트로 이어집니다.', action: '모의고사 운영' },
+  teacher: { title: '수업에서 평가, 다음 지도까지', body: '학년에 맞는 회차를 배정하고 문항별 응답을 살펴보세요. 지도 의견은 보호자 리포트로 이어집니다.', action: '모의고사 운영' },
   parent: { title: '아이의 답에서 다음 배움을 찾아요', body: '학생 화면에서 제출한 문항별 결과와 지도 의견, 보충학습 진행을 함께 확인하세요.', action: '자녀 모의고사 리포트' },
 };
 
@@ -36,11 +36,11 @@ export function ExamEntryCard({ role }: { role: ExamRole }) {
   const stats = !data ? [] : role === 'teacher' ? [['배정 회차', data.assignments.length], ['제출 기록', submitted], ['응시 중', active]] : role === 'parent' ? [['공개 리포트', submitted], ['다음 학습', remaining]] : [['배정 회차', data.assignments.length], ['응시 중', active], ['다음 학습', remaining]];
   return <section className="xm-entry" aria-label={`${examRoleLabels[role]} 모의고사 연결`}>
     <div className="xm-entry__copy">
-      <p className="xm-entry__eyebrow"><BookOpenCheck size={18} aria-hidden="true"/>문해력 모의고사{examDemo && " · 초5 1회차"}</p>
+      <p className="xm-entry__eyebrow"><BookOpenCheck size={18} aria-hidden="true"/>문해력 모의고사{examDemo && " · 초1~6"}</p>
       <h2>{text.title}</h2>
       <p>{text.body}</p>
       <div className="xm-entry__facts">
-        {examDemo && <><Chip><BookOpenCheck size={14} aria-hidden="true"/>6개 지문 · 24문항</Chip><Chip><Clock3 size={14} aria-hidden="true"/>45분</Chip></>}
+        {examDemo && <><Chip><BookOpenCheck size={14} aria-hidden="true"/>학년별 12~24문항</Chip><Chip><Clock3 size={14} aria-hidden="true"/>20~45분</Chip></>}
         <Chip><ShieldCheck size={14} aria-hidden="true"/>{examDemo ? "계정 없이 바로 체험" : "계정별 서버 저장"}</Chip>
       </div>
     </div>

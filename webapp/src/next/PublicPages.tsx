@@ -24,7 +24,7 @@ const groups: { id: Exclude<Audience, "all">; title: string; icon: typeof BookOp
     { title: "공통 기초 활동", description: "읽기와 표현에 필요한 기초 활동을 연습해요.", href: `#/student/common/${encodeURIComponent(firstCommon.code)}` },
     { title: "맞춤 보충 연습", description: "읽기에서 어려웠던 부분을 도움을 받으며 다시 살펴요.", href: `#/student/clinic/${encodeURIComponent(firstLesson.slot_id)}` },
     { title: "읽기 출발점 확인", description: "세 문제로 지금 연습할 읽기 목표를 살펴봐요(예시).", href: "#/student/assessment/start" },
-    { title: "문해력 모의고사", description: "답안 저장·제출·성적·문항별 근거와 해설을 확인해요.", href: "#/student/exams" },
+    { title: "문해력 모의고사", description: "초1~6 학년별 시험지로 답안 저장·제출·성적·해설을 확인해요.", href: "#/student/exams" },
     { title: "초5·6 미니 모의고사", description: "짧은 평가와 보충학습, 새로운 글의 확인을 이어가요.", href: "#/student/assessment?view=exams" },
     { title: "목표와 새 글 확인", description: "읽기 목표별 증거와 다음에 확인할 새 글을 살펴요.", href: "#/student/assessment?view=goals" },
     { title: "나의 성적과 학습이력", description: "평가 결과와 날짜별 활동을 돌아보고 내보낼 수 있어요.", href: "#/student/assessment?view=history" },

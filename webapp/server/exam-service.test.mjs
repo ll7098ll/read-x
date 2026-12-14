@@ -312,7 +312,8 @@ test('conflicting answers roll back the final request and the authoritative dead
 test('browser-local demo uses atomic final submission and replay receipts',async()=>{
   const entries=new Map(),client=createLocalExamClient({storage:{getItem:key=>entries.get(key),setItem:(key,value)=>entries.set(key,value)},now:()=>Date.UTC(2026,10,19)});
   const dashboard=await client('/dashboard');
-  const {attempt}=await client(`/assignments/${dashboard.assignments[0].id}/start`,{});
+  // 체험에는 학년마다 한 회차가 배정된다. 이 검사는 초5 1회로 한다.
+  const {attempt}=await client(`/assignments/${dashboard.assignments.find(a=>a.formId==='g5-01').id}/start`,{});
   const id='g5-01-q1',path='/attempts/'+attempt.id+'/submit';
   const request={changes:[{id,choice:2,seq:1}],expectedAnswers:expectedAnswers({[id]:2})};
   const receipt=await client(path,request);

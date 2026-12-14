@@ -262,6 +262,10 @@
   line-height: var(--passage-leading);
   color: var(--text);
 }
+.xm-para,
+.xm-quote {
+  white-space: pre-line; /* 시는 행을 나누어 보여 준다 */
+}
 .xm-para__no {
   font-size: var(--fs-13);
   font-weight: 700;
