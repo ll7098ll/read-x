@@ -456,7 +456,7 @@ export function ObjectArtExtra({ name, title }: { name: ExtraObjectKey; title?: 
 
 /*
  * 표지 소재 대응표. 위에서부터 먼저 맞는 것을 쓴다. 좁은 말을 넓은 말보다 앞에 둔다.
- * 교과 설명문 144편(data/curriculum_2022/passage_corpus.json)의 제목만으로도 모두 소재 표지를 받게 맞췄다.
+ * 교과 설명문 294편(data/curriculum_2022/passage_corpus.json, 개정 144 + 추가 150)의 제목만으로도 모두 소재 표지를 받게 맞췄다.
  * 앱은 "교과 개념 제목"을 이어 붙인 글로 찾으므로, 교과 이름 속 말(예: 순환경제, 기후)이 제목보다 먼저 걸리지 않게 순서를 정했다.
  * 확인: node webapp/scripts/check-cover-coverage.mjs
  */
@@ -523,6 +523,26 @@ export const coverKeywordsExtra: [RegExp, CoverObjectKey][] = [
   [/소화 기관/, "bean"],
   [/달리기/, "whistle"],
   [/난로|에어컨/, "thermometer"],
+  // 2026-12-14 추가한 정규 수업 글 150편(data/curriculum_2022/additions/)
+  [/초침|1시간/, "clock"],
+  [/직각|수직|평행|사각형|원을|합동|각기둥|각뿔|원기둥|원뿔/, "triangle"],
+  [/두 수|짝을 지어|풍선|받아올림|3254|남은 것|약수|배수|탁자|지레|막대/, "blocks"],
+  [/솔방울|회전판|가능성|일정표/, "bars"],
+  [/키를 견주는 낱말|스케치북|넓이/, "ruler"],
+  [/무게/, "gauge"],
+  [/들이|물을 부어/, "beaker"],
+  [/물 아껴/, "droplet"],
+  [/돋보기|렌즈/, "microscope"],
+  [/지층/, "rock"],
+  [/로봇|발명/, "bulb"],
+  [/퍼 나르/, "letter"],
+  [/기침|손 씻기|곰팡이|법은/, "shield"],
+  [/공연|인형극/, "speaker"],
+  [/줄넘기|비석치기|공기놀이|손을 잡고 둥글게/, "whistle"],
+  [/접었다|하회탈|전시회|벽화|홈질|박음질|옷은/, "palette"],
+  [/달력|설날|추석/, "sun"],
+  [/의자|책상/, "pencilcase"],
+  [/급식|차례를 지켜|우리 가족|인사|배려|봉사|있는 그대로|효와 우애|가정일|집 일|몫/, "handshake"],
 ];
 // cover-keywords:end
 

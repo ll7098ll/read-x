@@ -29,13 +29,21 @@ test("분실물 안내 표지는 해당 판본의 첫 시범에만 표시한다"
   assert.doesNotMatch(render(other, initial), cover);
 });
 
-test("144편·432수준의 분량, 근거, 720기본문항과 124편의 도전 교체 문항을 검증한다",()=>{
-  assert.equal(corpusLessons.length,144);
-  assert.deepEqual([1,2,3,4,5,6].map(g=>corpusLessons.filter(l=>l.grade===g).length),[20,20,26,26,26,26]);
+// 2026-12-14 글·문항 추가 계획 4-2의 새 글(옛 기준 원고 없음, version 1)
+const addedLessons=corpusLessons.filter(l=>l.id.startsWith("corpus-v1:A22-"));
+const revisedLessons=corpusLessons.filter(l=>l.version===2);
+
+test("개정 144편과 추가 150편 모두 3수준의 분량, 근거, 기본 문항과 도전 교체 문항을 검증한다",()=>{
+  assert.equal(revisedLessons.length,144);
+  assert.deepEqual([1,2,3,4,5,6].map(g=>revisedLessons.filter(l=>l.grade===g).length),[20,20,26,26,26,26]);
+  assert.deepEqual([1,2,3,4,5,6].map(g=>addedLessons.filter(l=>l.grade===g).length),[28,28,24,24,22,24]);
+  assert.equal(corpusLessons.length,revisedLessons.length+addedLessons.length);
   const uniqueQuestions=new Set<string>();
-  let replacements=0;
+  let replacements=0,addedReplacements=0;
   for(const original of corpusLessons){
-    assert.equal(original.version,2);
+    assert.ok(original.version===2 || (original.version===1 && addedLessons.includes(original)),original.id);
+    if(original.version===1 && original.levelQuestions?.challenge) addedReplacements++;
+    if(original.version===1) continue;
     if(original.levelQuestions?.challenge) replacements++;
     for(const level of readingLevels){
       const lesson=progressiveLessonAtLevel(original,level);
@@ -70,9 +78,34 @@ test("144편·432수준의 분량, 근거, 720기본문항과 124편의 도전 �
     }
   }
   assert.equal(replacements,124);assert.equal(uniqueQuestions.size,867);
+  // 추가 글도 같은 규칙: 3수준 분량 범위, 근거가 보이는 글 안, 선지 수, 시범 인용
+  for(const original of addedLessons){
+    for(const level of readingLevels){
+      const lesson=progressiveLessonAtLevel(original,level);
+      const p=progressivePassage(lesson,level);
+      assert.equal(assessPassage(p.paragraphs.map(p=>p.sentences[0].text),lesson.grade,level).lengthLabel,"분량 범위 안",p.id);
+      assert.deepEqual(lesson.questions.map(q=>q.skill),[...thinkingLadder]);
+      for(const q of lesson.questions){
+        assert.ok(q.evidence.length && q.evidence.every(id=>p.paragraphs.some(p=>p.id===id)),q.id);
+        assert.equal(q.hints.length,3);
+        if(q.responseKind==="explanation") assert.ok(q.rubric && q.rubric.length>=(q.taskKind==="writing"?3:2),q.id);
+        else {
+          assert.equal(q.options.length,lesson.grade<=2?3:lesson.grade<=4?4:5,q.id);
+          assert.equal(new Set(q.options).size,q.options.length,q.id);
+          assert.ok(q.options[q.answer],q.id);
+        }
+      }
+      for(const m of lesson.model) assert.ok(p.paragraphs.find(p=>p.id===m.paragraph)?.sentences[0].text.includes(m.quote),original.id);
+    }
+    assert.ok(original.questions.filter(q=>q.goalAction).length>=1,original.id);
+  }
+  assert.ok(addedReplacements>=addedLessons.filter(l=>l.grade>=2).length);
   // 쓰기 목표 30편은 모두 직접 쓰는 과제가 있다.
-  const writing=corpusLessons.filter(l=>/-EXP-W\d:/.test(l.id));
+  const writing=revisedLessons.filter(l=>/-EXP-W\d:/.test(l.id));
   assert.equal(writing.length,30);
+  const addedWriting=addedLessons.filter(l=>l.goalIds.some(g=>/-W\d$/.test(g)));
+  assert.equal(addedWriting.length,60);
+  for(const l of addedWriting) assert.ok(l.questions.some(q=>q.taskKind==="writing"),l.id);
   for(const l of writing) assert.ok(l.questions.some(q=>q.taskKind==="writing"),l.id);
 });
 
@@ -136,7 +169,7 @@ test("단계별 읽기 학년 선택에는 해당 학년의 모든 개정 지문
   useReadingWorkspace.getState().save("progressive-preferences","grade",6);
   const html=renderToStaticMarkup(<ProgressiveReadingStudio/>);
   for(const l of corpusLessons.filter(l=>l.grade===6)) assert.ok(html.includes(l.title));
-  assert.ok(html.includes("개정 지문 144편"));assert.ok(html.includes("읽기 전략 연습"));
+  assert.ok(html.includes(`교과 읽기 지문 ${corpusLessons.length}편`));assert.ok(html.includes("읽기 전략 연습"));
   useReadingWorkspace.setState({sessions:{},lastSlotId:null});
 });
 

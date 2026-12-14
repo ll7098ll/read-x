@@ -67,7 +67,9 @@ class CurriculumContentTests(unittest.TestCase):
     def test_corpus_retains_originals_and_approval_boundary(self):
         corpus=read('passage_corpus.json')
         self.assertEqual(corpus['counts'],{'newDrafts':48,'legacyDrafts':96,'uniqueTexts':144,'approved':0})
-        self.assertEqual(len({p['contentHash'] for p in corpus['passages']}),144)
+        revised=[p for p in corpus['passages'] if p.get('batch')!='addition-2026-12-14']
+        self.assertEqual(len({p['contentHash'] for p in revised}),144)
+        self.assertEqual(len({p['contentHash'] for p in corpus['passages']}),len(corpus['passages']))
         for p in self.batch:
             self.assertEqual(p['publicationState'],'unpublished')
             self.assertFalse(p['editorialReview']['independentReviewer'])
@@ -82,6 +84,7 @@ class CurriculumContentTests(unittest.TestCase):
         baseline={p['id']:p for p in read('revisions/baseline-v1.json')['passages']}
         self.assertEqual(corpus['revisionCoverage'],dict(revised=144,total=144,levelVariants=432,practiceQuestions=720,challengeReplacements=124))
         for p in corpus['passages']:
+            if p.get('batch')=='addition-2026-12-14':continue
             self.assertEqual(p['version'],2)
             self.assertEqual(p['purpose'],'practice')
             self.assertEqual(p['goalIds'],baseline[p['id']]['goalIds'])
@@ -94,5 +97,30 @@ class CurriculumContentTests(unittest.TestCase):
             self.assertEqual(len(p['diagnostic']['items']),5)
             self.assertEqual(p['editorialReview']['teacherReview'],'pending')
             self.assertEqual(p['editorialReview']['studentCalibration'],'pending')
+
+    def test_added_lessons_are_new_drafts_with_their_own_ids(self):
+        # 2026-12-14 글·문항 추가 계획 4-2: 목표마다 정규 수업 글 3편 이상
+        corpus=read('passage_corpus.json')
+        added=[p for p in corpus['passages'] if p.get('batch')=='addition-2026-12-14']
+        lessons=[l for g in range(1,7) for l in read(f'additions/grade-{g}.json')]
+        self.assertEqual(len(added),len(lessons))
+        self.assertEqual(corpus['additionCoverage']['added'],len(lessons))
+        baseline={p['id'] for p in read('revisions/baseline-v1.json')['passages']}
+        per_goal={}
+        for g in range(1,7):
+            for l in read(f'revisions/grade-{g}.json')+read(f'additions/grade-{g}.json'):
+                for gid in l['goalIds']:per_goal[gid]=per_goal.get(gid,0)+1
+        self.assertEqual(len(per_goal),96)
+        self.assertTrue(all(n>=3 for n in per_goal.values()),{k:v for k,v in per_goal.items() if v<3})
+        for l in lessons:
+            self.assertNotIn(l['sourcePassageId'],baseline)
+            self.assertEqual(l['version'],1)
+            self.assertEqual(l['addition']['state'],'draft')
+            self.assertFalse(l['editorialReview']['independentReviewer'])
+            self.assertEqual(l['editorialReview']['teacherReview'],'pending')
+        for p in added:
+            self.assertEqual(p['publicationState'],'unpublished')
+            self.assertEqual(p['paragraphs'],p['readingVariants']['standard'])
+            self.assertEqual(p['contentHash'],hashlib.sha256('\n'.join(p['paragraphs']).encode()).hexdigest())
 
 if __name__=='__main__':unittest.main()

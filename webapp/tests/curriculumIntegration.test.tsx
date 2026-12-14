@@ -15,12 +15,15 @@ const baselineRoot = existsSync('content-sources') ? 'content-sources/' : '../';
 const baseline = JSON.parse(readFileSync(baselineRoot+'data/curriculum_2022/revisions/baseline-v1.json', 'utf8'));
 const revisions = JSON.parse(readFileSync('src/data/corpusLessons.generated.json', 'utf8'));
 test("통합 자료실은 원본 144편과 각 편집본의 문항, 서로 다른 짝 지문을 보존한다", () => {
-  assert.equal(passages.length, 144);
-  assert.equal(new Set(passages.map((p) => p.id)).size, 144);
-  assert.equal(passages.filter((p) => p.origin === "신규 집필").length, 48);
+  const added = passages.filter((p) => (p as any).batch === "addition-2026-12-14");
+  assert.equal(added.length, 150);
+  assert.equal(passages.length, 144 + added.length);
+  assert.equal(new Set(passages.map((p) => p.id)).size, passages.length);
+  assert.equal(passages.filter((p) => p.origin === "신규 집필").length, 48 + added.length);
   assert.equal(
     passages.reduce((n, p) => n + (p.diagnostic?.items.length || 0), 0),
-    baseline.passages.reduce((n: number, p: CatalogPassage) => n + (revisions.find((r: any) => r.sourcePassageId === p.id)?.questions.length ?? p.diagnostic?.items.length ?? 0), 0),
+    baseline.passages.reduce((n: number, p: CatalogPassage) => n + (revisions.find((r: any) => r.sourcePassageId === p.id)?.questions.length ?? p.diagnostic?.items.length ?? 0), 0)
+      + added.reduce((n, p) => n + (revisions.find((r: any) => r.sourcePassageId === p.id)?.questions.length ?? 0), 0),
   );
   for (const p of passages.filter((p) => p.pairId)) {
     const pair = passages.filter((x) => x.pairId === p.pairId);

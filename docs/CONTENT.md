@@ -8,6 +8,7 @@
 | 초기 슬롯 | `data/item_bank/`, `webapp/src/data/commercialMasterData.json` | 설명문 96 + 공통 기초 36 = 132슬롯. 보관 자료(`archived`)이며 새 수업의 기준으로 쓰지 않는다 |
 | 교육과정 | `data/curriculum_2022/` | 성취기준·교과 개념·배치 원장·개정 지문 |
 | 개정 읽기 | `data/curriculum_2022/revisions/` | 144지문·432개 수준별 변형·720개 기본 연습 문항 |
+| 추가 정규 수업 글 | `data/curriculum_2022/additions/` | 2026-12-14 새로 쓴 150편·450개 수준별 변형·750개 기본 문항. 목표마다 3편 이상이 되게 했다. 모두 초안(교사 검토 전), 학생 서재·자료실에는 보이고 코스에는 연결 전. `check_reading_lessons.py`가 함께 검사한다 |
 | 확인용 새 글 | `data/curriculum_2022/check_passages/` | 1~6학년 정규 목표 96개 × 독립 확인 B·전이 확인 C = 192편. 모두 초안, 미게시 |
 | 학년별 모의고사 | `webapp/shared/g5-01.mjs`, `webapp/shared/exam-forms/` | 초1~6 수능형 모의고사 1·2회 = 12종·224문항·새 글 확인 60개(2026-12-14). 교사 검토 전 시범 자료로 개발 서버, 체험판, Firebase 모드의 시험 배정에서 쓴다. 원고는 `kit.mjs`의 틀로 쓰고 `node scripts/check-exam-form.mjs shared/exam-forms/g1-01.mjs`처럼 검사한다 |
 | 확장 원고 | `data/content_authoring/` | 제작분별 원고·편집 이력·README. 낱말·문장·짧은 글 중심의 **짧은 연습**이며 학년 수준 읽기 자료로 소개하지 않는다. 이 가운데 109세트를 `short_practice/selection.json`으로 골라 학생 서재의 "국어 짧은 연습"에 싣는다. 원고나 목록을 고치면 `python -X utf8 scripts/build_short_practice.py`를 다시 실행한다 |
@@ -21,7 +22,7 @@
 
 같은 날 개정 읽기 144편을 이 계획에 따라 고쳤다. 원고의 원본은 `data/curriculum_2022/revisions/grade-{학년}.json`이다. 고친 뒤에는 `python -I -X utf8 scripts/check_reading_lessons.py`로 검사하고 `webapp`에서 `npm run prepare:content`로 앱 자료를 다시 만든다. 교사 검수와 학생 보정은 아직 하지 않았다.
 
-확인용 새 글은 [폴더 안내](../data/curriculum_2022/check_passages/README.md)와 [검수 대기 목록](../data/curriculum_2022/check_passages/REVIEW_QUEUE.md)을 따르며 `python -I -X utf8 scripts/check_g12_check_passages.py`로 검사한다. `passage_corpus.json`은 바꾸지 않았다. 다음에 만들 글·그림·음성의 범위와 순서는 [글·에셋 추가 계획](CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md)에 제안으로 적었다.
+확인용 새 글은 [폴더 안내](../data/curriculum_2022/check_passages/README.md)와 [검수 대기 목록](../data/curriculum_2022/check_passages/REVIEW_QUEUE.md)을 따르며 `python -I -X utf8 scripts/check_g12_check_passages.py`로 검사한다. `passage_corpus.json`은 바꾸지 않았다. 다음에 만들 글·그림·음성의 범위와 순서는 [글·에셋 추가 계획](CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md)에 제안으로 적었다. 글과 문항을 더 쓰는 범위와 순서(정규 수업 목표당 3편, 확인용 새 글 탑재, 코스 예비 확인, 모의고사 3·4회)는 [글·문항 추가 계획](PASSAGE_ITEM_ADDITION_PLAN_2026-12-14.md)에 있다.
 
 각 제작분 README와 `sets.json`이 원고 범위의 기준이다. 전체 공급 현황은 `output/content-bank-v2/readiness.json`과 [제작 계획](CONTENT_PRODUCTION_PLAN_2026-11-14.md)을 따른다. 원고 존재는 앱 연결·교사 승인·학생 보정 완료를 뜻하지 않는다.
 

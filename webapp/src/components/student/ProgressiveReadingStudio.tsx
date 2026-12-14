@@ -127,7 +127,7 @@ export function ProgressiveReadingStudio() {
         <div className="rd-pick__field"><span>글의 수준</span>
           <Segmented label="글의 수준" value={safeLevel} onChange={setLevel} options={levelOptions}/></div>
       </div>
-      <p className="rd-quiet">개정 지문 144편을 학년과 수준에 맞춰 읽어요. 확인·연결에서 추론·근거 판단·새 보기 적용으로 이어져요.</p>
+      <p className="rd-quiet">교과 읽기 지문 {corpusLessons.length}편을 학년과 수준에 맞춰 읽어요. 확인·연결에서 추론·근거 판단·새 보기 적용으로 이어져요.</p>
     </div>
     {groups.map(group => !!group.cards.length && <section key={group.title} className="rd-shelf" aria-label={group.title}>
       <h2>{group.title}<span className="num">{group.cards.length}</span></h2>
