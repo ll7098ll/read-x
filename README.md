@@ -65,7 +65,7 @@
 | 보호자 | 확인·동의·연결 후 공개된 자녀 결과와 학습 과정 확인 |
 | 원장 | 기관·반·계정·출석·상담, 권리 요청·보존/삭제·접속기록 검토 |
 
-초1~6의 36개 코스·108개 학습 수업 연결·288개 성취 확인 학년판을 제공합니다. 저학년 교사 구두 관찰과 승인 보정 적용을 포함합니다. 이 수량은 교육 효과나 실제 학생 난도 검증 완료를 뜻하지 않습니다.
+초1~6의 36개 코스·108개 학습 수업 연결·288개 성취 확인 학년판과 초1~6 수능형 모의고사 1·2회 12종(224문항, AI 집필·교사 검토 전)을 제공합니다. 저학년 교사 구두 관찰과 승인 보정 적용을 포함합니다. 이 수량은 교육 효과나 실제 학생 난도 검증 완료를 뜻하지 않습니다.
 
 ## 세 가지 실행 방식
 
@@ -75,9 +75,9 @@
 | --- | --- | --- | --- |
 | 정적 체험판 | [GitHub Pages](https://ll7098ll.github.io/read-x/) · `VITE_EXAM_MODE=demo` | 계정 없음. 가상 자료, 브라우저 저장 | 로그인 없이 전체 화면 둘러보기 |
 | 로컬 계정 서버 | `npm run dev` · `npm run serve:exam` | Node.js + SQLite, MFA·권리 요청·복구 포함 | 운영 기능 개발과 검증(기본 모드) |
-| Firebase 서비스 | [read-x.web.app](https://read-x.web.app) · `npm run build:firebase` | Firebase 로그인 + Firestore | 이메일·Google 계정, 학원·반·초대 코드·시험 배정, 기기 간 학습 기록 |
+| Firebase 서비스 | [read-x.web.app](https://read-x.web.app) · `npm run build:firebase` | Firebase 로그인 + Firestore | 이메일·Google 계정, 학원·반·초대 코드·시험 배정(모의고사 12종 + 미니 2종), 기기 간 학습 기록 |
 
-Firebase 서비스의 요금제 화면은 샘플이고 채점은 브라우저에서 이루어집니다. 한계는 [배포 안내](docs/DEPLOYMENT.md#알려진-한계)에 적었습니다.
+Firebase 서비스의 요금제 화면은 샘플이고 채점은 브라우저에서 이루어집니다. 이용조건·개인정보 처리방침(`#/legal`, 1.0)은 게시했으나 법률 검토 전이며, 자세한 한계는 [배포 안내](docs/DEPLOYMENT.md#알려진-한계)에 적었습니다.
 
 ## 빠른 시작
 
@@ -138,17 +138,18 @@ outputs/            교과 자료실 등 일부 앱 빌드 입력
 
 ## 콘텐츠와 검증
 
-초기 132슬롯(설명문 96 + 공통 기초 36), 개정 교과 읽기 144지문(432개 수준별 변형·720개 기본 연습 문항), 국어 확장 원고는 서로 다른 자산입니다. 2026-12-10에 1~6학년 확인용 새 글 192편(독립 확인·전이 확인)을 초안으로 추가했으며, 교사 검수 전이라 앱에 게시하지 않습니다. 각 제작분의 원고·교사용 해설·학생용 자료·편집 이력은 [콘텐츠 안내](docs/CONTENT.md)와 [전체 Markdown 목차](docs/README.md)를 따릅니다.
+초기 132슬롯(설명문 96 + 공통 기초 36), 개정 교과 읽기 144지문(432개 수준별 변형·720개 기본 연습 문항), 추가 정규 수업 글 150편(450개 수준별 변형·750개 기본 문항), 국어 확장 원고(선별 109세트 "국어 짧은 연습" 포함), 학년별 모의고사 12종(초1~6 1·2회, 224문항)은 서로 다른 자산입니다. 2026-12-14에 추가한 정규 수업 글 150편은 모든 정규 목표(96개)가 3편 이상이 되도록 집필했으며, 학생 서재·자료실에는 개정 144편과 함께 총 294편이 보입니다(모두 AI 집필·교사 검토 전, 코스 연결 전). 2026-12-10에 추가한 1~6학년 확인용 새 글 192편(독립 확인·전이 확인)은 교사 검수 전이라 앱에 게시하지 않습니다. 각 제작분의 원고·교사용 해설·학생용 자료·편집 이력은 [콘텐츠 안내](docs/CONTENT.md)와 [전체 Markdown 목차](docs/README.md)를 따릅니다.
 
-루트에서 문서·공개 대상 검사와 교육과정 검사를 실행합니다.
+루트에서 문서·공개 대상 검사와 교육과정·원고 검사를 실행합니다.
 
 ```bash
 python -m pip install -r requirements-test.txt
 python -X utf8 scripts/check_repository.py
+python -X utf8 scripts/check_reading_lessons.py
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-`webapp`의 `npm run build`는 콘텐츠 준비, TypeScript, UI/도메인·서버 검사, 번들 빌드, 외부 자동 리소스·비공개 파일 경계 검사를 포함합니다. Firebase 모드는 `npm run test:rules`(보안 규칙)와 `npm run build:firebase`(번들 검증)로 따로 확인합니다. GitHub Actions에서도 핵심 검사를 실행합니다.
+`webapp`의 `npm run build`는 콘텐츠 준비, TypeScript, UI/도메인·서버 검사, 번들 빌드, 외부 자동 리소스·비공개 파일 경계 검사를 포함합니다. 모의고사 시험지 원고는 `node scripts/check-exam-form.mjs shared/exam-forms/g1-01.mjs`처럼 개별 검사하며, Firebase 모드는 `npm run test:rules`(보안 규칙)와 `npm run build:firebase`(번들 검증)로 따로 확인합니다. GitHub Actions에서도 핵심 검사를 실행합니다.
 
 ### 공개 교재 설치
 새 체크아웃에서 앱을 빌드하려면 [교재 릴리스](https://github.com/ll7098ll/read-x/releases/tag/workbooks-2026-12-12b)의 ZIP을 내려받으세요. ZIP의 SHA-256은 `5063252418e5b4102f4e1cf9784fd614dc59f884f389954ee4cb11d2d5fbb189`입니다. 아래 명령은 저장소 루트에서 실행합니다.

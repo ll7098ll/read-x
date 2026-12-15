@@ -1,6 +1,6 @@
 # 현재 시스템 구조
 
-기준일: 2026-12-10. 저장소 코드의 현재 구조다.
+기준일: 2026-12-14. 저장소 코드의 현재 구조다.
 
 ```mermaid
 flowchart TD
@@ -28,11 +28,11 @@ flowchart TD
 | `webapp/src/components/auth/` | Firebase 모드의 로그인·프로필·내 학원·시험·요금제 화면 |
 | `webapp/src/services/firebase.ts`, `academy.ts`, `assignments.ts`, `cloudSync.ts`, `src/store/useAuth.ts` | Firebase 초기화, 학원·반·초대, 시험 배정·응시, 학습 기록 동기화, 로그인 상태 |
 | `webapp/src/store/`, `src/services/` | 상태·학습 로직·API·기기 초안 |
-| `webapp/server/` | 계정·평가·수업·권리·접속기록·복구와 CLI |
-| `webapp/shared/` | 서버/체험판 공유 도메인·평가 자료 |
-| `webapp/scripts/` | 콘텐츠 준비·검사·운영 준비 검증 |
+| `webapp/server/` | 계정·평가·수업·권리·접속기록·복구, 시험지 원고 검사(`exam-form-rules.mjs`)와 CLI |
+| `webapp/shared/` | 서버/체험판 공유 도메인·평가 자료·초1~6 학년별 모의고사 12종(`exam-forms/`) |
+| `webapp/scripts/` | 콘텐츠 준비(`compile-corpus.mjs`)·시험지 원고 검사(`check-exam-form.mjs`)·운영 준비 검증 |
 | `firebase.json`, `firestore.rules`, `firestore.indexes.json`, `webapp/tests/rules/` | Hosting·Firestore 설정, 보안 규칙과 규칙 테스트 |
-| `data/`, `scripts/` | 원고·교육과정·생성/편집/검수 파이프라인 |
+| `data/`, `scripts/` | 원고·교육과정·생성/편집/검수 파이프라인 (`revisions/`, `additions/`, `check_passages/`) |
 | `output/`, `outputs/` | 교재·리포트·브랜드 전달본·일부 빌드 입력 |
 
 기본 개발은 Vite의 `vite-exam-plugin.mjs`가 API를 제공한다. 빌드 뒤 `server/start.mjs`는 `dist/`와 `/api/exam/`을 함께 제공한다. `VITE_EXAM_MODE=demo`는 가상 로컬 클라이언트를 사용한다.
