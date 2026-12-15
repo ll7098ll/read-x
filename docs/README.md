@@ -1,6 +1,6 @@
 # Read X 문서 목차
 
-정리 기준: 2026-12-10. 현재 안내 → 세부 구현 → 날짜별 기록 순서로 읽습니다. 날짜별 문서는 당시 상태를 보존하며 최신 코드의 완료 증거로 일괄 해석하지 않습니다.
+정리 기준: 2026-12-14. 현재 안내 → 세부 구현 → 날짜별 기록 순서로 읽습니다. 날짜별 문서는 당시 상태를 보존하며 최신 코드의 완료 증거로 일괄 해석하지 않습니다.
 
 [프로젝트 README](../README.md) · [최신 현황](PROJECT_STATUS.md) · [실행 방법](DEVELOPMENT.md) · [공개 계획](GITHUB_PUBLICATION_PLAN_2026-11-18.md)
 
@@ -16,6 +16,8 @@
 - [Read X 메인페이지 계획](<MAIN_PAGE_INTRO_PLAN_2026-12-10.md>) — `docs/MAIN_PAGE_INTRO_PLAN_2026-12-10.md`
 - [글·에셋 추가 계획](<CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md>) — `docs/CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md`
 - [지문·문항 전체 검수와 보완·수정 계획](<PASSAGE_ITEM_AUDIT_AND_REVISION_PLAN_2026-12-10.md>) — `docs/PASSAGE_ITEM_AUDIT_AND_REVISION_PLAN_2026-12-10.md`
+- [글·문항 추가 계획 (2026-12-14)](<PASSAGE_ITEM_ADDITION_PLAN_2026-12-14.md>) — `docs/PASSAGE_ITEM_ADDITION_PLAN_2026-12-14.md`
+- [추가 정규 수업 글 (목표당 3편, 150편)](<../data/curriculum_2022/additions/README.md>) — `data/curriculum_2022/additions/README.md`
 - [확인용 새 글 (독립 확인 B · 전이 확인 C)](<../data/curriculum_2022/check_passages/README.md>) — `data/curriculum_2022/check_passages/README.md`
 - [확인용 새 글 검수 대기 목록](<../data/curriculum_2022/check_passages/REVIEW_QUEUE.md>) — `data/curriculum_2022/check_passages/REVIEW_QUEUE.md`
 

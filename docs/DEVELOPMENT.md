@@ -1,6 +1,6 @@
 # 개발 환경과 검증
 
-기준일: 2026-12-10. 앱 명령은 `webapp/`에서 실행한다.
+기준일: 2026-12-14. 앱 명령은 `webapp/`에서 실행한다.
 
 ## 요구 환경과 설치
 
@@ -63,9 +63,11 @@ npm run dev:firebase   # --mode firebase-emulator 개발 서버
 | 위치 | 명령 | 범위 |
 | --- | --- | --- |
 | 루트 | `python -X utf8 scripts/check_repository.py` | 공개 대상·비밀 패턴·Markdown 상대 링크 |
+| 루트 | `python -I -X utf8 scripts/check_reading_lessons.py` | 개정 읽기 144편 + 추가 정규 수업 글 150편 원고·문항 검사 |
 | webapp | `npm run build` | 콘텐츠 준비→TypeScript→UI/도메인→서버→Vite→경계 검사 |
 | webapp | `npm test` | UI·학습 도메인 검사 |
 | webapp | `npm run test:exam` | 계정·학습·보안·복구 서버 검사 |
+| webapp | `node scripts/check-exam-form.mjs shared/exam-forms/g1-01.mjs` | 학년별 모의고사 시험지 원고 규격·분포·발문 검사 |
 | webapp | `npm run test:rules` | Firestore 보안 규칙 검사(에뮬레이터 자동 실행, Java 필요) |
 | webapp | `npm run build:firebase` | Firebase 모드 빌드와 번들 검증(실제 설정 포함, 에뮬레이터 연결 없음) |
 | 루트 | `python -X utf8 -m unittest discover -s tests -v` | 교육과정·원문 근거·매체 전달 검사 |
