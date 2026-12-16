@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Plus } from "lucide-react";
+import { firebaseMode } from "../services/appMode";
 import {
   Avatar, Button, Card, Chip, Drawer, EmptyState, Field, FilterChips, KeyValues, Meter, Notice, PageHeader, SampleMark, SearchField, Segmented,
   Select, Tabs, TextArea, useToast,
@@ -373,6 +374,8 @@ export function TeacherReports() {
       {sampleNote}
       <a className="ui-btn ui-btn--ghost" href="#/teacher/class"><ArrowLeft size={18} />반·학생</a>
     </>} />
+    {firebaseMode && <Notice tone="info" action={<a className="ui-btn ui-btn--primary" href="#/reports">실제 리포트 열기<ArrowRight size={18} /></a>}
+      title="이 화면은 예시입니다">학원 학생들이 계정에 남긴 읽기 기록과 모의고사로 센 리포트는 따로 있어요.</Notice>}
     <TeacherQuantifiedReport />
     <Notice action={<a className="ui-btn ui-btn--soft" href="#/teacher/responses/mine">실제 기록 보기<ArrowRight size={18} /></a>}
       title="이 브라우저에서 직접 쓴 기록은 따로 있어요">학생 화면에서 읽고 쓴 실제 기록과 그 과정 리포트는 검토 화면에서 볼 수 있어요.</Notice>

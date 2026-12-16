@@ -412,6 +412,18 @@
   font-weight: 600;
   color: var(--text-2);
 }
+.fr-lead { margin: 0; font-size: var(--fs-17); }
+.fr-facts { margin: 0; padding-left: var(--s-5); display: grid; gap: var(--s-1); }
+.fr-status { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--s-2) var(--s-5); }
+.fr-status li { display: flex; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) 0; border-bottom: 1px solid var(--line-soft); }
+.fr-question { margin: 0; font-size: var(--fs-17); font-weight: 700; }
+.ac-statlink { display: block; color: inherit; text-decoration: none; border-radius: var(--r-card); }
+.ac-statlink:hover .ui-stat, .ac-statlink:focus-visible .ui-stat { box-shadow: inset 0 0 0 2px var(--action); }
+.ac-charts3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--s-6);
+}
 .ac-two {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
@@ -481,6 +493,18 @@
 }
 
 @media print {
+  @page { size: A4; margin: 14mm; }
+  .fr-report + .fr-report { break-before: page; }
+  .fr-report .ui-card { break-inside: avoid; }
+  .fr-has-report > :not(.ac-meta):not(#overview-family), body:has(.fr-has-report) .fr-print-skip { display: none !important; }
+  .fr-report .ui-chart__legend { font-size: var(--fs-13); }
+  /* A4 한두 쪽: 카드 여백과 그림 높이를 줄인다. 숫자와 글은 그대로다. */
+  .fr-reports, .fr-report { gap: var(--s-3); }
+  .fr-report .ui-card { padding: var(--s-3) var(--s-4); box-shadow: none; border: 1px solid var(--line); gap: var(--s-2); }
+  .fr-report .ui-chart { gap: var(--s-2); }
+  .fr-report .ui-stairs__cell { min-height: 22px; }
+  .fr-report .ui-stats .ui-stat { padding: var(--s-2) var(--s-3); }
+  .fr-report .ui-fbar { gap: var(--s-1) var(--s-3); }
   .ac-stack .ui-tablewrap {
     overflow: visible;
   }
@@ -495,3 +519,6 @@
     box-shadow: inset 0 0 0 1px var(--line);
   }
 }
+
+/* 학생 상세의 작은 제목(9단계) */
+.ac-subhead{font-size:var(--text-md,1rem);font-weight:700;margin:0 0 8px}

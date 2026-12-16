@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {randomUUID} from 'node:crypto';
 import {createLearningService} from './learning-service.mjs';
-import {placementForm,placementFormAtVersion,publicForm,courseLessons,recommend} from './placement-content.mjs';
-import {calibratedRecommendation,rankedChecks,checkSelectionComparison} from './calibration-application.mjs';
+import {placementForm,placementFormAtVersion,publicForm,courseLessons,recommend,branchFor} from './placement-content.mjs';
+import {calibratedRecommendation,calibratedBranch,rankedChecks,checkSelectionComparison} from './calibration-application.mjs';
 const checks={difficulty:true,answer:true,evidence:true,explanation:true};
 function fixture(t){
  const db=new DatabaseSync(':memory:'),service=createLearningService({db,randomUUID});t.after(()=>db.close());let at=Date.UTC(2026,10,18);
@@ -40,13 +40,20 @@ test('unconfigured classrooms retain the exact original forms and calculations',
  const f=fixture(t),s=f.students[20],r=f.call(s,'/learning/placement/start',{grade:1}).placement;assert.deepEqual(r.form,publicForm(placementForm(1)));assert.equal('calibrationContext'in r,false);
  assert.deepEqual(calibratedRecommendation(placementForm(3),{}),recommend(placementForm(3),{}));
 });
-test('approved, current samples change actual diagnostic order and branch, with private before/after comparison',t=>{
+test('approved, current samples change actual diagnostic order and keep a private before/after branch comparison',t=>{
  const f=fixture(t);f.seed();f.configure();const s=f.students[20];let r=f.call(s,'/learning/placement/start',{grade:1}).placement;
  assert.notDeepEqual(r.form.questions.map(q=>q.id),placementForm(1).questions.map(q=>q.id));
  for(const q of r.form.questions)for(const key of ['pilotCalibration','applicationItemKey','applicationItemHash'])assert.equal(key in q,false);
  const common=r.form.questions;r=f.answerPhase(s,r,true);assert.equal(r.branch,'extend');assert.deepEqual(r.form.questions.slice(0,common.length),common);
- const teacher=f.teacherPlacement(s);assert.equal(teacher.applicationComparison.common.baselineBranch,'support');assert.equal(teacher.applicationComparison.common.appliedBranch,'extend');assert.equal('applicationComparison'in r,false);assert.equal('branchForms'in r,false);
+ // 판본 6은 공통 단계 전체 정답 수로 가르므로 낱말 한 문항 오답은 보정 전에도 어려운 글이다.
+ const teacher=f.teacherPlacement(s);assert.equal(teacher.applicationComparison.common.baselineBranch,'extend');assert.equal(teacher.applicationComparison.common.appliedBranch,'extend');assert.equal('applicationComparison'in r,false);assert.equal('branchForms'in r,false);
  r=f.answerPhase(s,r);assert.ok(f.teacherPlacement(s).applicationComparison.result.profiles.some(p=>p.appliedCount>0));
+});
+test('in g16-placement-6, bounded offsets count toward the common-stage total and per-skill misses',()=>{
+ const qs=Array.from({length:12},(_,n)=>({id:'c'+n,skill:['words','evidence','connect','interpret','evaluate','integrate'][n%6],options:['맞음','다름','아님','모름','없음'],answer:0,pilotCalibration:{scoreOffset:.15}})),form={grade:5,version:'g16-placement-6',branch:null,questions:qs};
+ const answers=Object.fromEntries(qs.map((q,n)=>[q.id,{choice:n<7?0:1}]));
+ assert.equal(branchFor(form,answers),'support');assert.equal(calibratedBranch(form,answers),'extend');
+ assert.equal(calibratedBranch({...form,questions:qs.map(q=>({...q,pilotCalibration:undefined}))},answers),'support');
 });
 test('bounded difficulty offsets can change the actual recommended course without inventing counterfactual answers',()=>{
  const qs=['words','words','words','evidence','connect'].map((skill,n)=>({id:String(n),skill,options:['맞음','다름'],answer:0,...(n===0?{pilotCalibration:{scoreOffset:.15}}:{})})),form={grade:3,version:'g16-placement-3',questions:qs};
@@ -63,7 +70,7 @@ test('sufficient calibration changes real check selection and survives class dis
 test('19 current independent samples retain the original criteria even when the saved approval says 20',t=>{
  const f=fixture(t);f.seed();f.configure();f.students[0].active=false;const s=f.students[20],p=f.call(f.teacher,'/learning/calibration/preview',{studentId:s.id,grade:1});
  assert.equal(p.context.active,false);assert.ok(p.context.fallback.filter(r=>r.reason==='insufficient_sample').length>=4);
- let r=f.call(s,'/learning/placement/start',{grade:1}).placement;assert.deepEqual(r.form,publicForm(placementForm(1)));r=f.answerPhase(s,r,true);assert.equal(r.branch,'support');
+ let r=f.call(s,'/learning/placement/start',{grade:1}).placement;assert.deepEqual(r.form,publicForm(placementForm(1)));r=f.answerPhase(s,r,true);assert.equal(r.branch,'extend');
 });
 test('started diagnostics pin approved samples and both branch forms; later sample loss affects only new attempts',t=>{
  const f=fixture(t);f.seed();f.configure();const s=f.students[20];let r=f.call(s,'/learning/placement/start',{grade:1}).placement;const old=f.teacherPlacement(s).calibrationContext.digest;f.students[0].active=false;

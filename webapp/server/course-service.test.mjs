@@ -11,7 +11,7 @@ import { placementForm, placementFormAtVersion, publicForm, legacyPlacementForm,
 import { DatabaseSync } from 'node:sqlite';
 import {randomUUID} from 'node:crypto';
 const lessons=JSON.parse(readFileSync(new URL('../src/data/corpusLessons.generated.json',import.meta.url)));
-import {gradeProfiles,learningGrades} from '../shared/learning-config.mjs';
+import {gradeProfiles,learningGrades,legacyFirstCourseLessons} from '../shared/learning-config.mjs';
 const password='Course-Testing-2026!';
 async function fixture(t,grade=3,course='connect',oralPlacement=false){
  const dir=mkdtempSync(join(tmpdir(),'readx-course-'));let at=Date.now(),server,service;
@@ -266,4 +266,114 @@ for(const version of ['g16-placement-3','g16-placement-4'])test(`${version} 응�
  assert.equal(c.content.id,bank[0].id);assert.deepEqual(c.content.options,bank[0].options);
  const submitted=(await f.student('/learning/course/check/submit',{checkId:c.id,revision:0,answer:{choice:bank[0].answer,evidence:bank[0].evidence,reason:'당시 자료의 근거로 설명했습니다.'}})).check;
  assert.equal(submitted.choiceMatch,true);assert.equal(submitted.evidenceMatch,true);assert.equal((await f.student('/learning/course')).course.plan.policyVersion,'g16-course-3');
+});
+
+test('g16-course-5: 새 첫 수업으로 배치하면 새 판본, 그 전에 옛 첫 수업으로 배치한 학생은 g16-course-4 자료로 첫 계획을 시작한다',async t=>{
+ const grade=3,course='connect',legacy=legacyFirstCourseLessons[grade][course],ids=v=>courseBundle(grade,course,lessons,{version:v}).training.map(l=>l.id);
+ assert.notEqual(legacy,courseLessons[grade][course]);
+ const fresh=await fixture(t,grade,course),now=(await fresh.initialize()).plan;
+ assert.equal(now.policyVersion,'g16-course-5');assert.deepEqual(now.training.map(x=>x.lessonId),ids('g16-course-5'));
+ const f=await fixture(t,grade,course),db=new DatabaseSync(f.dbPath);
+ const prow=db.prepare('SELECT id,body FROM learning_placements').get(),placement=JSON.parse(prow.body);placement.decision.lessonId=legacy;
+ db.prepare('UPDATE learning_placements SET body=? WHERE id=?').run(JSON.stringify(placement),prow.id);
+ // 저장 열쇠는 '기관:ID'다. 옛 첫 수업으로 내 준 과제처럼 바꾼다.
+ const arow=db.prepare("SELECT id,body FROM learning_assignments WHERE id LIKE '%:'||?").get(placement.assignmentId),assignment=JSON.parse(arow.body);
+ if('lessonId'in assignment)assignment.lessonId=legacy;if(assignment.lesson)assignment.lesson={...assignment.lesson,...lessons.find(l=>l.id===legacy)};
+ db.prepare('UPDATE learning_assignments SET body=? WHERE id=?').run(JSON.stringify(assignment),arow.id);db.close();
+ const old=(await f.initialize()).plan;
+ assert.equal(old.policyVersion,'g16-course-4');assert.deepEqual(old.training.map(x=>x.lessonId),ids('g16-course-4'));
+ assert.equal(old.training[0].assignmentId,placement.assignmentId);
+});
+test('교사 대시보드(/overview teacher): 진단 지도·코스 계단·확인 흐름·기능별 수행을 실제 기록으로, 보호자에게는 없음',async t=>{
+ const f=await fixture(t,3,'connect'),c=await f.initialize();
+ for(const tr of c.plan.training.slice(0,2))await train(f,tr.assignmentId);
+ await check(f,c.plan,'independent');
+ await f.tick(1);await check(f,c.plan,'independent',{wrong:true});
+ await f.tick(1);await check(f,c.plan,'independent',{review:false});
+ const o=(await f.teacher('/overview',{})).teacher;
+ assert.ok(o,'교사 구역이 있다');
+ const row=o.diagnosis.find(r=>r.studentId===f.studentId);
+ assert.deepEqual(Object.keys(row.cells),['words','evidence','connect','interpret','evaluate','integrate']);
+ assert.ok(Object.values(row.cells).filter(Boolean).every(c=>c.denominator>0&&['secure','check','practice'].includes(c.status)));
+ assert.equal(row.status,'provisional');
+ assert.deepEqual(o.courses.counts.connect,[0,1,0,0],'독립 확인을 시작했으니 혼자 확인 단계');
+ const pos=o.courses.positions.find(p=>p.studentId===f.studentId);
+ assert.equal(pos.course,'connect');assert.equal(pos.recheck,true,'가장 최근 검토된 확인이 오답');
+ const flow=o.checks.find(v=>v.studentId===f.studentId);
+ assert.deepEqual(flow.items.map(i=>i.outcome),['success','fail','pending']);
+ assert.deepEqual(flow.independent,{numerator:1,denominator:2,percent:50});
+ assert.equal(o.todo.reviewWaiting>=1,true,'검토 전 확인 1건');assert.equal(o.todo.recheck,1);assert.equal(o.todo.placementWaiting,0);
+ assert.equal(o.skillPerformance.length,6);assert.equal(o.skillPerformance[0].firstChoice.denominator,0,'어휘·문장은 수업 문항으로 재지 않는다');
+ assert.ok(o.skillPerformance.some(s=>s.firstChoice.denominator>0));
+ const h=o.help;assert.equal(h.aloneRight>0&&h.aloneWrong===0&&h.helpedRight===0,true);
+ const checksWeek=o.weekly.filter(w=>w.independentChecks);assert.equal(checksWeek.reduce((n,w)=>n+w.independentChecks.denominator,0),2,'검토 끝난 독립 확인만 센다');
+ assert.ok(o.weekly.some(w=>w.firstEvidence.denominator>0),'주차별 첫 근거가 수업 기록과 이어진다');
+ assert.ok(!JSON.stringify(o).match(/rank|percentile|composite/i));
+ assert.equal('teacher' in await f.parent('/overview',{}),false);
+ assert.equal('teacher' in await f.student('/overview',{}),false);
+ const one=(await f.teacher('/overview',{studentId:f.studentId})).teacher;assert.deepEqual(one.diagnosis.map(r=>r.studentId),[f.studentId]);
+});
+test('학부모·학생 리포트(/overview family): 보호자는 공개한 기록과 승인한 시작점의 상태 말만, 학생은 자기 확인 흐름까지',async t=>{
+ const f=await fixture(t,3,'connect'),c=await f.initialize();
+ const runs=[];
+ for(const [n,tr] of c.plan.training.slice(0,2).entries()){
+  const d=await f.student(`/learning/assignments/${tr.assignmentId}/start`,{}),run=structuredClone(d.run),qs=d.lesson.levelQuestions?.[d.assignment.level]||d.lesson.questions;
+  for(const q of qs){const choice=q.responseKind==='explanation'?null:q.answer,s=(id,reason)=>({id,choice,evidence:q.evidence,reason,hintLevel:0});
+   run.responses[q.id]={choice,evidence:q.evidence,reason:'고친 설명: 두 문단을 이어 보니 까닭이 보입니다.',hintLevel:0,revealed:false,submissions:[s('a-'+q.id,'처음 설명입니다.'),s('b-'+q.id,'고친 설명: 두 문단을 이어 보니 까닭이 보입니다.')]};}
+  const saved=await f.student(`/learning/runs/${d.id}/save`,{revision:d.revision,mutationId:'m'+n,run,writing:'정리했습니다.'});await f.student(`/learning/runs/${d.id}/submit`,{revision:saved.revision});
+  runs.push({id:d.id,qs});
+ }
+ // 첫 수업만 보호자에게 공개한다.
+ const {id,qs}=runs[0],reviews=Object.fromEntries(qs.map(q=>[q.id,{outcome:'success',note:'근거와 설명이 적절합니다.'}]));
+ const draft=await f.teacher(`/learning/runs/${id}/review`,{revision:(await f.teacher(`/learning/runs/${id}`)).revision,reviews,note:'두 문단을 잇는 설명이 좋아졌어요.'});
+ await f.teacher(`/learning/runs/${id}/review`,{revision:draft.revision,reviews,note:'두 문단을 잇는 설명이 좋아졌어요.',publish:true});
+ await check(f,c.plan,'independent');await f.tick(1);await check(f,c.plan,'independent',{review:false});
+ const p=(await f.parent('/overview',{})).family;
+ assert.equal(p.length,1);const kid=p[0];
+ assert.equal(kid.readCount,1,'공개한 수업만');assert.equal(kid.grade,3);
+ assert.equal(kid.start.course,'connect');assert.equal(kid.position.course,'connect');assert.equal(kid.position.stage,1);
+ assert.deepEqual([kid.independent.numerator,kid.independent.denominator],[1,1],'검토한 확인만');
+ assert.deepEqual(kid.checks,[],'보호자에게 확인 흐름의 글·답은 없다');
+ assert.ok(kid.skills.every(s=>!('correct'in s)&&!('total'in s)&&typeof s.statusWord==='string'));
+ assert.equal(kid.changed.first,'처음 설명입니다.');assert.equal(kid.changed.teacherNote,'두 문단을 잇는 설명이 좋아졌어요.');
+ assert.ok(kid.next.homeQuestion.length>10);
+ assert.ok(!JSON.stringify(kid).match(/"(answer|evidence|options|correct|total)":|rank|percentile/));
+ const me=(await f.student('/overview',{})).family[0];
+ assert.equal(me.readCount,2,'학생은 자기 제출 기록');assert.deepEqual(me.checks.map(c=>c.outcome),['success','pending']);
+ assert.equal(me.band,'middle');assert.ok(me.evidenceFound>0);
+ assert.equal('family' in await f.teacher('/overview',{}),false);
+});
+test('9단계: 성취 확인의 머문 시간·설명 4기준·고른 오답 유형이 교사 대시보드에 모인다',async t=>{
+ const f=await fixture(t,3,'connect'),c=await f.initialize();
+ const sec=async n=>f.tick(n*1000/86400000);
+ for(const tr of c.plan.training.slice(0,2))await train(f,tr.assignmentId);
+ const started=await f.student('/learning/course/check/start',{planId:c.plan.id,purpose:'independent'}),a=started.check;
+ const L='11111111-1111-4111-8111-111111111111',M='22222222-2222-4222-8222-222222222222';
+ await assert.rejects(f.student('/learning/course/check/pulse',{checkId:a.id,lease:'x',active:true}),/활동 상태/);
+ await f.student('/learning/course/check/pulse',{checkId:a.id,lease:L,active:true});
+ await sec(5);assert.equal((await f.student('/learning/course/check/pulse',{checkId:a.id,lease:L,active:true})).times[a.id],5000);
+ assert.equal((await f.student('/learning/course/check/pulse',{checkId:a.id,lease:M,active:true})).leaseBusy,true,'다른 화면은 시간을 쌓지 못한다');
+ await sec(60);assert.equal((await f.student('/learning/course/check/pulse',{checkId:a.id,lease:L,active:true})).times[a.id],5000,'긴 간격은 더하지 않는다');
+ await sec(5);await f.student('/learning/course/check/pulse',{checkId:a.id,lease:L,active:false});
+ await sec(5);assert.equal((await f.student('/learning/course/check/pulse',{checkId:a.id,lease:L,active:true})).times[a.id],10000,'쉬는 중이던 간격은 더하지 않는다');
+ const view=(await f.student('/learning/course')).course;
+ assert.equal(JSON.stringify(view).includes(L),false,'화면 표지는 돌려주지 않는다');
+ const bundle=courseBundle(3,'connect',lessons),content=bundle.checks.find(x=>x.id===a.content.id);
+ const wrong=(content.answer+1)%content.options.length;
+ const submitted=await f.student('/learning/course/check/submit',{checkId:a.id,revision:a.revision,answer:{choice:wrong,evidence:content.evidence,reason:'본문의 정보를 근거로 판단을 설명합니다.'}});
+ const base={studentId:f.studentId,checkId:a.id,revision:submitted.check.revision,outcome:'needs_support',note:'다른 문단의 정보를 골랐습니다.'};
+ await assert.rejects(f.teacher('/learning/course/check/review',{...base,rubric:[2,2,3,0]}),/4기준/);
+ await assert.rejects(f.teacher('/learning/course/check/review',{...base,rubric:[2,2,2]}),/4기준/);
+ await f.teacher('/learning/course/check/review',{...base,rubric:[2,1,0,1]});
+ const o=(await f.teacher('/overview',{})).teacher;
+ const ex=o.explanations.find(v=>v.studentId===f.studentId);
+ assert.equal(ex.reviewed,1);assert.equal(ex.average,4);assert.deepEqual(ex.criterionAverages,[2,1,0,1]);
+ const time=o.activeTime.find(v=>v.studentId===f.studentId);
+ assert.deepEqual(time.checks,{medianMs:10000,groups:1});assert.equal(time.placement.groups,0,'진단 시간 기록 전');
+ assert.equal(o.errorTypes.status,'draft-teacher-review');
+ const mine=o.errorTypes.students.find(v=>v.studentId===f.studentId);
+ assert.equal(mine.total+mine.untagged,1,'틀린 선택은 이 확인 하나');assert.equal(mine.untagged,0,'진단·성취 확인 오답에는 모두 유형이 있다');
+ assert.equal(mine.types.reduce((n,r)=>n+r.numerator,0),1);
+ assert.equal('optionTypes' in a.content,false,'학생에게 보내는 문항에 유형을 싣지 않는다');
+ assert.equal('errorTypes' in (await f.parent('/overview',{})),false);
 });

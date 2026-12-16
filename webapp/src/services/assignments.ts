@@ -57,3 +57,15 @@ export const submitAttempt = (academyId: string, assignmentId: string, form: Ass
   });
 export const saveFeedback = (academyId: string, attempt: WithId<AttemptDoc>, feedback: string) =>
   updateDoc(doc(attempts(academyId), attempt.id), { feedback: feedback || null, updatedAt: serverTimestamp() });
+
+/**
+ * A learner's saved learning record (users/{uid}/progress/{key}) as text, for reports.
+ * Staff of the academy the record names, and the learner's guardians, may read it. null when it does not exist
+ * or cannot be read (for example, the learner has not saved anything since joining).
+ */
+export async function readProgressBody(studentUid: string, key: string): Promise<string | null> {
+  try {
+    const snapshot = await getDoc(doc(db, 'users', studentUid, 'progress', key));
+    return snapshot.exists() ? String((snapshot.data() as { body?: unknown }).body ?? '') : null;
+  } catch { return null; }
+}

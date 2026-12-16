@@ -7,7 +7,7 @@ import {courseBundle,courseOrder,courseNames} from '../server/course-content.mjs
 import {matchesAssessmentEvidence,authoredReviewVersion as editorialReviewVersion} from '../server/assessment-review.mjs';
 import {authoredGrades} from '../server/assessment-2026-12/index.mjs';
 import {auditAuthoredGrade,checkPassageRange,charCount,courseGoalsFor} from '../server/assessment-authoring-rules.mjs';
-import {courseLessonIds} from '../shared/learning-config.mjs';
+import {legacyCourseLessonIds as courseLessonIds} from '../shared/learning-config.mjs'; // 원고의 goal은 g16-course-4 당시 배치 기준
 const root=fileURLToPath(new URL('../..',import.meta.url)),out=resolve(root,'output','assessment-review-2026-12-10');
 mkdirSync(out,{recursive:true});
 const lessons=JSON.parse(readFileSync(new URL('../src/data/corpusLessons.generated.json',import.meta.url)));

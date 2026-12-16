@@ -6,13 +6,13 @@ import {courseBundle,courseOrder} from './course-content.mjs';
 import {matchesAssessmentEvidence,authoredReviewVersion} from './assessment-review.mjs';
 import {authoredGrades} from './assessment-2026-12/index.mjs';
 import {auditAuthoredGrade,authoredChoiceCount,checkPassageRange,minLongChecksPerCourse,charCount,courseGoalsFor} from './assessment-authoring-rules.mjs';
-import {courseLessonIds} from '../shared/learning-config.mjs';
+import {legacyCourseLessonIds as courseLessonIds} from '../shared/learning-config.mjs'; // 원고의 goal은 g16-course-4 당시 배치 기준
 import {createHash} from 'node:crypto';
 const lessons=JSON.parse(readFileSync(new URL('../src/data/corpusLessons.generated.json',import.meta.url)));
 const check=(grade,course,index)=>courseBundle(grade,course,lessons).checks[index];
 const previousCheck=(grade,course,index)=>courseBundle(grade,course,lessons,{version:'g16-course-3'}).checks[index];
 
-test('all 460 unique diagnostic/check variants have source-accurate keys, explanations and uncalibrated editorial difficulty',()=>{
+test('all 476 unique diagnostic/check variants have source-accurate keys, explanations and uncalibrated editorial difficulty',()=>{
  let count=0;const diagnostic=new Set();
  function verify(q,paragraphs){
   count++;assert.equal(q.editorialReview.version,authoredReviewVersion);
@@ -35,7 +35,8 @@ test('all 460 unique diagnostic/check variants have source-accurate keys, explan
   }
   for(const course of courseOrder)for(const q of courseBundle(g,course,lessons).checks){verify(q,q.paragraphs);assert.ok(matchesAssessmentEvidence(q,q.evidence));assert.equal(matchesAssessmentEvidence(q,[99]),false);}
  }
- assert.equal(diagnostic.size,172);assert.equal(count,460);
+ // 판본 6: 5·6학년 분기 글에 16문항을 더했다(172 → 188).
+ assert.equal(diagnostic.size,188);assert.equal(count,476);
 });
 
 test('g16-course-3: ambiguous preferences, return conditions, repeated draft information and forecast assumptions are corrected',()=>{
@@ -76,9 +77,9 @@ test('개정 원고: 선지 수, 문단 글, 교과 개념, 수업 목표, 정�
  const standards=JSON.parse(readFileSync(new URL('../../data/curriculum_2022/achievement_standards.json',import.meta.url)));
  for(let grade=1;grade<=6;grade++){
   assert.deepEqual(auditAuthoredGrade(authoredGrades[grade],grade,{standards,courseGoals:courseGoalsFor(grade,lessons,courseLessonIds)}).issues,[],`초${grade}`);
-  assert.equal(placementForm(grade).version,'g16-placement-5');
+  assert.equal(placementForm(grade).version,'g16-placement-6');
   for(const branch of ['support','extend'])for(const q of placementForm(grade,branch).questions)assert.ok(!q.options.length||q.options.length===authoredChoiceCount[grade]);
-  for(const course of courseOrder){const bundle=courseBundle(grade,course,lessons);assert.equal(bundle.policyVersion,'g16-course-4');
+  for(const course of courseOrder){const bundle=courseBundle(grade,course,lessons);assert.equal(bundle.policyVersion,'g16-course-5');
    assert.ok(bundle.checks.filter(c=>c.paragraphs.length>=2&&charCount(c.paragraphs)>=checkPassageRange[grade][0]).length>=minLongChecksPerCourse);
    for(const c of bundle.checks)assert.equal(c.options[c.answer],authoredGrades[grade].checks[course].find(r=>r.title===c.title).options[c.answer]);}
  }

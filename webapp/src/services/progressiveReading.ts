@@ -1,4 +1,5 @@
 import { progressivePassage, type ProgressiveLesson } from "../data/progressiveReading";
+import { includesRequiredEvidence } from "../../shared/report-metrics.mjs";
 import type { ReadingLevel } from "../data/readingPolicy";
 import type { JourneyAnnotation } from "./learningJourney";
 import type { JourneyPassage } from "../data/learningJourney";
@@ -43,7 +44,7 @@ export function submitProgressiveResponse(run: ProgressiveRun, lesson: Progressi
   const index = lesson.questions.indexOf(q);
   const submission: ProgressiveSubmission = {
     id,at,choice:q.responseKind === "explanation" ? null : r.choice,evidence:[...new Set(r.evidence)],reason:r.reason.trim(),hintLevel:r.hintLevel,
-    choiceMatch:q.responseKind === "explanation" ? null : r.choice===q.answer,evidenceMatch:q.evidence.every(e=>r.evidence.includes(e)),explanationReview:"pending",
+    choiceMatch:q.responseKind === "explanation" ? null : r.choice===q.answer,evidenceMatch:includesRequiredEvidence(q.evidence,r.evidence),explanationReview:"pending",
     support:index<2 || level==="supported" || r.hintLevel>0 || r.revealed || r.submissions.length>0 ? "guided" : "independent",
     revised:r.submissions.length>0,passageId:passage.id,level,annotations:structuredClone(run.annotations),passageExposure:"practiced",passageSnapshot:structuredClone(passage),questionSnapshot:structuredClone(q),
   };

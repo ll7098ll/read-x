@@ -1,3 +1,4 @@
+import { includesRequiredEvidence } from "../../shared/report-metrics.mjs";
 import {
   getJourneyPassages,
   passageFamily,
@@ -200,13 +201,8 @@ export function submitJourneyResponse(
         .filter((s) => r.evidence.includes(s.id))
         .map((s) => [s.id, s.text]),
     ),
-    evidenceMatch:
-      journeyTasks[task].acceptableEvidence.every((x) =>
-        r.evidence.includes(x),
-      ) &&
-      r.evidence.every((x) =>
-        [...journeyTasks[task].acceptableEvidence, ...journeyTasks[task].supportingEvidence].includes(x),
-      ),
+    // 근거 일치는 서버와 같이 "필요한 근거를 모두 포함"이다(shared/report-metrics).
+    evidenceMatch: includesRequiredEvidence(journeyTasks[task].acceptableEvidence, r.evidence),
   };
   return {
     ...attempt,

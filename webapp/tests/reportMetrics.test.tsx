@@ -208,3 +208,21 @@ test("기본 예시 채점도 공개 전에는 학부모 평균에 포함하지 
   assert.deepEqual(teacher.rubric, [2, 2, 1, 2]);
   assert.equal(parent.rubric, null);
 });
+
+test("체험 화면 요약은 서버 리포트와 같은 계산으로 같은 값을 낸다", async () => {
+  const shared = await import("../shared/report-metrics.mjs");
+  const rows: ReportRecord[] = [
+    { ...base, id: "p1", initial: { ...base.initial!, choiceCorrect: true, evidenceCorrect: true, hints: 0 } },
+    { ...base, id: "p2", initial: { ...base.initial!, choiceCorrect: false, evidenceCorrect: false, hints: 2 }, revised: true },
+    { ...base, id: "p3", initial: { ...base.initial!, choiceCorrect: null, evidenceCorrect: true, hints: 1 } },
+  ];
+  const s = summarizeReport(rows);
+  // 서버(/overview)가 읽기 기록에서 만드는 관찰값과 같은 모양으로 바꿔 같은 함수에 넣는다.
+  const server = shared.firstResponseMetrics(rows.map(r => ({
+    first: { choiceMatch: r.initial!.choiceCorrect, evidenceMatch: r.initial!.evidenceCorrect, hintLevel: r.initial!.hints },
+    submissions: r.revised ? 2 : 1, review: null,
+  })));
+  assert.deepEqual([s.answer, s.evidence, s.help], [server.firstChoice, server.firstEvidence, server.hints]);
+  assert.deepEqual(s.evidence, { numerator: 2, denominator: 3, percent: 66.7 }, "서버와 같은 한 자리 소수");
+  assert.equal(shared.ratioText(s.evidence), "2/3");
+});

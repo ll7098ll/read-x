@@ -1,10 +1,18 @@
 import { createHash } from 'node:crypto';
-import { courseLessonIds as ids, courseOrder, courseNames, gradeProfiles, legacyGradeProfiles } from '../shared/learning-config.mjs';
+import { courseLessonIds, legacyCourseLessonIds, lessonIdOf, courseOrder, courseNames, gradeProfiles, legacyGradeProfiles } from '../shared/learning-config.mjs';
 import { gradeChecks } from './grade-checks.mjs';
 import { reviewCourseCheck } from './assessment-review.mjs';
 import { authoredChecks } from './assessment-2026-12/index.mjs';
 export { courseOrder, courseNames };
-export const coursePolicy = 'g16-course-4';
+// g16-course-5: 코스에 이은 수업 글을 대응표대로 다시 잇고 성취 확인 목표 번호를 다시 단다. 글·문항·채점은 g16-course-4와 같다.
+export const coursePolicy = 'g16-course-5';
+export const coursePolicies = [coursePolicy, 'g16-course-4', 'g16-course-3'];
+// 이미 배치한 첫 수업이 어느 판본의 첫 글인지로 판본을 고른다. 새 판본 전에 배치된 학생의 첫 계획은 당시 자료로 이어진다.
+export function coursePolicyForFirstLesson(grade, course, lessonId) {
+  const at = courseOrder.indexOf(course) * 3, first = ids => ids[grade] && lessonIdOf(ids[grade][at]);
+  if (!lessonId || first(courseLessonIds) === lessonId) return coursePolicy;
+  return first(legacyCourseLessonIds) === lessonId ? 'g16-course-4' : coursePolicy;
+}
 // Every row is a separate authored source family. Diagnostics and teaching texts are excluded.
 // title, source paragraphs, question, correct option, three distractors, required paragraph indexes
 const bank = {
@@ -70,12 +78,13 @@ const bank = {
  ]
 };
 export function courseBundle(grade,course,lessons,{reviewed=true,version=coursePolicy}={}){
- if(![coursePolicy,'g16-course-3'].includes(version))throw new Error('지원하지 않는 코스 버전입니다: '+version);
+ if(!coursePolicies.includes(version))throw new Error('지원하지 않는 코스 버전입니다: '+version);
+ const ids=version===coursePolicy?courseLessonIds:legacyCourseLessonIds;
  if(!ids[grade]||!courseOrder.includes(course))throw new Error('지원하지 않는 코스입니다.');
- const training=ids[grade].slice(courseOrder.indexOf(course)*3,courseOrder.indexOf(course)*3+3).map(id=>lessons.find(l=>l.id==='corpus-v2:'+id));
+ const training=ids[grade].slice(courseOrder.indexOf(course)*3,courseOrder.indexOf(course)*3+3).map(id=>lessons.find(l=>l.id===lessonIdOf(id)));
  if(training.some(l=>!l))throw new Error('코스 수업 자료가 부족합니다.');
- if(version===coursePolicy){
-  const bundle={grade,course,name:courseNames[course],profile:gradeProfiles[grade],training,checks:authoredChecks(grade,course),policyVersion:version};
+ if(version!=='g16-course-3'){
+  const bundle={grade,course,name:courseNames[course],profile:gradeProfiles[grade],training,checks:authoredChecks(grade,course,version),policyVersion:version};
   return {...bundle,hash:createHash('sha256').update(JSON.stringify(bundle)).digest('hex')};
  }
  // 승인된 옛 계획은 저장한 checkBank로 채점한다. 아래는 g16-course-3 자료의 재현·대조용이다.

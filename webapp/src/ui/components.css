@@ -1363,3 +1363,8 @@ fieldset:disabled .ui-option {
 .ui-preview__overlay > * {
   pointer-events: auto;
 }
+
+/* 설명 4기준 입력(RubricInput) */
+.ui-rubric{border:1px solid var(--line,#ddd);border-radius:12px;padding:12px 14px;margin:0 0 12px;min-width:0}
+.ui-rubric legend{font-weight:700;padding:0 4px}
+.ui-rubric__total{font-weight:400;color:var(--ink-600)}

@@ -1,7 +1,7 @@
 import {canTeachClass,activeAccount} from '../shared/organization.mjs';
 import {restrictionIds} from '../shared/processing-restrictions.mjs';
 import {courseNames} from '../shared/learning-config.mjs';
-import {placementForm,placementVersion,profileFor,recommend} from './placement-content.mjs';
+import {placementForm,placementVersion,profileFor,recommend,branchFor,commonBranch} from './placement-content.mjs';
 import {courseBundle} from './course-content.mjs';
 import {pilotCatalog,pilotHash} from './pilot-content.mjs';
 import {pilotRows,itemStatistics,pilotPolicy} from './pilot-statistics.mjs';
@@ -16,10 +16,20 @@ export function calibratedProfile(form,answers){return profileFor(form,answers).
  const offset=used.reduce((sum,q)=>sum+q.pilotCalibration.scoreOffset,0)/p.total;
  return {...p,rawAccuracy:p.correct/p.total,scoreOffset:offset,adjustedAccuracy:clamp(p.correct/p.total+offset,0,1),appliedCount:used.length};
 });}
-export function calibratedBranch(form,answers,policy=applicationPolicy){return calibratedProfile(form,answers).some(p=>p.adjustedAccuracy<policy.branchThreshold)?'support':'extend';}
+// 판본 6: 기본 규칙과 같은 방식(공통 단계 전체 정답 수, 기능별 오답 수)에 보정값을 정답 수로 더한다.
+// 판본 5까지: 기능별 정답률에 보정값을 더한 옛 규칙. 보정이 걸린 문항이 없으면 어느 판본이든 기본 규칙과 같다.
+const isV6=form=>form.version==='g16-placement-6';
+const offsetSum=qs=>qs.reduce((sum,q)=>sum+(q.pilotCalibration?.scoreOffset||0),0);
+export function calibratedBranch(form,answers,policy=applicationPolicy){
+ if(isV6(form))return commonBranch(form,answers,{offset:offsetSum(form.questions.filter(q=>q.options.length))});
+ const profile=calibratedProfile(form,answers);if(!profile.some(p=>p.appliedCount))return branchFor(form,answers);
+ return profile.some(p=>p.adjustedAccuracy<policy.branchThreshold)?'support':'extend';
+}
 export function calibratedRecommendation(form,answers,policy=applicationPolicy){
  const baseline=recommend(form,answers),profile=calibratedProfile(form,answers);
  if(!profile.some(p=>p.appliedCount))return baseline;
+ if(isV6(form)){const skillOffsets=Object.fromEntries(profile.map(p=>[p.skill,offsetSum(form.questions.filter(q=>q.options.length&&q.skill===p.skill))]));
+  return {...recommend(form,answers,{skillOffsets}),reason:'승인된 문항 난도 보정을 반영한 추천입니다. 선생님이 원응답과 자기 설명을 함께 확인합니다.'};}
  const need=profile.find(p=>p.adjustedAccuracy<policy.placementThreshold),course=need?.skill||(form.grade>=5?'evaluate':'connect');
  return {...baseline,course,courseName:courseNames[course],level:profile[0].adjustedAccuracy<policy.branchThreshold?'supported':'standard',profile,
   reason:'승인된 문항 난도 보정을 반영한 추천입니다. 선생님이 원응답과 자기 설명을 함께 확인합니다.',supplements:profile.filter(p=>p.skill!==course&&p.adjustedAccuracy<policy.placementThreshold).map(p=>p.label)};

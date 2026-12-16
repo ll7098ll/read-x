@@ -2,7 +2,7 @@
 // --part a: 진단 + words·evidence·connect, --part b: interpret·evaluate·integrate 지적만 보인다(학년 전체 지적은 둘 다).
 // server/assessment-2026-12/grade-<학년>.mjs 원고를 개정 규칙으로 검사한다.
 import { readFileSync } from 'node:fs';
-import { courseLessonIds } from '../shared/learning-config.mjs';
+import { legacyCourseLessonIds as courseLessonIds } from '../shared/learning-config.mjs'; // 원고의 goal은 g16-course-4 당시 배치 기준
 import { auditAuthoredGrade, courseGoalsFor } from '../server/assessment-authoring-rules.mjs';
 const grade = Number(process.argv[2]);
 if (![1, 2, 3, 4, 5, 6].includes(grade)) { console.error('학년(1~6)을 주세요.'); process.exit(2); }

@@ -1,45 +1,18 @@
 import type { JourneyAttempt } from "./learningJourney";
 import { journeyTasks, type TaskId } from "../data/learningJourney";
-
-export type Rubric = [number, number, number, number];
-export const rubricCriteria = [
-  {
-    name: "단서 찾기",
-    levels: [
-      "무관한 근거 또는 근거 없음",
-      "필요한 근거 중 일부 제시",
-      "질문에 필요한 근거를 모두 제시",
-    ],
-  },
-  {
-    name: "관계 연결",
-    levels: [
-      "근거와 답의 관계를 설명하지 못함",
-      "관계를 언급하지만 이유가 불충분",
-      "근거가 답을 뒷받침하는 이유를 설명",
-    ],
-  },
-  {
-    name: "조건 확인",
-    levels: [
-      "질문의 핵심 조건을 놓침",
-      "일부 조건만 반영",
-      "질문의 조건과 대상을 모두 반영",
-    ],
-  },
-  {
-    name: "자기 설명",
-    levels: [
-      "핵심 내용 오류 또는 설명 없음",
-      "핵심은 맞지만 설명이 불완전",
-      "핵심을 왜곡 없이 자기 문장으로 설명",
-    ],
-  },
-];
-export const validRubric = (value: unknown): value is Rubric =>
-  Array.isArray(value) &&
-  value.length === 4 &&
-  value.every((v) => Number.isInteger(v) && v >= 0 && v <= 2);
+// 계산은 계정 서버의 /overview와 같은 모듈(shared/report-metrics)로 한다. 이 파일은 체험 기록을 그 모듈의 입력으로 바꾼다.
+import {
+  ratio,
+  percentText,
+  rubricCriteria,
+  validRubric,
+  rubricSummary,
+  firstResponseMetrics,
+  type Ratio,
+  type Rubric,
+} from "../../shared/report-metrics.mjs";
+export { ratio, percentText, rubricCriteria, validRubric };
+export type { Ratio, Rubric };
 export type ReportRecord = {
   id: string;
   learnerId: string;
@@ -58,18 +31,6 @@ export type ReportRecord = {
   rubric: Rubric | null;
   revised: boolean;
 };
-export type Ratio = {
-  numerator: number;
-  denominator: number;
-  percent: number | null;
-};
-export const ratio = (numerator: number, denominator: number): Ratio => ({
-  numerator,
-  denominator,
-  percent: denominator ? Math.round((numerator / denominator) * 100) : null,
-});
-export const percentText = (r: Ratio) =>
-  r.percent === null ? "—" : `${r.percent}%`;
 export function summarizeReport(
   input: ReportRecord[],
   start = "",
@@ -83,11 +44,16 @@ export function summarizeReport(
     return true;
   });
   const submitted = rows.filter((r) => r.initial);
-  const choice = submitted.filter(
-    (r) => typeof r.initial!.choiceCorrect === "boolean",
-  );
-  const evidence = submitted.filter(
-    (r) => typeof r.initial!.evidenceCorrect === "boolean",
+  const first = firstResponseMetrics(
+    submitted.map((r) => ({
+      first: {
+        choiceMatch: r.initial!.choiceCorrect,
+        evidenceMatch: r.initial!.evidenceCorrect,
+        hintLevel: r.initial!.hints,
+      },
+      submissions: r.revised ? 2 : 1,
+      review: null,
+    })),
   );
   const transfer = submitted.filter(
     (r) =>
@@ -99,30 +65,16 @@ export function summarizeReport(
   const transferReviewed = transfer.filter(
     (r) => typeof r.initial!.confirmed === "boolean",
   );
-  const scored = submitted.filter((r) => validRubric(r.rubric));
-  const criterionAverages = rubricCriteria.map((_, i) =>
-    scored.length
-      ? scored.reduce((n, r) => n + r.rubric![i], 0) / scored.length
-      : null,
-  );
+  const rubric = rubricSummary(submitted.map((r) => r.rubric));
   return {
     rows,
     submitted: submitted.length,
     assigned: rows.length,
     learners: new Set(rows.map((r) => r.learnerId)).size,
     completion: ratio(submitted.length, rows.length),
-    answer: ratio(
-      choice.filter((r) => r.initial!.choiceCorrect).length,
-      choice.length,
-    ),
-    evidence: ratio(
-      evidence.filter((r) => r.initial!.evidenceCorrect).length,
-      evidence.length,
-    ),
-    help: ratio(
-      submitted.filter((r) => r.initial!.hints > 0).length,
-      submitted.length,
-    ),
+    answer: first.firstChoice,
+    evidence: first.firstEvidence,
+    help: first.hints,
     independent: ratio(
       submitted.filter((r) => r.initial!.independent && r.initial!.hints === 0)
         .length,
@@ -133,13 +85,10 @@ export function summarizeReport(
       transferReviewed.length,
     ),
     transferPending: transfer.length - transferReviewed.length,
-    reviewed: scored.length,
-    pending: submitted.length - scored.length,
-    rubricAverage: scored.length
-      ? scored.reduce((n, r) => n + r.rubric!.reduce((a, b) => a + b, 0), 0) /
-        scored.length
-      : null,
-    criterionAverages,
+    reviewed: rubric.reviewed,
+    pending: submitted.length - rubric.reviewed,
+    rubricAverage: rubric.average,
+    criterionAverages: rubric.criterionAverages,
     corrections: submitted.filter((r) => r.revised).length,
   };
 }
