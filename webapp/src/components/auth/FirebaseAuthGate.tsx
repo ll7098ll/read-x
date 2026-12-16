@@ -4,6 +4,7 @@ import { useCoursewareStore } from '../../store/useCoursewareStore';
 import { useAcademy } from '../../store/useAcademy';
 import { AcademyPage } from './AcademyPage';
 import { AssignmentsPage } from './AssignmentsPage';
+import { ReportsPage } from './ReportsPage';
 import { BillingPage } from './BillingPage';
 import { readExamRoute } from '../../services/examNavigation';
 import { startCloudSync, stopCloudSync, useCloudSyncStatus } from '../../services/cloudSync';
@@ -15,7 +16,7 @@ import '../../next/account.css';
 import '../../next/cloud.css';
 
 /** 계정이 있어야 여는 주소의 첫 마디. 그 밖의 주소(첫 화면, 전체 기능, 디자인 안내)는 로그인 없이 본다. */
-const accountAreas = ['login', 'student', 'parent', 'teacher', 'director', 'admin', 'academy', 'assignments', 'billing'];
+const accountAreas = ['login', 'student', 'parent', 'teacher', 'director', 'admin', 'academy', 'assignments', 'reports', 'billing'];
 /** 로그인한 뒤에도 그대로 볼 수 있는 공개 화면. */
 const openPages = ['features', 'brand', 'legal'];
 /** 개인정보 처리방침·이용조건. 동의를 받기 전에 읽는 문서라 계정이 어떤 상태든 연다. */
@@ -141,6 +142,7 @@ export default function FirebaseAuthGate({ children }: { children: React.ReactNo
   const legalRoute = area === 'legal';
   const academyRoute = area === 'academy' && !assignmentsRoute;
   const billingRoute = area === 'billing' && !assignmentsRoute;
+  const reportsRoute = area === 'reports' && !assignmentsRoute;
   useEffect(() => {
     // Membership belongs to one account; drop it before reading the next account's.
     useAcademy.getState().clear();
@@ -169,7 +171,7 @@ export default function FirebaseAuthGate({ children }: { children: React.ReactNo
   }, [status, profile, records]);
 
   const ready = status === 'ready' && !!profile;
-  const cloudPage = assignmentsRoute || academyRoute || billingRoute;
+  const cloudPage = assignmentsRoute || academyRoute || billingRoute || reportsRoute;
   const ownArea = ready && area === profile.role && !cloudPage;
   const openPage = openPages.includes(area);
   // A real account sees only its own role's screens; the public first page and other roles' addresses lead home.
@@ -195,7 +197,7 @@ export default function FirebaseAuthGate({ children }: { children: React.ReactNo
       <Busy label="계정을 확인하고 있습니다…"/>}
   </AuthCard>;
   return <CloudAccountProvider value={account}>
-    {academyRoute ? <AcademyPage/> : assignmentsRoute ? <AssignmentsPage/> : billingRoute ? <BillingPage key={uid}/>
+    {academyRoute ? <AcademyPage/> : assignmentsRoute ? <AssignmentsPage/> : reportsRoute ? <ReportsPage/> : billingRoute ? <BillingPage key={uid}/>
       : openPage ? children
       : elsewhere ? <AuthCard><Busy label="내 화면으로 이동하고 있습니다…"/></AuthCard>
       : records === 'ready' ? children

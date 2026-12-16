@@ -24,4 +24,4 @@ export const CloudAccountProvider = CloudAccountContext.Provider;
 export const useCloudAccount = () => useContext(CloudAccountContext);
 
 export const cloudRoleLabels: Record<CloudRole, string> = { student: "학생", parent: "보호자", teacher: "교사", director: "원장" };
-export const cloudPaths = { login: "#/login", academy: "#/academy", assignments: "#/assignments", billing: "#/billing" } as const;
+export const cloudPaths = { login: "#/login", academy: "#/academy", assignments: "#/assignments", reports: "#/reports", billing: "#/billing" } as const;

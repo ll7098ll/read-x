@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { BookOpenText, Building2, ClipboardCheck, Bell, CreditCard, House, Info, LayoutGrid, LogOut, MessageSquareText, Settings, X } from "lucide-react";
+import { BookOpenText, Building2, ChartNoAxesColumn, ClipboardCheck, Bell, CreditCard, House, Info, LayoutGrid, LogOut, MessageSquareText, Settings, X } from "lucide-react";
 import { AppShell, Button, Chip, EmptyState, FocusShell, IconButton, Notice, Segmented, bandOfGrade, type NavItem } from "../ui";
 import { SceneShelf } from "../ui/art";
 import { examDemo } from "../services/examApi";
@@ -159,6 +159,7 @@ function CloudMenu({ account }: { account: CloudAccount }) {
     <p className="sh-me"><b>{account.name}</b>{account.academyName && <span>{account.academyName}</span>}</p>
     <ul className="sh-links">
       <li><a href={cloudPaths.assignments}><ClipboardCheck size={18} aria-hidden="true" />시험</a></li>
+      <li><a href={cloudPaths.reports}><ChartNoAxesColumn size={18} aria-hidden="true" />리포트</a></li>
       <li><a href={cloudPaths.academy}><Building2 size={18} aria-hidden="true" />{account.academyName || !account.academyReady ? "내 학원" : "학원 연결하기"}</a></li>
       <li><a href={cloudPaths.billing}><CreditCard size={18} aria-hidden="true" />요금제</a></li>
       <li><a href="#/features"><LayoutGrid size={18} aria-hidden="true" />전체 기능</a></li>
@@ -168,13 +169,14 @@ function CloudMenu({ account }: { account: CloudAccount }) {
 }
 
 /** Firebase 계정의 학원·시험·요금제 화면이 쓰는 틀. 학습 화면(RoleShell)과 같은 메뉴 자리에 계정 메뉴를 둔다. */
-export function CloudShell({ current, children }: { current: "assignments" | "academy" | "billing"; children: React.ReactNode }) {
+export function CloudShell({ current, children }: { current: "assignments" | "reports" | "academy" | "billing"; children: React.ReactNode }) {
   const account = useCloudAccount();
   if (!account) return <>{children}</>;
   const { role } = account;
   const items: NavItem[] = [
     { id: "learn", label: role === "student" ? "읽기 학습" : role === "parent" ? "배움 기록" : role === "director" ? "학원 현황" : "수업", icon: <BookOpenText size={22} />, href: `#/${role}` },
     { id: "assignments", label: "시험", icon: <ClipboardCheck size={22} />, href: cloudPaths.assignments },
+    { id: "reports", label: "리포트", icon: <ChartNoAxesColumn size={22} />, href: cloudPaths.reports },
     { id: "academy", label: "내 학원", icon: <Building2 size={22} />, href: cloudPaths.academy },
     { id: "billing", label: "요금제", icon: <CreditCard size={22} />, href: cloudPaths.billing },
   ];

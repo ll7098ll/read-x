@@ -195,3 +195,4 @@ import "./reportMetrics.test";
 import "./charts.test";
 import "./teacherOverview.test";
 import "./familyReport.test";
+import "./cloudReport.test";
