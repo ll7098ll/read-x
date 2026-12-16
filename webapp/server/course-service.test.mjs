@@ -11,7 +11,7 @@ import { placementForm, placementFormAtVersion, publicForm, legacyPlacementForm,
 import { DatabaseSync } from 'node:sqlite';
 import {randomUUID} from 'node:crypto';
 const lessons=JSON.parse(readFileSync(new URL('../src/data/corpusLessons.generated.json',import.meta.url)));
-import {gradeProfiles,learningGrades} from '../shared/learning-config.mjs';
+import {gradeProfiles,learningGrades,legacyFirstCourseLessons} from '../shared/learning-config.mjs';
 const password='Course-Testing-2026!';
 async function fixture(t,grade=3,course='connect',oralPlacement=false){
  const dir=mkdtempSync(join(tmpdir(),'readx-course-'));let at=Date.now(),server,service;
@@ -266,4 +266,21 @@ for(const version of ['g16-placement-3','g16-placement-4'])test(`${version} 응�
  assert.equal(c.content.id,bank[0].id);assert.deepEqual(c.content.options,bank[0].options);
  const submitted=(await f.student('/learning/course/check/submit',{checkId:c.id,revision:0,answer:{choice:bank[0].answer,evidence:bank[0].evidence,reason:'당시 자료의 근거로 설명했습니다.'}})).check;
  assert.equal(submitted.choiceMatch,true);assert.equal(submitted.evidenceMatch,true);assert.equal((await f.student('/learning/course')).course.plan.policyVersion,'g16-course-3');
+});
+
+test('g16-course-5: 새 첫 수업으로 배치하면 새 판본, 그 전에 옛 첫 수업으로 배치한 학생은 g16-course-4 자료로 첫 계획을 시작한다',async t=>{
+ const grade=3,course='connect',legacy=legacyFirstCourseLessons[grade][course],ids=v=>courseBundle(grade,course,lessons,{version:v}).training.map(l=>l.id);
+ assert.notEqual(legacy,courseLessons[grade][course]);
+ const fresh=await fixture(t,grade,course),now=(await fresh.initialize()).plan;
+ assert.equal(now.policyVersion,'g16-course-5');assert.deepEqual(now.training.map(x=>x.lessonId),ids('g16-course-5'));
+ const f=await fixture(t,grade,course),db=new DatabaseSync(f.dbPath);
+ const prow=db.prepare('SELECT id,body FROM learning_placements').get(),placement=JSON.parse(prow.body);placement.decision.lessonId=legacy;
+ db.prepare('UPDATE learning_placements SET body=? WHERE id=?').run(JSON.stringify(placement),prow.id);
+ // 저장 열쇠는 '기관:ID'다. 옛 첫 수업으로 내 준 과제처럼 바꾼다.
+ const arow=db.prepare("SELECT id,body FROM learning_assignments WHERE id LIKE '%:'||?").get(placement.assignmentId),assignment=JSON.parse(arow.body);
+ if('lessonId'in assignment)assignment.lessonId=legacy;if(assignment.lesson)assignment.lesson={...assignment.lesson,...lessons.find(l=>l.id===legacy)};
+ db.prepare('UPDATE learning_assignments SET body=? WHERE id=?').run(JSON.stringify(assignment),arow.id);db.close();
+ const old=(await f.initialize()).plan;
+ assert.equal(old.policyVersion,'g16-course-4');assert.deepEqual(old.training.map(x=>x.lessonId),ids('g16-course-4'));
+ assert.equal(old.training[0].assignmentId,placement.assignmentId);
 });

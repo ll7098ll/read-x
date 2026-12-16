@@ -1,7 +1,7 @@
 // 2026-12-10 개정 진단(g16-placement-5)·성취 확인(g16-course-4) 원고의 차단 검사.
 // 겉 규격(선지 수·정답 인덱스)만이 아니라 글 분량, 교과 개념 소재, 정답 위치 순환,
 // 오답의 단정어, 정답만 긴 선지, 시험·집필 지칭을 함께 센다.
-import { courseOrder } from '../shared/learning-config.mjs';
+import { courseOrder, lessonIdOf } from '../shared/learning-config.mjs';
 
 export const authoredChoiceCount = { 1: 3, 2: 3, 3: 4, 4: 4, 5: 5, 6: 5 };
 // 성취 확인 문단 글: 하한은 1~3학년이 도움글 하한, 4~6학년은 한 문항 과제(약 10분)에 맞춰 낮춘 값. 상한은 도움글 상한.
@@ -123,7 +123,7 @@ export function auditAuthoredGrade(data, grade, { standards = [], courseGoals = 
 }
 
 export function courseGoalsFor(grade, lessons, courseLessonIds) {
-  return Object.fromEntries(courseOrder.map((course, i) => [course, [...new Set(courseLessonIds[grade].slice(i * 3, i * 3 + 3).flatMap(id => lessons.find(l => l.id === 'corpus-v2:' + id)?.goalIds || []).map(g => g.replace(/^G\d-EXP-/, '')))]]));
+  return Object.fromEntries(courseOrder.map((course, i) => [course, [...new Set(courseLessonIds[grade].slice(i * 3, i * 3 + 3).flatMap(id => lessons.find(l => l.id === lessonIdOf(id))?.goalIds || []).map(g => g.replace(/^G\d-EXP-/, '')))]]));
 }
 
 // 진단 g16-placement-6 추가 문항 검사. 5·6학년 분기 글마다 2문항, 끝났을 때 여섯 기능이 4문항씩,

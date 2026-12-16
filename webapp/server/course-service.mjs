@@ -1,5 +1,5 @@
 import { canTeachClass, activeAccount } from '../shared/organization.mjs';
-import { courseBundle, courseOrder, courseNames, coursePolicy } from './course-content.mjs';
+import { courseBundle, courseOrder, courseNames, coursePolicyForFirstLesson } from './course-content.mjs';
 import { rankedChecks, checkSelectionComparison } from './calibration-application.mjs';
 import { matchesAssessmentEvidence } from './assessment-review.mjs';
 import {createPlacementFitService} from './placement-fit.mjs';
@@ -45,9 +45,11 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
   });
   const kinds=['training','training','independent','training','independent','independent','transfer','maintenance'];
   const offsets=[0,3,7,10,14,17,21,24];
-  return {id,course,name:bundle.name,grade:bundle.grade,profile:bundle.profile,level,policyVersion:coursePolicy,startedAt:at,contentHash:bundle.hash,...(bundle.calibrationContext?{calibrationContext:bundle.calibrationContext,selectionComparison:bundle.selectionComparison}:{}),checkBank:structuredClone(bundle.checks),training,checks:[],
+  return {id,course,name:bundle.name,grade:bundle.grade,profile:bundle.profile,level,policyVersion:bundle.policyVersion,startedAt:at,contentHash:bundle.hash,...(bundle.calibrationContext?{calibrationContext:bundle.calibrationContext,selectionComparison:bundle.selectionComparison}:{}),checkBank:structuredClone(bundle.checks),training,checks:[],
    sessions:kinds.map((kind,i)=>({number:i+1,week:Math.floor(i/2)+1,kind,scheduledAt:at+offsets[i]*dayMs,trainingIndex:kind==='training'?[0,1,3].indexOf(i):null,checkCount:kind==='independent'?(i===5?1:2):kind==='training'?0:1})),status:'learning'};
  };
+ // 첫 계획은 배치 때 이미 내 준 첫 수업으로 시작한다. 그 수업이 옛 판본의 첫 글이면 옛 판본 자료로 계획을 만든다.
+ const firstPolicy=(p,course,first)=>first?coursePolicyForFirstLesson(p.grade,course,p.decision.lessonId):undefined;
  const fit=createPlacementFitService({db,lessons,delegate,randomUUID,calibration,makePlan,view});
  return ({user:u,state,path,method,body,at})=>{
   if(path.startsWith('/learning/course/fit'))return fit({user:u,state,path,method,body,at});
@@ -65,7 +67,7 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
    if(next&&(!r||!attainment(r.plan,at).ready))fail(409,'독립 수행과 새 상황 적용, 교사 검토를 먼저 확인해 주세요.');
    const course=next?courseOrder[courseOrder.indexOf(r.plan.course)+1]:r?.plan.course||p.decision.course;
    if(!course)fail(409,'준비된 여섯 코스를 모두 마쳤습니다.');
-   const base=courseBundle(p.grade,course,lessons),context=calibration?.resolve({...s,grade:p.grade},state,at);
+   const base=courseBundle(p.grade,course,lessons,{version:firstPolicy(p,course,!r&&!next)}),context=calibration?.resolve({...s,grade:p.grade},state,at);
    return {bundle:context?calibration.applyBundle(base,context,p.decision.level):base,revision:r?.revision??0,next};
   }
   if(path==='/learning/course/activate'&&method==='POST'){
@@ -76,7 +78,7 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
    if(body.next&&(!r||body.previousPlanId!==r.plan.id||!attainment(r.plan,at).ready))fail(409,'다음 단계 이동에 필요한 성취 확인이 부족합니다.');
    const course=body.next?courseOrder[courseOrder.indexOf(r.plan.course)+1]:p.decision.course;
    if(!course)fail(409,'준비된 코스를 모두 마쳤습니다.');
-   const base=courseBundle(p.grade,course,lessons),context=calibration?.resolve({...s,grade:p.grade},state,at);
+   const base=courseBundle(p.grade,course,lessons,{version:firstPolicy(p,course,!body.next)}),context=calibration?.resolve({...s,grade:p.grade},state,at);
    const bundle=context?calibration.applyBundle(base,context,p.decision.level):base;
    if(bundle.hash!==body.contentHash||body.approved!==true||!clean(body.note))fail(400,'수업과 새 글 확인 자료를 검토하고 승인 의견을 남겨 주세요.');
    for(const lesson of bundle.training)delegate({user:u,state,path:'/learning/approvals',method:'POST',body:{lessonId:lesson.id,contentHash:delegate({user:u,state,path:`/learning/catalog/${lesson.id}`,method:'GET',body:{},at}).contentHash,note:body.note,pilot:true},at});
@@ -84,7 +86,7 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
    const record=r||{studentId:s.id,revision:0,history:[],exposures:[],decisions:[]};
    if(r){r.plan.status='confirmed';record.history.push(r.plan);}
    const from=r?.plan.id||null;
-   record.plan=plan;record.revision++;record.decisions.push({at,by:u.id,note:body.note,from,to:plan.id,contentHash:bundle.hash,policyVersion:coursePolicy});
+   record.plan=plan;record.revision++;record.decisions.push({at,by:u.id,note:body.note,from,to:plan.id,contentHash:bundle.hash,policyVersion:bundle.policyVersion});
    put(s,record);audit('course.activate',plan.id);return {course:view(s,record,at,true)};
   }
   if(path==='/learning/course/check/start'&&method==='POST'){

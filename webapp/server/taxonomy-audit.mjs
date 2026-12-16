@@ -1,11 +1,13 @@
 // 꼬리표 검사(2026-12-16 계획 1단계). 진단·성취 확인·정규 수업·모의고사의 꼬리표가 사전(shared/taxonomy)에 있는 값인지,
-// 대응표로 기능 하나에 이어지는지 본다. errors는 값이 없거나 사전 밖인 것(검사 실패), warnings는 대응표와 어긋난 배치(B2 등)로 고칠 거리다.
+// 대응표로 기능 하나에 이어지는지 본다. errors는 값이 없거나 사전 밖이거나, 지금 판본(g16-course-5)의 코스 배치가 대응표와 어긋난 것(검사 실패)이다.
+// warnings는 교사 확인 전의 기본값처럼 고칠 거리다.
 import { readFileSync } from 'node:fs';
 import { authoredDiagnostic, authoredChecks } from './assessment-2026-12/index.mjs';
+import { coursePolicy } from './course-content.mjs';
 import { placementVersion } from './placement-content.mjs';
 import { pilotForms } from '../shared/exam-forms/index.mjs';
 import { exam as g5r1 } from '../shared/g5-01.mjs';
-import { courseLessonIds, learningGrades } from '../shared/learning-config.mjs';
+import { courseLessonIds, learningGrades, lessonIdOf } from '../shared/learning-config.mjs';
 import {
   skillOrder, behaviorOrder, goalCodes, goalCodesForSkill, parseGoalId, skillForGoal, skillByBehavior,
   subjectOrder, subjectsOf, examDomainOrder, taxonomyVersion
@@ -50,31 +52,26 @@ export function auditTaxonomy({ lessons = JSON.parse(readFileSync(lessonsUrl, 'u
     }
   }
 
-  // 성취 확인: 코스 = 기능. 목표가 대응표상 다른 기능이면 경고. 그 목표가 코스에 이은 수업 글에서 물려받은 것이면 따로 센다.
+  // 성취 확인(지금 판본): 코스 = 기능. 목표는 그 기능의 목표이고, 코스에 이은 수업 글 3편의 목표 가운데 하나여야 한다.
   const linkedGoals = (grade, course) => {
     const i = skillOrder.indexOf(course);
-    return new Set(courseLessonIds[grade].slice(i * 3, i * 3 + 3).flatMap(id => lessons.find(l => l.id === `corpus-v2:${id}`)?.goalIds || []));
+    return new Set(courseLessonIds[grade].slice(i * 3, i * 3 + 3).flatMap(id => lessons.find(l => l.id === lessonIdOf(id))?.goalIds || []));
   };
-  for (const grade of learningGrades) for (const course of skillOrder) for (const q of authoredChecks(grade, course)) {
+  for (const grade of learningGrades) for (const course of skillOrder) for (const q of authoredChecks(grade, course, coursePolicy)) {
     const where = `성취 확인 ${q.id}`;
     count('check');
     const parsed = goalOk(where, q.goalId, grade);
     subjectOk(where, q.subject);
-    if (parsed) {
-      const owner = skillForGoal(q.goalId);
-      if (owner !== course) {
-        count('checkGoalOutsideCourse');
-        const inherited = linkedGoals(grade, course).has(q.goalId);
-        if (inherited) count('checkGoalInherited');
-        warnings.push(`${where}: 목표 ${parsed.code}는 대응표상 '${owner}' 기능인데 '${course}' 코스에 있음${inherited ? '(코스에 이은 수업 글에서 물려받음)' : ''}`);
-      }
-    }
+    if (!parsed) continue;
+    const owner = skillForGoal(q.goalId);
+    if (owner !== course) { count('checkGoalOutsideCourse'); errors.push(`${where}: 목표 ${parsed.code}는 대응표상 '${owner}' 기능인데 '${course}' 코스에 있음`); }
+    if (!linkedGoals(grade, course).has(q.goalId)) { count('checkGoalUnlinked'); errors.push(`${where}: 목표 ${parsed.code}의 수업 글이 코스에 이어져 있지 않음`); }
   }
 
   // 정규 수업: 문항 행동 5종, 글 목표 번호.
   const lessonById = new Map();
   for (const lesson of lessons) {
-    lessonById.set(lesson.id.replace(/^corpus-v2:/, ''), lesson);
+    lessonById.set(lesson.id, lesson);
     count('lesson');
     if (!lesson.goalIds?.length) errors.push(`수업 ${lesson.id}: 목표 번호 없음`);
     for (const goalId of lesson.goalIds || []) goalOk(`수업 ${lesson.id}`, goalId, lesson.grade);
@@ -86,13 +83,13 @@ export function auditTaxonomy({ lessons = JSON.parse(readFileSync(lessonsUrl, 'u
   // 코스에 이은 수업 글 3편의 목표가 그 코스 기능에 이어지는지(B2).
   for (const grade of learningGrades) skillOrder.forEach((course, i) => {
     for (const id of courseLessonIds[grade].slice(i * 3, i * 3 + 3)) {
-      const lesson = lessonById.get(id);
+      const lesson = lessonById.get(lessonIdOf(id));
       if (!lesson) { errors.push(`코스 ${grade}학년 ${course}: 수업 ${id}가 없음`); continue; }
       count('courseLesson');
       const owners = (lesson.goalIds || []).map(goalId => skillForGoal(goalId));
       if (!owners.includes(course)) {
         count('courseLessonOutsideCourse');
-        warnings.push(`코스 ${grade}학년 ${course}: 수업 ${id}의 목표(${lesson.goalIds.map(g => parseGoalId(g)?.code).join(', ')})가 대응표상 '${owners.join(', ')}' 기능`);
+        errors.push(`코스 ${grade}학년 ${course}: 수업 ${id}의 목표(${lesson.goalIds.map(g => parseGoalId(g)?.code).join(', ')})가 대응표상 '${owners.join(', ')}' 기능`);
       }
     }
   });

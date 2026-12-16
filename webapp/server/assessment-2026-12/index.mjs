@@ -1,7 +1,8 @@
-// 2026-12-10 전면 개정 원고. 진단 g16-placement-5, 성취 확인 g16-course-4.
+// 2026-12-10 전면 개정 원고. 진단 g16-placement-5·6, 성취 확인 g16-course-4·5(같은 글·문항, 5는 목표 번호만 다시 단다).
 // 선지는 원고에 적은 순서 그대로 보인다(정답 위치를 코드로 돌리지 않는다).
 import { courseNames, gradeProfiles, placementProfiles } from '../../shared/learning-config.mjs';
 import { diagnosticAdditions } from './diagnostic-v6-additions.mjs';
+import { checkGoalsV5 } from './check-goals-v5.mjs';
 import { goalIdFor, primaryGoalCode } from '../../shared/taxonomy.mjs';
 import { guideAuthored } from '../assessment-review.mjs';
 import { checkPassageRange, diagnosticPassageRange } from '../assessment-authoring-rules.mjs';
@@ -44,9 +45,12 @@ export function authoredDiagnostic(grade, branch = null, version = 'g16-placemen
     passages: passages.map(({ id, title, subject, paragraphs }) => ({ id, title, subject, paragraphs, questions: questions.filter(q => q.passageId === id) })), questions };
 }
 
-export function authoredChecks(grade, course) {
+export const checkVersions = ['g16-course-4', 'g16-course-5'];
+export function authoredChecks(grade, course, version = 'g16-course-4') {
+  if (!checkVersions.includes(version)) throw new Error(`성취 확인 판본 ${version}은 이 원고로 만들 수 없습니다.`);
   return authoredGrades[grade].checks[course].map((row, i) => {
     const source = structuredClone(row);
+    if (version === 'g16-course-5') source.goal = checkGoalsV5[grade][course][i];
     // 새 글이므로 학년마다 따로 계열을 둔다. 옛 판본에서 본 글과도 다른 계열이다.
     return guideAuthored({
       id: `g${grade}-${course}-c4-${i}`, familyId: `course-source:g16-course-4:g${grade}:${course}:${i}`, title: source.title, paragraphs: source.paragraphs,

@@ -6,7 +6,7 @@ import {courseBundle,courseOrder} from './course-content.mjs';
 import {matchesAssessmentEvidence,authoredReviewVersion} from './assessment-review.mjs';
 import {authoredGrades} from './assessment-2026-12/index.mjs';
 import {auditAuthoredGrade,authoredChoiceCount,checkPassageRange,minLongChecksPerCourse,charCount,courseGoalsFor} from './assessment-authoring-rules.mjs';
-import {courseLessonIds} from '../shared/learning-config.mjs';
+import {legacyCourseLessonIds as courseLessonIds} from '../shared/learning-config.mjs'; // 원고의 goal은 g16-course-4 당시 배치 기준
 import {createHash} from 'node:crypto';
 const lessons=JSON.parse(readFileSync(new URL('../src/data/corpusLessons.generated.json',import.meta.url)));
 const check=(grade,course,index)=>courseBundle(grade,course,lessons).checks[index];
@@ -79,7 +79,7 @@ test('개정 원고: 선지 수, 문단 글, 교과 개념, 수업 목표, 정�
   assert.deepEqual(auditAuthoredGrade(authoredGrades[grade],grade,{standards,courseGoals:courseGoalsFor(grade,lessons,courseLessonIds)}).issues,[],`초${grade}`);
   assert.equal(placementForm(grade).version,'g16-placement-6');
   for(const branch of ['support','extend'])for(const q of placementForm(grade,branch).questions)assert.ok(!q.options.length||q.options.length===authoredChoiceCount[grade]);
-  for(const course of courseOrder){const bundle=courseBundle(grade,course,lessons);assert.equal(bundle.policyVersion,'g16-course-4');
+  for(const course of courseOrder){const bundle=courseBundle(grade,course,lessons);assert.equal(bundle.policyVersion,'g16-course-5');
    assert.ok(bundle.checks.filter(c=>c.paragraphs.length>=2&&charCount(c.paragraphs)>=checkPassageRange[grade][0]).length>=minLongChecksPerCourse);
    for(const c of bundle.checks)assert.equal(c.options[c.answer],authoredGrades[grade].checks[course].find(r=>r.title===c.title).options[c.answer]);}
  }
