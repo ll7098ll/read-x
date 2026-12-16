@@ -1,10 +1,13 @@
 // 꼬리표 사전과 대응표(2026-12-16 계획 4-1·4-2). 공개 편집 정보만 둔다: 글·정답·채점 열쇠는 없다.
 // 진단·성취 확인은 기능 6종, 정규 수업·모의고사는 읽기 행동 5종, 목표는 학년 × 16개 번호로 꼬리표가 달려 있다.
-// 이 파일이 셋을 잇는 하나의 표다. 대응표는 '안'이며 교사 확인 전이다(taxonomyStatus).
+// 이 파일이 셋을 잇는 하나의 표다.
+// 2026-12-16 검토로 확정: 목표 번호의 층(V1 사실적 이해, V2 추론, V3 비판, W 쓰기)을 따른다. 성취 확인 175과제가 이 표와
+// 어긋나는 것은 문항이 재는 기능 때문이 아니라, 코스에 이은 수업 글(목표당 글이 1편이던 때의 배치)의 목표를 그대로 물려받았기 때문이다.
+// 예: 1학년 '뜻 익히기' 성취 확인 8과제는 모두 낱말 뜻 문항인데 목표는 V1-1(무엇을 알려 주는 글인지 찾기)이다. 고칠 곳은 표가 아니라 배치(계획 3단계)다.
 import { courseOrder, courseNames } from './learning-config.mjs';
 
 export const taxonomyVersion = 'taxonomy-1';
-export const taxonomyStatus = 'draft-teacher-review';
+export const taxonomyStatus = 'reviewed-2026-12-16';
 
 /** 기능 6종. 코스와 같은 열쇠를 쓴다. label은 진단 결과 이름, courseName은 코스 이름. */
 export const skillOrder = courseOrder;

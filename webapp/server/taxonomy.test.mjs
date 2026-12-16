@@ -12,6 +12,8 @@ test('모든 자산의 꼬리표가 사전 안에 있다', () => {
   assert.equal(counts.check, 288);
   assert.equal(counts.lesson, 294);
   assert.equal(counts.lessonQuestion, 1470);
+  // 대응표와 어긋난 성취 확인은 모두 코스에 이은 수업 글의 목표를 물려받은 것이다(표가 아니라 배치의 문제).
+  assert.equal(counts.checkGoalInherited, counts.checkGoalOutsideCourse);
 });
 
 test('대응표는 학년군마다 목표 번호를 기능 하나에만 잇는다', () => {

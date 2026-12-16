@@ -50,7 +50,11 @@ export function auditTaxonomy({ lessons = JSON.parse(readFileSync(lessonsUrl, 'u
     }
   }
 
-  // 성취 확인: 코스 = 기능. 목표가 대응표상 다른 기능이면 경고.
+  // 성취 확인: 코스 = 기능. 목표가 대응표상 다른 기능이면 경고. 그 목표가 코스에 이은 수업 글에서 물려받은 것이면 따로 센다.
+  const linkedGoals = (grade, course) => {
+    const i = skillOrder.indexOf(course);
+    return new Set(courseLessonIds[grade].slice(i * 3, i * 3 + 3).flatMap(id => lessons.find(l => l.id === `corpus-v2:${id}`)?.goalIds || []));
+  };
   for (const grade of learningGrades) for (const course of skillOrder) for (const q of authoredChecks(grade, course)) {
     const where = `성취 확인 ${q.id}`;
     count('check');
@@ -58,7 +62,12 @@ export function auditTaxonomy({ lessons = JSON.parse(readFileSync(lessonsUrl, 'u
     subjectOk(where, q.subject);
     if (parsed) {
       const owner = skillForGoal(q.goalId);
-      if (owner !== course) { count('checkGoalOutsideCourse'); warnings.push(`${where}: 목표 ${parsed.code}는 대응표상 '${owner}' 기능인데 '${course}' 코스에 있음`); }
+      if (owner !== course) {
+        count('checkGoalOutsideCourse');
+        const inherited = linkedGoals(grade, course).has(q.goalId);
+        if (inherited) count('checkGoalInherited');
+        warnings.push(`${where}: 목표 ${parsed.code}는 대응표상 '${owner}' 기능인데 '${course}' 코스에 있음${inherited ? '(코스에 이은 수업 글에서 물려받음)' : ''}`);
+      }
     }
   }
 
