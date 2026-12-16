@@ -1,6 +1,7 @@
 // 2026-12-10 전면 개정 원고. 진단 g16-placement-5, 성취 확인 g16-course-4.
 // 선지는 원고에 적은 순서 그대로 보인다(정답 위치를 코드로 돌리지 않는다).
 import { courseNames, gradeProfiles } from '../../shared/learning-config.mjs';
+import { goalIdFor, primaryGoalCode } from '../../shared/taxonomy.mjs';
 import { guideAuthored } from '../assessment-review.mjs';
 import { checkPassageRange, diagnosticPassageRange } from '../assessment-authoring-rules.mjs';
 import g1 from './grade-1.mjs';
@@ -14,19 +15,28 @@ export const authoredGrades = { 1: g1, 2: g2, 3: g3, 4: g4, 5: g5, 6: g6 };
 const limits = (range, at) => Object.fromEntries(Object.entries(range).map(([grade, [lo, hi]]) => [grade, Math.round(lo + (hi - lo) * at)]));
 const checkLimits = limits(checkPassageRange, 0.5), diagnosticLimits = limits(diagnosticPassageRange, 0.75);
 
+// 진단 문항의 목표 번호. 원고에 goal이 있으면 그것을, 없으면 대응표(shared/taxonomy)의 기능 기본 목표를 쓴다.
+// goalSource로 둘을 구분해, 교사가 문항마다 확인하기 전의 값임을 리포트가 알 수 있게 한다.
+function diagnosticTags(grade, skill, source, passage) {
+  const code = source.goal || primaryGoalCode(grade, skill);
+  return { goalId: goalIdFor(grade, code), goalSource: source.goal ? 'authored' : 'skill-default', subject: passage.subject };
+}
+
 export function authoredDiagnostic(grade, branch = null) {
   const { diagnostic } = authoredGrades[grade], branchPassages = branch ? diagnostic[branch] : [];
   const passages = structuredClone([...diagnostic.common, ...branchPassages]);
   const questions = passages.flatMap(p => p.questions.map((source, i) => guideAuthored({
-    id: `${p.id}-q${i}`, passageId: p.id, skill: source.skill, prompt: source.prompt, options: source.options, answer: source.answer, evidence: source.evidence
+    id: `${p.id}-q${i}`, passageId: p.id, skill: source.skill, prompt: source.prompt, options: source.options, answer: source.answer, evidence: source.evidence,
+    ...diagnosticTags(grade, source.skill, source, p)
   }, grade, source.skill, p.paragraphs, source, diagnosticLimits)));
   branchPassages.forEach((p, i) => {
     const source = diagnostic.explain[branch][i], skill = grade <= 2 ? 'connect' : 'integrate';
-    questions.push(guideAuthored({ id: `explain-${i}`, passageId: p.id, skill, prompt: source.prompt, options: [], evidence: p.paragraphs.map((_, j) => j), rubric: source.explanation },
+    questions.push(guideAuthored({ id: `explain-${i}`, passageId: p.id, skill, prompt: source.prompt, options: [], evidence: p.paragraphs.map((_, j) => j), rubric: source.explanation,
+      ...diagnosticTags(grade, skill, source, p) },
       grade, skill, p.paragraphs, source, diagnosticLimits, { open: true }));
   });
   return { version: 'g16-placement-5', grade, branch, profile: gradeProfiles[grade],
-    passages: passages.map(({ id, title, paragraphs }) => ({ id, title, paragraphs, questions: questions.filter(q => q.passageId === id) })), questions };
+    passages: passages.map(({ id, title, subject, paragraphs }) => ({ id, title, subject, paragraphs, questions: questions.filter(q => q.passageId === id) })), questions };
 }
 
 export function authoredChecks(grade, course) {
