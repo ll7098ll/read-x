@@ -1,9 +1,12 @@
 // 교사 대시보드 구역(2026-12-16 계획 6-2, 6단계). /overview가 교사에게만 덧붙인다.
 // 진단 프로필·코스 단계·성취 확인은 조회 기간과 상관없는 지금 상태이고, 주차 흐름의 확인 수만 기간 안의 제출일로 센다.
 // 숫자는 shared/report-metrics로 계산한다. 순위·백분위·종합 지수는 만들지 않는다.
-import { ratio, helpOutcome, firstResponseMetrics } from '../shared/report-metrics.mjs';
-import { skillOrder, skillLabels, skillCourseNames, skillByBehavior } from '../shared/taxonomy.mjs';
+import { ratio, helpOutcome, firstResponseMetrics, rubricSummary } from '../shared/report-metrics.mjs';
+import { skillOrder, skillLabels, skillCourseNames, skillByBehavior, errorTypeOrder, errorTypeLabels, errorTypeStatus } from '../shared/taxonomy.mjs';
+import { distractorTypes } from './assessment-2026-12/distractor-types.mjs';
+import { placementFormAtVersion } from './placement-content.mjs';
 import { attainment } from './course-service.mjs';
+import { median } from './active-time.mjs';
 
 const day = at => new Date(at + 9 * 3600000).toISOString().slice(0, 10);
 const week = at => { const d = new Date(day(at) + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
@@ -20,6 +23,39 @@ function stageOf(plan, at) {
   if (a.transfer) return 3;
   if (a.independent) return 2;
   return plan.checks.some(c => c.purpose === 'independent') ? 1 : 0;
+}
+
+/** 고른 오답의 유형(계획 4-5). 진단은 제출한 응답, 성취 확인은 첫 답으로 센다. 유형이 없는 선지는 untagged. */
+const typeOf = (questionId, choice) => { const t = distractorTypes[questionId]?.[choice]; return t ? (Array.isArray(t) ? t[0] : t) : null; };
+function wrongChoices(placement, checks) {
+  const out = [];
+  if (placement?.recommendation) {
+    let form = null;
+    try { form = placement.formSnapshot || placementFormAtVersion(placement.grade, placement.branch, placement.version); } catch { form = null; }
+    for (const q of form?.questions || []) {
+      const choice = placement.answers?.[q.id]?.choice;
+      if (Array.isArray(q.options) && q.options.length && Number.isInteger(choice) && choice !== q.answer) out.push({ source: 'placement', type: typeOf(q.id, choice) });
+    }
+  }
+  for (const c of checks) {
+    const choice = (c.firstAnswer || c.answer)?.choice;
+    if (Number.isInteger(choice) && c.content && choice !== c.content.answer) out.push({ source: 'check', type: typeOf(c.content.id, choice) });
+  }
+  return out;
+}
+/** 머문 시간(계획 4-6): 진단은 글 묶음마다 문항 시간을 더하고, 성취 확인은 확인 하나를 한 묶음으로 본다. 시간이 없는 묶음은 뺀다. */
+function activeTimes(placement, checks) {
+  const times = placement?.timing?.times || {};
+  let form = null;
+  try { form = placement && (placement.formSnapshot || placementFormAtVersion(placement.grade, placement.branch, placement.version)); } catch { form = null; }
+  const passages = form ? [...new Set(form.questions.map(q => q.passageId))].map(id => form.questions.filter(q => q.passageId === id).reduce((n, q) => n + (times[q.id] || 0), 0)).filter(ms => ms > 0) : [];
+  const checkTimes = checks.map(c => c.timing?.times?.[c.id] || 0).filter(ms => ms > 0);
+  return { placement: { medianMs: median(passages), groups: passages.length }, checks: { medianMs: median(checkTimes), groups: checkTimes.length } };
+}
+function errorTypeCounts(rows) {
+  const tagged = rows.filter(r => r.type);
+  return { total: tagged.length, untagged: rows.length - tagged.length,
+    types: errorTypeOrder.map(type => ({ type, label: errorTypeLabels[type], ...ratio(tagged.filter(r => r.type === type).length, tagged.length) })) };
 }
 
 export function teacherOverview({ db, user: u, state: s, studentIds, records, observations, examRows, start, end, at }) {
@@ -110,6 +146,17 @@ export function teacherOverview({ db, user: u, state: s, studentIds, records, ob
       placementWaiting, overdue: records.filter(r => !r.submittedAt && r.dueAt < at).length, recheck: recheck.length
     },
     diagnosis, courses: { counts: courseCounts, positions }, checks: checkFlow,
-    skillPerformance, help: helpOutcome(observations), weekly, items
+    skillPerformance, help: helpOutcome(observations), weekly, items,
+    // 설명 4기준(계획 4-4): 진단 자기 설명 두 과제와 성취 확인 검토에 매긴 점수. 점수 없이 검토한 예전 기록은 세지 않는다.
+    explanations: people.map(p => ({ studentId: p.st.id, name: p.st.name,
+      ...rubricSummary([...(p.placement?.decision?.explanationRubrics || []), ...p.checks.map(c => c.review?.rubric)].filter(Boolean)) }))
+      .filter(v => v.reviewed),
+    activeTime: people.map(p => ({ studentId: p.st.id, name: p.st.name, ...activeTimes(p.placement, p.checks) }))
+      .filter(v => v.placement.groups || v.checks.groups),
+    errorTypes: (() => {
+      const per = people.map(p => ({ p, rows: wrongChoices(p.placement, p.checks) }));
+      return { status: errorTypeStatus, ...errorTypeCounts(per.flatMap(v => v.rows)),
+        students: per.filter(v => v.rows.length).map(({ p, rows }) => ({ studentId: p.st.id, name: p.st.name, ...errorTypeCounts(rows) })) };
+    })()
   };
 }

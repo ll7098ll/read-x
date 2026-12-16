@@ -60,7 +60,9 @@ for(const grade of learningGrades)test(`초${grade}: 진단 분기 → 교사 �
  await assert.rejects(f.other('/learning/placement/approve',body),/담당 재원 학생/);
  const preview=await f.teacher(`/learning/catalog/${lessonId}`);
  await f.teacher('/learning/approvals',{lessonId,contentHash:preview.contentHash,note:'본문과 정답 근거를 검토했습니다.',pilot:true});
- const approved=(await f.teacher('/learning/placement/approve',body)).placement;
+ await assert.rejects(f.teacher('/learning/placement/approve',{...body,explanationRubrics:[[2,2,2,3],[0,0,0,0]]}),/4기준/);
+ const approved=(await f.teacher('/learning/placement/approve',{...body,explanationRubrics:[[2,1,2,2],[1,1,0,1]]})).placement;
+ assert.deepEqual(approved.decision.explanationRubrics,[[2,1,2,2],[1,1,0,1]]);
  assert.equal((await f.teacher('/learning/placement/approve',body)).placement.assignmentId,approved.assignmentId);
  assert.equal((await f.student('/learning/dashboard')).assignments.length,1);
  assert.equal(approved.status,'provisional');assert.deepEqual(approved.initialAnswers,r.answers);

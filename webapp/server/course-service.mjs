@@ -1,4 +1,6 @@
 import { canTeachClass, activeAccount } from '../shared/organization.mjs';
+import { applyPulse } from './active-time.mjs';
+import { validRubric } from '../shared/report-metrics.mjs';
 import { courseBundle, courseOrder, courseNames, coursePolicyForFirstLesson } from './course-content.mjs';
 import { rankedChecks, checkSelectionComparison } from './calibration-application.mjs';
 import { matchesAssessmentEvidence } from './assessment-review.mjs';
@@ -28,7 +30,7 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
  const current=u=>get('learning_courses',u.id,u.tenantId);
  const sourceAssignment=(u,id)=>get('learning_assignments',id,u.tenantId);
  const runFor=(u,id)=>all('learning_runs',u.tenantId).find(r=>r.studentId===u.id&&r.assignmentId===id);
- const safeCheck=a=>{const c=a.content;const content=Object.fromEntries(['id','familyId','title','paragraphs','prompt','options','grade','oralAllowed','version'].filter(k=>k in c).map(k=>[k,c[k]]));const feedback=a.status==='reviewed'&&c.explanation?{answer:c.answer,evidence:c.evidence,evidenceQuotes:c.evidenceQuotes,explanation:c.explanation,optionReasons:c.optionReasons,sampleResponse:c.sampleResponse,scoringGuide:c.scoringGuide}:undefined;const {selectionComparison,...safe}=a;return {...safe,content,...(feedback?{feedback}:{})};};
+ const safeCheck=a=>{const c=a.content;const content=Object.fromEntries(['id','familyId','title','paragraphs','prompt','options','grade','oralAllowed','version'].filter(k=>k in c).map(k=>[k,c[k]]));const feedback=a.status==='reviewed'&&c.explanation?{answer:c.answer,evidence:c.evidence,evidenceQuotes:c.evidenceQuotes,explanation:c.explanation,optionReasons:c.optionReasons,sampleResponse:c.sampleResponse,scoringGuide:c.scoringGuide}:undefined;const {selectionComparison,timing,...safe}=a;return {...safe,...(timing?{timing:{times:timing.times}}:{}),content,...(feedback?{feedback}:{})};};
  const view=(u,r,at,teacher)=>{
   if(!r)return null;
   const show=p=>{const {checkBank,calibrationContext,selectionComparison,fitReview,...publicPlan}=p;return {...publicPlan,...(teacher?{calibrationContext,selectionComparison}:{}),checks:teacher?p.checks:p.checks.map(safeCheck),attainment:attainment(p,at),
@@ -116,6 +118,15 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
    if(plan.calibrationContext)check.selectionComparison={...checkSelectionComparison(candidates,plan.level,plan.checkBank[7].id),applied:ranked.map(q=>q.id),selected:content.id,baselineSelected:candidates[0]?.id,applicationDigest:plan.calibrationContext.digest};
    plan.checks.push(check);r.exposures.push({familyId:content.familyId,checkId:check.id,at});r.revision++;put(u,r);audit('course.check.start',check.id);return {check:safeCheck(check),course:view(u,r,at,false)};
   }
+  // 성취 확인의 머문 시간(계획 4-6). 확인 하나가 한 항목이다. 답의 판본 번호는 바꾸지 않는다.
+  if(path==='/learning/course/check/pulse'&&method==='POST'){
+   studentOnly();const r=current(u);const check=r&&[r.plan,...r.history].flatMap(p=>p.checks).find(a=>a.id===body.checkId);
+   if(!check)fail(404,'본인의 확인 활동을 찾을 수 없습니다.');
+   if(check.status!=='in_progress')return {times:check.timing?.times||{}};
+   const result=applyPulse(check,{itemKey:check.id,lease:body.lease,active:body.active},at);
+   if(!result)fail(400,'활동 상태를 확인해 주세요.');
+   if(!result.leaseBusy)put(u,r);return result;
+  }
   if(path==='/learning/course/check/save'&&method==='POST'||path==='/learning/course/check/submit'&&method==='POST'){
    studentOnly();const r=current(u);const plan=r&&[r.plan,...r.history].find(p=>p.checks.some(a=>a.id===body.checkId));const check=plan?.checks.find(a=>a.id===body.checkId);
    if(!check)fail(404,'본인의 확인 활동을 찾을 수 없습니다.');
@@ -134,6 +145,7 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
    if(!check||!['submitted','reviewed'].includes(check.status))fail(409,'제출된 확인 답안을 선택해 주세요.');
    if(body.revision!==check.revision)fail(409,'최신 검토 기록을 불러와 주세요.');
    if(!['success','needs_support'].includes(body.outcome)||!clean(body.note))fail(400,'설명 판단과 지도 의견을 남겨 주세요.');
+   if(body.rubric!=null&&!validRubric(body.rubric))fail(400,'설명 4기준 점수를 0~2점으로 매겨 주세요.');
    if(check.answer.responseMode==='oral_requested'){
     const o=body.oralObservation||check.oralObservation;
     if(!o||!clean(o.transcript)||!['independent','prompted','read_aloud'].includes(o.support))fail(400,'실제 말한 내용과 도움 여부를 관찰해 기록해 주세요.');
@@ -142,7 +154,7 @@ export function createCourseService({db,lessons,delegate,randomUUID,calibration}
     check.oralObservation={transcript:o.transcript.trim(),support,reportedSupport:o.support,by:u.id,at};
    }
    check.reviewHistory||=[];if(check.review)check.reviewHistory.push(check.review);
-   check.review={outcome:body.outcome,note:body.note.trim(),by:u.id,at};check.status='reviewed';check.revision++;r.revision++;put(s,r);audit('course.check.review',check.id);return {course:view(s,r,at,true)};
+   check.review={outcome:body.outcome,note:body.note.trim(),...(body.rubric?{rubric:[...body.rubric]}:{}),by:u.id,at};check.status='reviewed';check.revision++;r.revision++;put(s,r);audit('course.check.review',check.id);return {course:view(s,r,at,true)};
   }
   if(path==='/learning/course/remediate'&&method==='POST'){
    const s=target(body.studentId),r=current(s),plan=r&&[r.plan,...r.history].find(p=>p.checks.some(a=>a.id===body.checkId)),failed=plan?.checks.find(a=>a.id===body.checkId&&a.status==='reviewed'&&!successful(a));

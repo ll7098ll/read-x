@@ -8,6 +8,8 @@ import { Busy, Button, Card, Checkbox, Chip, Disclosure, Field, Notice, Select, 
 import { Choice, Fail, Group, Passage, Sub } from '../../next/learningParts';
 import '../../next/learning.css';
 import { LessonFigures } from '../common/LessonFigures';
+import { useActiveTime } from '../../services/activeTime';
+import { RubricInput, blankRubric, rubricReady, type RubricDraft } from '../common/RubricInput';
 const purposes={independent:'새 글 독립 확인',transfer:'새 상황 적용',maintenance:'유지 확인'};
 const names={words:'뜻 익히기',evidence:'단서 짚기',connect:'관계 엮기',interpret:'의미 풀기',evaluate:'근거 따지기',integrate:'새롭게 엮기'};
 const levelNames={supported:'도움글',standard:'기준글',challenge:'도전글'};
@@ -122,7 +124,7 @@ export function CourseJourney({user,studentId,onStart,onChanged,onReady,onOpenRu
        <Chip tone={a.status==='in_progress'?'action':a.status==='submitted'?'warn':a.status==='closed'?undefined:passed?'ok':'warn'}>{a.status==='in_progress'?'작성 중':a.status==='submitted'?'선생님 검토 대기':a.status==='closed'?'재배치로 종료 · 응답 보존':passed?'성공 확인':'보충 후 새 글에서 재확인'}</Chip>
        {!teacher&&<Button variant="soft" size="sm" disabled={busy} onClick={()=>setActive(a.id)}>답안·의견 보기</Button>}
       </div>
-      {teacher&&['submitted','reviewed'].includes(a.status)&&<CheckReview key={a.id+':'+a.revision} check={a} busy={busy} onReview={(outcome,note,oralObservation)=>act(async()=>{await examApi('/learning/course/check/review',{studentId,checkId:a.id,revision:a.revision,outcome,note,oralObservation});await refresh();})}/>}
+      {teacher&&['submitted','reviewed'].includes(a.status)&&<CheckReview key={a.id+':'+a.revision} check={a} busy={busy} onReview={(outcome,note,oralObservation,rubric)=>act(async()=>{await examApi('/learning/course/check/review',{studentId,checkId:a.id,revision:a.revision,outcome,note,oralObservation,rubric});await refresh();})}/>}
      </article>;})}</div>}
     {p.id!==plan.id&&!!(p.remediations||[]).length&&<ul className="ln-rows">{(p.remediations||[]).map(t=><li key={t.assignmentId} className="ln-row__head"><p className="ln-row__text">{t.title}</p>{!teacher&&<Button variant="soft" size="sm" disabled={busy} onClick={()=>void act(()=>onStart(t.assignmentId))}>이전 코스 보충 학습</Button>}</li>)}</ul>}
     {p.id!==plan.id&&p.status!=='reassigned'&&teacher&&!!needsRemediation(p).length&&<div className="ln-actions">{needsRemediation(p).map(a=>remediate(a,`${p.name} 보충 수업 배정`))}</div>}
@@ -135,6 +137,7 @@ export function CourseJourney({user,studentId,onStart,onChanged,onReady,onOpenRu
 function CheckPlayer({check:c,busy,onSave,onClose}:any){
  const [answer,setAnswer]=useState(c.answer||{choice:null,evidence:[],reason:''}),[dirty,setDirty]=useState(false);const locked=c.status!=='in_progress';const change=patch=>{setAnswer({...answer,...patch});setDirty(true);};
  const oral=c.grade<=2&&answer.responseMode==='oral_requested';const valid=Number.isInteger(answer.choice)&&(oral||answer.reason.trim())&&answer.evidence.length;
+ useActiveTime(locked?null:'/learning/course/check/pulse',{checkId:c.id},[c.id,locked]);
  return <section className="ln-stack" aria-label="확인 활동">
   <div><h4 className="ln-title">{purposes[c.purpose]} · {c.content.title}</h4><p className="ln-quiet">힌트 없이 처음 보는 글에서 확인해요. 답은 저장한 뒤 이어서 작성할 수 있어요.</p></div>
   <div className="ln-read">
@@ -162,6 +165,7 @@ function CheckPlayer({check:c,busy,onSave,onClose}:any){
  </section>;
 }
 function CheckReview({check:c,busy,onReview}:any){
+ const [rubric,setRubric]=useState<RubricDraft>(c.review?.rubric||blankRubric());
  const [outcome,setOutcome]=useState(c.review?.outcome||''),[note,setNote]=useState(c.review?.note||''),[transcript,setTranscript]=useState(c.oralObservation?.transcript||''),[support,setSupport]=useState(c.oralObservation?.support||'');const oral=c.answer.responseMode==='oral_requested';
  return <Disclosure summary="근거와 자기 설명 검토">
   <div className="ln-review">
@@ -178,10 +182,11 @@ function CheckReview({check:c,busy,onReview}:any){
   <CheckSelectionComparison comparisons={c.selectionComparison?{[c.purpose]:c.selectionComparison}:null}/>
   <p className="ln-quiet">{c.content.rubric}</p>
   <AssessmentGuide item={c.content}/>
+  <RubricInput value={rubric} onChange={setRubric}/>
   <div className="ui-form__row">
    <Field label="설명 검토"><Select aria-label="설명 검토" value={outcome} onChange={e=>setOutcome(e.target.value)}><option value="">선택</option><option value="success">설명 준거 충족</option><option value="needs_support">추가 지도 필요</option></Select></Field>
    <Field label="지도 의견"><TextArea maxLength={2000} value={note} onChange={e=>setNote(e.target.value)}/></Field>
   </div>
-  <div className="ui-form__actions"><Button variant="secondary" disabled={busy||!outcome||!note.trim()||(oral&&(!transcript.trim()||!support))} onClick={()=>void onReview(outcome,note,oral?{transcript,support}:undefined)}>성취 확인 검토 저장</Button></div>
+  <div className="ui-form__actions"><Button variant="secondary" disabled={busy||!outcome||!note.trim()||!rubricReady(rubric)||(oral&&(!transcript.trim()||!support))} onClick={()=>void onReview(outcome,note,oral?{transcript,support}:undefined,rubric)}>성취 확인 검토 저장</Button></div>
  </Disclosure>;
 }

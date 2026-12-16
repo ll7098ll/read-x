@@ -1,5 +1,6 @@
 import { courseNotes } from './assessment-review-notes.mjs';
 import { diagnosticNotes, explanationSamples, explanationPrompts } from './diagnostic-review-notes.mjs';
+import { distractorTypes } from './assessment-2026-12/distractor-types.mjs';
 export const editorialReviewVersion='assessment-editorial-2026-11-17-v1';
 const skillNames={words:'문맥 속 낱말',evidence:'명시 정보',connect:'인과·조건',interpret:'근거 있는 해석',evaluate:'판단의 범위',integrate:'자료 간 조건 통합'};
 const partial={words:'문맥에 맞는 뜻을 설명했는지 확인한다.',evidence:'대상·시점·수치·예외를 보존했는지 확인한다.',connect:'원인과 결과의 방향 또는 적용 조건을 연결했는지 확인한다.',interpret:'관찰된 단서와 추론을 구별하고 연결했는지 확인한다.',evaluate:'자료에서 확인한 범위와 아직 확인하지 못한 것을 구별했는지 확인한다.',integrate:'두 자료의 조건을 함께 반영했는지 확인한다.'};
@@ -54,6 +55,8 @@ export const authoredReviewVersion='assessment-editorial-2026-12-10-v1';
 export function guideAuthored(q,grade,skill,paragraphs,source,limits,{open=false}={}){
  addGuide(q,grade,skill,paragraphs,source.explanation,q.evidence,{open,sample:source.sample||source.explanation});
  if(!open)q.optionReasons=q.options.map((_,i)=>i===q.answer?source.explanation:source.reasons[i]);
+ // 오답 유형(계획 4-5, 교사 확인 전). 학생에게 보내는 문항에는 싣지 않는다(publicAssessmentQuestion).
+ if(!open&&distractorTypes[q.id])q.optionTypes=q.options.map((_,i)=>{const t=i===q.answer?null:distractorTypes[q.id][i];return t?{type:Array.isArray(t)?t[0]:t,confidence:Array.isArray(t)?t[1]:'high'}:null;});
  q.difficulty=difficulty(grade,skill,paragraphs,q.prompt,q.evidence,limits);
  q.editorialReview.version=authoredReviewVersion;q.corrections=[];
  return q;

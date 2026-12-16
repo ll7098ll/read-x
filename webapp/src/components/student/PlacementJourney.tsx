@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, RefreshCw } from 'lucide-react';
 import { examApi } from '../../services/examApi';
+import { useActiveTime } from '../../services/activeTime';
 import { RecommendationComparison,CalibrationContextSummary } from '../common/CalibrationComparison';
 import { AssessmentGuide } from '../common/AssessmentGuide';
 import { CourseJourney } from './CourseJourney';
@@ -11,6 +12,7 @@ import { Busy, Button, Card, Checkbox, Chip, Disclosure, Field, Notice, Select, 
 import { Choice, Fail, Group, Passage, Sub } from '../../next/learningParts';
 import '../../next/learning.css';
 import { LessonFigures } from '../common/LessonFigures';
+import { RubricInput, blankRubric, rubricReady, type RubricDraft } from '../common/RubricInput';
 const levels={supported:'도움글',standard:'기준글',challenge:'도전글'};
 // 판본 6의 기능 상태(오답 수 기준). 색만으로 구분하지 않도록 칩 글자에 상태 말을 함께 적는다.
 const statusTone:Record<string,'ok'|'warn'|'danger'|undefined>={secure:'ok',check:'warn',practice:'danger'};
@@ -64,6 +66,7 @@ function Player({r,busy,save,submit}:any){
  const q=r.form.questions[index],p=r.form.passages.find(p=>p.id===q.passageId),saved=r.answers[q.id],a=draft||saved||{choice:null,text:'',evidence:[]};
  const change=patch=>setDraft({...a,...patch});const go=i=>{setIndex(i);setDraft(null);};const oral=r.grade<=2&&a.responseMode==='oral_requested';const valid=q.options.length?Number.isInteger(a.choice):(oral||a.text?.trim())&&a.evidence?.length;
  const unanswered=r.form.questions.some(q=>!r.answers[q.id]),finish=!unanswered&&!draft; // 주요 버튼은 하나: 다 저장했으면 제출, 아니면 저장
+ useActiveTime('/learning/placement/pulse',{questionId:q.id},[q.id]);
  return <ReadingDisplay>
   <div className="ln-stack">
    <h3 className="ln-title">{r.branch?'추가 진단':'공통 진단'} · 문항 {index+1}/{r.form.questions.length}</h3>
@@ -115,7 +118,7 @@ function PlacementOral({record:r,question:q,busy,act,onSaved}:any){
  </Group>;
 }
 function Review({record:r,busy,act,onApproved}:any){
- const [course,setCourse]=useState(r.recommendation.course),[level,setLevel]=useState(r.recommendation.level),[preview,setPreview]=useState<any>(null),[note,setNote]=useState(''),[reviews,setReviews]=useState(['','']),[checked,setChecked]=useState(false),[readingState,setReadingState]=useState(''),[readingNote,setReadingNote]=useState('');
+ const [course,setCourse]=useState(r.recommendation.course),[level,setLevel]=useState(r.recommendation.level),[preview,setPreview]=useState<any>(null),[note,setNote]=useState(''),[reviews,setReviews]=useState(['','']),[rubrics,setRubrics]=useState<RubricDraft[]>([blankRubric(),blankRubric()]),[checked,setChecked]=useState(false),[readingState,setReadingState]=useState(''),[readingNote,setReadingNote]=useState('');
  return <div className="ln-stack"><Result r={r}/><CalibrationContextSummary context={r.calibrationContext} snapshot/><RecommendationComparison comparison={r.applicationComparison}/>{r.assignmentId?<Notice tone="ok" role="status">첫 수업이 배정됐습니다. 수업 목록에서 수행을 확인하세요.</Notice>:<>
  <Disclosure summary="진단 답안·근거·설명 검토"><div className="ln-review">{r.form.questions.map(q=><article key={q.id}>
   <h4>{q.prompt}</h4><p>{r.form.passages.find(p=>p.id===q.passageId).paragraphs.join('\n')}</p>
@@ -130,6 +133,7 @@ function Review({record:r,busy,act,onApproved}:any){
  <div className="ui-form__row">
   {[0,1].map(i=><Field key={i} label={`자기 설명 ${i+1} 검토`}><Select value={reviews[i]} onChange={e=>setReviews(reviews.map((v,j)=>j===i?e.target.value:v))}><option value="">검토 결과 선택</option><option value="success">정보와 관계 설명 충족</option><option value="needs_support">추가 지도 필요</option></Select></Field>)}
  </div>
+ {[0,1].map(i=><RubricInput key={i} label={`자기 설명 ${i+1} · 4기준`} value={rubrics[i]} onChange={v=>setRubrics(rubrics.map((x,j)=>j===i?v:x))}/>)}
  <div className="ui-form__row">
   <Field label="시작 코스"><Select value={course} onChange={e=>{setCourse(e.target.value);setPreview(null);setChecked(false);}}>{Object.entries(courses as Record<string,string>).map(([id,name])=><option key={id} value={id}>{name}</option>)}</Select></Field>
   <Field label="글 수준"><Select value={level} onChange={e=>{setLevel(e.target.value);setChecked(false);}}>{Object.entries(levels).map(([id,name])=><option key={id} value={id}>{name}</option>)}</Select></Field>
@@ -143,6 +147,6 @@ function Review({record:r,busy,act,onApproved}:any){
  {preview?.paused&&<Notice tone="warn" role="status">배정이 중지된 자료입니다. 다른 수업을 선택해 주세요.</Notice>}
  <Field label="배치 이유와 첫 2회 확인할 것"><TextArea maxLength={2000} value={note} onChange={e=>setNote(e.target.value)}/></Field>
  <Checkbox checked={checked} disabled={!preview||preview.paused} onChange={e=>setChecked(e.target.checked)} label="본문·문항·근거와 학년 적합성을 검토했고 시범 수업을 승인합니다."/>
- <div className="ui-form__actions"><Button disabled={busy||preview?.paused||!checked||!note.trim()||reviews.some(v=>!v)||(r.grade<=2&&(!readingState||!readingNote.trim()||r.form.questions.some(q=>r.answers[q.id]?.responseMode==="oral_requested"&&!r.oralObservations?.[q.id])))} onClick={()=>void act(async()=>{await examApi('/learning/approvals',{lessonId:preview.lesson.id,contentHash:preview.contentHash,holdRevision:preview.holdRevision,note,pilot:true});await examApi('/learning/placement/approve',{studentId:r.studentId,revision:r.revision,course,level,lessonId:preview.lesson.id,note,explanationReviews:reviews,...(r.grade<=2?{readingObservation:{state:readingState,note:readingNote}}:{})});await onApproved();})}>배치 확정하고 첫 수업 배정</Button></div>
+ <div className="ui-form__actions"><Button disabled={busy||preview?.paused||!checked||!note.trim()||reviews.some(v=>!v)||!rubrics.every(rubricReady)||(r.grade<=2&&(!readingState||!readingNote.trim()||r.form.questions.some(q=>r.answers[q.id]?.responseMode==="oral_requested"&&!r.oralObservations?.[q.id])))} onClick={()=>void act(async()=>{await examApi('/learning/approvals',{lessonId:preview.lesson.id,contentHash:preview.contentHash,holdRevision:preview.holdRevision,note,pilot:true});await examApi('/learning/placement/approve',{studentId:r.studentId,revision:r.revision,course,level,lessonId:preview.lesson.id,note,explanationReviews:reviews,explanationRubrics:rubrics,...(r.grade<=2?{readingObservation:{state:readingState,note:readingNote}}:{})});await onApproved();})}>배치 확정하고 첫 수업 배정</Button></div>
  </>}</div>;
 }

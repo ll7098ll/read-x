@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Card, Disclosure, Field, Select, Stat, TableWrap } from '../../ui';
 import { CellMap, CourseStairs, DotRow, FourWayBar, FractionBars, OptionSpread, WeekColumns, courseStages } from '../../ui/charts';
-import { ratioText } from '../../../shared/report-metrics.mjs';
+import { ratioText, rubricCriteria, rubricMax } from '../../../shared/report-metrics.mjs';
 import { skillOrder, skillLabels, skillCourseNames } from '../../../shared/taxonomy.mjs';
 import { learningPath, teacherReviewPath } from '../../services/examNavigation';
 
@@ -90,6 +90,8 @@ export function TeacherOverview({ data, records }: { data: any; records: any[] }
       </> : <p className="ac-quiet">조회 기간에 채점한 모의고사가 없습니다.</p>}
     </Card>
 
+    {t.errorTypes && <ErrorTypes value={t.errorTypes} title="고른 오답의 유형(안)" />}
+
     <StudentDetail id="teacher-student" t={t} studentId={studentId} names={names} onPick={setStudentId} records={records} />
   </div>;
 }
@@ -118,7 +120,39 @@ function StudentDetail({ id, t, studentId, names, onPick, records }: { id: strin
           {sample.sample.firstReason && sample.sample.firstReason !== sample.sample.latestReason && <p className="ac-quiet">처음 설명: {sample.sample.firstReason}</p>}</div>
         <div><h3>응답 검토</h3><a className="ac-cardlink" href={teacherReviewPath}>검토할 기록 열기 <ArrowUpRight size={18} aria-hidden="true" /></a></div>
       </div>}
-      <p className="ac-quiet">설명 4기준 점수는 기준별 채점이 들어오면 이 자리에 붙습니다.</p>
+      <Rubric value={t.explanations?.find((v: any) => v.studentId === studentId)} />
+      <ActiveTime value={t.activeTime?.find((v: any) => v.studentId === studentId)} />
+      {t.errorTypes?.students?.find((v: any) => v.studentId === studentId) && <ErrorTypes bare value={t.errorTypes.students.find((v: any) => v.studentId === studentId)} title={`${names.get(studentId)} · 고른 오답의 유형(안)`} />}
     </div>}
   </Card>;
+}
+
+const fixed = (n: number | null) => n == null ? '—' : (Math.round(n * 10) / 10).toFixed(1);
+/** 설명 4기준 평균(계획 4-4). 교사가 매긴 점수만 센다. */
+export function Rubric({ value }: { value?: { reviewed: number; average: number | null; criterionAverages: (number | null)[] } }) {
+  if (!value?.reviewed) return <p className="ac-quiet">설명 4기준으로 채점한 기록이 아직 없습니다. 진단 배치와 성취 확인 검토에서 매깁니다.</p>;
+  return <div>
+    <h3 className="ac-subhead">설명 4기준 · 채점 {value.reviewed}건 · 평균 {fixed(value.average)}/{rubricMax}점</h3>
+    <TableWrap label="설명 4기준 평균"><table className="ui-table"><thead><tr><th scope="col">기준</th><th scope="col">평균(0~2점)</th><th scope="col">2점의 뜻</th></tr></thead>
+      <tbody>{rubricCriteria.map((c, i) => <tr key={c.name}><th scope="row">{c.name}</th><td className="num">{fixed(value.criterionAverages[i])}</td><td>{c.levels[2]}</td></tr>)}</tbody></table></TableWrap>
+  </div>;
+}
+
+/** 고른 오답의 유형. 꼬리표가 교사 확인 전이라 '안'으로 밝히고, 원인을 단정하는 문장을 붙이지 않는다. */
+export function ErrorTypes({ value, title, bare }: { value: { total: number; untagged: number; types: any[] }; title: string; bare?: boolean }) {
+  const body = !value.total ? <p className="ac-quiet">진단과 성취 확인에서 고른 오답이 아직 없습니다.</p> : <>
+    <FractionBars title={title} countOnly={value.total < 5} rows={value.types.filter((r: any) => r.numerator).map((r: any) => ({ key: r.type, label: r.label, numerator: r.numerator, denominator: r.denominator }))} />
+    <p className="ac-quiet">진단 응답과 성취 확인의 첫 답에서 고른 오답 {value.total}개입니다.{value.untagged ? ` 유형이 없는 오답 ${value.untagged}개는 뺐습니다.` : ''} 유형은 원고의 오답 이유로 붙인 안이고 교사 확인 전입니다.</p>
+  </>;
+  return bare ? <div>{body}</div> : <Card title="오답 유형">{body}</Card>;
+}
+
+const minutes = (ms: number | null) => ms == null ? '—' : ms < 60000 ? `${Math.round(ms / 1000)}초` : `${(Math.round(ms / 6000) / 10).toFixed(1)}분`;
+/** 머문 시간의 가운데값(계획 4-6). 화면을 보고 있던 시간만 센다. 읽기 속도·집중력으로 부르지 않는다. */
+export function ActiveTime({ value }: { value?: { placement: { medianMs: number | null; groups: number }; checks: { medianMs: number | null; groups: number } } }) {
+  if (!value) return null;
+  return <p className="ac-quiet">머문 시간(화면을 보고 있던 시간의 가운데값):
+    {value.placement.groups ? ` 진단 글 한 편 ${minutes(value.placement.medianMs)}(${value.placement.groups}편)` : ''}
+    {value.placement.groups && value.checks.groups ? ' ·' : ''}
+    {value.checks.groups ? ` 성취 확인 한 번 ${minutes(value.checks.medianMs)}(${value.checks.groups}번)` : ''}</p>;
 }

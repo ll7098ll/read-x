@@ -79,3 +79,20 @@ export function skillOf({ skill, behavior, goalId, grade } = {}) {
   if (fromBehavior) return fromBehavior;
   return goalId ? skillForGoal(goalId, grade) : null;
 }
+
+/**
+ * 오답 유형(계획 4-5). 안의 여섯 가지에 실제 원고를 붙여 보고 둘을 더했다:
+ * '글과 반대'(글이 그 내용을 부정함, 원고에서 가장 많다)와 '낱말 뜻 혼동'(어휘 문항의 오답).
+ * 교사가 표본을 보고 확정하기 전이므로 리포트는 '안'이라고 밝히고, 원인을 단정하는 문장을 만들지 않는다.
+ */
+export const errorTypeStatus = 'draft-teacher-review';
+export const errorTypeOrder = ['absent', 'contradicts', 'partial', 'swapped', 'overreach', 'elsewhere', 'calculation', 'wordSense'];
+export const errorTypeLabels = {
+  absent: '글에 없음', contradicts: '글과 반대', partial: '일부만 맞음', swapped: '뒤바꿈',
+  overreach: '범위 넘김', elsewhere: '다른 곳의 정보', calculation: '계산·단위', wordSense: '낱말 뜻 혼동'
+};
+export const errorTypeMeanings = {
+  absent: '본문에 없는 내용', contradicts: '본문이 부정하거나 반대로 말한 내용', partial: '한 부분·한 조건만 맞음',
+  swapped: '원인과 결과, 대상, 차례를 바꿈', overreach: '본 것보다 넓게 단정함', elsewhere: '다른 문단·다른 대상의 사실',
+  calculation: '수나 단위, 시각·표의 값을 잘못 다룸', wordSense: '비슷한 말, 글자 그대로의 뜻, 다른 뜻으로 앎'
+};

@@ -196,3 +196,4 @@ import "./charts.test";
 import "./teacherOverview.test";
 import "./familyReport.test";
 import "./cloudReport.test";
+import "./step9Report.test";
