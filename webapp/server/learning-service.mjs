@@ -1,5 +1,6 @@
 import {restrictionIds} from '../shared/processing-restrictions.mjs';
 import { createOverviewService } from './overview-service.mjs';
+import { includesRequiredEvidence } from '../shared/report-metrics.mjs';
 import { createPlacementService } from './placement-service.mjs';
 import { createCourseService } from './course-service.mjs';
 import { createCalibrationApplication } from './calibration-application.mjs';
@@ -142,7 +143,7 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
         if (!clean(s.reason, 5000) || !Array.isArray(s.evidence) || !s.evidence.length || s.evidence.some(id => !ids.includes(id)) || (q.responseKind !== 'explanation' && !(Number.isInteger(s.choice) && s.choice >= 0 && s.choice < q.options.length))) fail(400, '판단과 근거, 설명을 함께 남겨 주세요.');
         const hintLevel = Math.max(old?.hintLevel || 0, Math.min(3, Number(s.hintLevel) || 0));
         return { id: s.id, at: new Date(at).toISOString(), choice: q.responseKind === 'explanation' ? null : s.choice, reason: s.reason.trim(), evidence: [...new Set(s.evidence)], hintLevel,
-          choiceMatch: q.responseKind === 'explanation' ? null : s.choice === q.answer, evidenceMatch: q.evidence.every(id => s.evidence.includes(id)), explanationReview: 'pending',
+          choiceMatch: q.responseKind === 'explanation' ? null : s.choice === q.answer, evidenceMatch: includesRequiredEvidence(q.evidence, s.evidence), explanationReview: 'pending',
           support: qs.indexOf(q) < 2 || assignment.level === 'supported' || hintLevel > 0 || old?.revealed || r.revealed || i > 0 ? 'guided' : 'independent',
           revised: i > 0, level: assignment.level, passageExposure: 'practiced', annotations: structuredClone(annotations) };
       });

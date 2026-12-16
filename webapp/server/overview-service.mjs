@@ -4,9 +4,10 @@ import { scoreAttempt } from '../shared/exam-grading.mjs';
 import {conditionKey,examConditions,readingSupportLabel} from '../shared/exam-support.mjs';
 import {ACCESS_META} from '../shared/access-meta.mjs';
 import {currentReadingRelease} from './learning-publication.mjs';
+import {ratio,firstResponseMetrics} from '../shared/report-metrics.mjs';
 
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
-export const ratio = (numerator, denominator) => ({ numerator, denominator, percent: denominator ? Math.round(numerator / denominator * 1000) / 10 : null });
+export {ratio};
 const day = at => new Date(at + 9 * 3600000).toISOString().slice(0, 10);
 const validDay = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const week = at => { const date = new Date(day(at)+'T00:00:00Z'); date.setUTCDate(date.getUTCDate() - (date.getUTCDay()+6)%7); return date.toISOString().slice(0,10); };
@@ -18,11 +19,8 @@ export function overviewCsv(data) {
   for (const r of data.records) rows.push([r.kind==='lesson'?'읽기 수업':'모의고사',r.studentName,r.className,r.title,day(r.assignedAt),statusNames[r.status],...pair(r.metrics.activities),...pair(r.metrics.firstChoice),...pair(r.metrics.firstEvidence),...pair(r.metrics.hints),...pair(r.metrics.teacherExplanation),...pair(r.metrics.examAccuracy),r.gradingVersion,r.gradingVersion==null?'':r.gradingPending?'채점 보류':'채점 완료',r.conditions?.readingStatus==='unrecorded'?null:r.conditions?.extraMinutes,r.conditions?.timeLimitSec,r.conditions?readingSupportLabel[r.conditions.readingStatus]:null]);
   return '\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
 }
-const metrics = observations => {
-  const first = observations.filter(o=>o.first), choice = first.filter(o=>typeof o.first.choiceMatch==='boolean'), evidence = first.filter(o=>typeof o.first.evidenceMatch==='boolean'), reviewed = observations.filter(o=>o.review);
-  return { firstChoice:ratio(choice.filter(o=>o.first.choiceMatch).length,choice.length), firstEvidence:ratio(evidence.filter(o=>o.first.evidenceMatch).length,evidence.length), hints:ratio(first.filter(o=>o.first.hintLevel>0).length,first.length),
-    teacherExplanation:ratio(reviewed.filter(o=>o.review.outcome==='success').length,reviewed.length), revisions:observations.filter(o=>o.submissions>1).length };
-};
+// 첫 응답 지표는 체험 화면과 같은 계산(shared/report-metrics)을 쓴다.
+const metrics = firstResponseMetrics;
 function summarize(records, parent, at) {
   const reading=records.filter(r=>r.kind==='lesson'),exams=records.filter(r=>r.kind==='exam'),observations=reading.flatMap(r=>r.observations);
   const groups=new Map();

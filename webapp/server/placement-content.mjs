@@ -1,5 +1,6 @@
 // Authored pilot material. Kept on the server so answer keys are never in student bundles.
 import { firstCourseLessons, courseNames } from '../shared/learning-config.mjs';
+import { statusWords, skillStatus } from '../shared/report-metrics.mjs';
 import { makeDiagnostic } from './diagnostic-forms.mjs';
 import { reviewDiagnostic, publicAssessmentQuestion } from './assessment-review.mjs';
 import { authoredDiagnostic } from './assessment-2026-12/index.mjs';
@@ -101,8 +102,9 @@ const legacyBranch=(form,answers)=>profileFor(form,answers).some(p=>p.correct/p.
 // g16-placement-6 규칙(2026-12-16 계획 4-3).
 // 분기: 공통 단계 선택형의 전체 정답 수가 3분의 2 이상이면 어려운 글. 기능 하나의 한 문제로 갈리지 않게 한다.
 // 기능 상태: 끝난 진단의 기능별 오답 수로 판정한다. 기능마다 문항이 4~5개라 %의 가는 선보다 오답 수가 정직하다.
-export const placementStatusLabels = { secure:'확인됨', check:'더 확인 필요', practice:'연습 필요', unmeasured:'이번 진단에서 재지 않음' };
-export const skillStatus = wrong => wrong<=1?'secure':wrong<=2?'check':'practice';
+// 상태 말과 잣대는 세 리포트와 같은 것(shared/report-metrics)을 쓴다. 진단에서는 '아직 안 봄'을 '이번 진단에서 재지 않음'으로 적는다.
+export const placementStatusLabels = { ...statusWords, unmeasured:'이번 진단에서 재지 않음' };
+export { skillStatus };
 // 잰 기능을 모두 확인했을 때의 다음 코스: 재지 않은 다음 기능, 5·6학년은 새롭게 엮기.
 export const nextCourseWhenSecure = grade => grade<=2?'interpret':grade<=4?'evaluate':'integrate';
 // offset: 승인된 문항 난도 보정(calibration-application)의 정답 수 보정. 보정이 없으면 0이다.

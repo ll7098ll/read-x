@@ -382,3 +382,22 @@
   - 남은 것:
     - 발문 규칙으로 다시 단 175과제 목표의 교사 확인.
     - 4단계(숫자 계산 모듈).
+- 2026-12-16: 4단계, 숫자 계산 모듈 `webapp/shared/report-metrics.mjs`(타입 `report-metrics.d.mts`).
+  - 담은 것:
+    - 비율(`ratio`, 소수 첫째 자리), 표시 문자열(`ratioText`: "6/8 · 75%", 분모 5 미만은 "3/4").
+    - 상태 말 네 가지(`statusWords`), 오답 개수 잣대(`skillStatus`).
+    - 근거 일치(`includesRequiredEvidence`).
+    - 첫 응답 지표(`firstResponseMetrics`), 도움과 정답(`helpOutcome`).
+    - 설명 4기준(`rubricCriteria`, `rubricSummary`).
+    - 5-2의 숫자 사전(`metricDictionary`, 교사·학부모·학생마다 보이는 수준).
+  - 계정 서버 `/overview`와 체험 화면(`src/services/reportMetrics.ts`)이 이 모듈로 계산한다(C2 해소).
+    - 체험 화면의 % 반올림이 정수에서 서버와 같은 소수 첫째 자리로 바뀌었다(예: 66.7%).
+    - 진단의 상태 말과 잣대도 같은 모듈에서 가져온다.
+  - '근거 일치'는 모든 곳에서 "필요한 근거를 모두 포함"이다.
+    - 체험 여정(`learningJourney`)은 관계없는 구절을 함께 고르면 불일치로 보던 것을 바꿨다.
+    - 정규 수업 채점(서버·체험)과 성취 확인(`contains-required-set`)은 원래 이 뜻이었다.
+  - 시험:
+    - 모듈 단위 시험(`server/report-metrics.test.mjs`).
+    - 같은 기록을 넣으면 체험 화면과 서버 계산이 같은 값을 내는지 보는 시험.
+    - 서버 343개, 화면 95개 모두 통과. 타입 검사 통과.
+  - 다음: 5단계(그림 부품 8종). 진단 프로필·코스 단계·혼자 해낸 확인을 `/overview`에 더하는 일은 6단계(교사 대시보드)에서 이 모듈로 한다.
