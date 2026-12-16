@@ -193,3 +193,4 @@ import "./curriculumIntegration.test";
 import "./academyDemo.test";
 import "./reportMetrics.test";
 import "./charts.test";
+import "./teacherOverview.test";

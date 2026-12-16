@@ -50,6 +50,8 @@ test("코스 계단: 인원, 한 학생의 자리, 1·2학년은 지금 칸만",
   const place = html(<CourseStairs title="지금 자리" courses={courses} position={{ course: "evidence", stage: 1 }} />);
   assert.match(place, /지금 단서 짚기 코스의 혼자 확인 단계/);
   assert.equal((place.match(/data-state="done"/g) || []).length, 4 + 1, "앞 코스 4칸과 지금 코스의 앞 단계 1칸");
+  const placed = html(<CourseStairs title="지금 자리" courses={courses} position={{ course: "evidence", stage: 1, completed: [] }} />);
+  assert.equal((placed.match(/data-state="done"/g) || []).length, 1, "진단으로 건너뛴 앞 코스는 칠하지 않는다");
   const young = html(<CourseStairs title="지금 자리" courses={courses} position={{ course: "evidence", stage: 1 }} onlyNow />);
   assert.equal((young.match(/data-state="done"/g) || []).length, 0);
   assert.equal((young.match(/data-state="now"/g) || []).length, 1);

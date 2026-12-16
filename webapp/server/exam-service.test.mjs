@@ -558,6 +558,9 @@ test('approved exam support controls the time limit and produces separate review
   const overview=await f.teacher('/overview');
   assert.equal(overview.totals.examAccuracy.percent,null);
   assert.equal(overview.totals.examGroups.length,2);
+  const spread=overview.teacher.items[0],q1=spread.questions.find(q=>q.key==='g5-01-q1');
+  assert.equal(spread.takers,2);assert.equal(q1.counts[2],1);assert.equal(q1.unanswered,1);assert.ok(q1.counts.length>=4);
+  assert.equal(q1.answer,2);
   assert.equal((await f.parent1('/overview')).totals.examGroups.length,0);
   await f.teacher(base+'/release',{});
   await f.teacher(detail+'/review',{note:'가상 지원 기록 확인',publish:true});

@@ -147,6 +147,7 @@ export const courseStages = ["학습 중", "혼자 확인", "새 상황 적용",
 /**
  * 코스 6칸 × 단계 4칸. counts를 주면 칸마다 인원(교사), position을 주면 한 학생의 자리(학생·학부모).
  * onlyNow면 지금 칸만 글자로 보인다(1·2학년).
+ * position.completed를 주면 그 코스만 끝낸 것으로 칠한다(진단으로 건너뛴 앞 코스는 끝낸 것이 아니다). 주지 않으면 앞 코스를 모두 끝낸 것으로 본다.
  */
 export function CourseStairs({ title, courses, stages = courseStages, counts, position, onlyNow = false }: {
   title: string; courses: { key: string; label: string }[]; stages?: string[];
@@ -154,7 +155,7 @@ export function CourseStairs({ title, courses, stages = courseStages, counts, po
 }) {
   const at = position ? courses.findIndex(c => c.key === position.course) : -1;
   const state = (ci: number, si: number) => !position ? null
-    : position.completed?.includes(courses[ci].key) || ci < at ? "done" : ci === at ? si < position.stage ? "done" : si === position.stage ? "now" : "todo" : "todo";
+    : (position.completed ? position.completed.includes(courses[ci].key) : ci < at) ? "done" : ci === at ? si < position.stage ? "done" : si === position.stage ? "now" : "todo" : "todo";
   const summary = position && at >= 0 ? `${title}: 지금 ${courses[at].label} 코스의 ${stages[position.stage]} 단계.`
     : `${title}: ` + courses.map(c => `${c.label} ` + stages.map((s, i) => `${s} ${counts?.[c.key]?.[i] ?? 0}명`).join(" ")).join(", ");
   const cellText = (ci: number, si: number) => counts ? `${counts[courses[ci].key]?.[si] ?? 0}명` : state(ci, si) === "done" ? "끝냄" : state(ci, si) === "now" ? "지금" : "";

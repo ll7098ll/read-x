@@ -7,6 +7,8 @@ import { Busy, Button, Card, Chip, Disclosure, Field, Meter, Notice, PageHeader,
 import '../../next/account.css';
 import {examConditionLabel} from '../../../shared/exam-support.mjs';
 import {ExportPurposeFields,exportPurpose} from '../exam/ExportPurpose';
+import {TeacherOverview} from './TeacherOverview';
+import '../../ui/charts.css';
 
 type Ratio = { numerator:number;denominator:number;percent:number|null };
 const day = (at:number) => new Date(at+9*3600000).toISOString().slice(0,10);
@@ -130,10 +132,12 @@ export function OverviewReport({data:d,includePriority=true}:{data:any;includePr
       {!parent&&<Stat value={`${d.totals.overdue}건`} label="기한이 지난 미제출" tone={d.totals.overdue>0?'warn':undefined}/>}
     </div>
     <nav className="ac-jump no-print" aria-label="리포트 바로가기">
+      {teacher&&d.teacher&&<Button variant="soft" size="sm" onClick={()=>jump('overview-teacher')}>반과 학생</Button>}
       <Button variant="soft" size="sm" onClick={()=>jump('overview-summary')}>배움 요약</Button>
       <Button variant="soft" size="sm" onClick={()=>jump('overview-observations')}>읽기 과정</Button>
       <Button variant="soft" size="sm" onClick={()=>jump('overview-records')}>과제별 기록 <span className="num">{d.records.length}</span></Button>
     </nav>
+    {teacher&&d.teacher&&<div id="overview-teacher"><TeacherOverview data={d.teacher} records={d.records}/></div>}
     <section id="overview-summary" className="ac-metrics" aria-label="학습 기록 요약">
       <Metric label={parent?'공개된 과제':'과제 제출'} value={parent?d.totals.published:d.totals.completion} description={parent?'공개된 결과 ÷ 기간 안에 배정한 과제':'제출한 과제 ÷ 기간 안에 배정한 과제'}/>
       <Metric label="읽기 첫 선택 답" value={d.totals.firstChoice} description="첫 선택 답 정답 ÷ 선택형 첫 응답. 서술형은 제외합니다."/>
@@ -152,7 +156,7 @@ export function OverviewReport({data:d,includePriority=true}:{data:any;includePr
       <TableWrap label="배정 주차별 수행 기록"><table className="ui-table"><thead><tr><th scope="col">배정 주</th><th scope="col">과제</th><th scope="col">{parent?'공개':'제출'}</th><th scope="col">첫 선택 답</th><th scope="col">첫 근거</th><th scope="col">교사 설명 확인</th></tr></thead><tbody>{d.weekly.map(w=><tr key={w.start}><th scope="row" className="num">{w.start} 주</th><td className="num">{w.assigned}건</td><td className="num">{count(parent?w.published:w.completion)}</td><td className="num">{count(w.firstChoice)} · {text(w.firstChoice)}</td><td className="num">{count(w.firstEvidence)} · {text(w.firstEvidence)}</td><td className="num">{count(w.teacherExplanation)}</td></tr>)}</tbody></table></TableWrap>
     </Card>
     <section id="overview-observations" className="ac-two">
-      <Card title="읽기 행동별 관찰">{d.skills.length?<ul className="ac-obs">{d.skills.map(s=><li key={s.id}><h3>{s.title}</h3><p>첫 근거 {count(s.firstEvidence)} · 교사 설명 확인 {count(s.teacherExplanation)}</p>{s.firstEvidence.denominator>0&&<Meter value={s.firstEvidence.numerator} max={s.firstEvidence.denominator} label={`${s.title} 첫 근거 포함 ${count(s.firstEvidence)}`}/>}</li>)}</ul>:<p className="ac-quiet">제출·공개된 읽기 활동이 없습니다.</p>}</Card>
+      {!(teacher&&d.teacher)&&<Card title="읽기 행동별 관찰">{d.skills.length?<ul className="ac-obs">{d.skills.map(s=><li key={s.id}><h3>{s.title}</h3><p>첫 근거 {count(s.firstEvidence)} · 교사 설명 확인 {count(s.teacherExplanation)}</p>{s.firstEvidence.denominator>0&&<Meter value={s.firstEvidence.numerator} max={s.firstEvidence.denominator} label={`${s.title} 첫 근거 포함 ${count(s.firstEvidence)}`}/>}</li>)}</ul>:<p className="ac-quiet">제출·공개된 읽기 활동이 없습니다.</p>}</Card>}
       <Card title="수업 목표별 관찰"><p className="ac-quiet">실제로 배정한 수업의 목표입니다. 전체 문해력 목표의 달성 판정은 아닙니다.</p>{d.goals.length?<ul className="ac-obs">{d.goals.map(g=><li key={g.id}><h3>{g.title}</h3><p>관찰한 응답 {g.responses}개 · 첫 근거 {count(g.firstEvidence)} · 설명 확인 {count(g.teacherExplanation)}</p></li>)}</ul>:<p className="ac-quiet">관찰한 목표가 없습니다.</p>}</Card>
     </section>
     <Card title="보충 학습과 새 글 확인">

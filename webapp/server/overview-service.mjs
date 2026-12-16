@@ -5,6 +5,7 @@ import {conditionKey,examConditions,readingSupportLabel} from '../shared/exam-su
 import {ACCESS_META} from '../shared/access-meta.mjs';
 import {currentReadingRelease} from './learning-publication.mjs';
 import {ratio,firstResponseMetrics} from '../shared/report-metrics.mjs';
+import {teacherOverview} from './overview-teacher.mjs';
 
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
 export {ratio};
@@ -45,7 +46,7 @@ export function createOverviewService({ db }) {
     if(!['/overview','/overview/export','/overview/print'].includes(path))fail(404,'리포트 요청을 찾을 수 없습니다.');
     if(!['GET','POST'].includes(method))fail(405,'조회 요청을 확인해 주세요.');
     if(path!=='/overview'&&method!=='POST')fail(405,'파일·인쇄 요청을 확인해 주세요.');
-    const blocked=restrictionIds(s,at),records=[],validExamItems=new Map(),runs=all('learning_runs',u.tenantId),assignments=all('learning_assignments',u.tenantId);
+    const blocked=restrictionIds(s,at),records=[],validExamItems=new Map(),examRows=new Map(),runs=all('learning_runs',u.tenantId),assignments=all('learning_assignments',u.tenantId);
     const releases=new Map(all('learning_releases',u.tenantId).map(r=>[r?.id,r]));
     const learners=new Map(s.users.filter(v=>v.tenantId===u.tenantId&&v.role==='student').map(v=>[v.id,v]));
     const startDate=body.startDate || day(at-27*86400000),endDate=body.endDate || day(at);
@@ -77,6 +78,7 @@ export function createOverviewService({ db }) {
       if(!r&&!hasAssignmentEnrollment(s,a,learners.get(id)))continue;
       const result=canScore?scoreAttempt(r,a.form,a.gradingRevisions):null,status=parent?released?'published':'awaiting_release':!r?'not_started':!submitted?'in_progress':released?'published':'submitted';
       if (result) validExamItems.set(r.id,new Set(result.rows.filter(row=>row.outcome!=='excluded').map(row=>row.id)));
+      if (result&&u.role==='teacher') examRows.set(a.id+':'+id,result.rows.map(row=>({id:row.id,choice:row.choice,outcome:row.outcome,answer:row.answer,optionCount:row.options?.length||0})));
       records.push({kind:'exam',conditions:result?examConditions(r):null,gradingVersion:result?.version??null,gradingPending:result?.total===0,id:a.id+':'+id,assignmentId:a.id,runId:parent&&!released?null:r?.id||null,...identity(a,id),status,submittedAt:parent&&!released?null:submitted?r.submittedAt:null,publishedAt:released?r.parentPublishedAt:null,questionCount:a.form.passages.flatMap(p=>p.questions).length,reviewedCount:0,observations:[],
         metrics:{activities:ratio(0,0),...metrics([]),examAccuracy:ratio(result?.correct||0,result?.total||0)},sample:canScore?{teacherNote:parent?r.publishedNote||'':r.note||'',firstReason:'',latestReason:'',writing:''}:null});
     }
@@ -94,6 +96,9 @@ export function createOverviewService({ db }) {
       followups:{assigned:followups.length,completed:followups.filter(f=>f.completedAt).length,confirmedTransfer:ratio(confirmed.filter(f=>f.correct&&f.teacherReview.outcome==='supported').length,confirmed.length)},
       byStudent:studentIds.filter(id=>!body.studentId||id===body.studentId).map(id=>({id,name:s.users.find(v=>v.id===id)?.name||'학생',...summarize(records.filter(r=>r.studentId===id),parent,at)})),
       records:records.map(({observations,...r})=>r)};
+    // 교사 대시보드 구역(계획 6-2). 학생 목록은 위와 같은 범위이고, 진단·코스는 담당 반 학생만 읽는다(진단 조회와 같은 권한).
+    if(u.role==='teacher')data.teacher=teacherOverview({db,user:u,state:s,at,start,end,records,observations,examRows,
+      studentIds:studentIds.filter(id=>(!body.studentId||id===body.studentId)&&canTeachClass(u,s.users.find(v=>v.id===id)?.classId))});
     data[ACCESS_META]={subjects:[...new Set(data.records.map(r=>r.studentId))],records:data.records.length};
     if(path==='/overview/export')return {csv:overviewCsv(data),records:data.records.length,[ACCESS_META]:data[ACCESS_META]};
     return data;
