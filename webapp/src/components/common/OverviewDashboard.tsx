@@ -8,6 +8,7 @@ import '../../next/account.css';
 import {examConditionLabel} from '../../../shared/exam-support.mjs';
 import {ExportPurposeFields,exportPurpose} from '../exam/ExportPurpose';
 import {TeacherOverview} from './TeacherOverview';
+import {FamilyReports} from './FamilyReport';
 import '../../ui/charts.css';
 
 type Ratio = { numerator:number;denominator:number;percent:number|null };
@@ -39,7 +40,7 @@ function NextWork({data}:{data:any}) {
     if (!latest) return <Card title="아이의 읽기 기록"><p>이 기간에 선생님이 공개한 피드백이 아직 없습니다.</p></Card>;
     const sample = latest.sample;
     const studentWords = sample.latestReason || sample.writing;
-    return <Card title="가장 최근에 도착한 피드백">
+    return <Card className="fr-print-skip" title="가장 최근에 도착한 피드백">
       <p className="ac-eyebrow">{latest.studentName} · {latest.title}</p>
       <div className="ac-pair">
         {studentWords && <div><h3>아이가 쓴 문장</h3>{sample.latestReason && sample.prompt && <p className="ac-quiet">{sample.prompt}</p>}<blockquote>{studentWords}</blockquote></div>}
@@ -122,7 +123,8 @@ export function OverviewReport({data:d,includePriority=true}:{data:any;includePr
   const [recordFilter,setRecordFilter]=useState('all');
   const visibleRecords=d.records.filter(r=>(`${r.studentName} ${r.className} ${r.title}`.toLowerCase().includes(query.trim().toLowerCase()))&&(recordFilter==='all'||r.status===recordFilter));
   const jump=(id:string)=>document.getElementById(id)?.scrollIntoView({behavior:'auto',block:'start'});
-  return <div className="ac-stack">
+  // 보호자 리포트가 있으면 인쇄(A4)에는 리포트와 조회 기준만 남긴다. 화면에는 아래 기록이 그대로 있다.
+  return <div className={'ac-stack'+(parent&&d.family?.length?' fr-has-report':'')}>
     {includePriority && <NextWork data={d}/>}
     <div className="ac-meta"><p>{d.organizationName} · {d.startDate} ~ {d.endDate}</p><details className="ac-basis"><summary>조회 기준 살펴보기</summary><p>{d.scope} · {d.basis}<br/>기준 시각 {date(d.asOf)}</p></details></div>
     <div className="ui-stats">
@@ -133,10 +135,12 @@ export function OverviewReport({data:d,includePriority=true}:{data:any;includePr
     </div>
     <nav className="ac-jump no-print" aria-label="리포트 바로가기">
       {teacher&&d.teacher&&<Button variant="soft" size="sm" onClick={()=>jump('overview-teacher')}>반과 학생</Button>}
+      {!teacher&&d.family?.length>0&&<Button variant="soft" size="sm" onClick={()=>jump('overview-family')}>{parent?'읽기 리포트':'나의 기록'}</Button>}
       <Button variant="soft" size="sm" onClick={()=>jump('overview-summary')}>배움 요약</Button>
       <Button variant="soft" size="sm" onClick={()=>jump('overview-observations')}>읽기 과정</Button>
       <Button variant="soft" size="sm" onClick={()=>jump('overview-records')}>과제별 기록 <span className="num">{d.records.length}</span></Button>
     </nav>
+    {!teacher&&d.family?.length>0&&<div id="overview-family"><FamilyReports family={d.family} role={parent?'parent':'student'}/></div>}
     {teacher&&d.teacher&&<div id="overview-teacher"><TeacherOverview data={d.teacher} records={d.records}/></div>}
     <section id="overview-summary" className="ac-metrics" aria-label="학습 기록 요약">
       <Metric label={parent?'공개된 과제':'과제 제출'} value={parent?d.totals.published:d.totals.completion} description={parent?'공개된 결과 ÷ 기간 안에 배정한 과제':'제출한 과제 ÷ 기간 안에 배정한 과제'}/>

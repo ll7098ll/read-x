@@ -6,6 +6,7 @@ import {ACCESS_META} from '../shared/access-meta.mjs';
 import {currentReadingRelease} from './learning-publication.mjs';
 import {ratio,firstResponseMetrics} from '../shared/report-metrics.mjs';
 import {teacherOverview} from './overview-teacher.mjs';
+import {familyOverview} from './overview-family.mjs';
 
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }); };
 export {ratio};
@@ -42,11 +43,12 @@ function summarize(records, parent, at) {
 
 export function createOverviewService({ db }) {
   const all = (table, tenant) => db.prepare(`SELECT body FROM ${table} WHERE tenant_id=?`).all(tenant).map(r=>JSON.parse(r.body));
-  const route = ({ user:u, state:s, path, method, body, at }) => {
+  // previous: 학부모 리포트의 '지난 기간'을 같은 계산으로 다시 셀 때만 true(덧붙이는 묶음은 만들지 않는다).
+  const route = ({ user:u, state:s, path, method, body, at }, previous=false) => {
     if(!['/overview','/overview/export','/overview/print'].includes(path))fail(404,'리포트 요청을 찾을 수 없습니다.');
     if(!['GET','POST'].includes(method))fail(405,'조회 요청을 확인해 주세요.');
     if(path!=='/overview'&&method!=='POST')fail(405,'파일·인쇄 요청을 확인해 주세요.');
-    const blocked=restrictionIds(s,at),records=[],validExamItems=new Map(),examRows=new Map(),runs=all('learning_runs',u.tenantId),assignments=all('learning_assignments',u.tenantId);
+    const blocked=restrictionIds(s,at),records=[],validExamItems=new Map(),examRows=new Map(),examResults=new Map(),runs=all('learning_runs',u.tenantId),assignments=all('learning_assignments',u.tenantId);
     const releases=new Map(all('learning_releases',u.tenantId).map(r=>[r?.id,r]));
     const learners=new Map(s.users.filter(v=>v.tenantId===u.tenantId&&v.role==='student').map(v=>[v.id,v]));
     const startDate=body.startDate || day(at-27*86400000),endDate=body.endDate || day(at);
@@ -68,7 +70,7 @@ export function createOverviewService({ db }) {
       const observations=submitted?qs.map(q=>{const subs=r.run.responses[q.id]?.submissions||[];return {id:r.id+':'+q.id,skill:q.skill,goalId:a.lesson.goalIds?.[0]||a.lesson.id,goalTitle:a.lesson.concept||a.lesson.title,first:subs[0]||null,submissions:subs.length,review:r.reviews?.[q.id]||null};}):[];
       const reviewedCount=observations.filter(o=>o.review).length,status=parent?release?'published':'awaiting_release':!r?'not_started':!submitted?'in_progress':release?'published':reviewedCount===qs.length?'reviewed':'submitted';
       const sample= submitted?qs.map(q=>({q,subs:r.run.responses[q.id]?.submissions||[]})).find(v=>v.subs.length):null;
-      records.push({kind:'lesson',id:a.id+':'+id,assignmentId:a.id,runId:r?.id||null,...identity(a,id),dueAt:Math.max(r?.dueAtOverride||0,a.dueAt),level:a.level,lessonTitle:a.lesson.title,status,submittedAt:submitted?r.submittedAt:null,publishedAt:release?.publishedAt||null,
+      records.push({kind:'lesson',id:a.id+':'+id,assignmentId:a.id,runId:r?.id||null,...identity(a,id),dueAt:Math.max(r?.dueAtOverride||0,a.dueAt),level:a.level,grade:a.lesson.grade||null,lessonTitle:a.lesson.title,status,submittedAt:submitted?r.submittedAt:null,publishedAt:release?.publishedAt||null,
         questionCount:qs.length,reviewedCount,observations,metrics:{activities:ratio(observations.filter(o=>o.first).length,parent&&!release?0:qs.length),...metrics(observations),examAccuracy:ratio(0,0)},
         sample:sample?{prompt:sample.q.prompt,firstReason:sample.subs[0].reason,latestReason:sample.subs.at(-1).reason,teacherNote:r.note||'',writing:r.writing}:null});
     }
@@ -78,6 +80,7 @@ export function createOverviewService({ db }) {
       if(!r&&!hasAssignmentEnrollment(s,a,learners.get(id)))continue;
       const result=canScore?scoreAttempt(r,a.form,a.gradingRevisions):null,status=parent?released?'published':'awaiting_release':!r?'not_started':!submitted?'in_progress':released?'published':'submitted';
       if (result) validExamItems.set(r.id,new Set(result.rows.filter(row=>row.outcome!=='excluded').map(row=>row.id)));
+      if (result&&u.role!=='teacher') examResults.set(a.id+':'+id,{correct:result.correct,total:result.total,wrong:result.wrong,domains:result.domains,skills:result.skills});
       if (result&&u.role==='teacher') examRows.set(a.id+':'+id,result.rows.map(row=>({id:row.id,choice:row.choice,outcome:row.outcome,answer:row.answer,optionCount:row.options?.length||0})));
       records.push({kind:'exam',conditions:result?examConditions(r):null,gradingVersion:result?.version??null,gradingPending:result?.total===0,id:a.id+':'+id,assignmentId:a.id,runId:parent&&!released?null:r?.id||null,...identity(a,id),status,submittedAt:parent&&!released?null:submitted?r.submittedAt:null,publishedAt:released?r.parentPublishedAt:null,questionCount:a.form.passages.flatMap(p=>p.questions).length,reviewedCount:0,observations:[],
         metrics:{activities:ratio(0,0),...metrics([]),examAccuracy:ratio(result?.correct||0,result?.total||0)},sample:canScore?{teacherNote:parent?r.publishedNote||'':r.note||'',firstReason:'',latestReason:'',writing:''}:null});
@@ -97,6 +100,13 @@ export function createOverviewService({ db }) {
       byStudent:studentIds.filter(id=>!body.studentId||id===body.studentId).map(id=>({id,name:s.users.find(v=>v.id===id)?.name||'학생',...summarize(records.filter(r=>r.studentId===id),parent,at)})),
       records:records.map(({observations,...r})=>r)};
     // 교사 대시보드 구역(계획 6-2). 학생 목록은 위와 같은 범위이고, 진단·코스는 담당 반 학생만 읽는다(진단 조회와 같은 권한).
+    // 학부모·학생 리포트(계획 6-3·6-4). 보호자에게는 같은 길이의 바로 앞 기간 기능별 첫 근거를 함께 준다.
+    if(u.role!=='teacher'&&!previous){
+      const span=Date.parse(endDate)-Date.parse(startDate)+86400000,prevEnd=day(Date.parse(startDate+'T00:00:00+09:00')-1),prevStart=day(Date.parse(startDate+'T00:00:00+09:00')-span);
+      const previousSkills=parent?route({user:u,state:s,path:'/overview',method,body:{...body,startDate:prevStart,endDate:prevEnd},at},true).skills:null;
+      const childIds=(u.role==='student'?[u.id]:u.childIds).filter(id=>visibleStudent(id)&&(!body.studentId||id===body.studentId));
+      data.family=familyOverview({db,user:u,state:s,at,childIds,records,observations,examResults,previousSkills});
+    }
     if(u.role==='teacher')data.teacher=teacherOverview({db,user:u,state:s,at,start,end,records,observations,examRows,
       studentIds:studentIds.filter(id=>(!body.studentId||id===body.studentId)&&canTeachClass(u,s.users.find(v=>v.id===id)?.classId))});
     data[ACCESS_META]={subjects:[...new Set(data.records.map(r=>r.studentId))],records:data.records.length};

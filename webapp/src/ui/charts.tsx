@@ -69,14 +69,15 @@ export const StatusLegend = ({ statuses = ["secure", "check", "practice", "unsee
   <>{statuses.map(s => <LegendItem key={s} mark={<StatusMark status={s} />}>{statusWords[s]}</LegendItem>)}</>;
 
 const pct = (r: Ratio) => r.denominator ? Math.max(0, Math.min(1, r.numerator / r.denominator)) * 100 : 0;
-const valueText = (r: Ratio, unit = "") => r.denominator ? ratioText(r, { unit }) : "기록 없음";
+const valueTextOf = (r: Ratio, unit = "", countOnly = false) => !r.denominator ? "기록 없음" : countOnly ? `${r.numerator}/${r.denominator}${unit}` : ratioText(r, { unit });
 /** 그림 끝에 적는 숫자 하나: 분모가 5 이상이면 %, 아니면 개수. */
 const endText = (r: Ratio) => r.denominator >= 5 && r.percent != null ? `${r.percent}%` : `${r.numerator}/${r.denominator}`;
 
 /* ── 1. 분수 막대 ─────────────────────────────────────────── */
 export type FractionRow = { key: string; label: string; numerator: number; denominator: number; status?: Status; previous?: { numerator: number; denominator: number } };
-/** 분자/분모 가로 막대. previous가 있으면 지난 기간을 막대 아래 가는 선으로 겹쳐 보인다. */
-export function FractionBars({ title, rows, unit = "", previousLabel = "지난 기간" }: { title: string; rows: FractionRow[]; unit?: string; previousLabel?: string }) {
+/** 분자/분모 가로 막대. previous가 있으면 지난 기간을 막대 아래 가는 선으로 겹쳐 보인다. countOnly면 %를 쓰지 않는다(학생 리포트의 수업 기록). */
+export function FractionBars({ title, rows, unit = "", previousLabel = "지난 기간", countOnly = false }: { title: string; rows: FractionRow[]; unit?: string; previousLabel?: string; countOnly?: boolean }) {
+  const valueText = (r: Ratio, u = "") => valueTextOf(r, u, countOnly);
   const hasPrev = rows.some(r => r.previous);
   const summary = `${title}: ` + rows.map(r => `${r.label} ${valueText(ratio(r.numerator, r.denominator), unit)}${r.status ? ` ${statusWords[r.status]}` : ""}`).join(", ");
   return <ChartFrame title={title} summary={summary}

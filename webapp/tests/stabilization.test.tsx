@@ -194,3 +194,4 @@ import "./academyDemo.test";
 import "./reportMetrics.test";
 import "./charts.test";
 import "./teacherOverview.test";
+import "./familyReport.test";
