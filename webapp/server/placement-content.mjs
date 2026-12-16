@@ -1,9 +1,9 @@
 // Authored pilot material. Kept on the server so answer keys are never in student bundles.
-import { firstCourseLessons } from '../shared/learning-config.mjs';
+import { firstCourseLessons, courseNames } from '../shared/learning-config.mjs';
 import { makeDiagnostic } from './diagnostic-forms.mjs';
 import { reviewDiagnostic, publicAssessmentQuestion } from './assessment-review.mjs';
 import { authoredDiagnostic } from './assessment-2026-12/index.mjs';
-export const placementVersion = 'g16-placement-5';
+export const placementVersion = 'g16-placement-6';
 export const skills = { words: '어휘·문장', evidence: '정보 확인', connect: '관계 연결',interpret:'추론·해석',evaluate:'근거 평가',integrate:'자료 통합' };
 export const courseLessons = firstCourseLessons;
 const passage = (id, title, paragraphs, rows) => ({ id, title, paragraphs, questions: rows.map((r, i) => {
@@ -78,7 +78,7 @@ export function legacyPlacementForm(grade, branch = null) {
 export function placementFormAtVersion(grade,branch=null,version=placementVersion){
  if(![1,2,3,4,5,6].includes(grade)||branch!==null&&!['support','extend'].includes(branch))throw new Error('학년과 진단 분기를 확인해 주세요.');
  if(version==='g34-pilot-1')return legacyPlacementForm(grade,branch);
- if(version==='g16-placement-5')return authoredDiagnostic(grade,branch);
+ if(version==='g16-placement-5'||version==='g16-placement-6')return authoredDiagnostic(grade,branch,version);
  // 저장된 판본이 없는 옛 응시와 분기 전 응시는 당시 글·선지·정답 위치를 그대로 다시 만든다.
  const raw=makeDiagnostic(grade,branch,legacyPlacementForm);
  return version==='g16-placement-2'?raw:reviewDiagnostic(raw,version);
@@ -88,10 +88,46 @@ export const publicForm = form => ({ ...form, passages: form.passages.map(({ques
 export function profileFor(form, answers) {
   return Object.keys(skills).map(skill => { const qs=form.questions.filter(q=>q.skill===skill && q.options.length); const correct=qs.filter(q=>answers[q.id]?.choice===q.answer).length; return {skill,label:skills[skill],correct,total:qs.length}; }).filter(p=>p.total>0);
 }
-export function recommend(form, answers) {
+// 판본 5까지의 규칙. 이미 치른 응시를 다시 계산할 때만 쓴다(재채점하지 않는다).
+function recommendLegacy(form, answers) {
   const profile=profileFor(form,answers), need=profile.find(p=>p.correct/p.total < 0.7);
   const course=need?.skill || (form.grade>=5?'evaluate':'connect');
-  return { course, courseName:({words:'뜻 익히기',evidence:'단서 짚기',connect:'관계 엮기',interpret:'의미 풀기',evaluate:'근거 따지기',integrate:'새롭게 엮기'})[course], level:profile[0].correct/profile[0].total<0.6?'supported':'standard', profile,
+  return { course, courseName:courseNames[course], level:profile[0].correct/profile[0].total<0.6?'supported':'standard', profile,
     reason:need?`${need.label} ${need.correct}/${need.total} 정답으로 이 기능을 먼저 연습하도록 추천합니다.`:'표집한 기능의 정답은 충분했습니다. 추천 코스와 자기 설명을 첫 수업에서 더 확인합니다.',
     supplements:profile.filter(p=>p.skill!==course && p.correct/p.total<0.7).map(p=>p.label), policyVersion:form.version||placementVersion };
+}
+const legacyBranch=(form,answers)=>profileFor(form,answers).some(p=>p.correct/p.total<0.6)?'support':'extend';
+
+// g16-placement-6 규칙(2026-12-16 계획 4-3).
+// 분기: 공통 단계 선택형의 전체 정답 수가 3분의 2 이상이면 어려운 글. 기능 하나의 한 문제로 갈리지 않게 한다.
+// 기능 상태: 끝난 진단의 기능별 오답 수로 판정한다. 기능마다 문항이 4~5개라 %의 가는 선보다 오답 수가 정직하다.
+export const placementStatusLabels = { secure:'확인됨', check:'더 확인 필요', practice:'연습 필요', unmeasured:'이번 진단에서 재지 않음' };
+export const skillStatus = wrong => wrong<=1?'secure':wrong<=2?'check':'practice';
+// 잰 기능을 모두 확인했을 때의 다음 코스: 재지 않은 다음 기능, 5·6학년은 새롭게 엮기.
+export const nextCourseWhenSecure = grade => grade<=2?'interpret':grade<=4?'evaluate':'integrate';
+// offset: 승인된 문항 난도 보정(calibration-application)의 정답 수 보정. 보정이 없으면 0이다.
+export function commonBranch(form, answers, { offset=0 }={}) {
+  const qs=form.questions.filter(q=>q.options.length), correct=qs.filter(q=>answers[q.id]?.choice===q.answer).length;
+  return (correct+offset)*3>=qs.length*2?'extend':'support';
+}
+export function branchFor(form, answers) { return form.version==='g16-placement-6'?commonBranch(form,answers):legacyBranch(form,answers); }
+export function recommend(form, answers, { skillOffsets={} }={}) {
+  if(form.version!=='g16-placement-6')return recommendLegacy(form,answers);
+  const profile=profileFor(form,answers).map(p=>{const wrong=p.total-p.correct,status=skillStatus(wrong-(skillOffsets[p.skill]||0));return {...p,wrong,status,statusLabel:placementStatusLabels[status]};});
+  const unmeasured=Object.keys(skills).filter(skill=>!profile.some(p=>p.skill===skill)).map(skill=>({skill,label:skills[skill],status:'unmeasured',statusLabel:placementStatusLabels.unmeasured}));
+  const practice=profile.filter(p=>p.status==='practice'), check=profile.filter(p=>p.status==='check'), secureCourse=nextCourseWhenSecure(form.grade);
+  const course=practice[0]?.skill||check[0]?.skill||secureCourse;
+  // 연습 필요가 없고 더 확인 필요만 있으면 경계 결과이므로 후보를 둘 보인다(설계 5.2).
+  const candidates=!practice.length&&check.length?[...new Set([check[0].skill,check[1]?.skill||secureCourse])]:[course];
+  const commonIds=new Set(placementFormAtVersion(form.grade,null,form.version).questions.map(q=>q.id));
+  const branchQs=form.questions.filter(q=>q.options.length&&!commonIds.has(q.id)), branchCorrect=branchQs.filter(q=>answers[q.id]?.choice===q.answer).length;
+  const level=form.branch==='support'&&branchCorrect*2<=branchQs.length?'supported':form.branch==='extend'&&branchQs.length-branchCorrect<=1?'challenge':'standard';
+  const supplements=[...practice,...check].filter(p=>p.skill!==course).slice(0,2).map(p=>p.label);
+  const focus=profile.find(p=>p.skill===course);
+  const reason=practice.length?`${focus.label}에서 ${focus.total}문항 중 ${focus.wrong}문항을 놓쳐 이 기능을 먼저 연습하도록 추천합니다.`
+    :check.length?`연습이 꼭 필요한 기능은 없었고, ${check.map(p=>`${p.label}(${p.correct}/${p.total})`).join('·')}은 더 확인이 필요합니다. 두 후보 가운데 첫 수업에서 정합니다.`
+    :`잰 기능은 모두 확인되었습니다${unmeasured.length?`(${unmeasured.map(p=>p.label).join('·')}은 이번 진단에서 재지 않음)`:''}. 다음 기능인 ${courseNames[course]} 코스를 추천합니다.`;
+  return { course, courseName:courseNames[course], candidates:candidates.map(c=>({course:c,courseName:courseNames[c]})), level,
+    levelReason:level==='supported'?`추가 진단 ${branchQs.length}문항 중 ${branchCorrect}문항 정답이라 도움글로 시작합니다.`:level==='challenge'?`어려운 글 ${branchQs.length}문항 중 ${branchCorrect}문항 정답이라 도전글 후보입니다. 선생님이 확인해 정합니다.`:'기준글로 시작합니다.',
+    profile, unmeasured, reason, supplements, policyVersion:form.version };
 }

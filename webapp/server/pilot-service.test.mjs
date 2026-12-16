@@ -28,8 +28,8 @@ function fixture(t){
  return {db,service,teacher,students,state,call,inspect,key,approve,create,observe,complete,tick:ms=>{at+=ms;}};
 }
 
-test('460 versioned pilot items require a concrete teacher review; assignment is idempotent and student snapshots omit keys',t=>{
- const f=fixture(t),d=f.call(f.teacher);assert.equal(d.catalog.length,460);
+test('476 versioned pilot items require a concrete teacher review; assignment is idempotent and student snapshots omit keys',t=>{
+ const f=fixture(t),d=f.call(f.teacher);assert.equal(d.catalog.length,476);
  assert.throws(()=>f.create([f.students[0].id]),/교사 검수/);
  const i=f.inspect(f.key).item;
  assert.throws(()=>f.call(f.teacher,'/review',{itemKey:f.key,contentHash:i.contentHash,revision:0,status:'approved',checks:{answer:true},note:'정답만 확인했습니다.'}),/난이도/);

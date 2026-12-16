@@ -1,5 +1,5 @@
 import { canTeachClass, activeAccount } from '../shared/organization.mjs';
-import { placementForm, placementFormAtVersion, legacyPlacementForm, publicForm, profileFor, recommend, placementVersion, courseLessons } from './placement-content.mjs';
+import { placementForm, placementFormAtVersion, legacyPlacementForm, publicForm, profileFor, recommend, branchFor, placementVersion, courseLessons } from './placement-content.mjs';
 import { calibratedBranch, calibratedRecommendation, calibratedProfile, recommendationComparison } from './calibration-application.mjs';
 import { gradeProfiles, courseNames, courseOrder, learningGrades } from '../shared/learning-config.mjs';
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status});};
@@ -9,7 +9,7 @@ export function createPlacementService({db, lessons, delegate, calibration}) {
   const put=(u,r)=>db.prepare('INSERT INTO learning_placements VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body').run(`${u.tenantId}:${u.id}`,u.tenantId,JSON.stringify(r));
   const form=r=>r.formSnapshot||placementFormAtVersion(r.grade,r.branch,r.version);
   const view=(r,teacher=false)=>{if(!r)return r;const {formSnapshot,branchForms,calibrationContext,applicationComparison,calibrationHold,decisionHistory,initialDecision,...record}=r;
-    const recommendation=!teacher&&record.recommendation?{...record.recommendation,profile:record.recommendation.profile.map(({skill,label,correct,total})=>({skill,label,correct,total}))}:record.recommendation;
+    const recommendation=!teacher&&record.recommendation?{...record.recommendation,profile:record.recommendation.profile.map(({skill,label,correct,total,status,statusLabel})=>({skill,label,correct,total,...(status?{status,statusLabel}:{})}))}:record.recommendation;
     return {...record,...(recommendation?{recommendation}:{}),...(teacher?{calibrationContext,applicationComparison,calibrationHold,decisionHistory,initialDecision}:{}),form:teacher?form(r):publicForm(form(r)),candidates:r.recommendation?Object.entries(courseLessons[r.grade]).map(([course,id])=>{const l=lessons.find(l=>l.id===id);return l&&{id:l.id,course,title:l.title,goalIds:l.goalIds};}).filter(Boolean):[]};};
   return ({user:u,state,path,method,body,at})=>{
     const audit=(action,id)=>state.audit.push({at,actor:u.id,action,id});
@@ -53,7 +53,7 @@ export function createPlacementService({db, lessons, delegate, calibration}) {
       if(r.status!=='in_progress')return {placement:view(r)};
       if(body.revision!==r.revision)fail(409,'최신 답안을 불러와 주세요.');
       if(form(r).questions.some(q=>!r.answers[q.id]))fail(400,'모든 문항에 응답한 뒤 확인해 주세요.');
-      if(!r.branch){const currentForm=form(r),profile=profileFor(currentForm,r.answers),baselineBranch=profile.some(p=>p.correct/p.total<0.6)?'support':'extend';
+      if(!r.branch){const currentForm=form(r),baselineBranch=branchFor(currentForm,r.answers);
         r.branch=r.calibrationContext?calibratedBranch(currentForm,r.answers,r.calibrationContext.policy):baselineBranch;
         if(r.applicationComparison)r.applicationComparison.common={baselineBranch,appliedBranch:r.branch,profiles:calibratedProfile(currentForm,r.answers)};
         r.formSnapshot=r.branchForms?.[r.branch]||placementFormAtVersion(r.grade,r.branch,r.version);

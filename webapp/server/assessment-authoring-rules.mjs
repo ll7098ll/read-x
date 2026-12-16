@@ -125,3 +125,30 @@ export function auditAuthoredGrade(data, grade, { standards = [], courseGoals = 
 export function courseGoalsFor(grade, lessons, courseLessonIds) {
   return Object.fromEntries(courseOrder.map((course, i) => [course, [...new Set(courseLessonIds[grade].slice(i * 3, i * 3 + 3).flatMap(id => lessons.find(l => l.id === 'corpus-v2:' + id)?.goalIds || []).map(g => g.replace(/^G\d-EXP-/, '')))]]));
 }
+
+// 진단 g16-placement-6 추가 문항 검사. 5·6학년 분기 글마다 2문항, 끝났을 때 여섯 기능이 4문항씩,
+// 정답 위치 분포(차이 1 이하)와 순환 없음은 추가 문항을 넣은 순서 그대로 다시 센다. 1~4학년은 추가하지 않는다.
+export function auditDiagnosticAdditions(data, grade, additions) {
+  const issues = [], stats = { mc: 0, longestCorrect: 0, prompts: [] }, n = authoredChoiceCount[grade], d = data?.diagnostic || {};
+  const branchIds = new Set([...(d.support || []), ...(d.extend || [])].map(p => p.id));
+  for (const id of Object.keys(additions)) if (id.startsWith(`g${grade}-`) && !branchIds.has(id)) issues.push(`추가 문항 ${id}: ${grade}학년 분기 글이 아님`);
+  const added = p => additions[p.id] || [];
+  if (grade <= 4) { for (const p of [...(d.common || []), ...(d.support || []), ...(d.extend || [])]) if (added(p).length) issues.push(`추가 문항 ${p.id}: ${grade}학년은 추가하지 않음`); return { issues, stats }; }
+  for (const p of d.common || []) if (added(p).length) issues.push(`추가 문항 ${p.id}: 공통 글에는 더하지 않음`);
+  for (const branch of ['support', 'extend']) {
+    const passages = d[branch] || [];
+    for (const p of passages) {
+      if (added(p).length !== 2) issues.push(`추가 문항 ${p.id}: 2문항이어야 함(현재 ${added(p).length})`);
+      added(p).forEach((q, i) => { checkQuestion(q, `추가 ${p.id}.a${i}`, grade, p.paragraphs, issues, stats); if (!diagnosticSkills[grade].includes(q.skill)) issues.push(`추가 ${p.id}.a${i}: skill ${q.skill}`); });
+      const prompts = new Set(p.questions.map(q => q.prompt)); for (const q of added(p)) if (prompts.has(q.prompt)) issues.push(`추가 ${p.id}: 기존 문항과 같은 발문`);
+    }
+    const all = [...(d.common || []).flatMap(p => p.questions), ...passages.flatMap(p => [...p.questions, ...added(p)])];
+    const counts = Object.fromEntries(courseOrder.map(s => [s, all.filter(q => q.skill === s).length]));
+    if (Object.values(counts).some(c => c !== 4)) issues.push(`판본 6 ${branch}: 여섯 기능이 4문항씩이어야 함(${JSON.stringify(counts)})`);
+    const seq = all.map(q => q.answer), s = spread(seq, n);
+    if (s.gap > 1) issues.push(`판본 6 ${branch}: 정답 위치 분포 ${s.counts.join('/')}(차이 1 이하)`);
+    for (const c of cyclic(seq, n)) issues.push(`판본 6 ${branch}: 정답 번호 ${c}`);
+  }
+  if (stats.mc && stats.longestCorrect / stats.mc > 0.35) issues.push(`추가 문항: 정답이 혼자 가장 긴 선지 ${stats.longestCorrect}/${stats.mc}(35% 이하)`);
+  return { issues, stats };
+}

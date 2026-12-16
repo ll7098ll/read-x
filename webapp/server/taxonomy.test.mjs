@@ -8,7 +8,7 @@ import { skillOf, skillForGoal, goalCodesForSkill, subjectsOf, parseGoalId } fro
 test('모든 자산의 꼬리표가 사전 안에 있다', () => {
   const { errors, counts } = auditTaxonomy();
   assert.deepEqual(errors, []);
-  assert.equal(counts.diagnostic, 172);
+  assert.equal(counts.diagnostic, 188); // 판본 6: 172 + 5·6학년 추가 16
   assert.equal(counts.check, 288);
   assert.equal(counts.lesson, 294);
   assert.equal(counts.lessonQuestion, 1470);
@@ -35,7 +35,7 @@ test('교과 칸의 묶음 표기를 기본 교과로 푼다', () => {
 });
 
 test('진단 문항은 목표 번호와 교과를 갖고, 학생에게 보내는 문항에는 싣지 않는다', () => {
-  const form = authoredDiagnostic(5, 'extend');
+  const form = authoredDiagnostic(5, 'extend', 'g16-placement-6');
   for (const q of form.questions) {
     assert.match(q.goalId, /^G5-EXP-/);
     assert.equal(skillForGoal(q.goalId), q.skill);

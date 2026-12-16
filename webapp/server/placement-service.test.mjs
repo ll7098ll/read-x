@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { createExamService } from './exam-service.mjs';
 import { createHttpExamClient } from '../shared/http-exam-client.mjs';
 import { placementForm, profileFor, recommend, courseLessons } from './placement-content.mjs';
-import {gradeProfiles,learningGrades} from '../shared/learning-config.mjs';
+import {gradeProfiles,placementProfiles,learningGrades} from '../shared/learning-config.mjs';
 const password='Placement-Test-2026';
 async function fixture(t){
  const dir=mkdtempSync(join(tmpdir(),'readx-placement-'));
@@ -45,10 +45,11 @@ for(const grade of learningGrades)test(`초${grade}: 진단 분기 → 교사 �
  await f.restart();assert.equal((await f.student('/learning/placement')).placement.revision,1);
  r=await answerAll(f.student,r,grade===3);
  r=(await f.student('/learning/placement/submit',{revision:r.revision})).placement;
- assert.equal(r.branch,grade===3?'support':'extend');assert.equal(r.form.questions.length,gradeProfiles[grade].totalCount);
+ assert.equal(r.branch,grade===3?'support':'extend');assert.equal(r.form.questions.length,placementProfiles[grade].totalCount);
  r=await answerAll(f.student,r,grade===3);
  r=(await f.student('/learning/placement/submit',{revision:r.revision})).placement;
- assert.equal(r.status,'awaiting_teacher');assert.equal(r.recommendation.course,grade===3?'words':grade>=5?'evaluate':'connect');
+ // 판본 6: 다 맞히면 잰 기능을 반복하지 않고 다음 기능으로 간다(1·2학년 의미 풀기, 3·4학년 근거 따지기, 5·6학년 새롭게 엮기).
+ assert.equal(r.status,'awaiting_teacher');assert.equal(r.recommendation.course,grade===3?'words':grade<=2?'interpret':grade<=4?'evaluate':'integrate');
  assert.equal((await f.other('/learning/placement')).placement,null);
  await assert.rejects(f.parent('/learning/placement'),/학생과 담당 교사/);
  await assert.rejects(f.student('/learning/placement/answer',{revision:r.revision,questionId:q.id,choice:0}),/진행 중/);

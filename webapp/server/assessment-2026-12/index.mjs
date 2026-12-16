@@ -1,6 +1,7 @@
 // 2026-12-10 전면 개정 원고. 진단 g16-placement-5, 성취 확인 g16-course-4.
 // 선지는 원고에 적은 순서 그대로 보인다(정답 위치를 코드로 돌리지 않는다).
-import { courseNames, gradeProfiles } from '../../shared/learning-config.mjs';
+import { courseNames, gradeProfiles, placementProfiles } from '../../shared/learning-config.mjs';
+import { diagnosticAdditions } from './diagnostic-v6-additions.mjs';
 import { goalIdFor, primaryGoalCode } from '../../shared/taxonomy.mjs';
 import { guideAuthored } from '../assessment-review.mjs';
 import { checkPassageRange, diagnosticPassageRange } from '../assessment-authoring-rules.mjs';
@@ -22,8 +23,12 @@ function diagnosticTags(grade, skill, source, passage) {
   return { goalId: goalIdFor(grade, code), goalSource: source.goal ? 'authored' : 'skill-default', subject: passage.subject };
 }
 
-export function authoredDiagnostic(grade, branch = null) {
-  const { diagnostic } = authoredGrades[grade], branchPassages = branch ? diagnostic[branch] : [];
+// g16-placement-6은 5·6학년 분기 글에 문항을 더한다(diagnostic-v6-additions). 그 밖의 글·문항·순서는 판본 5와 같다.
+export const diagnosticVersions = ['g16-placement-5', 'g16-placement-6'];
+export function authoredDiagnostic(grade, branch = null, version = 'g16-placement-5') {
+  if (!diagnosticVersions.includes(version)) throw new Error(`진단 판본 ${version}은 이 원고로 만들 수 없습니다.`);
+  const { diagnostic } = authoredGrades[grade], branchPassages = (branch ? diagnostic[branch] : []).map(p => version === 'g16-placement-6' && diagnosticAdditions[p.id]
+    ? { ...p, questions: [...p.questions, ...diagnosticAdditions[p.id]] } : p);
   const passages = structuredClone([...diagnostic.common, ...branchPassages]);
   const questions = passages.flatMap(p => p.questions.map((source, i) => guideAuthored({
     id: `${p.id}-q${i}`, passageId: p.id, skill: source.skill, prompt: source.prompt, options: source.options, answer: source.answer, evidence: source.evidence,
@@ -35,7 +40,7 @@ export function authoredDiagnostic(grade, branch = null) {
       ...diagnosticTags(grade, skill, source, p) },
       grade, skill, p.paragraphs, source, diagnosticLimits, { open: true }));
   });
-  return { version: 'g16-placement-5', grade, branch, profile: gradeProfiles[grade],
+  return { version, grade, branch, profile: version === 'g16-placement-6' ? placementProfiles[grade] : gradeProfiles[grade],
     passages: passages.map(({ id, title, subject, paragraphs }) => ({ id, title, subject, paragraphs, questions: questions.filter(q => q.passageId === id) })), questions };
 }
 

@@ -6,12 +6,14 @@ import { AssessmentGuide } from '../common/AssessmentGuide';
 import { CourseJourney } from './CourseJourney';
 import { ReadingDisplay } from '../common/ReadingDisplay';
 import { AnswerProgress } from '../exam/AnswerProgress';
-import { courseNames as courses, gradeProfiles, learningGrades } from '../../../shared/learning-config.mjs';
+import { courseNames as courses, placementProfiles, learningGrades } from '../../../shared/learning-config.mjs';
 import { Busy, Button, Card, Checkbox, Chip, Disclosure, Field, Notice, Select, TextArea } from '../../ui';
 import { Choice, Fail, Group, Passage, Sub } from '../../next/learningParts';
 import '../../next/learning.css';
 import { LessonFigures } from '../common/LessonFigures';
 const levels={supported:'도움글',standard:'기준글',challenge:'도전글'};
+// 판본 6의 기능 상태(오답 수 기준). 색만으로 구분하지 않도록 칩 글자에 상태 말을 함께 적는다.
+const statusTone:Record<string,'ok'|'warn'|'danger'|undefined>={secure:'ok',check:'warn',practice:'danger'};
 /** onLead: 이 카드가 지금 화면의 주요 버튼을 쓰고 있는지 바깥 목록에 알려 준다(학생 화면에서 파랑 버튼을 하나로 두기 위한 값). */
 export function PlacementJourney({user,onStart,onChanged,onOpenRun,onLead}:any){
  const [data,setData]=useState<any>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[grade,setGrade]=useState(3),[student,setStudent]=useState(''),[practice,setPractice]=useState('');
@@ -23,7 +25,7 @@ export function PlacementJourney({user,onStart,onChanged,onOpenRun,onLead}:any){
  const lead=user.role==='student'&&!!data&&(r?r.status==='in_progress'||!!r.assignmentId:practice==='연필');
  useEffect(()=>{onLead?.(lead);},[lead]);
  if(user.role==='parent')return null;
- const profile=gradeProfiles[grade];
+ const profile=placementProfiles[grade];
  const teacher=user.role==='teacher';
  return <section className="ln-panel" aria-label="진단과 학습 계획">
  <Card className="ln-journey">
@@ -94,8 +96,10 @@ function Result({r}:any){const rec=r.recommendation;return <div className="ln-re
  {r.priorPilotExposure&&<Notice tone="warn" role="status">파일럿에서 이미 본 진단 자료가 있습니다. 새 글에서의 독립 수행과 구분해 배치를 검토해 주세요.</Notice>}
  <h3 className="ln-title">{courses[r.decision?.course||rec.course]} 코스 · 첫 단원</h3>
  <p>{rec.reason}</p>
- <p className="ln-quiet">초{r.grade} 자료 · {levels[r.decision?.level||rec.level]} · 첫 2회 수업에서 적합성을 확인해요.</p>
- <ul className="ln-profile">{rec.profile.map(p=><li key={p.skill}><Chip>{p.label}: {p.correct}/{p.total} 정답</Chip></li>)}</ul>
+ {!r.decision&&rec.candidates?.length>1&&<p>후보 코스: {rec.candidates.map(c=>c.courseName).join(' · ')}</p>}
+ <p className="ln-quiet">초{r.grade} 자료 · {levels[r.decision?.level||rec.level]}{!r.decision&&rec.levelReason?` (${rec.levelReason})`:''} · 첫 2회 수업에서 적합성을 확인해요.</p>
+ <ul className="ln-profile">{rec.profile.map(p=><li key={p.skill}><Chip tone={statusTone[p.status]}>{p.label}: {p.correct}/{p.total} 정답{p.statusLabel?` · ${p.statusLabel}`:''}</Chip></li>)}
+  {rec.unmeasured?.map(p=><li key={p.skill}><Chip>{p.label}: {p.statusLabel}</Chip></li>)}</ul>
  {!!rec.supplements.length&&<p>함께 연습할 기능: {rec.supplements.join(', ')}</p>}
  <p className="ln-quiet">표집한 선택형 기능의 결과이며, 자기 설명과 수업 수행을 함께 확인합니다.</p>
  {r.decision&&<p className="ln-teacher-note">선생님 배치 의견: {r.decision.note}</p>}

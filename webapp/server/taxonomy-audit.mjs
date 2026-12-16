@@ -2,6 +2,7 @@
 // 대응표로 기능 하나에 이어지는지 본다. errors는 값이 없거나 사전 밖인 것(검사 실패), warnings는 대응표와 어긋난 배치(B2 등)로 고칠 거리다.
 import { readFileSync } from 'node:fs';
 import { authoredDiagnostic, authoredChecks } from './assessment-2026-12/index.mjs';
+import { placementVersion } from './placement-content.mjs';
 import { pilotForms } from '../shared/exam-forms/index.mjs';
 import { exam as g5r1 } from '../shared/g5-01.mjs';
 import { courseLessonIds, learningGrades } from '../shared/learning-config.mjs';
@@ -37,7 +38,7 @@ export function auditTaxonomy({ lessons = JSON.parse(readFileSync(lessonsUrl, 'u
   // 시작 진단: 공통·두 분기의 모든 과제.
   for (const grade of learningGrades) {
     const seen = new Set();
-    for (const branch of [null, 'support', 'extend']) for (const q of authoredDiagnostic(grade, branch).questions) {
+    for (const branch of [null, 'support', 'extend']) for (const q of authoredDiagnostic(grade, branch, placementVersion).questions) {
       const key = `${q.passageId}:${q.id}`; if (seen.has(key)) continue; seen.add(key);
       const where = `진단 ${grade}학년 ${q.passageId} ${q.id}`;
       count('diagnostic');
