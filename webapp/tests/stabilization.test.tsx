@@ -192,3 +192,4 @@ test('연습 저장 실패를 숨기지 않고 현재 입력을 보존하며 다
 import "./curriculumIntegration.test";
 import "./academyDemo.test";
 import "./reportMetrics.test";
+import "./charts.test";

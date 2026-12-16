@@ -1,0 +1,335 @@
+/* 리포트 그림 부품(charts.tsx). 값은 tokens.css의 역할 이름만 쓴다.
+   막대는 24px 이하, 데이터 끝만 4px 둥글게, 맞닿는 칸 사이는 2px 흰 틈, 선 2px, 점 지름 9px 이상에 흰 테두리 2px. */
+.ui-chart {
+  margin: 0;
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.ui-chart__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+.ui-chart__title {
+  font-size: var(--fs-17);
+  font-weight: 700;
+  color: var(--text);
+}
+.ui-chart__plot {
+  position: relative;
+  min-width: 0;
+}
+.ui-chart__plot [data-tip]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.ui-chart__tip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - var(--s-2)));
+  max-width: 260px;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+  white-space: normal;
+}
+.ui-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.ui-chart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+.ui-chart__swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--action);
+}
+.ui-chart__swatch[data-tone="muted"] { background: var(--text-3); }
+.ui-chart__swatch[data-tone="soft"] { background: var(--action-soft); }
+.ui-chart__swatch[data-tone="today"] { background: var(--today); box-shadow: inset 0 0 0 2px var(--today-strong); }
+.ui-chart__empty {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-15);
+}
+
+/* 상태 모양: 색은 덤이고 모양과 말이 뜻을 나른다. */
+.ui-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--text);
+}
+.ui-status svg { flex: none; fill: currentColor; stroke: currentColor; }
+.ui-status[data-status="secure"] svg { color: var(--ok); }
+.ui-status[data-status="check"] svg { color: var(--warn); }
+.ui-status[data-status="practice"] svg { color: var(--danger); }
+.ui-status[data-status="unseen"] svg { color: var(--text-3); fill: none; }
+
+/* 1. 분수 막대 */
+.ui-fbar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(6em, max-content) minmax(80px, 1fr) max-content;
+  gap: var(--s-3) var(--s-3);
+  align-items: center;
+}
+.ui-fbar__row { display: contents; }
+.ui-fbar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-15);
+}
+.ui-fbar__track {
+  position: relative;
+  display: block;
+  height: 22px;
+  border-radius: 0 4px 4px 0;
+  background: var(--action-softer);
+  box-shadow: inset 1px 0 0 var(--line);
+}
+.ui-fbar__fill {
+  position: absolute;
+  inset: 3px auto 7px 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--action);
+}
+.ui-fbar__prev {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--text-2);
+}
+.ui-fbar__prevkey {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--text-2);
+}
+.ui-fbar__value {
+  font-size: var(--fs-15);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* 2. 칸 지도 */
+.ui-cellmap td { white-space: nowrap; }
+.ui-cellmap td .ui-status { margin-right: var(--s-1); }
+.ui-cellmap td[data-status="check"] { background: var(--warn-soft); }
+.ui-cellmap td[data-status="practice"] { background: var(--danger-soft); }
+.ui-cellmap td[data-status="unseen"] { color: var(--text-3); }
+.ui-cellmap tfoot td,
+.ui-cellmap tfoot th { font-weight: 700; background: var(--surface-sunk); }
+.ui-cellmap__name {
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--action);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* 3. 점 줄 */
+.ui-dots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+.ui-dots li {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-control);
+}
+.ui-dots__mark { stroke-width: 2; }
+.ui-dots__mark[data-outcome="success"] { fill: var(--action); stroke: var(--surface); }
+.ui-dots__mark[data-outcome="fail"] { fill: var(--surface); stroke: var(--warn); }
+.ui-dots__mark[data-outcome="pending"] { fill: none; stroke: var(--text-3); stroke-dasharray: 3 2.5; }
+
+/* 4. 코스 계단 */
+.ui-stairs {
+  display: grid;
+  gap: 2px;
+  align-items: stretch;
+  font-size: var(--fs-13);
+}
+.ui-stairs__stage {
+  padding-right: var(--s-2);
+  color: var(--text-2);
+  align-self: center;
+  white-space: nowrap;
+}
+.ui-stairs__cell {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  border-radius: 4px;
+  background: var(--surface-sunk);
+  color: var(--text);
+  font-weight: 700;
+}
+.ui-stairs__cell[data-state="count"] { background: var(--action-soft); color: var(--text); }
+.ui-stairs__cell[data-state="done"] { background: var(--action-soft); }
+.ui-stairs__cell[data-state="now"] { background: var(--today); color: var(--on-today); box-shadow: inset 0 0 0 2px var(--today-strong); }
+.ui-stairs__course {
+  padding-top: var(--s-1);
+  color: var(--text-2);
+  text-align: center;
+  word-break: keep-all; /* 좁은 화면에서 '새롭게/엮기'처럼 띄어쓰기에서만 줄을 바꾼다 */
+}
+
+/* 5. 주차 기둥 */
+.ui-weeks {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--s-2);
+}
+.ui-weeks__axis {
+  display: grid;
+  align-content: space-between;
+  height: 140px;
+  font-size: var(--fs-13);
+  color: var(--text-3);
+  text-align: right;
+}
+.ui-weeks__cols {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.ui-weeks__cols li { display: grid; gap: var(--s-1); justify-items: center; min-width: 0; }
+.ui-weeks__bar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  height: 140px;
+  border-bottom: 1px solid var(--line);
+}
+.ui-weeks__bar::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--line-soft);
+}
+.ui-weeks__bar i {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(24px, 70%);
+  border-radius: 4px 4px 0 0;
+  background: var(--action);
+}
+.ui-weeks__bar em { color: var(--text-3); font-style: normal; }
+.ui-weeks__value {
+  position: relative;
+  z-index: 1;
+  font-size: var(--fs-13);
+  color: var(--text);
+}
+.ui-weeks__x { font-size: var(--fs-13); color: var(--text-2); }
+
+/* 6. 네 갈래 막대 */
+.ui-four {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(80px, 1fr) max-content;
+  gap: var(--s-3);
+  align-items: center;
+}
+.ui-four li { display: contents; }
+.ui-four__label { font-size: var(--fs-15); }
+.ui-four__bar { display: flex; gap: 2px; height: 28px; }
+.ui-four__part {
+  display: flex;
+  align-items: center;
+  padding-left: var(--s-2);
+  border-radius: 4px;
+  background: var(--action);
+  color: var(--on-action);
+  font-size: var(--fs-13);
+  font-style: normal;
+  font-weight: 700;
+}
+.ui-four__part[data-kind="wrong"] { background: var(--text-3); color: var(--on-action); }
+.ui-four__total { font-weight: 700; }
+
+/* 7. 선지 분포 */
+.ui-options { display: grid; gap: var(--s-5); }
+.ui-options__item { display: grid; gap: var(--s-2); }
+.ui-options__head { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2); font-size: var(--fs-15); }
+.ui-options ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); grid-template-columns: max-content minmax(60px, 1fr) max-content; align-items: center; }
+.ui-options li { display: contents; }
+.ui-options__opt { display: inline-flex; gap: var(--s-1); align-items: center; font-size: var(--fs-13); }
+.ui-options__answer { padding: 0 var(--s-1); border-radius: var(--r-pill); background: var(--action-soft); color: var(--action-ledge); font-weight: 700; }
+.ui-options__track { display: block; height: 14px; }
+.ui-options__track i { display: block; height: 100%; min-width: 0; border-radius: 0 4px 4px 0; background: var(--text-3); }
+.ui-options li[data-correct] .ui-options__track i { background: var(--action); }
+.ui-options li > .num:last-child { font-size: var(--fs-13); color: var(--text-2); }
+
+/* 8. 회차 점 */
+.ui-rounds { display: grid; gap: var(--s-3); min-width: 0; overflow: hidden; }
+.ui-rounds__row { display: grid; gap: var(--s-1); }
+.ui-rounds__label { margin: 0; font-size: var(--fs-13); color: var(--text-2); font-weight: 700; }
+.ui-rounds svg { display: block; max-width: 100%; overflow: visible; }
+.ui-rounds__grid { stroke: var(--line-soft); stroke-width: 1; }
+.ui-rounds__tick { fill: var(--text-3); font-size: 12px; }
+.ui-rounds__line { fill: none; stroke: var(--action); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ui-rounds__dot { fill: var(--action); stroke: var(--surface); stroke-width: 2; }
+.ui-rounds__hit { fill: transparent; }
+.ui-rounds__end { fill: var(--text); font-size: 13px; font-weight: 700; }
+.ui-rounds__x { fill: var(--text-2); font-size: 12px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-fbar__track:hover .ui-fbar__fill,
+  .ui-four__part:hover,
+  .ui-weeks__cols li:hover .ui-weeks__bar i { filter: brightness(1.12); }
+}
+
+/* 색이 없는 인쇄·고대비에서도 모양과 글자가 남는다. 인쇄에서는 값 풍선과 전환 단추를 빼고 그림을 그대로 둔다. */
+@media print {
+  .ui-chart__tip { display: none; }
+  .ui-chart { break-inside: avoid; }
+  .ui-fbar__fill, .ui-four__part, .ui-weeks__bar i, .ui-options__track i, .ui-stairs__cell { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+@media (forced-colors: active) {
+  .ui-fbar__fill, .ui-weeks__bar i, .ui-four__part, .ui-options__track i { background: CanvasText; forced-color-adjust: none; }
+  .ui-four__part[data-kind="wrong"] { background: GrayText; }
+}
