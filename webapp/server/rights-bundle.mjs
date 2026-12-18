@@ -15,7 +15,7 @@ export function buildRightsBundle({db,state:s,subject:u,scopes,vault}){
   helpByRecord.get(request.recordId).push(pick(request,['topic','status','createdAt','resolvedAt','reply','note']));
  }
  if(scopes.includes('profile'))out.profile=pick(u,['id','name','username','role','className','active','studentStatus','validUntil','consentStatus']);
- if(scopes.includes('learning'))out.learning=own('learning_runs').map(r=>({...pick(r,['id','assignmentId','status','startedAt','updatedAt','submittedAt','writing','note']),...(helpByRecord.has(r.id)?{helpRequests:helpByRecord.get(r.id)}:{}),run:pick(r.run,['phase','modelStep','index','reached','responses','annotations','archives']),reviews:Object.fromEntries(Object.entries(r.reviews||{}).map(([id,v])=>[id,pick(v,['outcome','note','at'])]))}));
+ if(scopes.includes('learning'))out.learning=own('learning_runs').map(r=>({...pick(r,['id','assignmentId','status','startedAt','updatedAt','submittedAt','writing','note']),...(helpByRecord.has(r.id)?{helpRequests:helpByRecord.get(r.id)}:{}),run:pick(r.run,['phase','modelStep','index','reached','responses','annotations','archives','modelLog']),reviews:Object.fromEntries(Object.entries(r.reviews||{}).map(([id,v])=>[id,pick(v,['outcome','note','at'])]))}));
  if(scopes.includes('pilot'))out.pilot=own('pilot_runs').map(r=>pick(r,['id','sessionId','studentId','grade','name','status','revision','answers','presented','times','exposure','observations','createdAt','startedAt','submittedAt']));
  if(scopes.includes('exams')){
   out.exams=s.attempts.filter(a=>a.tenantId===u.tenantId&&a.studentId===u.id).map(a=>({

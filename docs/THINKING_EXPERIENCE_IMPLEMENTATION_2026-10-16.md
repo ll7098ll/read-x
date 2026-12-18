@@ -54,7 +54,7 @@
 ## 주요 파일
 
 - [구절 앵커와 표시 검증](../webapp/src/services/annotations.ts), [표시 편집기](../webapp/src/components/student/ReadingAnnotations.tsx)
-- [대표 읽기 수업](../webapp/src/components/student/LearningJourneyStudio.tsx), [전 학년 읽기](../webapp/src/components/student/ProgressiveReadingStudio.tsx)
+- 대표 읽기 수업(`LearningJourneyStudio.tsx`, 2026-12-18에 [방법 수업 화면](../webapp/src/next/MethodLesson.tsx)으로 바뀜), [전 학년 읽기](../webapp/src/components/student/ProgressiveReadingStudio.tsx)
 - [공통 생각 기록과 검토](../webapp/src/components/common/ThinkingPortfolio.tsx), 학생 홈(`StudentJourneyHub.tsx`, 2026-12 전면 개편 때 삭제)
 - [시범 대본 편집](../webapp/src/components/admin/ThinkingLessonWorkbench.tsx), [시범 저장](../webapp/src/store/useThinkingScript.ts)
 - 소개 시범(`ThinkingPreview.tsx`, 2026-12 전면 개편 때 삭제), 공통 스타일(`thinking-experience.css`, 2026-12 전면 개편 때 삭제)

@@ -5,6 +5,7 @@ import {conditionKey,examConditions,readingSupportLabel} from '../shared/exam-su
 import {ACCESS_META} from '../shared/access-meta.mjs';
 import {currentReadingRelease} from './learning-publication.mjs';
 import {ratio,firstResponseMetrics} from '../shared/report-metrics.mjs';
+import {moveRecord} from '../shared/move-record.mjs';
 import {teacherOverview} from './overview-teacher.mjs';
 import {familyOverview} from './overview-family.mjs';
 
@@ -67,11 +68,13 @@ export function createOverviewService({ db }) {
       if(!live&&!hasAssignmentEnrollment(s,a,learners.get(id)))continue;
       const release=currentReadingRelease(releases.get(live?.id),live,a),r=parent?release?.snapshot:live;
       const submitted=!!r?.submittedAt,qs=a.lesson.levelQuestions?.[a.level]||a.lesson.questions;
-      const observations=submitted?qs.map(q=>{const subs=r.run.responses[q.id]?.submissions||[];return {id:r.id+':'+q.id,skill:q.skill,goalId:a.lesson.goalIds?.[0]||a.lesson.id,goalTitle:a.lesson.concept||a.lesson.title,first:subs[0]||null,submissions:subs.length,review:r.reviews?.[q.id]||null};}):[];
+      const observations=submitted?qs.map(q=>{const subs=r.run.responses[q.id]?.submissions||[];return {id:r.id+':'+q.id,skill:q.skill,goalId:a.lesson.goalIds?.[0]||a.lesson.id,goalTitle:a.lesson.concept||a.lesson.title,first:subs[0]||null,submissions:subs.length,review:r.reviews?.[q.id]||null,
+        // 걸음별 기록(shared/move-record). 화면의 수업 기록과 같은 규칙으로 읽는다.
+        moves:moveRecord({submissions:subs,selfChecks:r.run.responses[q.id]?.selfChecks,review:r.reviews?.[q.id]})};}):[];
       const reviewedCount=observations.filter(o=>o.review).length,status=parent?release?'published':'awaiting_release':!r?'not_started':!submitted?'in_progress':release?'published':reviewedCount===qs.length?'reviewed':'submitted';
       const sample= submitted?qs.map(q=>({q,subs:r.run.responses[q.id]?.submissions||[]})).find(v=>v.subs.length):null;
       records.push({kind:'lesson',id:a.id+':'+id,assignmentId:a.id,runId:r?.id||null,...identity(a,id),dueAt:Math.max(r?.dueAtOverride||0,a.dueAt),level:a.level,grade:a.lesson.grade||null,lessonTitle:a.lesson.title,status,submittedAt:submitted?r.submittedAt:null,publishedAt:release?.publishedAt||null,
-        questionCount:qs.length,reviewedCount,observations,metrics:{activities:ratio(observations.filter(o=>o.first).length,parent&&!release?0:qs.length),...metrics(observations),examAccuracy:ratio(0,0)},
+        questionCount:qs.length,reviewedCount,observations,...(u.role==='teacher'&&submitted?{modelReviews:Math.max(0,Math.trunc(Number(r.run.modelLog?.reviews)||0))}:{}),metrics:{activities:ratio(observations.filter(o=>o.first).length,parent&&!release?0:qs.length),...metrics(observations),examAccuracy:ratio(0,0)},
         sample:sample?{prompt:sample.q.prompt,firstReason:sample.subs[0].reason,latestReason:sample.subs.at(-1).reason,teacherNote:r.note||'',writing:r.writing}:null});
     }
     for(const a of s.assignments.filter(a=>a.tenantId===u.tenantId&&!a.cancelledAt))for(const id of a.studentIds){

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Avatar, Chip, ScreenPreview, Segmented, Stages, TextArea, type Band, type StageState } from "../ui";
 import { Passage } from "./learningParts";
+import { lessonCloseLabel, lessonStageLabels } from "../../shared/thinking-process.mjs";
 
 /**
  * 첫 화면의 '수업 한 편 들여다보기': 읽기 수업 화면 한 장(가상 자료)을 크게 보여 주고 다섯 부분을 번호로 짚는다.
@@ -58,7 +59,7 @@ const texts: Record<Band, { title: string; paragraphs: React.ReactNode[]; diagra
 const W = 960, H = 560;
 function LessonScreen({ band }: { band: Band }) {
   const t = texts[band];
-  const steps = ["시범 보기", "함께 읽기", "혼자 읽기", "돌아보기"].map((label, i) => ({ label, state: (i === 0 ? "done" : i === 1 ? "now" : "todo") as StageState }));
+  const steps = [...lessonStageLabels, lessonCloseLabel].map((label, i) => ({ label, state: (i === 0 ? "done" : i === 1 ? "now" : "todo") as StageState }));
   return <div className="lp-ls" data-band={band}>
     <div className="lp-ls__bar">
       <strong>{t.title}</strong>
@@ -147,7 +148,7 @@ export function LessonAnatomy() {
     <div className="lp-lesson__grid">
       <div ref={wrap} className="lp-lesson__screen">
         <ScreenPreview width={W} height={H} overlay={overlay}
-          description={`예시 화면: ${bands.find(b => b.value === band)!.label} 읽기 수업의 함께 읽기 단계. 학년군에 따라 글자 크기와 글의 길이가 달라집니다.`}>
+          description={`예시 화면: ${bands.find(b => b.value === band)!.label} 읽기 수업의 ${lessonStageLabels[1]} 단계. 학년군에 따라 글자 크기와 글의 길이가 달라집니다.`}>
           <LessonScreen band={band} />
         </ScreenPreview>
       </div>

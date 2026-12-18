@@ -6,7 +6,9 @@ import { CurriculumLibrary } from "../components/common/CurriculumLibrary";
 import { ThinkingPortfolio, collectThinkingRecords } from "../components/common/ThinkingPortfolio";
 import { VocabDuelArena } from "../components/student/VocabDuelArena";
 import { corpusLessons } from "../data/corpusReading";
-import { JOURNEY_GOAL, JOURNEY_SLOT, journeyStages } from "../data/learningJourney";
+import { JOURNEY_GOAL } from "../data/learningJourney";
+import { methodLessonsForGrade } from "../data/methodLessons";
+import { currentMethodLesson, lastMethodId, methodHref, methodProgress, methodReflections } from "../services/methodLesson";
 import { useCoursewareStore } from "../store/useCoursewareStore";
 import { useLearningJourney } from "../store/useLearningJourney";
 import { useReadingWorkspace } from "../store/useReadingWorkspace";
@@ -17,6 +19,9 @@ import { ShortPractice } from "./ShortPractice";
 import { go } from "./shell";
 import "./student.css";
 import { goalDisplayName } from "../data/goalNames";
+import { lessonStageLabels, moveRecordName, questionLadderName, reviewOutcomeLabels, thinkingLessonName } from "../../shared/thinking-process.mjs";
+import { MoveCells } from "../components/common/MoveRecord";
+import { useThinkingMoves } from "../components/common/ThinkingPortfolio";
 
 /** 학생의 서재·낱말·기록. 화면마다 탭으로 묶음을 나누고, 탭마다 주소가 있다(#/student/library/practice 등). */
 
@@ -85,8 +90,11 @@ function LibraryBooks({ cards, query, onClear }: { cards: LessonCard[]; query: s
 /* 연습: 읽는 방법 연습, 생각 과정 수업, 선생님이 내 준 수업, 기초 연습, 다른 활동으로 가는 길. */
 function LibraryPractice({ grade, commons }: { grade: number; commons: CommonRemedialSlot[] }) {
   const { tasks, resume } = useAssignedWork();
-  const journey = useLearningJourney(s => s.attempts.find(a => a.id === s.activeId));
   const sessions = useReadingWorkspace(s => s.sessions);
+  // 생각 과정 수업: 마지막으로 하던 방법 수업, 없으면 이 학년의 첫 수업.
+  const method = currentMethodLesson(grade, undefined, lastMethodId(sessions));
+  const methodState = method ? methodProgress(method, sessions) : undefined;
+  const remembered = methodReflections(sessions, methodLessonsForGrade(grade)).find(r => r.state.reflection.method.trim());
   const [error, setError] = useState("");
   const open = (id: string, type?: string) => setError(openSlot(id, type) ? "" : missingLesson);
   const resumeTask: AssignedTask | undefined = resume && !tasks.some(t => t.slotId === resume.slotId)
@@ -95,7 +103,6 @@ function LibraryPractice({ grade, commons }: { grade: number; commons: CommonRem
     useReadingWorkspace.getState().save("progressive-preferences", "grade", grade);
     useCoursewareStore.getState().setStudentMode("progressive");
   };
-  const startJourney = () => useCoursewareStore.getState().selectGradeAndSlot(5, JOURNEY_SLOT, "journey");
 
   return <>
     {error && <Notice tone="danger" title={error} />}
@@ -105,22 +112,23 @@ function LibraryPractice({ grade, commons }: { grade: number; commons: CommonRem
         <div className="sp-way__text">
           <h2 id="way-method">읽는 방법 연습</h2>
           <p>시범을 보고, 글에 생각을 표시하고, 내 판단을 근거와 이어 봐요. 1~6학년 글을 고를 수 있어요.</p>
-          <Stages label="연습 순서" steps={["시범 보기", "같이 해보기", "스스로"].map(label => ({ label, state: "todo" as const }))} />
+          <Stages label="연습 순서" steps={lessonStageLabels.map(label => ({ label, state: "todo" as const }))} />
           <Button size="lg" onClick={startProgressive}>연습 시작<ArrowRight size={20} aria-hidden="true" /></Button>
         </div>
       </section>
-      <section className="sp-way" aria-labelledby="way-journey">
+      {method && methodState && <section className="sp-way" aria-labelledby="way-journey">
         <div className="sp-way__art" data-subject="science"><ObjectArt name="beaker" /></div>
         <div className="sp-way__text">
-          <p className="sp-way__chips"><Chip>5학년 글</Chip>{grade === 5 && <Chip tone="action">내 학년 수업</Chip>}</p>
-          <h2 id="way-journey">생각 과정 수업</h2>
-          <p><b>{JOURNEY_GOAL}</b></p>
-          <p>{journey
-            ? `${journeyStages.find(s => s.id === journey.stage)?.label || "하던 곳"}부터 이어갈 수 있어요.`
-            : "시범을 보고, 함께 연습하고, 다른 글에서 혼자 설명해 봐요."}</p>
-          <Button variant="secondary" onClick={startJourney}>{journey ? "이어서 하기" : "수업 시작"}<ArrowRight size={18} aria-hidden="true" /></Button>
+          <p className="sp-way__chips"><Chip>{method.grade}학년 글 {method.parts.length}편</Chip>{grade === method.grade && <Chip tone="action">내 학년 수업</Chip>}</p>
+          <h2 id="way-journey">{thinkingLessonName}</h2>
+          <p><b>{method.strategy.name}</b></p>
+          <p>{methodState.state === "doing" ? `${methodState.stage || "하던 곳"}부터 이어갈 수 있어요.`
+            : methodState.state === "done" ? "마친 수업이에요. 남긴 기록을 다시 보거나 다른 방법을 고를 수 있어요."
+              : "읽는 방법 하나를 시범으로 보고, 글을 바꿔 가며 혼자 써 봐요."}</p>
+          {remembered && <p className="nx-quiet">내가 적어 둔 읽는 방법: “{remembered.state.reflection.method.trim()}”</p>}
+          <Button variant="secondary" onClick={() => go(methodHref())}>{methodState.state === "doing" ? "이어서 하기" : methodState.state === "done" ? "기록 보기" : "수업 시작"}<ArrowRight size={18} aria-hidden="true" /></Button>
         </div>
-      </section>
+      </section>}
     </div>
 
     {(tasks.length > 0 || resumeTask) && <section aria-labelledby="practice-tasks">
@@ -341,6 +349,7 @@ export function StudentRecord({ grade, tab = "reads" }: { grade: number; tab?: R
 
 function RecordReads({ grade }: { grade: number }) {
   const record = useMyRecord();
+  const moves = useThinkingMoves();
   if (!record.lessons.length) return <>
     <EmptyState art={<SceneShelf />} title="아직 읽은 글이 없어요" action={<Button onClick={goHome}>오늘의 글 읽으러 가기<ArrowRight size={18} /></Button>}>
       글을 읽고 답을 쓰면 여기에서 다시 볼 수 있어요.
@@ -378,7 +387,7 @@ function RecordReads({ grade }: { grade: number }) {
       </section>
 
       <div className="sp-side">
-        <Card title="생각의 다섯 계단" className="sp-ladder">
+        <Card title={questionLadderName} className="sp-ladder">
           <p className="nx-quiet">답한 질문 가운데 풀이에 필요한 근거 문단을 찾은 질문이에요. 설명이 맞았는지는 선생님과 함께 확인해요.</p>
           <ol>
             {record.skills.map((s, i) => <li key={s.skill}>
@@ -386,6 +395,10 @@ function RecordReads({ grade }: { grade: number }) {
               <Meter value={s.evidenceFound} max={s.answered} label={`${s.skill}: 답한 질문 ${s.answered}개 중 근거를 찾은 질문 ${s.evidenceFound}개`} />
             </li>)}
           </ol>
+        </Card>
+        <Card title={moveRecordName} className="sp-moves">
+          <MoveCells summary={moves} audience="student" grade={grade} period="지금까지 걸음마다 해 본"
+            empty="글을 읽고 설명을 쓰면, 걸음마다 내가 해 본 것이 여기에 쌓여요." />
         </Card>
         {grade >= 5 && <AssessmentLinks />}
       </div>
@@ -411,7 +424,7 @@ function RecordFeedback({ feedback }: { feedback: TeacherFeedback[] }) {
       <div className="sp-head"><h2 id="fb-title" className="ui-section-title">선생님이 남긴 말</h2></div>
       {feedback.length ? <ul className="sp-notes">
         {feedback.map(f => <li key={f.id} className="sp-fb">
-          <p className="sp-fb__from"><MessageCircle size={18} aria-hidden="true" /><b>{f.title}</b><span>{dayLabel(f.at)}</span><Chip tone={f.ok ? "ok" : "action"}>{f.ok ? "선생님 확인" : "한 번 더 살펴보기"}</Chip></p>
+          <p className="sp-fb__from"><MessageCircle size={18} aria-hidden="true" /><b>{f.title}</b><span>{dayLabel(f.at)}</span><Chip tone={f.ok ? "ok" : "action"}>{f.ok ? reviewOutcomeLabels.success : reviewOutcomeLabels.needs_support}</Chip></p>
           {f.question && <p className="sp-fb__q">{f.question}</p>}
           <blockquote>{f.reason}</blockquote>
           <p className="sp-fb__note"><b>선생님 피드백</b>{f.note}</p>

@@ -6,11 +6,13 @@ import { corpusLessons, revisedLessonForSlot } from "../src/data/corpusReading";
 import { masterData } from "../src/data/lessonCatalog";
 import { progressiveLessonAtLevel, progressivePassage, thinkingLadder } from "../src/data/progressiveReading";
 import { readingLevels, assessPassage } from "../src/data/readingPolicy";
-import { createProgressiveRun, editProgressiveResponse, submitProgressiveResponse, canAdvanceProgressive, advanceProgressive, restartProgressive, type ProgressiveRun } from "../src/services/progressiveReading";
+import { createProgressiveRun, editProgressiveResponse, givenParagraphs, submitProgressiveResponse, canAdvanceProgressive, advanceProgressive, restartProgressive, type ProgressiveRun } from "../src/services/progressiveReading";
+import { paragraphSentences } from "../shared/guided-practice.mjs";
 import { ProgressiveLessonPlayer, ProgressiveLessonView, ProgressiveReadingStudio } from "../src/components/student/ProgressiveReadingStudio";
 import { CorpusReadingStudio } from "../src/components/student/CorpusReadingStudio";
 import { useReadingWorkspace } from "../src/store/useReadingWorkspace";
 import { lessonFigures } from '../src/data/lessonFigures';
+import { thinkingModel } from "../shared/thinking-model.mjs";
 import figureLessons from '../src/data/corpusLessons.generated.json';
 
 test("분실물 안내 표지는 해당 판본의 첫 시범에만 표시한다", () => {
@@ -69,7 +71,7 @@ test("개정 144편과 추가 150편 모두 3수준의 분량, 근거, 기본 �
           assert.ok(q.options[q.answer]);
         }
       }
-      for(const m of lesson.model) assert.ok(p.paragraphs.find(p=>p.id===m.paragraph)?.sentences[0].text.includes(m.quote));
+      for(const m of thinkingModel(lesson.model).steps.filter(m=>m.paragraph)) assert.ok(p.paragraphs.find(p=>p.id===m.paragraph)?.sentences[0].text.includes(m.quote));
       if(level==="challenge" && original.levelQuestions?.challenge){
         const baseIds=new Set(original.questions.map(q=>q.id)),added=lesson.questions.filter(q=>!baseIds.has(q.id));
         assert.ok(added.length,original.id);
@@ -95,7 +97,7 @@ test("개정 144편과 추가 150편 모두 3수준의 분량, 근거, 기본 �
           assert.ok(q.options[q.answer],q.id);
         }
       }
-      for(const m of lesson.model) assert.ok(p.paragraphs.find(p=>p.id===m.paragraph)?.sentences[0].text.includes(m.quote),original.id);
+      for(const m of thinkingModel(lesson.model).steps.filter(m=>m.paragraph)) assert.ok(p.paragraphs.find(p=>p.id===m.paragraph)?.sentences[0].text.includes(m.quote),original.id);
     }
     assert.ok(original.questions.filter(q=>q.goalAction).length>=1,original.id);
   }
@@ -184,12 +186,17 @@ test("자료실에서 고른 수준은 이전 수업의 수준 선호보다 우�
 
 test("사고구술은 사례 소개 문장 대신 실제 수치·조건에 표시하고 충분한 직접 근거를 인정한다",()=>{
   const speed=corpusLessons.find(l=>l.sourcePassageId==="P22-G6-S1-01")!;
-  assert.ok(speed.model[0].quote.includes("20미터를 10초"));
+  assert.ok(thinkingModel(speed.model).steps[0].quote!.includes("20미터를 10초"));
   const fossil=revisedLessonForSlot("G5-EXP-V2-2")!;
-  assert.ok(fossil.model[1].quote.includes("계속 쌓여 두꺼운 층"));
+  assert.ok(thinkingModel(fossil.model).steps[1].quote!.includes("알갱이들이 서로 단단히 붙습니다"));
   const q=fossil.questions[0];
-  let run=editProgressiveResponse({...createProgressiveRun(),phase:"questions",index:0,reached:0},q.id,{reason:"뼈와 이빨, 껍데기는 단단해서 잘 썩지 않습니다.",evidence:q.evidence});
+  // 첫 질문은 반쯤 푼 문제다: 근거 문단은 짚어 주고, 그 안에서 문장을 골라야 제출된다.
+  const given=givenParagraphs(progressivePassage(fossil,"standard"),q);
+  let run=editProgressiveResponse({...createProgressiveRun(),phase:"questions",index:0,reached:0},q.id,{reason:"뼈와 이빨, 껍데기는 단단해서 잘 썩지 않습니다."});
+  assert.equal(submitProgressiveResponse(run,fossil,"standard",q.id,"no-sentence","now"),run);
+  run=editProgressiveResponse(run,q.id,{clues:[{paragraph:given[0].id,quote:paragraphSentences(given[0].text)[0].text}]});
   run=submitProgressiveResponse(run,fossil,"standard",q.id,"direct","now");
+  assert.deepEqual(run.responses[q.id].submissions[0].evidence,q.evidence);
   assert.ok(canAdvanceProgressive(run,fossil));
 });
 

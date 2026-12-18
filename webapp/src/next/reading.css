@@ -23,6 +23,80 @@
     display: none;
   }
 }
+/* ══ 생각의 네 걸음: 걸음별 기록(교사·학부모·학생이 같은 칸을 본다) ══ */
+.rd-moves {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.rd-moves__cells {
+  display: grid;
+  /* 놓인 자리의 너비에 맞춰 네 칸 → 두 칸 → 한 칸으로 접힌다(옆 칸의 좁은 카드에도 들어간다). */
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: var(--s-2);
+}
+.rd-moves__cells > li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+}
+.rd-moves__cells b {
+  font-size: var(--fs-body);
+}
+.rd-moves__how {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  line-height: 1.5;
+}
+.rd-moves__count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--s-3);
+  font-size: var(--fs-small);
+}
+.rd-moves__count .num {
+  margin-right: 4px;
+  font-size: var(--fs-20);
+  font-weight: 700;
+}
+.rd-moves__more {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+.rd-moveline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--fs-13);
+}
+.rd-moveline > li {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunk);
+  color: var(--text-2);
+}
+.rd-moveline > li b {
+  margin-right: 6px;
+  color: var(--text);
+}
+.rd-moveline > li[data-state="alone"] {
+  background: var(--action-softer);
+}
+/* 방법 수업은 칸이 넷~다섯이라, 좁은 화면에서는 지금 칸만 남긴다(번호가 몇 번째인지 알려 준다). */
+@media (max-width: 639px) {
+  .rd-bar-stages[data-many] .ui-stage:not([data-state="now"]),
+  .rd-bar-title {
+    display: none;
+  }
+  /* 가운데 맞춤을 풀어, 지금 칸이 오른쪽의 글자 크기 단추에 가려지지 않게 한다. */
+  .ui-focus__bar:has(.rd-bar-stages[data-many]) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--s-2);
+  }
+}
 .rd-size .ui-seg button {
   min-width: 40px;
   padding: 0 10px;
@@ -201,6 +275,28 @@ button.rd-para__no:active > span {
   font-size: var(--fs-13);
   font-weight: 700;
   color: var(--action);
+}
+/* 반쯤 푼 문제: 선생님이 짚어 준 문단. 고른 문단과 같은 바탕에 왼쪽 줄을 더한다. */
+.rd-para[data-given] {
+  box-shadow: inset 4px 0 0 var(--ink-800);
+}
+/* 고른 근거 문단 아래의 '왜 여기인가요?' 한 줄 */
+.rd-why {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: var(--s-3);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--ink-800);
+}
+.rd-why small {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.rd-why .ui-input {
+  background: var(--surface);
 }
 .rd-para__think {
   display: none;
@@ -650,6 +746,38 @@ button.rd-para__no:active > span {
   font-style: normal;
   font-weight: 700;
 }
+/* 반쯤 푼 문제의 문장 고르기, 그리고 설명 칸 위에 놓이는 '왜 여기인가요?' 한 줄 */
+.rd-clues + .rd-clues {
+  margin-top: var(--s-3);
+}
+.rd-clues__para {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.rd-whys {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.rd-whys li {
+  display: flex;
+  gap: var(--s-3);
+  overflow-wrap: anywhere;
+}
+.rd-whys b {
+  flex: none;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+.rd-range__edit {
+  align-self: flex-start;
+}
 .rd-picked {
   display: flex;
   flex-wrap: wrap;
@@ -754,6 +882,80 @@ button.rd-para__no:active > span {
   font-size: var(--fs-13);
   color: var(--action);
 }
+/* 견주어 보기: 내 설명과 예시 설명을 나란히(좁으면 위아래로) */
+.rd-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-2);
+  width: 100%;
+}
+.rd-compare section {
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rd-compare section + section {
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.rd-compare h4,
+.rd-selfcheck h4 {
+  margin-bottom: 4px;
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+/* 스스로 점검: 두 물음에 예/아직. 맞고 틀림의 색을 쓰지 않는다. */
+.rd-selfcheck {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  width: 100%;
+  padding: var(--s-4);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+.rd-selfcheck h4 small {
+  font-weight: 400;
+}
+.rd-selfcheck__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.rd-selfcheck__item > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.rd-selfcheck__answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+}
+.rd-selfcheck__answers .ui-option {
+  justify-content: center;
+  margin-top: 0;
+  font-weight: 700;
+}
+.rd-selfcheck__next {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line-soft);
+}
+.rd-selfcheck__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--s-3);
+}
 .rd-explain {
   display: flex;
   flex-direction: column;
@@ -849,6 +1051,68 @@ button.rd-para__no:active > span {
 .rd-dots li[data-on] {
   width: 28px;
   background: var(--action);
+}
+/* 시범 질문 카드: 질문과 오늘의 읽는 방법을 시범이 끝날 때까지 함께 보여 준다. */
+.rd-askcard p {
+  font-weight: 700;
+}
+.rd-askcard .rd-askcard__how {
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line-soft);
+  font-weight: 400;
+}
+.rd-askcard__how b,
+.rd-slip__fix b {
+  display: block;
+}
+/* 생각의 걸음 줄: 좁은 칸에서는 두 줄로 접는다. */
+.rd-moves .ui-stages {
+  flex-wrap: wrap;
+}
+/* 예상하기와 그 뒤의 견주기. 맞고 틀림을 색으로 말하지 않는다. */
+.rd-predict__ask {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.rd-guess {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.rd-guess div {
+  display: flex;
+  gap: var(--s-3);
+}
+.rd-guess dt {
+  flex: none;
+  width: 5em;
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text-2);
+}
+.rd-guess dd {
+  margin: 0;
+}
+/* 흔한 잘못 읽기: 바른 풀이를 다 본 마지막 장에서만 보인다. */
+.rd-slip__fix {
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line-soft);
+}
+/* 따라 하기의 빈칸 틀 */
+.rd-echo > p {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.rd-echo .ui-input {
+  font-size: calc(var(--fs-body) * var(--passage-scale, 1));
 }
 .rd-cause {
   display: flex;
@@ -1298,6 +1562,91 @@ button.rd-para__no:active > span {
   gap: var(--s-3);
 }
 
+/* 방법 수업(생각 과정 수업): 시작 · 글 사이 · 돌아보기 · 고르기. 끝낸 화면(.rd-done)의 틀을 그대로 쓴다. */
+.rd-method__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.rd-method__head h1 {
+  font-size: var(--fs-32);
+  font-weight: 800;
+  line-height: 1.3;
+}
+.rd-method__head p {
+  color: var(--text-2);
+  line-height: 1.7;
+}
+.rd-method__head p b {
+  margin-right: 6px;
+  color: var(--text);
+}
+.rd-method__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rd-method__parts,
+.rd-method__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.rd-method__parts li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 4px;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-raise);
+}
+.rd-method__parts li span:last-child {
+  color: var(--text-2);
+  line-height: 1.6;
+}
+.rd-method__q {
+  font-weight: 700;
+}
+.rd-method .ui-card p + p {
+  margin-top: 6px;
+}
+.rd-method__write {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.rd-method__list a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 48px;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-raise);
+  color: var(--text);
+  text-decoration: none;
+}
+.rd-method__list a[aria-current] {
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+.rd-method__list a:hover {
+  background: var(--action-soft);
+}
+.rd-method__list small {
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.rd-method__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-17);
+}
+
 /* 고른 근거와 쓴 설명을 나란히(StudentEvidenceReflection) */
 .rd-reflect {
   display: flex;
@@ -1324,6 +1673,16 @@ button.rd-para__no:active > span {
   line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.rd-reflect__why {
+  display: block;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+.rd-reflect__why b {
+  display: block;
+  font-size: var(--fs-13);
 }
 .rd-reflect blockquote {
   background: var(--evidence);

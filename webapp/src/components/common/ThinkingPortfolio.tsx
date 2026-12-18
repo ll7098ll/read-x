@@ -7,10 +7,15 @@ import { useReadingWorkspace, useReadingStorageStatus } from "../../store/useRea
 import { useCoursewareStore } from "../../store/useCoursewareStore";
 import { progressiveLessons, progressiveLessonAtLevel, progressivePassage } from "../../data/progressiveReading";
 import { corpusLessons } from "../../data/corpusReading";
+import { methodPartLessons } from "../../data/methodLessons";
 import { readingLevels, readingLevelLabels } from "../../data/readingPolicy";
 import type { ProgressiveRun, ProgressiveSubmission } from "../../services/progressiveReading";
 import { AnnotationNotes, MarkedSentence } from "../student/ReadingAnnotations";
 import { LearningEvidenceReport } from "./LearningEvidenceReport";
+import { MoveCells, MoveLine } from "./MoveRecord";
+import { RubricInput, blankRubric, rubricReady, type RubricDraft } from "./RubricInput";
+import { moveRecord, moveSummary, moveSummaryForParent } from "../../../shared/move-record.mjs";
+import { moveRecordName, reviewLabel, reviewOutcomeLabels } from "../../../shared/thinking-process.mjs";
 import "../../next/academy.css";
 
 /** 이 브라우저에 남은 실제 읽기 기록(학생이 표시하고 쓴 설명)을 모아 보여 준다. 예시 자료가 아니다. */
@@ -19,7 +24,8 @@ export function collectThinkingRecords(sessions: Record<string, Record<string, u
   return Object.entries(sessions).flatMap(([key, session]) => {
     const run = session["progressive-v1"] as ProgressiveRun | undefined;
     if (!run?.responses || !Array.isArray(run.annotations)) return [];
-    const source = [...corpusLessons, ...progressiveLessons].find(l => readingLevels.some(level => key === `${l.id}-${level}`));
+    // 생각 과정 수업(방법 수업) 안의 글도 정규 수업과 같은 꼴로 남으므로 함께 읽는다.
+    const source = [...corpusLessons, ...methodPartLessons, ...progressiveLessons].find(l => readingLevels.some(level => key === `${l.id}-${level}`));
     const level = readingLevels.find(l => key.endsWith(`-${l}`));
     if (!source || !level) return [];
     const lesson = progressiveLessonAtLevel(source, level);
@@ -32,6 +38,19 @@ export function collectThinkingRecords(sessions: Record<string, Record<string, u
   }).sort((a,b) => b.last.at.localeCompare(a.last.at));
 }
 type ThinkingRecord = ReturnType<typeof collectThinkingRecords>[number];
+
+/** 기록 하나(질문 하나)의 걸음별 기록. */
+export const thinkingMoves = (r: ThinkingRecord) => moveRecord({ submissions: r.response.submissions, selfChecks: r.response.selfChecks, review: r.last.review });
+/** 지금 기록(보관한 연습은 빼고)의 네 칸. days를 주면 그 날수 안에 낸 답만 센다. */
+export const thinkingMoveSummary = (records: ThinkingRecord[], days?: number, now = Date.now()) => {
+  const since = days ? new Date(now - days * 86400000).toISOString() : "";
+  return moveSummary(records.filter(r => r.archiveIndex < 0 && r.last.at >= since).map(thinkingMoves));
+};
+/** 이 기기에 남은 읽기 기록의 네 칸. 학생 기록, 학부모 화면, 교사 검토가 함께 쓴다. */
+export function useThinkingMoves(days?: number) {
+  const sessions = useReadingWorkspace(s => s.sessions);
+  return useMemo(() => thinkingMoveSummary(collectThinkingRecords(sessions), days), [sessions, days]);
+}
 
 function reviewRecord(key: string, archiveIndex: number, questionId: string, submissionId: string, review: NonNullable<ProgressiveSubmission["review"]>) {
   const current=useReadingWorkspace.getState().sessions[key]?.["progressive-v1"] as ProgressiveRun | undefined;
@@ -87,6 +106,9 @@ const quickNotes = ["근거와 설명이 잘 이어졌어요.", "어느 문단�
 function ProgressiveReview({ submission, onSave, justSaved }: { submission: ProgressiveSubmission; onSave: (review: NonNullable<ProgressiveSubmission["review"]>) => void; justSaved?: boolean }) {
   const [outcome,setOutcome] = useState(submission.review?.outcome || "");
   const [note,setNote] = useState(submission.review?.note || "");
+  // 설명 4기준은 선택이다. 매기다 만 점수는 저장하지 않는다.
+  const [rubric,setRubric] = useState<RubricDraft>(submission.review?.rubric?.length === blankRubric().length ? submission.review.rubric : blankRubric());
+  const rubricPartial = rubric.some(v => v != null) && !rubricReady(rubric);
   const failed = useReadingStorageStatus(s => s.failed);
   const [saved,setSaved] = useState(!!justSaved);
   return <section className="tk-review">
@@ -97,8 +119,8 @@ function ProgressiveReview({ submission, onSave, justSaved }: { submission: Prog
     <Field label="수행 확인">
       <Select value={outcome} onChange={e=>{setOutcome(e.target.value);setSaved(false);}}>
         <option value="">검토 전</option>
-        <option value="success">이번 수행에서 확인함</option>
-        <option value="needs_support">추가 지도와 확인이 필요함</option>
+        <option value="success">{reviewOutcomeLabels.success} · 이번 설명과 근거가 이어짐</option>
+        <option value="needs_support">{reviewOutcomeLabels.needs_support} · 다음 지도가 필요함</option>
       </Select>
     </Field>
     <div className="tk-quick" role="group" aria-label="자주 쓰는 피드백">
@@ -107,16 +129,20 @@ function ProgressiveReview({ submission, onSave, justSaved }: { submission: Prog
     <Field label="구절·이유에 대한 피드백과 다음 질문">
       <TextArea rows={3} value={note} onChange={e=>{setNote(e.target.value);setSaved(false);}} placeholder="어느 구절을 다시 보면 좋을지 구체적으로 남겨요." />
     </Field>
+    <Disclosure summary={`설명 4기준으로 매기기(선택)${rubricReady(rubric) ? ` · ${rubric.reduce((a, b) => a + b, 0)}점` : ""}`}>
+      <RubricInput value={rubric} onChange={next => { setRubric(next); setSaved(false); }} />
+      <p className="tk-quiet">{rubricPartial ? "네 기준을 모두 매기거나 모두 비워 주세요." : "매기면 걸음마다 점수가 함께 남아요. 같은 글의 연습이라 성취 확인의 점수와 합치지 않습니다."}</p>
+    </Disclosure>
     <div className="ui-form__actions tk-review__actions">
-      <Button disabled={!outcome || !note.trim()} onClick={()=>{onSave({outcome:outcome as "success" | "needs_support",note:note.trim(),at:new Date().toISOString()});setSaved(true);}}><Check size={18} strokeWidth={3} />검토와 피드백 남기기</Button>
+      <Button disabled={!outcome || !note.trim() || rubricPartial} onClick={()=>{onSave({outcome:outcome as "success" | "needs_support",note:note.trim(),at:new Date().toISOString(),...(rubricReady(rubric)?{rubric:[...rubric]}:{})});setSaved(true);}}><Check size={18} strokeWidth={3} />검토와 피드백 남기기</Button>
     </div>
     {saved && <Notice tone={failed ? "danger" : "ok"} role={failed ? "alert" : "status"}>{failed?"기기에 저장하지 못했습니다. 피드백을 복사해 주세요.":"이 기기의 학생·학부모 기록에 피드백을 반영했어요."}</Notice>}
   </section>;
 }
 
 const statusOf = (r: ThinkingRecord) => r.last.review
-  ? <Chip tone={r.last.review.outcome === "success" ? "ok" : "warn"}>{r.last.review.outcome === "success" ? "교사 확인" : "다음 지도 있음"}</Chip>
-  : <Chip tone="action">설명 검토 전</Chip>;
+  ? <Chip tone={r.last.review.outcome === "success" ? "ok" : "warn"}>{reviewLabel(r.last.review)}</Chip>
+  : <Chip tone="action">{reviewLabel(null)}</Chip>;
 const contextOf = (r: ThinkingRecord) =>
   `${r.lesson.grade}학년 · ${readingLevelLabels[r.level]} · ${r.last.support === "guided" ? "도움과 함께" : "질문 도움 없이"} · 같은 글의 연습 · ${new Date(r.last.at).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" })}`;
 
@@ -176,6 +202,7 @@ function TeacherRecords({ records, onlyPending }: { records: ThinkingRecord[]; o
         <p className="tk-case__context">{record.lesson.title} · {contextOf(record)}</p>
         <div className="tk-case__question"><Chip>{q.skill}</Chip>{statusOf(record)}</div>
         <h3>{q.prompt}</h3>
+        <MoveLine record={thinkingMoves(record)} grade={record.lesson.grade} teacher />
       </header>
       <div className="tk-case__cols">
         <div className="tk-case__col">
@@ -221,6 +248,10 @@ export function ThinkingPortfolio({ audience }: { audience: "student" | "teacher
         </div>
         {audience === "teacher" && records.length > 0 && <Checkbox label="검토 전만 보기" checked={onlyPending} onChange={e=>setOnlyPending(e.target.checked)} />}
       </header>
+      {records.length > 0 && <div className="tk-moves">
+        <h3 className="tk-h">{moveRecordName}</h3>
+        <MoveCells summary={audience === "parent" ? moveSummaryForParent(thinkingMoveSummary(records)) : thinkingMoveSummary(records)} audience={audience} period="이 기기에 남은 기록에서 센" />
+      </div>}
       {audience === "teacher"
         ? <TeacherRecords key={onlyPending ? "pending" : "all"} records={filtered} onlyPending={onlyPending} />
         : <>
@@ -232,6 +263,7 @@ export function ThinkingPortfolio({ audience }: { audience: "student" | "teacher
             summary={<span className="tk-case__sum"><b>{record.lesson.title}</b><small>{record.q.skill}</small></span>} aside={statusOf(record)}>
             <p className="tk-case__context">{contextOf(record)}</p>
             <h3 className="tk-case__prompt">{record.q.prompt}</h3>
+            {audience === "student" && <MoveLine record={thinkingMoves(record)} grade={record.lesson.grade} />}
             <div className="tk-case__cols">
               <CaseSource record={record} />
               <CaseThought record={record} />

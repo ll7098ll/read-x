@@ -11,12 +11,13 @@ export const READING_RECORD_KEY = "readx_reading_workspace_v1";
 
 export type CloudObservation = {
   id: string; skill: string; title: string; date: string;
-  first: { choiceMatch: boolean | null; evidenceMatch: boolean; hintLevel: number };
+  /** evidenceMatch가 null이면 근거 문단을 선생님이 짚어 준 응답이다. 근거 지표의 분모에서 빠진다. */
+  first: { choiceMatch: boolean | null; evidenceMatch: boolean | null; hintLevel: number };
   submissions: number; review: { outcome: string } | null;
   firstReason: string; latestReason: string;
 };
 
-type Submission = { id?: string; at?: string; choiceMatch?: boolean | null; evidenceMatch?: boolean; hintLevel?: number; reason?: string;
+type Submission = { id?: string; at?: string; choiceMatch?: boolean | null; evidenceMatch?: boolean | null; evidenceGiven?: boolean; hintLevel?: number; reason?: string;
   review?: { outcome: string }; questionSnapshot?: { skill?: string; prompt?: string }; passageSnapshot?: { title?: string } };
 type Response = { submissions?: Submission[] };
 
@@ -34,11 +35,11 @@ export function readingObservations(body: string | null | undefined): CloudObser
       for (const [questionId, response] of Object.entries(responses)) {
         const subs = response?.submissions || [];
         const first = subs[0], last = subs[subs.length - 1];
-        if (!first || typeof first.evidenceMatch !== "boolean") continue;
+        if (!first || (typeof first.evidenceMatch !== "boolean" && !first.evidenceGiven)) continue;
         out.push({
           id: `${key}:${round}:${questionId}`, skill: last.questionSnapshot?.skill || "", title: last.passageSnapshot?.title || key,
           date: (first.at || "").slice(0, 10),
-          first: { choiceMatch: typeof first.choiceMatch === "boolean" ? first.choiceMatch : null, evidenceMatch: first.evidenceMatch, hintLevel: first.hintLevel || 0 },
+          first: { choiceMatch: typeof first.choiceMatch === "boolean" ? first.choiceMatch : null, evidenceMatch: first.evidenceGiven ? null : first.evidenceMatch ?? null, hintLevel: first.hintLevel || 0 },
           submissions: subs.length, review: last.review ? { outcome: last.review.outcome } : null,
           firstReason: first.reason || "", latestReason: last.reason || "",
         });

@@ -2,8 +2,21 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
+import { modelProblems, thinkingModel } from "../shared/thinking-model.mjs";
 
 const LEVELS=["supported","standard","challenge"];
+
+// 시범은 옛 틀(장 3개)과 새 틀(질문·방법·걸음별 장)이 함께 있다. 꼴은 shared/thinking-model이 보고,
+// 내용 규칙 5개는 scripts/check_reading_lessons.py가 본다.
+function validateModel(lesson){
+  const problems=modelProblems(lesson);
+  if(problems.length) throw new Error(`Invalid model: ${lesson.id}: ${problems.join(", ")}`);
+}
+// 옛 기준 자료의 '교사 생각 시범' 칸에는 본문 표시가 있는 첫 장을 넣는다.
+function firstMarkedStep(lesson){
+  const step=thinkingModel(lesson.model).steps.find(s=>s.quote);
+  return {evidenceQuote:step.quote,reasoning:step.thought};
+}
 
 // 2026-12-14 글·문항 추가 계획 4-2: 옛 기준 원고가 없는 새 정규 수업 글. revisions/와 같은 형식이고
 // data/curriculum_2022/additions/grade-{학년}.json에 둔다. 모두 초안이며 교사 검토 전이다.
@@ -32,7 +45,7 @@ function validateLesson(lesson){
     if(!q.evidence.length || q.evidence.some(id=>!core.some(p=>p.id===id))) throw new Error(`Missing evidence: ${q.id}`);
     if(q.responseKind!=="explanation" && (!q.options[q.answer] || q.optionReasons.length!==q.options.length || (q.skill==="새 상황 적용" && !q.scenario))) throw new Error(`Invalid choice question: ${q.id}`);
   }
-  for(const model of lesson.model) if(!core.find(p=>p.id===model.paragraph)?.text.includes(model.quote)) throw new Error(`Missing model anchor: ${lesson.id}`);
+  validateModel(lesson);
   for(const [level,questions] of Object.entries(lesson.levelQuestions || {})) {
     const paragraphs=LEVELS.slice(0,LEVELS.indexOf(level)+1).flatMap(l=>lesson.layers[l]);
     if(questions.length!==5) throw new Error(`Invalid level tasks: ${lesson.id}`);
@@ -51,7 +64,7 @@ function additionPassage(lesson){
     batch:"addition-2026-12-14",origin:"신규 집필",revisedLessonId:lesson.id,editorialReview:lesson.editorialReview,
     contentHash:createHash("sha256").update(readingVariants.standard.join("\n")).digest("hex"),
     diagnostic:{purpose:"scaffolded_practice",items:lesson.questions},
-    teacherThinkingModel:{evidenceQuote:lesson.model[0].quote,reasoning:lesson.model[0].thought}};
+    teacherThinkingModel:firstMarkedStep(lesson)};
 }
 
 export async function compileCorpus(root, app) {
@@ -75,7 +88,7 @@ export async function compileCorpus(root, app) {
       if(!q.evidence.length || q.evidence.some(id=>!core.some(p=>p.id===id))) throw new Error(`Missing evidence: ${q.id}`);
       if(q.responseKind!=="explanation" && (!q.options[q.answer] || q.optionReasons.length!==q.options.length || (q.skill==="새 상황 적용" && !q.scenario))) throw new Error(`Invalid choice question: ${q.id}`);
     }
-    for(const model of lesson.model) if(!core.find(p=>p.id===model.paragraph)?.text.includes(model.quote)) throw new Error(`Missing model anchor: ${lesson.id}`);
+    validateModel(lesson);
     for(const [level,questions] of Object.entries(lesson.levelQuestions || {})) {
       const paragraphs=levels.slice(0,levels.indexOf(level)+1).flatMap(l=>lesson.layers[l]);
       if(questions.length!==5) throw new Error(`Invalid level tasks: ${lesson.id}`);
@@ -95,7 +108,7 @@ export async function compileCorpus(root, app) {
       revisedLessonId:lesson.id,reviewState:"needs_review",editorialReview:lesson.editorialReview,
       contentHash:createHash("sha256").update(readingVariants.standard.join("\n")).digest("hex"),
       diagnostic:{purpose:"scaffolded_practice",items:lesson.questions},
-      teacherThinkingModel:{evidenceQuote:lesson.model[0].quote,reasoning:lesson.model[0].thought}};
+      teacherThinkingModel:firstMarkedStep(lesson)};
   });
   const challengeReplacements=lessons.filter(l=>l.levelQuestions?.challenge).length;
   const additions=await readAdditions(directory,new Set(lessons.map(l=>l.sourcePassageId)));

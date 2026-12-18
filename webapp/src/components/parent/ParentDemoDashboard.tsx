@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ArrowRight, CalendarDays, Check, MessageCircle, Printer } from "lucide-react";
-import { Avatar, Button, Card, Chip, Disclosure, Meter, Notice, PageHeader, SampleMark, Select, Stages, Stat, Tabs } from "../../ui";
+import { Avatar, Button, Card, Chip, Disclosure, Meter, Notice, PageHeader, SampleMark, Select, Stat, Tabs } from "../../ui";
 import { Cover } from "../../ui/art";
 import { QuantifiedReport } from "../common/QuantifiedReport";
 import { DemoEvidence } from "../common/AcademyDemo";
@@ -19,6 +19,9 @@ import {
 } from "../../data/demoAcademy";
 import { useDemoAcademy } from "../../store/useDemoAcademy";
 import "../../next/parent.css";
+import { moveSummaryForParent } from "../../../shared/move-record.mjs";
+import { MoveCells } from "../common/MoveRecord";
+import { useThinkingMoves } from "../common/ThinkingPortfolio";
 
 /** 학부모 체험 화면. 가상 자녀 한 명의 한 주를 네 화면(이번 주, 생각 기록, 리포트, 대화)으로 나눠 보여 준다. */
 
@@ -44,6 +47,8 @@ export function ParentDemoDashboard({
     lesson = demoLesson(student);
   const [noteTab, setNoteTab] = useState(() => readDemoOption("tab", ["class", "device"] as const, "class")),
     [talked, setTalked] = useState(false);
+  // 이 기기에 남은 읽기 기록 가운데 최근 7일의 걸음별 기록(학생·교사 화면과 같은 규칙).
+  const weekMoves = useThinkingMoves(7);
   const currentShared = student.published || releases[student.id];
   const feedback = currentShared
     ? reviews[student.id]?.note || student.teacherNote
@@ -321,10 +326,8 @@ export function ParentDemoDashboard({
           <div className="pa-grid">
             <Card title="일정">{schedule}</Card>
             <Card title="아이가 배우는 읽기 과정">
-              <Stages
-                label="읽기 사고 과정"
-                steps={["단서 찾기", "생각 연결", "판단하기", "내 말로 설명"].map((label) => ({ label, state: "todo" as const }))}
-              />
+              <MoveCells summary={moveSummaryForParent(weekMoves)} audience="parent" period="이번 주에 걸음마다 해 본"
+                empty="이번 주에 이 기기에서 글을 읽고 쓴 기록이 아직 없어요. 아이가 글을 읽고 설명을 쓰면 걸음마다 수가 보여요." />
               <Disclosure summary="다른 글을 읽은 날에 쓸 수 있는 질문">
                 <ul className="pa-any">
                   {anyDay.map(([title, q, help]) => (

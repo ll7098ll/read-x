@@ -6,6 +6,7 @@ import { progressiveLessons, progressivePassage, thinkingLadder } from "../src/d
 import { readingLevels, assessPassage } from "../src/data/readingPolicy";
 import { createProgressiveRun, editProgressiveResponse, submitProgressiveResponse, advanceProgressive, canAdvanceProgressive, restartProgressive } from "../src/services/progressiveReading";
 import { ProgressiveLessonPlayer, ProgressiveLessonView } from "../src/components/student/ProgressiveReadingStudio";
+import { thinkingModel } from "../shared/thinking-model.mjs";
 import { useReadingWorkspace } from "../src/store/useReadingWorkspace";
 
 const at = "2026-10-14T12:00:00Z";
@@ -22,7 +23,7 @@ test("전 학년 18개 지문 변형과 30개 문항은 분량·선택지·근�
       const p=progressivePassage(l,level);
       assert.equal(assessPassage(p.paragraphs.map(p=>p.sentences[0].text),l.grade,level).lengthLabel,"분량 범위 안",p.id);
       assert.equal(new Set(p.paragraphs.map(p=>p.id)).size,p.paragraphs.length);
-      for(const m of l.model) assert.ok(p.paragraphs.find(p=>p.id===m.paragraph)?.sentences[0].text.includes(m.quote));
+      for(const m of thinkingModel(l.model).steps.filter(m=>m.paragraph)) assert.ok(p.paragraphs.find(p=>p.id===m.paragraph)?.sentences[0].text.includes(m.quote));
       for(const question of l.questions) assert.ok(question.evidence.every(id=>p.paragraphs.some(p=>p.id===id)));
     }
     for(const question of l.questions){
@@ -77,7 +78,7 @@ test("독립 단계의 답·오답 해설은 응답 전 렌더에 포함하지 �
   useReadingWorkspace.getState().save(key,"progressive-v1",{...createProgressiveRun(),phase:"questions",index:4,reached:4});
   const html=renderToStaticMarkup(<ProgressiveLessonPlayer lesson={lesson} level="standard"/>);
   assert.ok(html.includes(q.scenario!));assert.ok(!html.includes(q.explanation));
-  assert.ok(!html.includes(q.optionReasons[0]));assert.ok(!html.includes(lesson.model[0].thought));
+  assert.ok(!html.includes(q.optionReasons[0]));assert.ok(!html.includes(thinkingModel(lesson.model).steps[0].thought));
   assert.match(html,/disabled/);
 });
 test("저장한 풀이를 열면 문항을 한 번 표시하고 작성하던 답과 선택한 근거를 보여준다",()=>{
@@ -94,7 +95,7 @@ test("18개 글의 시범과 90개 단계 화면이 독립 저장 키로 렌더�
   for(const l of progressiveLessons)for(const level of readingLevels){
     const key=`${l.id}-${level}`;
     useReadingWorkspace.getState().save(key,"progressive-v1",createProgressiveRun());
-    assert.ok(renderToStaticMarkup(<ProgressiveLessonPlayer lesson={l} level={level}/>).includes(l.model[0].thought));
+    assert.ok(renderToStaticMarkup(<ProgressiveLessonPlayer lesson={l} level={level}/>).includes(thinkingModel(l.model).steps[0].thought));
     for(let index=0;index<5;index++){
       useReadingWorkspace.getState().save(key,"progressive-v1",{...createProgressiveRun(),phase:"questions",index,reached:index});
       const html=renderToStaticMarkup(<ProgressiveLessonPlayer lesson={l} level={level}/>);

@@ -3,6 +3,8 @@ import { Card, Stat } from '../../ui';
 import { CourseStairs, DotRow, FractionBars, RoundDots, StatusMark, courseStages } from '../../ui/charts';
 import { ratioText } from '../../../shared/report-metrics.mjs';
 import { skillOrder, skillCourseNames } from '../../../shared/taxonomy.mjs';
+import { moveRecordName } from '../../../shared/thinking-process.mjs';
+import { MoveCells } from './MoveRecord';
 
 /**
  * 학부모 리포트(계획 6-3)와 학생 리포트(6-4). 자료는 /overview의 family 묶음(server/overview-family.mjs).
@@ -56,6 +58,11 @@ function ParentReport({ k, single }: { k: any; single: boolean }) {
       <p className="ac-quiet">공개된 읽기 수업의 첫 응답만 셉니다. 글이 매번 달라 지난 기간과의 차이를 실력의 오르내림으로 단정하지 않아요.</p>
     </Card>
 
+    {k.moves && <Card title={moveRecordName}>
+      <MoveCells summary={k.moves} audience="parent" grade={k.grade} period="이번 기간에 걸음마다 해 본" empty="선생님이 공개한 읽기 수업이 아직 없어요. 공개되면 걸음마다 수가 보여요." />
+      <p className="ac-quiet">공개된 읽기 수업의 질문만 셉니다. 같은 글에서 한 연습이라, 새 글에서 혼자 해낸 확인과는 따로 봐요.</p>
+    </Card>}
+
     {k.changed && <Card title="달라진 생각">
       <p className="ac-quiet">{k.changed.title}{k.changed.prompt ? ` · ${k.changed.prompt}` : ''}</p>
       <div className="ac-pair">
@@ -91,6 +98,10 @@ function StudentReport({ k }: { k: any }) {
         position={{ course: p.course, stage: p.stage, completed: p.completed }} />}
       {p && <p className="fr-lead">지금 <b>{skillCourseNames[p.course]}</b> · {courseStages[p.stage]}. {p.next}</p>}
     </Card>
+
+    {k.moves && <Card title={moveRecordName}>
+      <MoveCells summary={k.moves} audience="student" grade={k.grade} period="이번 기간에 걸음마다 해 본" empty="낸 읽기 수업이 아직 없어요. 수업을 내면 걸음마다 수가 보여요." />
+    </Card>}
 
     {band !== 'lower' && <Card title="생각의 계단: 근거를 찾은 수">
       <FractionBars title="기능별로 필요한 근거를 찾은 첫 응답" rows={evidenceRows(k, false)} countOnly />

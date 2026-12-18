@@ -197,3 +197,8 @@ import "./teacherOverview.test";
 import "./familyReport.test";
 import "./cloudReport.test";
 import "./step9Report.test";
+import "./thinkingProcess.test";
+import "./thinkingModel.test";
+import "./guidedPractice.test";
+import "./methodLesson.test";
+import "./moveRecord.test";

@@ -9,7 +9,6 @@ import { AdaptiveClinicStudio } from "../components/student/AdaptiveClinicStudio
 import { CommonFoundationStudio } from "../components/student/ClinicActivities";
 import { CbtMockExamStudio } from "../components/student/CbtMockExamStudio";
 import { CorpusReadingStudio } from "../components/student/CorpusReadingStudio";
-import { LearningJourneyStudio } from "../components/student/LearningJourneyStudio";
 import { ProgressiveReadingStudio } from "../components/student/ProgressiveReadingStudio";
 import { SplitScreenStudio } from "../components/student/SplitScreenStudio";
 import { StudentAssessmentHub } from "../components/student/StudentAssessmentHub";
@@ -17,6 +16,7 @@ import { NotFound, RoleShell, StudioFrame, demoStudentName, go, useDemoGrade, us
 import { StudentHome } from "./StudentHome";
 import { useCloudAccount } from "./cloudAccount";
 import { ReadingLesson } from "./ReadingLesson";
+import { MethodLessonPage } from "./MethodLesson";
 import { StudentLibrary, StudentRecord, StudentWords, type LibraryTab, type RecordTab, type WordsTab } from "./StudentPages";
 import { GalaxyExpeditionMap } from "../components/student/GalaxyExpeditionMap";
 import { OnboardingCatModal } from "../components/student/OnboardingCatModal";
@@ -63,7 +63,8 @@ export function StudentArea({ route }: { route: Route }) {
   if (page === "progressive")
     return <StudioFrame band={band} title="읽는 방법 연습" onExit={exit}><ProgressiveReadingStudio /></StudioFrame>;
   if (page === "journey")
-    return <StudioFrame band={band} title="생각 과정 수업" onExit={exit}><LearningJourneyStudio /></StudioFrame>;
+    // 뒤에 붙은 것이 방법 수업 번호가 아니면(옛 주소의 수업 번호 등) 마지막으로 하던 수업을 연다.
+    return <MethodLessonPage grade={grade} lessonId={args[0]} choosing={query.get("choose") === "1"} scale={prefs.scale} onScale={scale => update({ scale })} onExit={exit} />;
   if (["clinic", "studio", "common"].includes(page)) {
     const revised = !customSlotsById[activeGradeData.slot_id] ? revisedLessonForSlot(activeGradeData.slot_id) : undefined;
     return <StudioFrame band={band} title={page === "clinic" ? "맞춤 보충 연습" : page === "common" ? "기초 연습" : "읽기 수업"} onExit={exit}>

@@ -5,6 +5,7 @@ import { Cover, SceneDone, SceneShelf } from "../ui/art";
 import { masterData } from "../data/lessonCatalog";
 import { PublicPrivacyNotice } from "../components/admin/PrivacyPanel";
 import "./public.css";
+import { lessonStageLabels } from "../../shared/thinking-process.mjs";
 
 /** 로그인 없이 보는 화면: 첫 화면, 전체 기능, 개인정보 안내, 디자인 가이드. */
 
@@ -17,7 +18,7 @@ const firstCommon = masterData.common_slots_36[0];
 const firstLesson = masterData.expository_slots_96[0];
 const groups: { id: Exclude<Audience, "all">; title: string; icon: typeof BookOpen; tools: Tool[] }[] = [
   { id: "student", title: "학생의 배움", icon: BookOpen, tools: [
-    { title: "학년별 읽기 수업", description: "초1~6 글을 고르고 시범·함께 읽기·혼자 읽기를 시작해요.", href: "#/student/library" },
+    { title: "학년별 읽기 수업", description: "초1~6 글을 고르고 시범 보기·같이 해보기·스스로 읽기를 시작해요.", href: "#/student/library" },
     { title: "읽는 방법 연습", description: "본문의 근거와 내 판단을 연결하는 단계별 읽기예요.", href: "#/student/progressive" },
     { title: "생각 과정 수업", description: "근거 표시·사고구술·도해·쓰기를 한 흐름으로 연습해요.", href: "#/student/journey" },
     { title: "교과 글 찾기", description: "학년·교과·세부목표에 맞는 지문과 수준별 글을 찾아요.", href: "#/student/library/all" },
@@ -211,7 +212,7 @@ export function DesignGuide() {
 
     <Card title="숫자와 진행">
       <div className="ui-stats"><Stat value="12" label="끝까지 읽은 글" /><Stat value="3" label="검토 대기" tone="warn" /><Stat value="5" label="오늘 읽을 글" tone="today" /></div>
-      <Stages steps={[{ label: "시범 보기", state: "done" }, { label: "같이 해보기", state: "now" }, { label: "스스로", state: "todo" }]} />
+      <Stages steps={lessonStageLabels.map((label, i) => ({ label, state: (["done", "now", "todo"] as const)[i] }))} />
       <Meter value={11} max={24} label="24명 중 11명 끝냄" />
     </Card>
 

@@ -1,6 +1,8 @@
 import {restrictionIds} from '../shared/processing-restrictions.mjs';
 import { createOverviewService } from './overview-service.mjs';
-import { includesRequiredEvidence } from '../shared/report-metrics.mjs';
+import { includesRequiredEvidence, validRubric } from '../shared/report-metrics.mjs';
+import { cleanModelLog, modelViewCount, thinkingModel } from '../shared/thinking-model.mjs';
+import { cleanClues, cleanSelfChecks, cleanWhy, isWorkedQuestion } from '../shared/guided-practice.mjs';
 import { createPlacementService } from './placement-service.mjs';
 import { createCourseService } from './course-service.mjs';
 import { createCalibrationApplication } from './calibration-application.mjs';
@@ -22,7 +24,7 @@ const questions = (lesson, level) => lesson.levelQuestions?.[level] || lesson.qu
 const paragraphs = (lesson, level) => levels.slice(0, levels.indexOf(level) + 1).flatMap(l => lesson.layers[l]);
 const completedReview=(run,assignment)=>!!run.note&&questions(assignment.lesson,assignment.level).every(q=>run.reviews?.[q.id]);
 const reviewContent=run=>JSON.stringify([run.note??'',Object.entries(run.reviews??{}).sort(([a],[b])=>a.localeCompare(b))
-  .map(([id,{outcome,note}])=>[id,outcome,note])]);
+  .map(([id,{outcome,note,rubric}])=>[id,outcome,note,rubric??null])]);
 const summary = a => ({ id: a.id, classId:a.classId, title: a.title, lessonId: a.lesson.id, lessonTitle: a.lesson.title, grade: a.lesson.grade, level: a.level, studentIds: a.studentIds, createdAt: a.createdAt, dueAt: a.dueAt, contentHash: a.contentHash });
 
 // Each assignment, learner run and release has its own durable row. The caller's
@@ -105,13 +107,16 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
   const report = (run, assignment) => {
     const rows = questions(assignment.lesson, assignment.level).map(q => {
       const submissions = run.run.responses[q.id]?.submissions || [];
-      return { questionId: q.id, prompt: q.prompt, skill: q.skill, submissions, review: run.reviews?.[q.id] || null };
+      return { questionId: q.id, prompt: q.prompt, skill: q.skill, submissions, selfChecks: run.run.responses[q.id]?.selfChecks || {}, review: run.reviews?.[q.id] || null };
     });
     return { rows, submitted: rows.filter(r => r.submissions.length).length, total: rows.length, reviewed: rows.filter(r => r.review).length, writing: run.writing, note: run.note || '' };
   };
   const view = (run, assignment, viewer) => ({ ...run, assignment: {...summary(assignment),studentIds:viewer?.role==='teacher'?assignment.studentIds:[run.studentId],dueAt:Math.max(run.dueAtOverride||0,assignment.dueAt)}, lesson: assignment.lesson, report: report(run, assignment) });
   const validateRun = (input, previous, assignment, at) => {
-    if (!input || !['model', 'questions', 'complete'].includes(input.phase) || !Number.isInteger(input.index) || input.index < 0 || input.index >= questions(assignment.lesson, assignment.level).length || !Number.isInteger(input.modelStep) || input.modelStep < 0 || input.modelStep >= assignment.lesson.model.length) fail(400, '수업 진행 정보를 확인해 주세요.');
+    if (!input || !['model', 'questions', 'complete'].includes(input.phase) || !Number.isInteger(input.index) || input.index < 0 || input.index >= questions(assignment.lesson, assignment.level).length || !Number.isInteger(input.modelStep) || input.modelStep < 0 || input.modelStep >= modelViewCount(thinkingModel(assignment.lesson.model), assignment.lesson.grade)) fail(400, '수업 진행 정보를 확인해 주세요.');
+    // 시범 참여 기록(예상하기·따라 하기·다시 보기). 점수에는 쓰지 않는다.
+    const modelLog = cleanModelLog(input.modelLog, previous.modelLog, thinkingModel(assignment.lesson.model), assignment.lesson.grade);
+    if (modelLog.problem) fail(400, '시범 기록을 확인해 주세요.');
     const qs = questions(assignment.lesson, assignment.level), ps = paragraphs(assignment.lesson, assignment.level);
     const ids = ps.map(p => p.id), responses = {}, allSubmissionIds = new Set();
     const notes = input.annotations || [];
@@ -130,6 +135,10 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
       const r = input.responses?.[q.id], old = previous.responses[q.id];
       if (!r) { if (old) fail(409, '이전 응답 기록을 지울 수 없습니다.'); continue; }
       if (!Array.isArray(r.evidence) || r.evidence.some(id => !ids.includes(id)) || typeof r.reason !== 'string' || r.reason.length > 5000 || !(r.choice === null || Number.isInteger(r.choice) && r.choice >= 0 && r.choice < q.options.length) || !Number.isInteger(r.hintLevel) || r.hintLevel < 0 || r.hintLevel > 3 || !Array.isArray(r.submissions) || r.submissions.length > 50) fail(400, '응답·근거·도움 기록을 확인해 주세요.');
+      // 반쯤 푼 문제(첫 질문)에서 고른 문장과, 근거 문단에 붙인 한 줄. 둘 다 점수가 아니라 학생이 한 일의 기록이다.
+      const worked = isWorkedQuestion(qs.indexOf(q)), given = ps.filter(p => q.evidence.includes(p.id));
+      const draftClues = worked ? cleanClues(r.clues, given) : { clues: [] }, draftWhy = cleanWhy(r.why, ids);
+      if (draftClues.problem || draftWhy.problem) fail(400, '고른 문장과 한 줄을 확인해 주세요.');
       const oldSubs = old?.submissions || [];
       if (r.submissions.length < oldSubs.length) fail(409, '처음 답과 수정 이력을 보존해 주세요.');
       const subs = r.submissions.map((s, i) => {
@@ -142,15 +151,25 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
         }
         if (!clean(s.reason, 5000) || !Array.isArray(s.evidence) || !s.evidence.length || s.evidence.some(id => !ids.includes(id)) || (q.responseKind !== 'explanation' && !(Number.isInteger(s.choice) && s.choice >= 0 && s.choice < q.options.length))) fail(400, '판단과 근거, 설명을 함께 남겨 주세요.');
         const hintLevel = Math.max(old?.hintLevel || 0, Math.min(3, Number(s.hintLevel) || 0));
-        return { id: s.id, at: new Date(at).toISOString(), choice: q.responseKind === 'explanation' ? null : s.choice, reason: s.reason.trim(), evidence: [...new Set(s.evidence)], hintLevel,
-          choiceMatch: q.responseKind === 'explanation' ? null : s.choice === q.answer, evidenceMatch: includesRequiredEvidence(q.evidence, s.evidence), explanationReview: 'pending',
+        // 근거를 선생님이 짚어 준 제출은 화면이 그렇다고 알려 온 첫 질문에서만 받는다. 근거는 원고의 근거 문단으로 적고, 근거를 찾았는지는 판정하지 않는다(null).
+        if (s.evidenceGiven !== undefined && !(worked && s.evidenceGiven === true)) fail(400, '판단과 근거, 설명을 함께 남겨 주세요.');
+        const givenEvidence = s.evidenceGiven === true, evidence = givenEvidence ? [...q.evidence] : [...new Set(s.evidence)];
+        const clues = givenEvidence ? cleanClues(s.clues, given) : { clues: [] }, why = cleanWhy(s.why, ids, evidence);
+        if (clues.problem || why.problem || (givenEvidence && !clues.clues.length)) fail(400, '고른 문장과 한 줄을 확인해 주세요.');
+        return { id: s.id, at: new Date(at).toISOString(), choice: q.responseKind === 'explanation' ? null : s.choice, reason: s.reason.trim(), evidence, hintLevel,
+          choiceMatch: q.responseKind === 'explanation' ? null : s.choice === q.answer, evidenceMatch: givenEvidence ? null : includesRequiredEvidence(q.evidence, s.evidence), explanationReview: 'pending',
+          ...(givenEvidence ? { evidenceGiven: true, clues: clues.clues } : {}), ...(why.why ? { why: why.why } : {}),
           support: qs.indexOf(q) < 2 || assignment.level === 'supported' || hintLevel > 0 || old?.revealed || r.revealed || i > 0 ? 'guided' : 'independent',
           revised: i > 0, level: assignment.level, passageExposure: 'practiced', annotations: structuredClone(annotations) };
       });
-      responses[q.id] = { choice: q.responseKind === 'explanation' ? null : r.choice, evidence: [...new Set(r.evidence)], reason: r.reason, hintLevel: Math.max(old?.hintLevel || 0, r.hintLevel), revealed: !!old?.revealed || (!!r.revealed && subs.length > 0), submissions: subs };
+      // 제출 뒤 스스로 점검. 제출 자체는 바꾸지 않고 응답 옆에 따로 둔다.
+      const selfChecks = cleanSelfChecks(r.selfChecks, old?.selfChecks, subs.map(s => s.id));
+      if (selfChecks.problem) fail(400, '스스로 점검 기록을 확인해 주세요.');
+      responses[q.id] = { choice: q.responseKind === 'explanation' ? null : r.choice, evidence: [...new Set(r.evidence)], reason: r.reason, hintLevel: Math.max(old?.hintLevel || 0, r.hintLevel), revealed: !!old?.revealed || (!!r.revealed && subs.length > 0), submissions: subs,
+        ...(draftClues.clues.length ? { clues: draftClues.clues } : {}), ...(draftWhy.why ? { why: draftWhy.why } : {}), ...(selfChecks.checks ? { selfChecks: selfChecks.checks } : {}) };
     }
     if (input.phase === 'complete' && qs.some(q => !responses[q.id]?.submissions.length)) fail(400, '모든 활동에 응답한 뒤 수업을 마쳐 주세요.');
-    return { phase: input.phase, modelStep: input.modelStep, index: input.index, reached: Math.max(previous.reached, Math.min(qs.length - 1, Number(input.reached) || 0)), responses, annotations, archives: [] };
+    return { phase: input.phase, modelStep: input.modelStep, index: input.index, reached: Math.max(previous.reached, Math.min(qs.length - 1, Number(input.reached) || 0)), responses, annotations, archives: [], ...(modelLog.log ? { modelLog: modelLog.log } : {}) };
   };
   const upgrade = state => { for(const tenant of [...new Set(state.users.map(u=>u.tenantId))]) for (const a of all('learning_assignments',tenant).filter(a=>!a.classId)) { a.classId=state.users.find(v=>v.id===a.teacherId)?.classIds?.[0] || state.users.find(v=>v.id===a.studentIds[0])?.classId; put('learning_assignments',a,tenant); } };
   const reviewWork=({user,state,at})=>{
@@ -403,7 +422,9 @@ export function createLearningService({ db, randomUUID, queueRecovery }) {
         const qs = questions(a.lesson, a.level);
         for (const [id, review] of Object.entries(body.reviews || {})) {
           if (!review || typeof review !== 'object' || !qs.some(q => q.id === id) || !['success', 'needs_support'].includes(review.outcome) || !clean(review.note, 2000)) fail(400, '문항별 판단과 지도 의견을 작성해 주세요.');
-          r.reviews[id] = { outcome: review.outcome, note: review.note.trim(), at, teacherName: u.name };
+          // 설명 4기준은 선택이다. 성취 확인과 같은 꼴([0~2] × 4)로 둔다.
+          if (review.rubric != null && !validRubric(review.rubric)) fail(400, '설명 4기준 점수를 0~2점으로 매겨 주세요.');
+          r.reviews[id] = { outcome: review.outcome, note: review.note.trim(), ...(review.rubric ? { rubric: [...review.rubric] } : {}), at, teacherName: u.name };
         }
         r.note = clean(body.note, 2000); r.updatedAt = at; r.revision++;
         if (body.publish) {

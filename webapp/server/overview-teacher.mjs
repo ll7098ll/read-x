@@ -2,6 +2,7 @@
 // 진단 프로필·코스 단계·성취 확인은 조회 기간과 상관없는 지금 상태이고, 주차 흐름의 확인 수만 기간 안의 제출일로 센다.
 // 숫자는 shared/report-metrics로 계산한다. 순위·백분위·종합 지수는 만들지 않는다.
 import { ratio, helpOutcome, firstResponseMetrics, rubricSummary } from '../shared/report-metrics.mjs';
+import { moveSummary, processCounts } from '../shared/move-record.mjs';
 import { skillOrder, skillLabels, skillCourseNames, skillByBehavior, errorTypeOrder, errorTypeLabels, errorTypeStatus } from '../shared/taxonomy.mjs';
 import { distractorTypes } from './assessment-2026-12/distractor-types.mjs';
 import { placementFormAtVersion } from './placement-content.mjs';
@@ -147,6 +148,9 @@ export function teacherOverview({ db, user: u, state: s, studentIds, records, ob
     },
     diagnosis, courses: { counts: courseCounts, positions }, checks: checkFlow,
     skillPerformance, help: helpOutcome(observations), weekly, items,
+    // 생각의 네 걸음(계획 2026-12-18 5절): 제출한 읽기 수업의 질문을 걸음별로 센다. 시범 다시 봄·점검 뒤 고쳐 씀은 점수가 아니다.
+    moves: moveSummary(observations.map(o => o.moves)),
+    process: processCounts({ runs: records.filter(r => r.kind === 'lesson').map(r => ({ modelLog: { reviews: r.modelReviews } })), records: observations.map(o => o.moves) }),
     // 설명 4기준(계획 4-4): 진단 자기 설명 두 과제와 성취 확인 검토에 매긴 점수. 점수 없이 검토한 예전 기록은 세지 않는다.
     explanations: people.map(p => ({ studentId: p.st.id, name: p.st.name,
       ...rubricSummary([...(p.placement?.decision?.explanationRubrics || []), ...p.checks.map(c => c.review?.rubric)].filter(Boolean)) }))

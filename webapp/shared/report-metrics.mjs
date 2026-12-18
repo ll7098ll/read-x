@@ -2,6 +2,8 @@
 // 계정 서버의 /overview와 체험 화면(src/services/reportMetrics)이 이 모듈 하나로 계산한다. 자료를 읽어 오는 부분만 따로 둔다.
 // 원칙: 숫자는 분자/분모와 함께, 분모가 5보다 작으면 %를 쓰지 않음, 첫 응답으로 셈, 순위·백분위·종합 지수는 만들지 않음.
 
+import { moveLabels } from './thinking-process.mjs';
+
 /** 비율. percent는 소수 첫째 자리까지(모의고사 점수와 같은 자리). 분모가 0이면 null. */
 export const ratio = (numerator, denominator) => ({
   numerator, denominator,
@@ -61,12 +63,12 @@ export function helpOutcome(observations) {
   return out;
 }
 
-/** 설명 4기준, 기준마다 0~2점(계획 4-4). */
+/** 설명 4기준, 기준마다 0~2점(계획 4-4). 기준의 이름과 차례는 생각의 네 걸음(shared/thinking-process)과 같다. */
 export const rubricCriteria = [
-  { name: '단서 찾기', levels: ['무관한 근거 또는 근거 없음', '필요한 근거 중 일부 제시', '질문에 필요한 근거를 모두 제시'] },
-  { name: '관계 연결', levels: ['근거와 답의 관계를 설명하지 못함', '관계를 언급하지만 이유가 불충분', '근거가 답을 뒷받침하는 이유를 설명'] },
-  { name: '조건 확인', levels: ['질문의 핵심 조건을 놓침', '일부 조건만 반영', '질문의 조건과 대상을 모두 반영'] },
-  { name: '자기 설명', levels: ['핵심 내용 오류 또는 설명 없음', '핵심은 맞지만 설명이 불완전', '핵심을 왜곡 없이 자기 문장으로 설명'] }
+  { name: moveLabels.notice, levels: ['무관한 근거 또는 근거 없음', '필요한 근거 중 일부 제시', '질문에 필요한 근거를 모두 제시'] },
+  { name: moveLabels.connect, levels: ['근거와 답의 관계를 설명하지 못함', '관계를 언급하지만 이유가 불충분', '근거가 답을 뒷받침하는 이유를 설명'] },
+  { name: moveLabels.judge, levels: ['질문의 핵심 조건을 놓침', '일부 조건만 반영', '질문의 조건과 대상을 모두 반영'] },
+  { name: moveLabels.express, levels: ['핵심 내용 오류 또는 설명 없음', '핵심은 맞지만 설명이 불완전', '핵심을 왜곡 없이 자기 문장으로 설명'] }
 ];
 export const rubricMax = rubricCriteria.length * 2;
 export const validRubric = value => Array.isArray(value) && value.length === rubricCriteria.length && value.every(v => Number.isInteger(v) && v >= 0 && v <= 2);
@@ -93,6 +95,8 @@ export const metricDictionary = [
   { key: 'firstEvidence', name: '첫 근거 포함', formula: '필요한 근거를 포함한 첫 응답/근거 확인 응답', source: '읽기 수업·성취 확인', teacher: 'full', parent: 'full', student: 'count' },
   { key: 'helpOutcome', name: '도움과 정답', formula: '혼자 정답·혼자 오답·도움 뒤 정답·도움 뒤 오답의 개수', source: '읽기 수업', teacher: 'full', parent: null, student: null },
   { key: 'rubric', name: '설명 점수', formula: '4기준 0~2점 합(8점)의 평균과 기준별 평균', source: '교사 채점', teacher: 'full', parent: 'full', student: 'words' },
+  { key: 'modelReview', name: '시범 다시 봄', formula: '질문을 풀다가 시범을 다시 연 횟수. 점수에 넣지 않음', source: '읽기 수업', teacher: 'full', parent: null, student: null },
+  { key: 'revisedAfterSelfCheck', name: '스스로 점검 뒤 고쳐 씀', formula: "스스로 점검에 '아직'이라고 답한 뒤 설명을 고쳐 낸 질문 수. 점수에 넣지 않음", source: '읽기 수업', teacher: 'full', parent: null, student: 'count' },
   { key: 'completion', name: '제출', formula: '제출/배정, 기한 지난 미제출 수', source: '배정', teacher: 'full', parent: 'count', student: 'count' },
   { key: 'examAccuracy', name: '모의고사 점수', formula: '정답/유효 문항, 100점 환산', source: '모의고사', teacher: 'full', parent: 'full', student: 'full' }
 ];
