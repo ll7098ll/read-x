@@ -64,6 +64,16 @@ function withStores<T>(sessions: Record<string, Record<string, unknown>>, attemp
     useLearningJourney.setState({ attempts: before[3], activeId: null });
   }
 }
+/** 옛 틀의 시범(장 3개의 배열). 2026-12-19부터 수업 글에는 없어서 시험에서 만든다. */
+const legacyModel = (lesson: ProgressiveLesson) => {
+  const [first, second = first] = lesson.layers.standard;
+  return [
+    { kind: "target", paragraph: first.id, quote: first.text.slice(0, 12), thought: "먼저 질문이 묻는 대상을 찾아요." },
+    { kind: "evidence", paragraph: second.id, quote: second.text.slice(0, 12), thought: "답의 근거가 되는 문장을 찾아요." },
+    { kind: "condition", paragraph: second.id, quote: second.text.slice(0, 12), thought: "조건에 맞는지 확인해요." },
+  ] as unknown as ProgressiveLesson["model"];
+};
+
 const openPage = (sessions: Record<string, Record<string, unknown>>, props: { grade?: number; lessonId?: string; choosing?: boolean } = {}, attempts: unknown[] = []) =>
   withStores(sessions, attempts, () => renderToStaticMarkup(<MethodLessonPage grade={5} scale={0} onScale={() => {}} onExit={() => {}} {...props} />));
 
@@ -103,11 +113,20 @@ test("방법 수업은 같은 읽는 방법으로 시범을 쓴 글 2~3편을 �
   assert.equal(new Set(featured.parts.map(p => p.lesson.concept)).size, 3, "세 글의 교과 개념이 서로 다르다");
   assert.deepEqual(methodLessonsForGrade(5).map(m => m.id).sort(), methodLessons.filter(m => m.grade === 5).map(m => m.id).sort());
   assert.ok(methodLessonsForGrade(5).every(m => m.grade === 5));
-  assert.deepEqual(methodLessonsForGrade(2).map(m => m.id), methodLessonsForGrade(5).map(m => m.id));
+  // 2026-12-19: 여섯 학년 모두 제 학년의 방법 수업이 있고, 글 3편짜리가 먼저 나온다. 수업이 없는 학년만 5학년 수업을 연다.
+  for (const grade of [1, 2, 3, 4, 5, 6]) {
+    const list = methodLessonsForGrade(grade);
+    assert.ok(list.length >= 5 && list.every(m => m.grade === grade), `${grade}학년 방법 수업 ${list.length}개`);
+    assert.equal(list[0].parts.length, 3, `${grade}학년의 첫 수업은 글 3편`);
+    const firstPair = list.findIndex(m => m.parts.length < 3);
+    assert.ok(firstPair < 0 || list.slice(firstPair).every(m => m.parts.length < 3), `${grade}학년: 3편짜리가 2편짜리보다 먼저`);
+  }
+  assert.deepEqual(methodLessonsForGrade(7).map(m => m.id), methodLessonsForGrade(5).map(m => m.id));
   // 묶이지 않는 경우: 한 편뿐이거나, 옛 틀의 시범(읽는 방법 이름이 없음)
   assert.deepEqual(buildMethodLessons([corpusLessons.find(l => l.id === FEATURED_METHOD_SOURCE)!]), []);
-  const legacy = corpusLessons.filter(l => thinkingModel(l.model).frame === "legacy");
-  assert.ok(legacy.length > 0);
+  // 2026-12-19부터 수업 글의 시범은 모두 새 틀이라, 옛 틀은 시험 안에서 만들어 쓴다.
+  const legacy = corpusLessons.filter(l => l.grade === 5).slice(0, 6).map(l => ({ ...l, model: legacyModel(l) }));
+  assert.ok(legacy.length > 0 && legacy.every(l => thinkingModel(l.model).frame === "legacy"));
   assert.deepEqual(buildMethodLessons(legacy), []);
 });
 
@@ -245,7 +264,8 @@ test("생각 과정 수업 화면: 시작 → 글 잇기 → 돌아보기, 그�
   const chooser = page(done, { choosing: true });
   for (const m of methodLessonsForGrade(5)) assert.ok(chooser.includes(text(m.strategy.name)) && chooser.includes(`#/student/journey/${encodeURIComponent(m.id)}`), m.id);
   assert.ok(chooser.includes("읽는 방법 고르기") && chooser.includes(">마침<"));
-  assert.ok(openPage({}, { grade: 2 }).includes(text(featured.strategy.name)), "방법 수업이 없는 학년은 5학년 수업을 연다");
+  assert.ok(openPage({}, { grade: 2 }).includes(text(methodLessonsForGrade(2)[0].strategy.name)), "다른 학년은 제 학년의 첫 방법 수업을 연다");
+  assert.ok(openPage({}, { grade: 7 }).includes(text(featured.strategy.name)), "방법 수업이 없는 학년은 5학년 수업을 연다");
   // 옛 대표 수업의 기록: 지우지 않고 시작 화면에서 읽기만 한다
   let old = enterJourneyStage(createJourneyAttempt("old", at), "independent", []).attempt;
   old = editJourneyResponse(old, "independent", { evidence: ["library-2"], answer: "책을 구별하고 서가에서 찾도록 붙인 기호입니다.", reason: "기호의 역할을 설명하는 문장이라서" });
@@ -278,7 +298,7 @@ test("편집실의 대본은 장마다의 생각 문장만 바꾸고, 맞지 않
     assert.ok(!scriptFits(model, bad as never));
     assert.equal(applyScript(source, bad as never), source);
   }
-  const legacy = corpusLessons.find(l => Array.isArray(l.model))!.model;
+  const legacy = legacyModel(corpusLessons[0]);
   assert.equal(applyScript(legacy, { steps: ["가", "나", "다"] }), legacy);
   // 저장소: 반영한 대본만 학생 화면에 쓰이고, 되돌리면 원고로 돌아간다
   const store = () => useThinkingScript.getState();

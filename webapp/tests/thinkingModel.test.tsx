@@ -54,9 +54,11 @@ test("수업 300편의 시범은 어느 틀이든 꼴 문제가 없다", () => {
       assert.equal(model.steps.at(-1)!.move, "express", lesson.id);
     }
   }
-  // 2026-12-18: 5학년 48편을 모두 새 틀로 썼다(계획 3단계). 다시 쓴 수업이 줄어들면 안 된다.
-  assert.ok(rewritten >= 48, `새 틀 ${rewritten}편`);
-  assert.ok(corpusLessons.filter(l => l.grade === 5).every(l => thinkingModel(l.model).frame === "steps"));
+  // 2026-12-18에 5학년 48편, 2026-12-19에 나머지 246편을 새 틀로 썼다(계획 3단계·순서 9). 옛 틀로 되돌아가면 안 된다.
+  assert.equal(rewritten, 294, `새 틀 ${rewritten}편`);
+  assert.equal(rewritten, corpusLessons.length);
+  // 1·2학년 시범에는 '이렇게 읽으면 안 돼요'가 없고, 3학년부터는 하나씩 있다.
+  for (const lesson of corpusLessons) assert.equal(!!thinkingModel(lesson.model).slip, lesson.grade >= 3, lesson.id);
   assert.deepEqual(modelProblems(legacy), []);
   assert.equal(thinkingModel(legacy.model).frame, "legacy");
 });

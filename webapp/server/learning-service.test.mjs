@@ -355,14 +355,18 @@ test('model participation is kept as a record of what the learner did and never 
   await save(3,'bad-quote',run=>{run.modelLog={echo:{quote:'본문에 없는 말',because:'x'}};},400);
   await save(3,'bad-guess',run=>{run.modelLog={predict:{[guessAt]:9}};},400);
   assert.deepEqual((await f.student(`/learning/runs/${r.id}`)).run.modelLog,log);
-  // A lesson in the old frame has no follow-along view and keeps only the review count.
-  await approve(f);const old=await f.create();
-  const o=await f.student(`/learning/assignments/${old.assignment.id}/start`,{});
-  assert.ok(Array.isArray(o.lesson.model));
-  const oldRun=structuredClone(o.run);oldRun.modelStep=o.lesson.model.length;
-  await f.student(`/learning/runs/${o.id}/save`,{revision:0,mutationId:'old-far',run:oldRun,writing:''},400);
-  oldRun.modelStep=0;oldRun.modelLog={predict:{0:1},echo:{quote:o.lesson.model[0].quote,because:'x'},reviews:2};
-  assert.deepEqual((await f.student(`/learning/runs/${o.id}/save`,{revision:0,mutationId:'old-log',run:oldRun,writing:''})).run.modelLog,{reviews:2});
+  // A grade 1–2 lesson has no follow-along view: it keeps the first guess and the review count, never an echo.
+  // (Since 2026-12-19 every catalog lesson is in the new frame; the old frame is covered by tests/thinkingModel.test.tsx.)
+  const lowId='corpus-v2:P22-G1-S1-01',lowPreview=await f.teacher('/learning/catalog/'+lowId);
+  await f.teacher('/learning/approvals',{lessonId:lowId,contentHash:lowPreview.contentHash,note:'1학년 시범의 질문과 장을 검토했습니다.',pilot:true});
+  const low=await f.teacher('/learning/assignments',{lessonId:lowId,studentIds:[f.enrolled.student.id],level:'standard',dueAt:Date.now()+86400000});
+  const o=await f.student(`/learning/assignments/${low.assignment.id}/start`,{});
+  const lowSteps=o.lesson.model.steps,lowGuess=lowSteps.findIndex(s=>s.predict);
+  assert.ok(o.lesson.grade===1&&!o.lesson.model.slip&&lowGuess>=0);
+  const lowRun=structuredClone(o.run);lowRun.modelStep=lowSteps.length;
+  await f.student(`/learning/runs/${o.id}/save`,{revision:0,mutationId:'low-far',run:lowRun,writing:''},400);
+  lowRun.modelStep=0;lowRun.modelLog={predict:{[lowGuess]:1},echo:{quote:lowSteps.find(s=>s.quote).quote,because:'x'},reviews:2};
+  assert.deepEqual((await f.student(`/learning/runs/${o.id}/save`,{revision:0,mutationId:'low-log',run:lowRun,writing:''})).run.modelLog,{predict:{[lowGuess]:1},reviews:2});
 });
 
 test('the first question keeps teacher-given evidence apart from evidence the learner found, and one-line reasons stay with picked paragraphs',async t=>{

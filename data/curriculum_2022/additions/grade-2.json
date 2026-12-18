@@ -60,26 +60,53 @@
     "meaning": "일요일부터 토요일까지 7일 동안"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V1-1-01:v1:p2",
-    "quote": "달력의 한 줄은 1주일이에요",
-    "kind": "target",
-    "thought": "이 문단은 달력의 한 줄이 무엇인지 알려 주네. 문단마다 무엇을 알려 주는지 짧게 이름을 붙여 보면 글 전체가 보일 거야."
+  "model": {
+   "question": "달력에서 몇 월인지는 어디에 적혀 있나요?",
+   "skill": "직접 확인",
+   "strategy": {
+    "name": "묻는 말에 맞는 말 찾기",
+    "when": "‘언제’, ‘어디’, ‘어떻게’를 물을 때"
    },
-   {
-    "paragraph": "A22-G2-V1-1-01:v1:p3",
-    "quote": "달마다 날수가 달라요",
-    "kind": "evidence",
-    "thought": "3문단 첫 문장이 문단을 묶어 주는 것 같아. 1월, 4월, 2월 이야기는 이 말을 보여 주는 예로 읽어야겠어."
-   },
-   {
-    "paragraph": "A22-G2-V1-1-01:v1:p1",
-    "quote": "달력은 날짜와 요일을 알려 주어요",
-    "kind": "link",
-    "thought": "첫 문장이 글에서 다룰 것을 미리 말해 주고 있어. 뒤 문단들이 이 말과 이어지는지 하나씩 맞춰 볼게."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V1-1-01:v1:p1",
+     "quote": "몇 월인지 적혀 있어요.",
+     "kind": "target",
+     "thought": "‘몇 월’이 적힌 곳을 물었어. 글에서 ‘몇 월’을 찾았어.",
+     "predict": {
+      "ask": "선생님은 무슨 말부터 찾을까요?",
+      "options": [
+       "‘몇 월’",
+       "‘요일’"
+      ],
+      "answer": 0
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V1-1-01:v1:p1",
+     "quote": "달력의 맨 위에는",
+     "kind": "link",
+     "thought": "‘어디에’니까 자리를 알려 주는 말을 볼게. 앞에 ‘맨 위에는’이 있어."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V1-1-01:v1:p1",
+     "quote": "달력의 맨 위에는 몇 월인지 적혀 있어요.",
+     "kind": "condition",
+     "thought": "‘몇 월’과 한 문장에 있는지 다시 볼게. 같은 문장이 맞아."
+    },
+    {
+     "move": "express",
+     "thought": "몇 월인지는 달력의 맨 위에 적혀 있어요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V1-1-01:v1:q1",
@@ -442,26 +469,53 @@
     "meaning": "의자에서 등을 기대는 부분"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V1-1-02:v1:p1",
-    "quote": "자세가 바르면 허리와 목이 덜 아파요",
-    "kind": "target",
-    "thought": "이 글이 무엇을 알려 주려는지 먼저 살펴야겠어. 1문단은 바르게 앉으면 좋은 점을 말하고 있네."
+  "model": {
+   "question": "바르게 앉을 때 허리는 어떻게 하나요?",
+   "skill": "직접 확인",
+   "strategy": {
+    "name": "묻는 말에 맞는 말 찾기",
+    "when": "‘언제’, ‘어디’, ‘어떻게’를 물을 때"
    },
-   {
-    "paragraph": "A22-G2-V1-1-02:v1:p2",
-    "quote": "바르게 앉는 방법은 세 가지예요",
-    "kind": "evidence",
-    "thought": "‘세 가지’라는 말이 나왔으니 첫째, 둘째, 셋째를 따라가며 하나씩 세어 볼 거야. 이 세 가지가 이 문단의 큰 줄기야."
-   },
-   {
-    "paragraph": "A22-G2-V1-1-02:v1:p3",
-    "quote": "연필은 너무 꽉 쥐지 않아요",
-    "kind": "link",
-    "thought": "이 문장은 앞 문장들과 견주면 덧붙인 작은 이야기 같아. 중요한 것과 덜 중요한 것을 나누면서 읽어야겠어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V1-1-02:v1:p2",
+     "quote": "허리를 곧게 펴고",
+     "kind": "target",
+     "thought": "‘허리’를 어떻게 하는지 물었어. 2문단에서 ‘허리를’을 찾았어.",
+     "predict": {
+      "ask": "선생님은 무슨 말을 찾을까요?",
+      "options": [
+       "‘허리를’",
+       "‘엉덩이를’"
+      ],
+      "answer": 0
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V1-1-02:v1:p2",
+     "quote": "등을 등받이에 붙여요.",
+     "kind": "link",
+     "thought": "‘어떻게’니까 뒤의 말을 이어 읽을게. 곧게 펴고 등을 붙여."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V1-1-02:v1:p2",
+     "quote": "둘째, 허리를 곧게 펴고 등을 등받이에 붙여요.",
+     "kind": "condition",
+     "thought": "물은 것이 ‘허리’가 맞는지 다시 볼게. ‘둘째’ 문장이 허리 이야기야."
+    },
+    {
+     "move": "express",
+     "thought": "바르게 앉을 때 허리를 곧게 펴고 등을 등받이에 붙여요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V1-1-02:v1:q1",
@@ -821,26 +875,53 @@
     "meaning": "가늘게 오려 늘어뜨린 여러 가닥"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V1-3-01:v1:p2",
-    "quote": "먼저 비닐 두 장을 겹쳐 펴고",
-    "kind": "target",
-    "thought": "‘먼저’가 보이니 여기서부터 차례가 시작되는구나. 차례를 알려 주는 말마다 동그라미를 치며 따라가 볼래."
+  "model": {
+   "question": "제기를 만들 때 가장 먼저 하는 일은 무엇인가요?",
+   "skill": "직접 확인",
+   "strategy": {
+    "name": "차례를 알려 주는 말 찾기",
+    "when": "일의 차례를 물을 때"
    },
-   {
-    "paragraph": "A22-G2-V1-3-01:v1:p2",
-    "quote": "그다음에 빼낸 비닐을 고무줄로 묶어요",
-    "kind": "evidence",
-    "thought": "‘그다음에’ 앞에 나온 일이 끝나야 이 일을 할 수 있어. 빼낸 비닐이 있어야 묶을 수 있으니까 앞뒤가 이어지는지 확인해 봐."
-   },
-   {
-    "paragraph": "A22-G2-V1-3-01:v1:p3",
-    "quote": "차례가 바뀌면 제기가 잘 만들어지지 않아요",
-    "kind": "link",
-    "thought": "3문단은 왜 차례를 지켜야 하는지 알려 주네. 2문단의 차례를 바꾸어 보면 무슨 일이 생기는지 떠올려 볼 거야."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V1-3-01:v1:p2",
+     "quote": "먼저",
+     "kind": "target",
+     "thought": "가장 먼저 하는 일을 물었어. 차례를 알려 주는 말 ‘먼저’를 찾았어.",
+     "predict": {
+      "ask": "선생님은 무슨 말을 찾을까요?",
+      "options": [
+       "‘먼저’",
+       "‘마지막으로’"
+      ],
+      "answer": 0
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V1-3-01:v1:p2",
+     "quote": "비닐 두 장을 겹쳐 펴고 가운데에 와셔를 올려요.",
+     "kind": "link",
+     "thought": "‘먼저’ 다음 말을 이어 읽을게. 비닐을 펴고 와셔를 올려."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V1-3-01:v1:p2",
+     "quote": "제기를 만드는 차례를 알아보아요.",
+     "kind": "condition",
+     "thought": "‘먼저’ 앞에 다른 일이 없는지 다시 봤어. 차례가 여기서 시작돼."
+    },
+    {
+     "move": "express",
+     "thought": "제기를 만들 때 가장 먼저 비닐을 겹쳐 펴고 와셔를 올려요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V1-3-01:v1:q1",
@@ -1194,26 +1275,53 @@
     "meaning": "위에서 아래로 놓인 방향"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V1-3-02:v1:p2",
-    "quote": "먼저 일의 자리 숫자끼리 더해요",
-    "kind": "target",
-    "thought": "계산하는 차례를 알려 주는 글이네. ‘먼저’, ‘다음으로’, ‘마지막으로’를 찾아 번호를 붙이면서 읽어야겠어."
+  "model": {
+   "question": "27+15를 세로로 계산할 때 가장 먼저 하는 일은 무엇인가요?",
+   "skill": "직접 확인",
+   "strategy": {
+    "name": "차례를 알려 주는 말 찾기",
+    "when": "일의 차례를 물을 때"
    },
-   {
-    "paragraph": "A22-G2-V1-3-02:v1:p2",
-    "quote": "12의 10을 십의 자리로 올려",
-    "kind": "evidence",
-    "thought": "여기가 가장 헷갈리는 곳 같아. 12를 다 쓰지 않고 10만 위로 올린다고 했으니, 일의 자리에는 무엇이 남는지 따져 볼 거야."
-   },
-   {
-    "paragraph": "A22-G2-V1-3-02:v1:p3",
-    "quote": "올려 준 1은 잊지 않고 십의 자리에서 더해야 해요",
-    "kind": "link",
-    "thought": "앞 문단의 차례와 이어지는 말이야. 내가 세운 차례에 이 1이 어디서 들어가는지 다시 짚어 볼래."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V1-3-02:v1:p2",
+     "quote": "먼저",
+     "kind": "target",
+     "thought": "가장 먼저 하는 일을 물었어. 차례를 알려 주는 말 ‘먼저’를 찾았어.",
+     "predict": {
+      "ask": "선생님은 무슨 말을 찾을까요?",
+      "options": [
+       "‘그래서’",
+       "‘먼저’"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V1-3-02:v1:p2",
+     "quote": "일의 자리 숫자끼리 더해요.",
+     "kind": "link",
+     "thought": "‘먼저’ 다음 말을 이어 읽을게. 일의 자리 숫자끼리 더해."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V1-3-02:v1:p2",
+     "quote": "27+15를 세로로 계산하는 차례를 알아보아요.",
+     "kind": "condition",
+     "thought": "‘먼저’ 앞에 다른 일이 없는지 다시 봤어. 차례가 여기서 시작돼."
+    },
+    {
+     "move": "express",
+     "thought": "27+15를 계산할 때 가장 먼저 일의 자리 숫자끼리 더해요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V1-3-02:v1:q1",
@@ -1563,26 +1671,53 @@
     "meaning": "한 그릇의 물을 다른 그릇에 쏟아 붓는 일"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V1-4-01:v1:p1",
-    "quote": "담기는 양을 들이라고 해요",
-    "kind": "target",
-    "thought": "새 낱말 ‘들이’가 나왔어. 이 낱말이 뒤 문단에도 계속 나오는지 살피면 글이 무엇에 대한 것인지 알 수 있겠어."
+  "model": {
+   "question": "3문단의 내용을 간추리면 무엇인가요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "나머지를 품는 문장 찾기",
+    "when": "문단에서 중요한 문장을 찾을 때"
    },
-   {
-    "paragraph": "A22-G2-V1-4-01:v1:p2",
-    "quote": "들이를 비교하는 한 가지 방법은 옮겨 붓기예요",
-    "kind": "evidence",
-    "thought": "‘한 가지 방법’이라고 했으니 다른 방법도 나오겠지? 문단마다 방법 이름에 밑줄을 그어 둘래."
-   },
-   {
-    "paragraph": "A22-G2-V1-4-01:v1:p3",
-    "quote": "또 다른 방법은 같은 컵으로 세어 보기예요",
-    "kind": "link",
-    "thought": "‘또 다른’이 2문단과 이어 주네. 두 문단을 함께 묶을 수 있는 말을 찾아야 제목을 붙일 수 있겠어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V1-4-01:v1:p3",
+     "quote": "또 다른 방법은 같은 컵으로 세어 보기예요.",
+     "kind": "target",
+     "thought": "문장마다 하는 말을 볼게. 첫 문장에 방법 이름이 나와.",
+     "predict": {
+      "ask": "선생님은 무엇을 살필까요?",
+      "options": [
+       "문장의 길이",
+       "문장마다 하는 말"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V1-4-01:v1:p3",
+     "quote": "컵 수가 많은 그릇이 들이가 더 많아요.",
+     "kind": "link",
+     "thought": "뒤 문장은 세어서 무엇을 아는지 풀어 줘. 첫 문장과 이어져."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V1-4-01:v1:p3",
+     "quote": "이때 두 그릇에 쓰는 컵은 같은 크기여야 해요.",
+     "kind": "condition",
+     "thought": "끝 문장도 첫 문장이 품는지 다시 봤어. ‘같은 컵’ 이야기라 품어."
+    },
+    {
+     "move": "express",
+     "thought": "3문단은 같은 컵으로 세어 들이를 견주는 방법을 알려 주어요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V1-4-01:v1:q1",
@@ -1934,26 +2069,53 @@
     "meaning": "일이 되어 가는 모양이나 처지"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V1-4-02:v1:p1",
-    "quote": "이런 일을 집안일이라고 해요",
-    "kind": "target",
-    "thought": "글이 ‘집안일’이라는 말을 처음 알려 주었어. 이 말이 다른 문단에도 나오는지 세어 보면 글의 중심이 보일 거야."
+  "model": {
+   "question": "2문단에서 뒤의 세 문장을 품는 문장은 무엇인가요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "나머지를 품는 문장 찾기",
+    "when": "문단에서 중요한 문장을 찾을 때"
    },
-   {
-    "paragraph": "A22-G2-V1-4-02:v1:p2",
-    "quote": "그래서 가족이 집안일을 나누어 맡으면 좋아요",
-    "kind": "evidence",
-    "thought": "‘그래서’로 1문단과 이어지네. 1문단에서 한 사람이 다 하면 힘들다고 했으니, 그 생각에서 이 말이 나온 거야."
-   },
-   {
-    "paragraph": "A22-G2-V1-4-02:v1:p3",
-    "quote": "맡은 일을 꾸준히 하면",
-    "kind": "link",
-    "thought": "3문단은 나누어 맡으면 무엇이 좋은지 말해. 문단마다 하는 말을 이어 붙여 한 줄로 간추려 볼래."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V1-4-02:v1:p2",
+     "quote": "어린이도 할 수 있는 일이 있어요.",
+     "kind": "target",
+     "thought": "문장마다 하는 말을 볼게. 이 문장은 할 일이 ‘있다’고만 말해.",
+     "predict": {
+      "ask": "선생님은 무엇을 살필까요?",
+      "options": [
+       "문장마다 하는 말",
+       "맨 끝 문장만"
+      ],
+      "answer": 0
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V1-4-02:v1:p2",
+     "quote": "마른 빨래를 개어 서랍에 넣을 수 있어요.",
+     "kind": "link",
+     "thought": "뒤 문장은 그 일이 무엇인지 풀어 줘. 앞 문장과 이어져."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V1-4-02:v1:p2",
+     "quote": "내 방과 책상을 정리하는 일도 할 수 있어요.",
+     "kind": "condition",
+     "thought": "끝 문장도 앞 문장이 품는지 다시 봤어. 어린이가 하는 일이라 품어."
+    },
+    {
+     "move": "express",
+     "thought": "‘어린이도 할 수 있는 일이 있어요’가 뒤의 세 문장을 품어요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V1-4-02:v1:q1",
@@ -2302,26 +2464,53 @@
     "meaning": "노래, 춤, 놀이처럼 모양은 없지만 대대로 이어 온 소중한 문화"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V2-1-01:v1:p1",
-    "quote": "손을 맞잡고 둥글게 원을 만들어요",
-    "kind": "target",
-    "thought": "‘맞잡고’가 조금 낯설어. 앞뒤를 보니 여러 사람이 원을 만든다고 했으니, 서로의 손을 잡는다는 뜻 같아."
+  "model": {
+   "question": "‘빙글빙글 돌아요’의 ‘빙글빙글’은 어떤 모습인가요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "앞뒤 말로 뜻 짐작하기",
+    "when": "낱말의 뜻을 짐작할 때"
    },
-   {
-    "paragraph": "A22-G2-V2-1-01:v1:p2",
-    "quote": "노랫말을 먼저 메기면",
-    "kind": "evidence",
-    "thought": "‘메기면’ 바로 뒤에 ‘나머지 사람들이 받아요’가 나와. 짝이 되는 말을 함께 보면 낯선 낱말의 뜻을 짐작할 수 있어."
-   },
-   {
-    "paragraph": "A22-G2-V2-1-01:v1:p3",
-    "quote": "둥글게 감았다가 푸는 놀이",
-    "kind": "link",
-    "thought": "‘감았다가 푸는’은 실을 감고 푸는 모습을 떠올리면 돼. 내가 아는 장면에 빗대어 보면 뜻이 더 잘 보여."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V2-1-01:v1:p1",
+     "quote": "빙글빙글 돌아요",
+     "kind": "target",
+     "thought": "‘빙글빙글’ 바로 뒤를 볼게. ‘돌아요’가 붙어 있어.",
+     "predict": {
+      "ask": "선생님은 어디를 볼까요?",
+      "options": [
+       "글의 맨 끝 문장",
+       "낱말의 앞뒤 말"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V2-1-01:v1:p1",
+     "quote": "둥글게 원을 만들어요.",
+     "kind": "link",
+     "thought": "앞 문장과 이어 볼게. 사람들이 둥글게 원을 만들었어."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V2-1-01:v1:p1",
+     "quote": "그리고 노래를 부르며 빙글빙글 돌아요.",
+     "kind": "condition",
+     "thought": "‘둥글게 자꾸’를 넣어 다시 읽었어. 뜻이 잘 통해."
+    },
+    {
+     "move": "express",
+     "thought": "‘빙글빙글’은 둥글게 자꾸 도는 모습이에요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V2-1-01:v1:q1",
@@ -2677,26 +2866,53 @@
     "meaning": "그 수에 가깝다는 뜻으로 수 앞에 붙이는 말"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V2-1-02:v1:p1",
-    "quote": "길이를 대강 짐작하는 것을 어림한다고 해요",
-    "kind": "target",
-    "thought": "‘어림한다’라는 새 낱말이 나왔는데, 바로 앞에 뜻을 풀어 준 말이 있네. ‘~을 ~라고 해요’ 꼴을 보면 뜻을 찾을 수 있어."
+  "model": {
+   "question": "‘자가 없을 때도’의 ‘자’는 무엇인가요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "앞뒤 말로 뜻 짐작하기",
+    "when": "낱말의 뜻을 짐작할 때"
    },
-   {
-    "paragraph": "A22-G2-V2-1-02:v1:p2",
-    "quote": "한 뼘이라고 해요",
-    "kind": "evidence",
-    "thought": "‘뼘’도 같은 꼴로 뜻을 알려 주었어. 직접 손을 펴 보면서 엄지부터 새끼손가락까지가 맞는지 따라 해 볼래."
-   },
-   {
-    "paragraph": "A22-G2-V2-1-02:v1:p3",
-    "quote": "‘약’은 꼭 맞지는 않지만",
-    "kind": "link",
-    "thought": "‘약’은 작은 말인데 뜻이 중요해. 앞 문장의 예와 이어 보면 60cm 앞에 왜 붙였는지 알 수 있겠어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V2-1-02:v1:p1",
+     "quote": "자가 없을 때도 길이를 짐작할 수 있어요.",
+     "kind": "target",
+     "thought": "‘자’ 뒤에 오는 말을 볼게. ‘길이’라는 말이 있어.",
+     "predict": {
+      "ask": "선생님은 어디를 볼까요?",
+      "options": [
+       "글의 맨 끝 문단",
+       "‘자’의 앞뒤 말"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V2-1-02:v1:p2",
+     "quote": "자로 재어 알아 두어요.",
+     "kind": "link",
+     "thought": "‘자’가 또 나온 곳과 이어 볼게. ‘자로 재어’라고 했어."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V2-1-02:v1:p1",
+     "quote": "자가 없을 때도 길이를 짐작할 수 있어요.",
+     "kind": "condition",
+     "thought": "‘길이를 재는 물건’을 넣어 다시 읽었어. 말이 잘 이어져."
+    },
+    {
+     "move": "express",
+     "thought": "‘자’는 길이를 잴 때 쓰는 물건이에요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V2-1-02:v1:q1",
@@ -3046,26 +3262,53 @@
     "meaning": "날씨나 바람이 조금 춥다"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V2-2-01:v1:p1",
-    "quote": "옷과 옷 사이에 공기가 갇히기 때문이에요",
-    "kind": "target",
-    "thought": "‘때문이에요’가 보이면 앞 문장의 까닭을 말하는 거야. 무엇이 무엇 때문인지 줄로 이어 볼래."
+  "model": {
+   "question": "목도리를 두르는 까닭은 무엇인가요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "앞 문장과 이어 읽기",
+    "when": "까닭이나 가리키는 것을 찾을 때"
    },
-   {
-    "paragraph": "A22-G2-V2-2-01:v1:p2",
-    "quote": "땀이 난 채로 있으면 땀이 식으면서 몸이 차가워져요",
-    "kind": "evidence",
-    "thought": "글에 ‘그러면 어떻게 될까?’에 답하는 문장이 있어. 이 문장을 보면 땀이 난 다음에 무슨 일이 생기는지 짐작할 수 있어."
-   },
-   {
-    "paragraph": "A22-G2-V2-2-01:v1:p2",
-    "quote": "그래서 더우면 한 겹 벗어",
-    "kind": "link",
-    "thought": "‘그래서’ 앞이 까닭이고 뒤가 하는 일이야. 까닭과 하는 일을 짝지어 두면 비슷한 상황에서 다음에 할 일을 짐작할 수 있겠어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V2-2-01:v1:p3",
+     "quote": "목도리를 두르면 목이 따뜻해요.",
+     "kind": "evidence",
+     "thought": "‘목도리’가 나온 문장을 찾았어. 목이 따뜻해진대.",
+     "predict": {
+      "ask": "까닭을 찾으려면 어디를 볼까요?",
+      "options": [
+       "바로 앞 문장",
+       "글의 제목"
+      ],
+      "answer": 0
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V2-2-01:v1:p3",
+     "quote": "찬 바람이 잘 닿는 곳도 챙겨요.",
+     "kind": "link",
+     "thought": "앞 문장과 이어 볼게. 목은 찬 바람이 잘 닿는 곳이야."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V2-2-01:v1:p3",
+     "quote": "목도리를 두르면 목이 따뜻해요.",
+     "kind": "condition",
+     "thought": "두 문장을 이어서 다시 읽었어. 까닭이 잘 이어져."
+    },
+    {
+     "move": "express",
+     "thought": "목은 찬 바람이 잘 닿는 곳이라 목도리를 둘러 따뜻하게 해요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V2-2-01:v1:q1",
@@ -3422,26 +3665,53 @@
     "meaning": "물건을 가지런히 겹쳐 쌓는 모양"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V2-2-02:v1:p2",
-    "quote": "겨울에는 먹이를 찾기 어렵고 날씨도 춥기 때문이에요",
-    "kind": "target",
-    "thought": "다람쥐가 왜 잠을 자는지 궁금했는데, ‘때문이에요’로 끝나는 문장이 그 까닭을 알려 주네."
+  "model": {
+   "question": "겨울잠을 잘 때 힘을 조금만 쓰는 까닭은 무엇인가요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "앞 문장과 이어 읽기",
+    "when": "까닭이나 가리키는 것을 찾을 때"
    },
-   {
-    "paragraph": "A22-G2-V2-2-02:v1:p1",
-    "quote": "굴 안에 열매를 차곡차곡 쌓아 두어요",
-    "kind": "evidence",
-    "thought": "가을에 열매를 쌓아 두는 데는 까닭이 있을 거야. 이 열매가 나중에 어떻게 쓰일지 뒤 문단에서 찾아 이어 볼래."
-   },
-   {
-    "paragraph": "A22-G2-V2-2-02:v1:p3",
-    "quote": "가을에 모은 열매가 겨울을 나는 데 쓰이는 거예요",
-    "kind": "link",
-    "thought": "1문단에서 품었던 물음의 답이 여기 있어. 앞의 일과 뒤의 일을 이어 보니 다음에 무슨 일이 생길지도 짐작할 수 있겠어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V2-2-02:v1:p2",
+     "quote": "그래서 힘을 아주 조금만 써요.",
+     "kind": "evidence",
+     "thought": "‘힘’이 나온 문장을 찾았어. ‘그래서’로 시작하네.",
+     "predict": {
+      "ask": "까닭을 찾으려면 어디를 볼까요?",
+      "options": [
+       "글의 맨 처음",
+       "바로 앞 문장"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V2-2-02:v1:p2",
+     "quote": "겨울잠을 자는 동안 다람쥐는 숨을 천천히 쉬고 몸도 차가워져요.",
+     "kind": "link",
+     "thought": "앞 문장과 이어 볼게. 숨을 천천히 쉬고 몸도 차가워져."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V2-2-02:v1:p2",
+     "quote": "그래서 힘을 아주 조금만 써요.",
+     "kind": "condition",
+     "thought": "‘그래서’ 앞에 놓고 다시 읽었어. 까닭이 잘 이어져."
+    },
+    {
+     "move": "express",
+     "thought": "숨을 천천히 쉬고 몸도 차가워져서 힘을 조금만 써요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V2-2-02:v1:q1",
@@ -3807,26 +4077,53 @@
     "meaning": "공연에서 인물이 하는 말"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V2-4-01:v1:p1",
-    "quote": "1학년 동생들에게",
-    "kind": "target",
-    "thought": "글의 맨 처음에 누구를 부르는지 보면 읽을 사람을 알 수 있어. 첫말을 먼저 짚어 볼래."
+  "model": {
+   "question": "이 글을 쓴 사람은 누구인가요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "쓴 사람과 읽을 사람 찾기",
+    "when": "누가 누구에게 쓴 글인지 물을 때"
    },
-   {
-    "paragraph": "A22-G2-V2-4-01:v1:p1",
-    "quote": "동생들을 초대하고 싶어서 이 글을 써요",
-    "kind": "evidence",
-    "thought": "‘~하고 싶어서 이 글을 써요’는 글쓴이가 왜 썼는지 직접 말한 부분이야. 이런 문장은 놓치지 말고 밑줄을 그어야겠어."
-   },
-   {
-    "paragraph": "A22-G2-V2-4-01:v1:p2",
-    "quote": "이런 약속을 관람 예절이라고 해요",
-    "kind": "link",
-    "thought": "초대만 하려면 이 문단은 없어도 될 텐데, 왜 넣었을까? 읽는 사람이 누구인지와 이어서 생각해 볼래."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V2-4-01:v1:p1",
+     "quote": "우리는 2학년 3반이에요.",
+     "kind": "evidence",
+     "thought": "쓴 사람은 자기를 ‘우리’라고 해. ‘우리는’을 찾았어.",
+     "predict": {
+      "ask": "선생님은 무슨 말을 찾을까요?",
+      "options": [
+       "‘다음 주’",
+       "‘우리는’"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V2-4-01:v1:p1",
+     "quote": "인형극을 준비했어요.",
+     "kind": "link",
+     "thought": "다음 문장과 이어 볼게. ‘우리 반’이 인형극을 준비했어."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V2-4-01:v1:p1",
+     "quote": "우리는 2학년 3반이에요.",
+     "kind": "condition",
+     "thought": "쓴 사람이 맞는지 다시 읽었어. 자기 반을 알리는 말이야."
+    },
+    {
+     "move": "express",
+     "thought": "이 글을 쓴 사람은 인형극을 준비한 2학년 3반이에요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V2-4-01:v1:q1",
@@ -4173,26 +4470,53 @@
     "meaning": "몸이 자라고 움직이는 데 필요한 것"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V2-4-02:v1:p1",
-    "quote": "저는 급식실에서 여러분의 점심을 준비하는 영양 선생님이에요",
-    "kind": "target",
-    "thought": "‘저는’으로 글쓴이가 자기를 소개했어. 누가 썼는지 알면 왜 썼는지도 짐작하기 쉬워."
+  "model": {
+   "question": "글쓴이는 왜 처음 보는 반찬도 먹어 보라고 했을까요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "하라는 말의 까닭 찾기",
+    "when": "글쓴이가 왜 그 말을 했는지 물을 때"
    },
-   {
-    "paragraph": "A22-G2-V2-4-02:v1:p1",
-    "quote": "요즘 급식을 먹고 남기는 음식이 많아서",
-    "kind": "evidence",
-    "thought": "글을 쓰게 된 일이 이 부분에 있어. ‘~해서 이 편지를 써요’라는 꼴을 기억해 두면 다른 글에서도 까닭을 찾을 수 있어."
-   },
-   {
-    "paragraph": "A22-G2-V2-4-02:v1:p3",
-    "quote": "먹을 만큼만 받아요",
-    "kind": "link",
-    "thought": "편지 끝부분에 읽는 사람이 할 일이 나와. 글쓴이가 바라는 일과 편지를 쓴 까닭이 서로 이어지는지 확인해 볼래."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V2-4-02:v1:p3",
+     "quote": "처음 보는 반찬도 한 입은 먹어 보아요.",
+     "kind": "target",
+     "thought": "‘먹어 보아요’가 하라는 말이야. 까닭은 뒤에서 찾아볼게.",
+     "predict": {
+      "ask": "까닭은 어디에서 찾을까요?",
+      "options": [
+       "글의 맨 처음",
+       "바로 뒤 문장"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V2-4-02:v1:p3",
+     "quote": "맛이 낯설어도 여러 번 먹다 보면 익숙해져요.",
+     "kind": "link",
+     "thought": "바로 뒤 문장과 이어 볼게. 여러 번 먹다 보면 익숙해진대."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V2-4-02:v1:p3",
+     "quote": "처음 보는 반찬도 한 입은 먹어 보아요.",
+     "kind": "condition",
+     "thought": "까닭이 맞는지 두 문장을 이어 읽었어. 말이 잘 이어져."
+    },
+    {
+     "move": "express",
+     "thought": "여러 번 먹다 보면 낯선 맛도 익숙해지기 때문이에요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V2-4-02:v1:q1",
@@ -4544,26 +4868,53 @@
     "meaning": "작은 구멍을 뚫을 때 쓰는 뾰족한 도구"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V3-1-01:v1:p2",
-    "quote": "그러면 다 되어요",
-    "kind": "target",
-    "thought": "가 설명은 무척 짧네. 짧으면 읽기는 편하지만, 이것만 보고 내가 정말 만들 수 있을지 따져 봐야겠어."
+  "model": {
+   "question": "실을 넣는 일은 두 설명에 모두 나오나요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "두 글을 짝지어 견주기",
+    "when": "어느 글이 더 알기 쉬운지 가릴 때"
    },
-   {
-    "paragraph": "A22-G2-V3-1-01:v1:p3",
-    "quote": "준비물은 종이컵 두 개, 실 3m, 이쑤시개 두 개예요",
-    "kind": "evidence",
-    "thought": "나 설명은 무엇을 챙길지부터 알려 주네. 내가 만든다고 생각하고 두 설명에 빠진 것이 있는지 하나씩 견주어 볼래."
-   },
-   {
-    "paragraph": "A22-G2-V3-1-01:v1:p3",
-    "quote": "이 일은 어른과 함께 해요",
-    "kind": "link",
-    "thought": "송곳을 쓰는 일 바로 뒤에 이 말이 나와. 설명이 쉬운지 볼 때 안전하게 따라 할 수 있는지도 함께 살펴야겠어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V3-1-01:v1:p2",
+     "quote": "컵에 구멍을 뚫고 실을 넣어서 묶어요.",
+     "kind": "target",
+     "thought": "가 설명에서 ‘실을 넣어서’를 찾았어. 이 말의 짝을 찾을 거야.",
+     "predict": {
+      "ask": "선생님은 짝을 어디서 찾을까요?",
+      "options": [
+       "가 설명 안에서",
+       "나 설명에서"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V3-1-01:v1:p3",
+     "quote": "둘째, 컵 바깥에서 안으로 실을 넣어요.",
+     "kind": "link",
+     "thought": "나 설명과 이어 볼게. ‘둘째’에 실을 넣는 일이 나와."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V3-1-01:v1:p3",
+     "quote": "둘째, 컵 바깥에서 안으로 실을 넣어요.",
+     "kind": "condition",
+     "thought": "두 말이 같은 일인지 다시 봤어. 둘 다 컵에 실을 넣는 일이야."
+    },
+    {
+     "move": "express",
+     "thought": "실을 넣는 일은 가 설명에도 나 설명에도 나와요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V3-1-01:v1:q1",
@@ -4917,26 +5268,53 @@
     "meaning": "수의 크기를 눈으로 볼 수 있게 만든 블록"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V3-1-02:v1:p1",
-    "quote": "어느 자리에 있느냐에 따라 나타내는 값이 달라요",
-    "kind": "target",
-    "thought": "이 글은 자리에 따라 값이 달라진다는 것을 알려 주려 해. 두 설명이 이 점을 잘 보여 주는지 살펴보며 읽을래."
+  "model": {
+   "question": "수를 읽는 방법은 두 설명에 모두 나오나요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "두 글을 짝지어 견주기",
+    "when": "어느 글이 더 알기 쉬운지 가릴 때"
    },
-   {
-    "paragraph": "A22-G2-V3-1-02:v1:p2",
-    "quote": "삼천이백오십사라고 읽어요",
-    "kind": "evidence",
-    "thought": "은우의 설명은 읽는 법을 말해 주었어. 그런데 처음에 말한 ‘자리마다 다른 값’도 알려 주는지 확인해 봐야겠어."
-   },
-   {
-    "paragraph": "A22-G2-V3-1-02:v1:p3",
-    "quote": "수 모형으로 보면",
-    "kind": "link",
-    "thought": "숫자만 보는 것보다 모형을 떠올리면 크기가 느껴져. 설명에 이런 자료를 곁들였는지도 쉬운 설명을 고를 때 볼 거야."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V3-1-02:v1:p2",
+     "quote": "3254는 삼천이백오십사라고 읽어요.",
+     "kind": "target",
+     "thought": "은우의 설명에서 ‘읽어요’를 찾았어. 수를 읽는 방법이야.",
+     "predict": {
+      "ask": "선생님은 다음에 어디를 볼까요?",
+      "options": [
+       "첫째 문단",
+       "소윤이의 설명"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V3-1-02:v1:p3",
+     "quote": "[소윤이의 설명]",
+     "kind": "link",
+     "thought": "소윤이의 설명에서도 읽는 말을 찾아볼게. 그런 말은 안 보여."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V3-1-02:v1:p2",
+     "quote": "3254는 삼천이백오십사라고 읽어요.",
+     "kind": "condition",
+     "thought": "한쪽에만 있는지 다시 봤어. 읽는 말은 은우의 설명에만 있어."
+    },
+    {
+     "move": "express",
+     "thought": "수를 읽는 방법은 은우의 설명에만 나와요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V3-1-02:v1:q1",
@@ -5284,26 +5662,53 @@
     "meaning": "지켜야 할 약속이나 규칙"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V3-2-01:v1:p2",
-    "quote": "초록불이 깜박이는 것은 곧 빨간불로 바뀐다는 뜻이에요",
-    "kind": "target",
-    "thought": "이 문장은 신호의 뜻을 알려 주는 믿을 만한 설명이야. 뒤에 나올 쪽지와 견줄 때 기준으로 삼아야겠어."
+  "model": {
+   "question": "민재의 쪽지 ③은 앞의 설명과 같나요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "문장을 하나씩 따져 보기",
+    "when": "글에 쓴 말이 사실인지 가릴 때"
    },
-   {
-    "paragraph": "A22-G2-V3-2-01:v1:p3",
-    "quote": "② 초록불이 깜박이면 빨리 뛰어서 건너요",
-    "kind": "evidence",
-    "thought": "쪽지의 문장을 하나씩 앞의 설명과 맞대어 볼래. 같은 상황을 두고 두 글이 서로 다르게 말하는 곳이 있는지 살펴야 해."
-   },
-   {
-    "paragraph": "A22-G2-V3-2-01:v1:p1",
-    "quote": "왼쪽과 오른쪽을 살펴 차가 멈추었는지 확인해요",
-    "kind": "link",
-    "thought": "쪽지 ①의 ‘좌우를 살피고’가 이 문장과 같은 말인지 확인해 볼래. 낱말이 달라도 뜻이 같으면 맞는 내용이야."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V3-2-01:v1:p2",
+     "quote": "건널 때는 뛰지 않고 차를 보며 걸어요.",
+     "kind": "evidence",
+     "thought": "쪽지 ③은 건널 때 이야기야. 글에서 ‘건널 때는’을 찾았어.",
+     "predict": {
+      "ask": "선생님은 ③의 짝을 어디서 찾을까요?",
+      "options": [
+       "쪽지 안에서",
+       "앞의 글에서"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V3-2-01:v1:p2",
+     "quote": "운전자가 나를 잘 볼 수 있게 손을 드는 것도 좋아요.",
+     "kind": "link",
+     "thought": "③의 ‘손을 들고’도 이어 볼게. 글에도 손을 든다는 말이 있어."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V3-2-01:v1:p3",
+     "quote": "③ 건널 때는 손을 들고 차를 보며 걸어요.",
+     "kind": "condition",
+     "thought": "③을 글과 맞대어 다시 봤어. 손을 들고 차를 보며 걷는 게 같아."
+    },
+    {
+     "move": "express",
+     "thought": "쪽지 ③은 앞의 설명과 같아서 맞아요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V3-2-01:v1:q1",
@@ -5657,26 +6062,53 @@
     "meaning": "음악에서 길고 짧은 소리가 되풀이되는 흐름"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V3-2-02:v1:p1",
-    "quote": "채편은 높고 맑은 소리가 나고",
-    "kind": "target",
-    "thought": "장구 두 면의 소리가 다르다고 했어. 어느 면이 어떤 소리인지 짝지어 기억해 두면 다른 글을 살필 때 기준이 돼."
+  "model": {
+   "question": "서하의 글에서 ‘양쪽에 가죽을 대었어요.’는 사실과 같나요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "문장을 하나씩 따져 보기",
+    "when": "글에 쓴 말이 사실인지 가릴 때"
    },
-   {
-    "paragraph": "A22-G2-V3-2-02:v1:p3",
-    "quote": "오른쪽 채편은 낮고 굵은 소리가 나요",
-    "kind": "evidence",
-    "thought": "서하의 글을 1문단의 설명과 한 문장씩 맞대어 볼래. 같은 면을 두고 소리를 다르게 말한 곳이 있는지 살펴야 해."
-   },
-   {
-    "paragraph": "A22-G2-V3-2-02:v1:p2",
-    "quote": "두 면을 함께 치면 ‘덩’ 소리가 나요",
-    "kind": "link",
-    "thought": "소리 이름도 사실을 확인할 거리야. 다른 친구 글에 ‘덩’이 나오면 이 문장과 견주어 맞는지 볼래."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V3-2-02:v1:p1",
+     "quote": "양쪽에 가죽을 대어 만들어요.",
+     "kind": "evidence",
+     "thought": "서하의 글에 ‘가죽’이 나와. 첫째 문단에서 ‘가죽’을 찾았어.",
+     "predict": {
+      "ask": "선생님은 무슨 낱말을 찾을까요?",
+      "options": [
+       "‘가죽’",
+       "‘소개’"
+      ],
+      "answer": 0
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V3-2-02:v1:p3",
+     "quote": "양쪽에 가죽을 대었어요.",
+     "kind": "link",
+     "thought": "서하의 문장과 이어 볼게. ‘양쪽’과 ‘가죽’이 똑같이 나와."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V3-2-02:v1:p1",
+     "quote": "양쪽에 가죽을 대어 만들어요.",
+     "kind": "condition",
+     "thought": "두 문장을 맞대어 다시 봤어. 가죽을 댄 곳이 둘 다 양쪽이야."
+    },
+    {
+     "move": "express",
+     "thought": "‘양쪽에 가죽을 대었어요’는 첫째 문단과 같아서 맞아요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V3-2-02:v1:q1",
@@ -6035,26 +6467,53 @@
     "meaning": "꽤 무거운 느낌이 있다"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V3-3-01:v1:p1",
-    "quote": "[자료 가] 두 손에 물건을 하나씩 들어 보아요",
-    "kind": "target",
-    "thought": "자료가 두 개니까 하나씩 따로 읽고, 각각 무엇으로 견주는지 먼저 적어 둘래."
+  "model": {
+   "question": "두 자료에서 물건은 한쪽에 몇 개씩 있나요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "두 자료에서 짝 찾기",
+    "when": "두 자료의 같은 점과 다른 점을 찾을 때"
    },
-   {
-    "paragraph": "A22-G2-V3-3-01:v1:p2",
-    "quote": "아래로 내려가는 쪽이 더 무거워요",
-    "kind": "evidence",
-    "thought": "자료 가에도 ‘아래로’라는 말이 있었어. 두 자료에 비슷한 말이 나오면 같은 점일 수 있으니 표시해 두어야지."
-   },
-   {
-    "paragraph": "A22-G2-V3-3-01:v1:p1",
-    "quote": "무게가 비슷하면 어느 쪽이 무거운지 알기 어려워요",
-    "kind": "link",
-    "thought": "자료 나에도 무게가 비슷할 때 이야기가 있는지 찾아볼래. 같은 상황을 두 자료가 어떻게 다르게 말하는지 견주면 다른 점이 보여."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V3-3-01:v1:p1",
+     "quote": "두 손에 물건을 하나씩 들어 보아요.",
+     "kind": "evidence",
+     "thought": "자료 가에서 ‘하나씩’을 찾았어. 한 손에 한 개씩 드는 거야.",
+     "predict": {
+      "ask": "선생님은 다음에 어디를 볼까요?",
+      "options": [
+       "셋째 문단",
+       "자료 나"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V3-3-01:v1:p2",
+     "quote": "양팔 저울의 양쪽 접시에 물건을 하나씩 올려요.",
+     "kind": "link",
+     "thought": "자료 나와 이어 볼게. 여기에도 ‘하나씩’이 있어."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V3-3-01:v1:p2",
+     "quote": "양팔 저울의 양쪽 접시에 물건을 하나씩 올려요.",
+     "kind": "condition",
+     "thought": "두 자료가 같은지 다시 봤어. ‘물건을 하나씩’이 똑같이 나와."
+    },
+    {
+     "move": "express",
+     "thought": "두 자료 모두 한쪽에 물건이 하나씩 있어요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V3-3-01:v1:q1",
@@ -6405,26 +6864,53 @@
     "meaning": "조상의 산소에 가서 돌보고 인사하는 일"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-V3-3-02:v1:p1",
-    "quote": "설날에는 떡국을 먹어요",
-    "kind": "target",
-    "thought": "글 가에서 설날에 먹는 음식을 찾았어. 카드 나에도 먹는 음식 칸이 있으니 둘을 나란히 놓고 견주어 볼래."
+  "model": {
+   "question": "설날과 추석은 때가 어떻게 다른가요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "두 자료에서 짝 찾기",
+    "when": "두 자료의 같은 점과 다른 점을 찾을 때"
    },
-   {
-    "paragraph": "A22-G2-V3-3-02:v1:p2",
-    "quote": "먹는 음식: 송편, 햇과일",
-    "kind": "evidence",
-    "thought": "카드는 항목 이름이 앞에 있어서 찾기 쉬워. 글 가에서는 같은 내용이 문장 속에 숨어 있으니 찬찬히 읽어야 해."
-   },
-   {
-    "paragraph": "A22-G2-V3-3-02:v1:p3",
-    "quote": "무엇을 알고 싶은지에 따라 보기 편한 자료가 달라요",
-    "kind": "link",
-    "thought": "두 자료의 내용뿐 아니라 생김새도 견줄 거리야. 내가 찾고 싶은 것이 무엇인지 먼저 정하고 자료를 골라 볼래."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-V3-3-02:v1:p1",
+     "quote": "설날은 음력으로 새해 첫날이에요.",
+     "kind": "evidence",
+     "thought": "‘때’를 물었어. 글 가에서 설날이 언제인지 찾았어.",
+     "predict": {
+      "ask": "선생님은 다음에 어디를 볼까요?",
+      "options": [
+       "글 가의 끝",
+       "카드 나의 ‘때’"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-V3-3-02:v1:p2",
+     "quote": "때: 음력 8월 15일",
+     "kind": "link",
+     "thought": "카드 나의 ‘때’ 칸과 이어 볼게. 추석은 음력 8월 15일이야."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-V3-3-02:v1:p2",
+     "quote": "때: 음력 8월 15일",
+     "kind": "condition",
+     "thought": "두 날을 맞대어 다시 봤어. 새해 첫날과 8월 15일은 달라."
+    },
+    {
+     "move": "express",
+     "thought": "설날은 음력 새해 첫날이고 추석은 음력 8월 15일이에요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-V3-3-02:v1:q1",
@@ -6787,26 +7273,53 @@
     "meaning": "목적을 이루지 못하고 그냥 오가는 걸음"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-W1-01:v1:p2",
-    "quote": "무엇에 대해 쓸지, 누구에게 쓸지, 왜 쓰는지를 정해요",
-    "kind": "target",
-    "thought": "계획에서 정할 것이 세 가지라고 했어. 손가락 세 개를 펴고 하나씩 짚으며 기억해 둘래."
+  "model": {
+   "question": "수아의 계획에서 ‘쓸 것’은 무엇인가요?",
+   "skill": "직접 확인",
+   "strategy": {
+    "name": "계획 칸을 글과 이어 보기",
+    "when": "계획에 쓴 것이 알맞은지 볼 때"
    },
-   {
-    "paragraph": "A22-G2-W1-01:v1:p3",
-    "quote": "읽을 사람: 우리 가족",
-    "kind": "evidence",
-    "thought": "수아의 계획을 세 가지 물음에 하나씩 맞추어 볼 거야. 무엇, 누구, 왜가 모두 채워졌는지 확인해 봐야지."
-   },
-   {
-    "paragraph": "A22-G2-W1-01:v1:p3",
-    "quote": "꼭 넣을 내용: 날짜, 곳, 볼 수 있는 작품",
-    "kind": "link",
-    "thought": "가족이 이 글을 읽고 무엇을 해야 할지 떠올려 보면, 꼭 넣을 내용이 왜 필요한지 알 수 있어. 빠진 것은 없는지도 살펴볼래."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-W1-01:v1:p1",
+     "quote": "작은 전시회를 열기로 했어요.",
+     "kind": "evidence",
+     "thought": "계획의 ‘쓸 것’ 칸을 물었어. 먼저 글에서 우리 반이 여는 것을 찾았어.",
+     "predict": {
+      "ask": "선생님은 무슨 칸을 볼까요?",
+      "options": [
+       "‘읽을 사람’ 칸",
+       "‘쓸 것’ 칸"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-W1-01:v1:p3",
+     "quote": "쓸 것: 가을 숲 작품 전시회",
+     "kind": "link",
+     "thought": "수아의 계획과 이어 볼게. ‘쓸 것’ 칸에 그 전시회가 있어."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-W1-01:v1:p1",
+     "quote": "‘가을 숲’을 주제로",
+     "kind": "condition",
+     "thought": "‘가을 숲’도 글과 맞는지 다시 봤어. 첫째 문단에 그 말이 있어."
+    },
+    {
+     "move": "express",
+     "thought": "수아의 계획에서 쓸 것은 가을 숲 작품 전시회예요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-W1-01:v1:q1",
@@ -7153,26 +7666,53 @@
     "meaning": "길을 다닐 때 오른쪽으로 다니는 것"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-W1-02:v1:p1",
-    "quote": "그래서 복도와 계단에서는 오른쪽으로 천천히 걸어요",
-    "kind": "target",
-    "thought": "1문단은 왜 조심해야 하는지 알려 주고 있어. 알릴 내용이 무엇인지부터 정리해 두면 계획 세우기가 쉬워."
+  "model": {
+   "question": "도윤이의 계획에서 ‘쓸 것’은 무엇인가요?",
+   "skill": "직접 확인",
+   "strategy": {
+    "name": "계획 칸을 글과 이어 보기",
+    "when": "계획에 쓴 것이 알맞은지 볼 때"
    },
-   {
-    "paragraph": "A22-G2-W1-02:v1:p3",
-    "quote": "읽을 사람: 학교에 갓 들어온 1학년 동생들",
-    "kind": "evidence",
-    "thought": "읽을 사람이 동생들이라면 어떤 말로 써야 할까? 읽을 사람을 떠올리며 계획의 다른 칸도 살펴볼래."
-   },
-   {
-    "paragraph": "A22-G2-W1-02:v1:p3",
-    "quote": "쓰는 까닭: 동생들이 다치지 않게 하려고",
-    "kind": "link",
-    "thought": "쓰는 까닭과 꼭 넣을 내용이 서로 이어지는지 보면 계획이 잘 세워졌는지 알 수 있어. 하나씩 줄로 이어 볼 거야."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-W1-02:v1:p2",
+     "quote": "도윤이네 반은 복도 안전을 알리는 글을 쓰기로 했어요.",
+     "kind": "evidence",
+     "thought": "계획의 ‘쓸 것’ 칸을 물었어. 먼저 글에서 무슨 글을 쓰는지 찾았어.",
+     "predict": {
+      "ask": "선생님은 글에서 무엇을 찾을까요?",
+      "options": [
+       "무슨 글을 쓰는지",
+       "누가 글을 읽는지"
+      ],
+      "answer": 0
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-W1-02:v1:p3",
+     "quote": "쓸 것: 복도와 계단에서 안전하게 다니는 방법",
+     "kind": "link",
+     "thought": "도윤이의 계획과 이어 볼게. ‘쓸 것’ 칸에도 ‘안전’이 나와."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-W1-02:v1:p3",
+     "quote": "쓸 것: 복도와 계단에서 안전하게 다니는 방법",
+     "kind": "condition",
+     "thought": "‘쓸 것’ 칸을 끝까지 다시 읽었어. 복도와 계단이 다 들어 있어."
+    },
+    {
+     "move": "express",
+     "thought": "도윤이의 계획에서 쓸 것은 복도와 계단에서 안전하게 다니는 방법이에요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-W1-02:v1:q1",
@@ -7524,26 +8064,53 @@
     "meaning": "어떤 모양을 그대로 따라 그리거나 만들다"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-W2-01:v1:p1",
-    "quote": "원에는 곧은 선이 없고 굽은 선만 있어요",
-    "kind": "target",
-    "thought": "원을 소개하려면 원이 어떻게 생겼는지부터 알아야 해. 생김새를 말하는 낱말을 찾아 동그라미를 쳐 둘래."
+  "model": {
+   "question": "하준이가 적은 ‘동그랗다’는 원에 맞는 말인가요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "쓸 내용에 하나씩 묻기",
+    "when": "글에 쓸 내용을 고르거나 나눌 때"
    },
-   {
-    "paragraph": "A22-G2-W2-01:v1:p2",
-    "quote": "벽시계의 테두리, 동전, 접시",
-    "kind": "evidence",
-    "thought": "하준이는 주변에서 직접 찾아 적었네. 나도 교실을 둘러보며 같은 모양을 찾으면 쓸 거리가 늘어날 거야."
-   },
-   {
-    "paragraph": "A22-G2-W2-01:v1:p3",
-    "quote": "두 칸으로 나누어 정리했어요",
-    "kind": "link",
-    "thought": "모은 것을 칸으로 나누면 물건과 낱말이 섞이지 않아. 새로 찾은 것이 어느 칸에 들어갈지 따져 보며 넣어 볼래."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-W2-01:v1:p1",
+     "quote": "원은 동그란 모양이에요.",
+     "kind": "evidence",
+     "thought": "‘동그랗다’가 원에 맞는지 물어볼게. 원을 알려 준 문장을 찾았어.",
+     "predict": {
+      "ask": "선생님은 어디를 볼까요?",
+      "options": [
+       "하준이의 공책만",
+       "원을 알려 준 문장"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-W2-01:v1:p3",
+     "quote": "‘동그랗다’",
+     "kind": "link",
+     "thought": "글의 ‘동그란’과 이어 볼게. ‘동그랗다’와 같은 모양을 말해."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-W2-01:v1:p1",
+     "quote": "원은 동그란 모양이에요.",
+     "kind": "condition",
+     "thought": "원을 말한 문장이 맞는지 다시 볼게. ‘원은’으로 시작해."
+    },
+    {
+     "move": "express",
+     "thought": "‘동그랗다’는 글에서 원을 알려 준 말과 같아서 맞는 말이에요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-W2-01:v1:q1",
@@ -7900,26 +8467,53 @@
     "meaning": "어떤 내용을 알게 된 곳"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-W2-02:v1:p2",
-    "quote": "먼저 책에서 하회탈 사진을 보며",
-    "kind": "target",
-    "thought": "지안이는 내용을 어디에서 모았는지부터 살펴볼래. 모은 곳이 여러 군데면 쓸 거리도 다양해질 거야."
+  "model": {
+   "question": "지안이가 적은 ‘초승달 같은 눈’은 어느 칸에 들어가나요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "쓸 내용에 하나씩 묻기",
+    "when": "글에 쓸 내용을 고르거나 나눌 때"
    },
-   {
-    "paragraph": "A22-G2-W2-02:v1:p2",
-    "quote": "‘웃는 얼굴’, ‘초승달 같은 눈’, ‘나무로 만듦’",
-    "kind": "evidence",
-    "thought": "적은 것을 보니 생김새도 있고 재료도 있네. 섞여 있는 것들을 성질이 같은 것끼리 묶으면 쓰기 편하겠어."
-   },
-   {
-    "paragraph": "A22-G2-W2-02:v1:p3",
-    "quote": "세 칸에 나누어 정리했어요",
-    "kind": "link",
-    "thought": "앞에서 묶어 본 것과 지안이의 세 칸을 견주어 볼래. 내가 모은 낱말 하나하나가 어느 칸에 들어갈지 따져 보는 거야."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-W2-02:v1:p2",
+     "quote": "‘초승달 같은 눈’",
+     "kind": "target",
+     "thought": "‘초승달 같은 눈’에 물어볼게. 탈의 무엇을 말할까?",
+     "predict": {
+      "ask": "선생님은 무엇을 물어볼까요?",
+      "options": [
+       "탈의 무엇을 말하나",
+       "글자가 몇 개인가"
+      ],
+      "answer": 0
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-W2-02:v1:p3",
+     "quote": "지안이는 모은 내용을 ‘생김새’, ‘만든 재료’, ‘특별한 점’ 세 칸에 나누어 정리했어요.",
+     "kind": "link",
+     "thought": "눈은 탈의 얼굴 모양이야. 칸 이름과 이어 보니 ‘생김새’야."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-W2-02:v1:p3",
+     "quote": "‘생김새’",
+     "kind": "condition",
+     "thought": "칸이 맞는지 다시 볼게. 눈이 어떻게 생겼는지 말하니 맞아."
+    },
+    {
+     "move": "express",
+     "thought": "‘초승달 같은 눈’은 탈의 모양이라서 ‘생김새’ 칸에 들어가요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-W2-02:v1:q1",
@@ -8280,26 +8874,53 @@
     "meaning": "여러 수를 모두 더한 수"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-W3-01:v1:p2",
-    "quote": "먼저 무엇을 조사할지 정하고",
-    "kind": "target",
-    "thought": "2문단에 차례를 알려 주는 말이 여럿 있어. ‘먼저’부터 ‘마지막으로’까지 번호를 붙이며 읽어 볼래."
+  "model": {
+   "question": "예린이의 카드 ㉢은 몇 번째에 놓아야 하나요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "이어 주는 말로 차례 찾기",
+    "when": "할 일을 차례대로 놓을 때"
    },
-   {
-    "paragraph": "A22-G2-W3-01:v1:p3",
-    "quote": "㉠ 종류마다 몇 명인지 센다",
-    "kind": "evidence",
-    "thought": "예린이의 카드는 섞여 있어. 카드마다 2문단의 몇 번째 일과 같은지 짝지어 보면 차례를 정할 수 있어."
-   },
-   {
-    "paragraph": "A22-G2-W3-01:v1:p2",
-    "quote": "그다음에 종류마다 몇 명인지 세어요",
-    "kind": "link",
-    "thought": "세는 일은 나누는 일 다음이야. 나누지 않고 셀 수 있을지 머릿속으로 해 보면 왜 이 차례인지 알 수 있어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-W3-01:v1:p2",
+     "quote": "마지막으로 표에 과일 이름과 사람 수를 써넣고, 합계도 써요.",
+     "kind": "evidence",
+     "thought": "카드 ㉢은 ‘표에 써넣는다’야. 글에서 ‘써넣고’가 있는 문장을 찾았어.",
+     "predict": {
+      "ask": "선생님은 글에서 무엇을 찾을까요?",
+      "options": [
+       "가장 긴 문장",
+       "카드와 같은 일"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-W3-01:v1:p3",
+     "quote": "㉢ 표에 써넣는다.",
+     "kind": "link",
+     "thought": "문장 앞에 ‘마지막으로’가 있어. 카드 ㉢과 이어 보니 맨 끝 일이야."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-W3-01:v1:p3",
+     "quote": "[예린이의 카드]",
+     "kind": "condition",
+     "thought": "넷째가 맞는지 카드를 세어 봤어. 네 장이니 맨 끝은 넷째야."
+    },
+    {
+     "move": "express",
+     "thought": "카드 ㉢은 ‘마지막으로’ 하는 일이라서 넷째에 놓아요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-W3-01:v1:q1",
@@ -8650,26 +9271,53 @@
     "meaning": "차례대로 나아가는 하나하나의 과정"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-W3-02:v1:p2",
-    "quote": "먼저 두 편으로 나누어",
-    "kind": "target",
-    "thought": "놀이 방법에서 ‘먼저’가 나오면 거기가 출발점이야. 이어 주는 말을 따라가며 할 일에 번호를 붙여 볼래."
+  "model": {
+   "question": "비석치기에서 맨 끝에 하는 일은 무엇인가요?",
+   "skill": "직접 확인",
+   "strategy": {
+    "name": "이어 주는 말로 차례 찾기",
+    "when": "할 일을 차례대로 놓을 때"
    },
-   {
-    "paragraph": "A22-G2-W3-02:v1:p3",
-    "quote": "메모가 섞여 버렸어요",
-    "kind": "evidence",
-    "thought": "섞인 메모를 바로잡으려면 2문단의 차례를 기준으로 삼으면 돼. 메모마다 2문단의 어느 일과 같은지 찾아볼래."
-   },
-   {
-    "paragraph": "A22-G2-W3-02:v1:p2",
-    "quote": "마지막으로 비석을 모두 쓰러뜨리면",
-    "kind": "link",
-    "thought": "끝에 오는 일은 앞의 일이 다 끝나야 할 수 있어. 비석이 서 있어야 맞힐 수 있으니 세우는 일이 맞히는 일보다 앞이겠지."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-W3-02:v1:p2",
+     "quote": "마지막으로",
+     "kind": "target",
+     "thought": "‘맨 끝’에 하는 일을 물었어. 끝을 알려 주는 ‘마지막으로’를 찾았어.",
+     "predict": {
+      "ask": "선생님은 무슨 말을 찾을까요?",
+      "options": [
+       "‘먼저’",
+       "‘마지막으로’"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-W3-02:v1:p2",
+     "quote": "비석을 모두 쓰러뜨리면 다음 단계로 넘어가요.",
+     "kind": "link",
+     "thought": "‘마지막으로’ 뒤를 이어 읽을게. 다음 단계로 넘어간대."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-W3-02:v1:p2",
+     "quote": "마지막으로 비석을 모두 쓰러뜨리면 다음 단계로 넘어가요.",
+     "kind": "condition",
+     "thought": "뒤에 다른 일이 더 없는지 다시 봤어. 여기서 문단이 끝나."
+    },
+    {
+     "move": "express",
+     "thought": "맨 끝에는 비석을 모두 쓰러뜨리면 다음 단계로 넘어가요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-W3-02:v1:q1",
@@ -9024,26 +9672,53 @@
     "meaning": "고개를 가볍게 숙여 하는 인사"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-W4-01:v1:p1",
-    "quote": "인사는 만나거나 헤어질 때 서로 마음을 나누는 말과 몸짓이에요",
-    "kind": "target",
-    "thought": "첫 문장이 ‘인사는 ~이에요’ 꼴로 뜻을 밝혀 주었어. 설명하는 문장이 어떻게 시작하는지 눈여겨볼래."
+  "model": {
+   "question": "목례 문장에서 ‘언제’ 하는지 알려 주는 말은 무엇인가요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "쓰는 방법과 글 맞추어 보기",
+    "when": "글을 알맞게 썼는지 볼 때"
    },
-   {
-    "paragraph": "A22-G2-W4-01:v1:p2",
-    "quote": "웃어른께는 허리를 굽히며 고개를 숙여 인사해요",
-    "kind": "evidence",
-    "thought": "이 문장은 누구에게, 어떻게 하는지가 다 들어 있어. 내가 쓸 문장에도 이런 내용이 들어갔는지 견주어 볼 거야."
-   },
-   {
-    "paragraph": "A22-G2-W4-01:v1:p3",
-    "quote": "언제, 어떻게 하는지를 자세히 써요",
-    "kind": "link",
-    "thought": "목례 예시 문장을 보니 첫 문장은 무엇인지, 둘째 문장은 언제 하는지를 말해. 문장마다 맡은 일을 나누어 쓰면 되겠어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-W4-01:v1:p3",
+     "quote": "그리고 언제, 어떻게 하는지를 자세히 써요.",
+     "kind": "evidence",
+     "thought": "쓰는 방법에서 ‘언제’를 찾았어. 목례 문장에도 있는지 볼게.",
+     "predict": {
+      "ask": "선생님은 무슨 말을 찾을까요?",
+      "options": [
+       "‘때’가 들어간 말",
+       "‘인사’가 들어간 말"
+      ],
+      "answer": 0
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-W4-01:v1:p3",
+     "quote": "복도에서 선생님을 여러 번 마주칠 때 해요.",
+     "kind": "link",
+     "thought": "‘때’가 들어 있는 말과 이어 볼게. ‘마주칠 때’가 ‘언제’야."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-W4-01:v1:p3",
+     "quote": "목례는 고개만 가볍게 숙여 하는 인사예요.",
+     "kind": "condition",
+     "thought": "앞 문장도 맞는지 다시 볼게. ‘때’가 없어서 ‘언제’가 아니야."
+    },
+    {
+     "move": "express",
+     "thought": "‘복도에서 선생님을 여러 번 마주칠 때’가 언제 하는지 알려 줘요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-W4-01:v1:q1",
@@ -9393,26 +10068,53 @@
     "meaning": "밤 12시부터 낮 12시까지"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-W4-02:v1:p1",
-    "quote": "시계 한 바퀴에는 작은 눈금이 60칸 있어요",
-    "kind": "target",
-    "thought": "눈금 한 칸이 1분이라고 했으니 60칸이면 몇 분일지 따져 볼 수 있어. 숫자가 나오면 앞 문장과 이어서 계산해 볼래."
+  "model": {
+   "question": "1분을 설명한 문장에는 바늘이 움직이는 모습이 들어 있나요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "쓰는 방법과 글 맞추어 보기",
+    "when": "글을 알맞게 썼는지 볼 때"
    },
-   {
-    "paragraph": "A22-G2-W4-02:v1:p2",
-    "quote": "짧은바늘은 숫자 한 칸만큼 움직여요",
-    "kind": "evidence",
-    "thought": "긴바늘과 짧은바늘이 함께 움직이네. 두 바늘이 각각 얼마나 움직였는지 나란히 적어 두면 헷갈리지 않아."
-   },
-   {
-    "paragraph": "A22-G2-W4-02:v1:p3",
-    "quote": "까닭을 함께 쓰면 더 잘 이해할 수 있어요",
-    "kind": "link",
-    "thought": "내가 설명하는 문장을 쓸 때도 ‘왜 그럴까?’에 답하는 말을 붙여 볼래. 바늘의 움직임이 그 까닭이 될 수 있어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-W4-02:v1:p1",
+     "quote": "시계의 긴바늘이 작은 눈금 한 칸을 가는 데 걸리는 시간은 1분이에요.",
+     "kind": "target",
+     "thought": "1분을 설명한 문장을 찾았어. 바늘이 움직이는 말이 있는지 볼게.",
+     "predict": {
+      "ask": "선생님은 문장에서 무엇을 찾을까요?",
+      "options": [
+       "가장 큰 숫자",
+       "바늘이 움직이는 말"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-W4-02:v1:p3",
+     "quote": "시간을 설명하는 문장을 쓸 때는 바늘이 어떻게 움직이는지를 함께 써요.",
+     "kind": "link",
+     "thought": "쓰는 방법과 이어 볼게. 바늘이 움직이는 모습을 함께 쓴대."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-W4-02:v1:p1",
+     "quote": "긴바늘이 작은 눈금 한 칸을 가는",
+     "kind": "condition",
+     "thought": "움직이는 말이 맞는지 다시 볼게. ‘한 칸을 가는’이 바늘이 움직이는 말이야."
+    },
+    {
+     "move": "express",
+     "thought": "1분을 설명한 문장에는 긴바늘이 한 칸을 가는 모습이 들어 있어요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-W4-02:v1:q1",
@@ -9766,26 +10468,53 @@
     "meaning": "어떤 일을 이루려고 힘을 들여 애씀"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-W5-01:v1:p2",
-    "quote": "소리 내어 읽으며 고쳐 써요",
-    "kind": "target",
-    "thought": "고쳐 쓸 때 살필 것이 세 가지 나와. 마침표, 소리 나는 대로 쓴 낱말, 내용을 손가락으로 하나씩 꼽아 둘래."
+  "model": {
+   "question": "‘우리 모두 물을 아껴 써요.’ 끝의 마침표는 맞게 썼나요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "살필 것을 하나씩 따져 보기",
+    "when": "쓴 글에서 고칠 곳을 찾을 때"
    },
-   {
-    "paragraph": "A22-G2-W5-01:v1:p3",
-    "quote": "물은 우리 생활에 꼭 필요해요 이를 닦을 때",
-    "kind": "evidence",
-    "thought": "소리 내어 읽어 보니 어디서 쉬어야 할지 모르겠어. 쉬고 싶은 곳에 문장 부호가 빠지지 않았는지 살펴봐야지."
-   },
-   {
-    "paragraph": "A22-G2-W5-01:v1:p1",
-    "quote": "그래서 물을 아껴 써야 해요",
-    "kind": "link",
-    "thought": "1문단이 말하는 생각이 이거야. 지호의 글 문장들이 이 생각과 맞는지 하나씩 맞대어 보면 내용에서 고칠 곳도 찾을 수 있어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-W5-01:v1:p2",
+     "quote": "문장 끝에 마침표가 있는지 살펴요.",
+     "kind": "evidence",
+     "thought": "살필 것에서 마침표를 골랐어. 문장이 끝나는 곳을 볼 거야.",
+     "predict": {
+      "ask": "선생님은 문장의 어디를 볼까요?",
+      "options": [
+       "문장의 처음",
+       "문장의 끝"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-W5-01:v1:p3",
+     "quote": "우리 모두 물을 아껴 써요.",
+     "kind": "link",
+     "thought": "이 문장과 이어 볼게. ‘아껴 써요’ 뒤에 점이 찍혀 있어."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-W5-01:v1:p3",
+     "quote": "우리 모두 물을 아껴 써요.",
+     "kind": "condition",
+     "thought": "말이 정말 끝났는지 따져 볼게. 뒤에 이어지는 말이 없어."
+    },
+    {
+     "move": "express",
+     "thought": "말이 끝난 곳에 마침표가 있어서 그대로 두어요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-W5-01:v1:q1",
@@ -10140,26 +10869,53 @@
     "meaning": "차례대로 나아가는 하나하나의 과정"
    }
   ],
-  "model": [
-   {
-    "paragraph": "A22-G2-W5-02:v1:p2",
-    "quote": "묻는 문장 끝에 물음표를 붙였는지 살펴요",
-    "kind": "target",
-    "thought": "고쳐 쓸 때 볼 것이 세 가지야. 서진이의 글을 한 번에 다 보지 말고, 한 가지씩 정해서 여러 번 읽어 볼래."
+  "model": {
+   "question": "‘함께 해 봐요.’ 끝의 마침표는 맞게 썼나요?",
+   "skill": "정보 연결",
+   "strategy": {
+    "name": "살필 것을 하나씩 따져 보기",
+    "when": "쓴 글에서 고칠 곳을 찾을 때"
    },
-   {
-    "paragraph": "A22-G2-W5-02:v1:p3",
-    "quote": "여러분은 공기놀이를 해 본 적이 있나요",
-    "kind": "evidence",
-    "thought": "이 문장은 친구들에게 묻고 있어. 묻는 문장인데 끝에 무슨 부호가 붙었는지 확인해 봐야겠어."
-   },
-   {
-    "paragraph": "A22-G2-W5-02:v1:p1",
-    "quote": "공깃돌 다섯 개로 하는 우리나라 놀이예요",
-    "kind": "link",
-    "thought": "1문단이 사실을 알려 주는 기준이야. 서진이의 글에 나온 수를 이 문장과 맞대어 보면 사실과 다른 곳을 찾을 수 있어."
-   }
-  ],
+   "steps": [
+    {
+     "move": "notice",
+     "paragraph": "A22-G2-W5-02:v1:p2",
+     "quote": "묻는 문장 끝에 물음표를 붙였는지 살펴요.",
+     "kind": "evidence",
+     "thought": "살필 것에서 물음표를 골랐어. 묻는 문장인지부터 볼 거야.",
+     "predict": {
+      "ask": "선생님은 무엇부터 볼까요?",
+      "options": [
+       "묻는 문장인지",
+       "글자가 예쁜지"
+      ],
+      "answer": 0
+     }
+    },
+    {
+     "move": "connect",
+     "paragraph": "A22-G2-W5-02:v1:p3",
+     "quote": "재미있는 놀이니까 함께 해 봐요.",
+     "kind": "link",
+     "thought": "이 문장과 이어 볼게. 같이 놀자고 하는 말이야."
+    },
+    {
+     "move": "judge",
+     "paragraph": "A22-G2-W5-02:v1:p3",
+     "quote": "재미있는 놀이니까 함께 해 봐요.",
+     "kind": "condition",
+     "thought": "묻는 말인지 따져 볼게. 대답을 바라는 말이 아니야."
+    },
+    {
+     "move": "express",
+     "thought": "묻는 문장이 아니라서 마침표를 그대로 두어요."
+    }
+   ]
+  },
+  "modelRevision": {
+   "plan": "THINKING_PROCESS_REDESIGN_PLAN_2026-12-18",
+   "state": "draft"
+  },
   "questions": [
    {
     "id": "A22-G2-W5-02:v1:q1",
