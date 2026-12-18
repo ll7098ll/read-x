@@ -4,9 +4,12 @@ import { JOURNEY_GOAL, JOURNEY_SLOT } from "../data/learningJourney";
 import { findLesson } from "../data/lessonCatalog";
 import { progressiveLessonAtLevel, progressivePassage, type ProgressiveLesson } from "../data/progressiveReading";
 import { thinkingLadder, type ReadingLevel } from "../data/readingPolicy";
+import { thinkingLessonName } from "../../shared/thinking-process.mjs";
 import type { ProgressiveRun } from "../services/progressiveReading";
 import { useCoursewareStore } from "../store/useCoursewareStore";
 import { useLearningJourney } from "../store/useLearningJourney";
+import { methodLessons } from "../data/methodLessons";
+import { methodDrafts } from "../services/methodLesson";
 import { useReadingWorkspace } from "../store/useReadingWorkspace";
 import { coverFor, type ObjectKey, type Subject } from "../ui/art";
 
@@ -149,7 +152,10 @@ export type MyDraft = { key: string; title: string; text: string; slotId?: strin
 export function useMyDrafts() {
   const responseDrafts = useCoursewareStore(s => s.responseDrafts);
   const attempts = useLearningJourney(s => s.attempts);
-  return useMemo(() => [
+  const sessions = useReadingWorkspace(s => s.sessions);
+  // 생각 과정 수업의 돌아보기에 쓴 '내 말로 정리'는 방법 수업의 저장 칸에 있다.
+  const fromMethod = useMemo(() => methodDrafts(sessions, methodLessons).map((d): MyDraft => ({ key: d.key, title: `${thinkingLessonName} · ${d.title}`, text: d.text })), [sessions]);
+  const fromSlots = useMemo(() => [
     ...Object.entries(responseDrafts),
     ...attempts.filter(a => a.writing.trim()).map(a => [`${JOURNEY_SLOT}:journey-${a.id}`, a.writing] as [string, string]),
   ].filter(([, text]) => text.trim()).map(([key, text]): MyDraft => {
@@ -160,4 +166,5 @@ export function useMyDrafts() {
       title: key.includes(":journey-") ? JOURNEY_GOAL : lesson && "real_csat_test" in lesson ? lesson.real_csat_test.passage_title : "나의 생각 연습",
     };
   }), [responseDrafts, attempts]);
+  return useMemo(() => [...fromSlots, ...fromMethod], [fromSlots, fromMethod]);
 }

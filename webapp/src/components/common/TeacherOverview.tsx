@@ -5,6 +5,8 @@ import { CellMap, CourseStairs, DotRow, FourWayBar, FractionBars, OptionSpread, 
 import { ratioText, rubricCriteria, rubricMax } from '../../../shared/report-metrics.mjs';
 import { skillOrder, skillLabels, skillCourseNames } from '../../../shared/taxonomy.mjs';
 import { learningPath, teacherReviewPath } from '../../services/examNavigation';
+import { moveRecordName } from '../../../shared/thinking-process.mjs';
+import { MoveCells } from './MoveRecord';
 
 /**
  * 교사 대시보드 구역(2026-12-16 계획 6-2). 질문 순서대로 놓는다:
@@ -69,6 +71,11 @@ export function TeacherOverview({ data, records }: { data: any; records: any[] }
         <FourWayBar title="혼자 / 도움 뒤" value={t.help} />
       </Card>
     </section>
+
+    {t.moves && <Card title={moveRecordName}>
+      <MoveCells summary={t.moves} audience="teacher" period="조회 기간에 제출한 읽기 수업의" empty="조회 기간에 제출한 읽기 수업이 없습니다." />
+      {t.process && <p className="ac-quiet">시범 다시 봄 {t.process.modelReview}번 · 스스로 점검 뒤 고쳐 씀 {t.process.revisedAfterSelfCheck}개. 두 수는 점수에 넣지 않습니다.</p>}
+    </Card>}
 
     <Card title="주차별 흐름">
       <p className="ac-quiet">제출과 첫 근거는 배정한 주, 혼자 해낸 확인은 제출한 주로 셉니다. 글이 매주 달라 오르내림을 실력 변화로 단정하지 않습니다.</p>

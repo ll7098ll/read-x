@@ -16,6 +16,7 @@
 - [Read X 메인페이지 계획](<MAIN_PAGE_INTRO_PLAN_2026-12-10.md>) — `docs/MAIN_PAGE_INTRO_PLAN_2026-12-10.md`
 - [글·에셋 추가 계획](<CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md>) — `docs/CONTENT_AND_ASSET_EXPANSION_PLAN_2026-12-10.md`
 - [지문·문항 전체 검수와 보완·수정 계획](<PASSAGE_ITEM_AUDIT_AND_REVISION_PLAN_2026-12-10.md>) — `docs/PASSAGE_ITEM_AUDIT_AND_REVISION_PLAN_2026-12-10.md`
+- [생각 과정(생각 시범·따라 하기) 설계 점검과 수정 계획 (2026-12-18)](<THINKING_PROCESS_REDESIGN_PLAN_2026-12-18.md>) — `docs/THINKING_PROCESS_REDESIGN_PLAN_2026-12-18.md`
 - [글·문항 추가 계획 (2026-12-14)](<PASSAGE_ITEM_ADDITION_PLAN_2026-12-14.md>) — `docs/PASSAGE_ITEM_ADDITION_PLAN_2026-12-14.md`
 - [추가 정규 수업 글 (목표당 3편, 150편)](<../data/curriculum_2022/additions/README.md>) — `data/curriculum_2022/additions/README.md`
 - [확인용 새 글 (독립 확인 B · 전이 확인 C)](<../data/curriculum_2022/check_passages/README.md>) — `data/curriculum_2022/check_passages/README.md`

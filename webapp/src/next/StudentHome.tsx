@@ -6,8 +6,9 @@ import { openSlot, useAssignedWork, useGradeLessons, useMyRecord, type AssignedT
 import { LessonTile, TaskRows } from "./parts";
 import { useTeacherFeedback } from "./StudentPages";
 import "./home.css";
+import { lessonStageLabels } from "../../shared/thinking-process.mjs";
 
-const stageNames = ["시범 보기", "같이 해보기", "스스로"];
+const stageNames = lessonStageLabels;
 const stagesOf = (card: LessonCard) => stageNames.map((label, i) => ({
   label, state: (card.stage > i ? "done" : card.stage === i && card.state === "doing" ? "now" : "todo") as StageState,
 }));

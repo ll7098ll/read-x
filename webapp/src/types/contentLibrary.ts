@@ -1,5 +1,6 @@
 /** Literacy goals describe what the learner does; curriculum concepts supply the topic. */
-export type ThinkingStage = 'notice' | 'connect' | 'judge' | 'express';
+/** 생각의 네 걸음. 이름과 차례는 shared/thinking-process.mjs에 있다. */
+export type ThinkingStage = import('../../shared/thinking-process.mjs').ThinkingMove;
 export type SupportLevel = 'modelled' | 'guided' | 'prompted' | 'independent';
 export type ReviewState = 'needs_review' | 'approved';
 

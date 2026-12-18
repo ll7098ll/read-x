@@ -10,7 +10,12 @@ import { StudentEvidenceReflection } from './StudentEvidenceReflection';
 import type { ProgressiveRun } from '../../services/progressiveReading';
 import type { ReadingLevel } from '../../data/readingPolicy';
 import { draftStore } from '../../services/draftCache';
-import { ProgressiveLessonView } from './ProgressiveReadingStudio';
+import { ProgressiveLessonView, SelfCheckLine } from './ProgressiveReadingStudio';
+import { MoveCells, MoveLine } from '../common/MoveRecord';
+import { RubricInput, blankRubric, rubricReady } from '../common/RubricInput';
+import { modelParticipation, moveRecord, moveSummary, moveSummaryForParent, processCounts } from '../../../shared/move-record.mjs';
+import { thinkingModel } from '../../../shared/thinking-model.mjs';
+import { moveRecordName, reviewLabel, reviewOutcomeLabels } from '../../../shared/thinking-process.mjs';
 import { PlacementJourney } from './PlacementJourney';
 import { CalibrationApplicationPanel } from '../teacher/CalibrationApplicationPanel';
 import { PilotWorkspace } from '../teacher/PilotWorkspace';
@@ -474,7 +479,7 @@ function GuardianReadingReport({initial,user,onUnavailable}:{
   return show?<LearningReport detail={record} user={user}/>:<Busy label="읽기 기록의 공개 상태를 확인하고 있어요."/>;
 }
 
-function LearningReport({ detail: d, user, busy, onReview, onRevoke, onChooseAnother }: any) {
+export function LearningReport({ detail: d, user, busy, onReview, onRevoke, onChooseAnother }: any) {
   const [reviews, setReviews] = useState(d.reviews || {}), [note, setNote] = useState(d.note || '');
   const reportRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -489,7 +494,7 @@ function LearningReport({ detail: d, user, busy, onReview, onRevoke, onChooseAno
     window.addEventListener('afterprint', restore);
     return () => { window.removeEventListener('beforeprint', expandForPrint); window.removeEventListener('afterprint', restore); restore(); };
   }, []);
-  const teacher = user.role === 'teacher', submitted = ['submitted','reviewed'].includes(d.status);
+  const teacher = user.role === 'teacher', parent = user.role === 'parent', submitted = ['submitted','reviewed'].includes(d.status);
   const guideFor = (id: string): ProgressiveLesson['questions'][number] | undefined =>
     [...(d.lesson?.questions || []), ...Object.values(d.lesson?.levelQuestions || {}).flat() as any[]].find(q => q.id === id);
   const fallbackPassage = progressivePassage(d.lesson, d.assignment.level);
@@ -498,8 +503,23 @@ function LearningReport({ detail: d, user, busy, onReview, onRevoke, onChooseAno
     const review = reviews[row.questionId];
     return Boolean(review?.outcome && review.note?.trim());
   }).length;
+  // 설명 4기준은 선택이다. 네 기준을 다 매겼을 때만 보내고, 매기다 만 점수가 있으면 저장을 막는다.
+  const rubricOf = (id: string) => (Array.isArray(reviews[id]?.rubric) ? reviews[id].rubric : blankRubric());
+  const rubricPartial = (review: any) => Array.isArray(review?.rubric) && review.rubric.some((v: unknown) => v != null) && !rubricReady(review.rubric);
+  // 4기준 칸을 열었다가 모두 비운 질문은 손대지 않은 것으로 본다.
+  const untouched = (review: any) => !review?.outcome && !review?.note?.trim() && !(Array.isArray(review?.rubric) && review.rubric.some((v: unknown) => v != null));
   const incompleteEdits = Object.values(reviews).some((review: any) =>
-    !(review?.outcome && review.note?.trim()));
+    !untouched(review) && (!(review?.outcome && review.note?.trim()) || rubricPartial(review)));
+  const outgoing = () => Object.fromEntries(Object.entries(reviews).filter(([, review]) => !untouched(review)).map(([id, review]: [string, any]) => {
+    const { rubric, ...rest } = review;
+    return [id, Array.isArray(rubric) && rubricReady(rubric) ? { ...rest, rubric } : rest];
+  }));
+  // 걸음별 기록: 저장된 제출·스스로 점검·교사 검토를 학생·학부모 화면과 같은 규칙으로 읽는다.
+  const moves = rows.map((row: any) => moveRecord({ submissions: row.submissions, selfChecks: row.selfChecks, review: row.review }));
+  const moveCells = moveSummary(moves);
+  const model = d.lesson?.model ? modelParticipation(d.run, thinkingModel(d.lesson.model), d.lesson.grade) : null;
+  const modelLine = model && [model.seen ? '시범을 끝까지 봄' : '시범을 보는 중', model.predictTotal ? `예상하기 ${model.predicted}/${model.predictTotal}` : '',
+    model.echoed === null ? '' : `따라 하기 ${model.echoed ? '함' : '안 함'}`, `시범 다시 봄 ${model.reviews}번`].filter(Boolean).join(' · ');
   const canPublish = completeReviews === rows.length && Boolean(note.trim());
   const firstPending = d.report.rows.find(row => !row.review && row.submissions.length);
   const firstAnswer = d.report.rows.find(row => row.submissions.length);
@@ -512,25 +532,35 @@ function LearningReport({ detail: d, user, busy, onReview, onRevoke, onChooseAno
       </nav>}/>
     {d.status==='stopped'&&<Notice tone="warn" role="status">재배치 전 작성하던 기록입니다. 응답을 보존하고 현재 계획에서 새로 시작합니다.</Notice>}
     <p className="ln-quiet">처음 답·도움·수정 답을 함께 확인합니다. 같은 글의 연습을 새 글 독립 수행으로 집계하지 않습니다.</p>
+    <Card title={moveRecordName}>
+      <MoveCells summary={parent ? moveSummaryForParent(moveCells) : moveCells} audience={user.role} grade={d.lesson.grade} period="이 수업에서 걸음마다 해 본" empty="아직 낸 답이 없어요." />
+      {teacher && <p className="ln-quiet">{modelLine}{modelLine ? ' · ' : ''}스스로 점검 뒤 고쳐 씀 {processCounts({ records: moves }).revisedAfterSelfCheck}개. 이 수들은 점수에 넣지 않습니다.</p>}
+    </Card>
     {!teacher && <Card className="ln-feedback">
       {studentWords && <div><Sub as="h3">{user.role === 'parent' ? '아이가 쓴 글' : d.writing ? '내 말로 설명한 글' : '내가 쓴 설명'}</Sub><blockquote className="ln-quote">{studentWords}</blockquote></div>}
       <div><Sub as="h3">선생님의 종합 의견</Sub><p className="ln-teacher-note">{d.note || '선생님이 검토하면 피드백이 표시됩니다.'}</p></div>
     </Card>}
     {d.report.rows.map((row,index) => <Disclosure className="ln-record" open={(teacher && row.questionId === (firstPending || firstAnswer)?.questionId) || undefined} key={row.questionId}
       summary={<span className="ln-record__title"><span className="num">{String(index+1).padStart(2,'0')}</span><b>{row.skill}</b></span>}
-      aside={<Chip tone={row.review?'ok':undefined}>{row.review?'피드백 있음':'설명 검토 전'}</Chip>}>
+      aside={<Chip tone={row.review?(row.review.outcome==='success'?'ok':'warn'):undefined}>{reviewLabel(row.review)}</Chip>}>
       <h3 className="ln-record__prompt">{row.prompt}</h3>
+      {!parent && <MoveLine record={moves[index]} grade={d.lesson.grade} teacher={teacher}/>}
       {row.submissions.map((s,i) => <article className="ln-sub" key={s.id}>
         <p className="ln-sub__head"><b>{i === 0 ? '첫 응답' : `${i}번째 수정`} · 도움 {s.hintLevel}단계</b></p>
-        <p className="ln-quiet">선택 답: {s.choice === null ? '서술 응답' : s.choice+1} · 선택 확인: {s.choiceMatch === null ? '교사 검토 대상' : s.choiceMatch ? '맞음' : '다시 확인'} · 필요 근거 {s.evidenceMatch ? '포함' : '추가 확인'}</p>
+        <p className="ln-quiet">선택 답: {s.choice === null ? '서술 응답' : s.choice+1} · 선택 확인: {s.choiceMatch === null ? '교사 검토 대상' : s.choiceMatch ? '맞음' : '다시 확인'} · {s.evidenceGiven ? '근거 문단은 선생님이 짚어 줌' : `필요 근거 ${s.evidenceMatch ? '포함' : '추가 확인'}`}</p>
         <StudentEvidenceReflection submission={s} fallbackPassage={fallbackPassage} reader={user.role}/>
+        {!parent && <SelfCheckLine check={row.selfChecks?.[s.id]} revised={i < row.submissions.length - 1} grade={d.lesson.grade}/>}
         {s.annotations?.map(a => <p key={a.id} className="ln-quiet">생각 표시: {a.quote} · {a.note}</p>)}
       </article>)}
       {teacher && guideFor(row.questionId)?.rubric?.length ? <Disclosure summary="예시 답과 채점 기준"><div className="ln-review"><p>{guideFor(row.questionId)!.explanation}</p><RubricList question={guideFor(row.questionId)}/></div></Disclosure> : null}
       {teacher && submitted ? <div className="ui-form__row ln-record__review">
-        <Field label="설명과 근거 판단"><Select value={reviews[row.questionId]?.outcome || ''} onChange={e => setReviews({ ...reviews, [row.questionId]: { ...reviews[row.questionId], outcome: e.target.value } })}><option value="">판단 선택</option><option value="success">적절한 설명과 근거 확인</option><option value="needs_support">다음 지도가 필요함</option></Select></Field>
+        <Field label="설명과 근거 판단"><Select value={reviews[row.questionId]?.outcome || ''} onChange={e => setReviews({ ...reviews, [row.questionId]: { ...reviews[row.questionId], outcome: e.target.value } })}><option value="">판단 선택</option><option value="success">{reviewOutcomeLabels.success} · 적절한 설명과 근거</option><option value="needs_support">{reviewOutcomeLabels.needs_support} · 다음 지도가 필요함</option></Select></Field>
         <Field label="지도 의견"><TextArea maxLength={2000} value={reviews[row.questionId]?.note || ''} onChange={e => setReviews({ ...reviews, [row.questionId]: { ...reviews[row.questionId], note: e.target.value } })}/></Field>
       </div> : row.review ? <Notice tone="ok">선생님 의견: {row.review.note}</Notice> : <p className="ln-quiet">교사 검토 전</p>}
+      {teacher && submitted && <Disclosure summary={`설명 4기준으로 매기기(선택)${rubricReady(rubricOf(row.questionId)) ? ` · ${rubricOf(row.questionId).reduce((a: number, b: number) => a + b, 0)}점` : ''}`}>
+        <RubricInput label={`${index + 1}번 설명 4기준`} value={rubricOf(row.questionId)} onChange={rubric => setReviews({ ...reviews, [row.questionId]: { ...reviews[row.questionId], rubric } })}/>
+        <p className="ln-quiet">{rubricPartial(reviews[row.questionId]) ? '네 기준을 모두 매기거나 모두 비워 주세요.' : '매기면 걸음마다 점수가 함께 남습니다. 같은 글의 연습이라 성취 확인의 설명 점수와 합치지 않습니다.'}</p>
+      </Disclosure>}
     </Disclosure>)}
     {teacher && <Card title="학생이 마무리하며 쓴 글">
       <p className="ln-quote">{d.writing || '작성 전'}</p>
@@ -540,8 +570,8 @@ function LearningReport({ detail: d, user, busy, onReview, onRevoke, onChooseAno
       <Notice tone={d.publishedAt?'ok':'info'} role="status">{d.publishedAt ? `보호자에게 공개됨 · ${when(d.publishedAt)}` : '보호자 공개 전'}</Notice>
       <Field label="종합 지도 의견" hint={!canPublish && '모든 활동의 판단과 지도 의견, 종합 의견을 작성하면 공개할 수 있습니다.'}><TextArea value={note} maxLength={2000} onChange={e => setNote(e.target.value)}/></Field>
       <div className="ui-form__actions no-print">
-        <Button variant="secondary" disabled={busy || incompleteEdits} onClick={() => onReview({ reviews, note, revision: d.revision })}>검토 저장</Button>
-        <Button disabled={busy || !canPublish} onClick={() => onReview({ reviews, note, publish: true, revision: d.revision })}>검토 결과를 보호자에게 공개</Button>
+        <Button variant="secondary" disabled={busy || incompleteEdits} onClick={() => onReview({ reviews: outgoing(), note, revision: d.revision })}>검토 저장</Button>
+        <Button disabled={busy || !canPublish} onClick={() => onReview({ reviews: outgoing(), note, publish: true, revision: d.revision })}>검토 결과를 보호자에게 공개</Button>
         {d.publishedAt && <Button variant="danger" disabled={busy} onClick={onRevoke}>보호자 공개 회수</Button>}
       </div>
     </Card>}

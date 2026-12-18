@@ -93,7 +93,7 @@
 - [수업 콘텐츠](../webapp/src/data/learningJourney.ts)
 - [응답·도움·노출 처리](../webapp/src/services/learningJourney.ts)
 - [시도와 기록 저장](../webapp/src/store/useLearningJourney.ts)
-- [학생 수업 화면](../webapp/src/components/student/LearningJourneyStudio.tsx)
+- 학생 수업 화면 `LearningJourneyStudio.tsx`: 2026-12-18에 [방법 수업 화면](../webapp/src/next/MethodLesson.tsx)으로 바뀌어 지금은 없다. 그때 남긴 기록은 읽기만 한다([계획 문서](THINKING_PROCESS_REDESIGN_PLAN_2026-12-18.md) 진행 기록).
 - [역할별 기록과 검토](../webapp/src/components/common/LearningEvidenceReport.tsx)
 - 학습 화면 스타일(`learning-journey.css`, 2026-12 전면 개편 때 삭제)
 - [검증 코드](../webapp/tests/learningJourney.test.tsx)

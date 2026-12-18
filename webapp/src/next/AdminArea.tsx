@@ -28,7 +28,7 @@ const legacyViews: Record<string, string> = { item_bank: "items", seat_billing: 
 const pages = [
   { href: "#/admin/curriculum", icon: <LibraryBig size={24} />, title: "교육과정·글", text: "학년과 교과로 글을 찾고 수준별 분량을 살펴요." },
   { href: "#/admin/items", icon: <FilePenLine size={24} />, title: "문항 편집", text: "수업 자료를 살펴보고 지문과 문항을 고쳐요." },
-  { href: "#/admin/script", icon: <MessageSquareQuote size={24} />, title: "생각 시범", text: "대표 수업의 시범 대본을 다듬고 미리 봐요." },
+  { href: "#/admin/script", icon: <MessageSquareQuote size={24} />, title: "생각 시범", text: "생각 과정 수업의 시범 대본을 다듬고 미리 봐요." },
   { href: "#/admin/billing", icon: <Armchair size={24} />, title: "좌석 관리", text: "학원 좌석과 원생 명단 예시를 살펴요." },
 ];
 

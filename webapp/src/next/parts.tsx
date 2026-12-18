@@ -6,10 +6,11 @@ import type { ProgressiveLesson } from "../data/progressiveReading";
 import type { ProgressiveRun } from "../services/progressiveReading";
 import { passageOf, questionsOf, type AssignedTask, type LessonCard } from "./data";
 import "./parts.css";
+import { lessonStageLabels, reviewLabel } from "../../shared/thinking-process.mjs";
 
 /** 여러 화면이 함께 쓰는 조각. */
 
-const stageNames = ["시범 보기", "같이 해보기", "스스로"];
+const stageNames = lessonStageLabels;
 export const stateChip = (card: LessonCard) =>
   card.state === "done" ? <Chip tone="ok">다 읽음</Chip> : card.state === "doing" ? <Chip tone="action">{stageNames[card.stage]} 중</Chip> : null;
 
@@ -73,7 +74,7 @@ export function AnswerList({ lesson, run }: { lesson: ProgressiveLesson; run: Pr
           <p className="nx-answers__meta">
             <Chip>{latest.evidence.map(id => `${paraNo(id)}문단`).join(" · ")}</Chip>
             {q.responseKind === "explanation"
-              ? <Chip tone="action">{latest.review ? "선생님 확인" : "선생님 검토 전"}</Chip>
+              ? <Chip tone="action">{reviewLabel(latest.review)}</Chip>
               : latest.choiceMatch && latest.evidenceMatch ? <Chip tone="ok">선택·필요 근거 확인</Chip> : <Chip tone="warn">다시 연습할 부분</Chip>}
           </p>
         </> : <p className="nx-quiet">아직 답하지 않았어요.</p>}

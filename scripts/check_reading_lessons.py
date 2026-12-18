@@ -8,8 +8,13 @@
   python -I -X utf8 scripts/check_reading_lessons.py FILE [FILE]  # 지정한 원고 파일(지문 배열 JSON)만
   --ids ID,ID   지정한 지문만 지문 단위 규칙을 본다(학년 묶음 비율 규칙은 건너뛴다)
   --report      오류가 있어도 종료 코드 0 (현황 보기용)
+  --model       시범 규칙에 걸린 옛 틀 시범과 '사람이 볼 것'을 한 줄씩 모두 보여 준다
 
 오류(error)가 하나라도 있으면 종료 코드 1이다. 경고(warn)는 사람이 읽고 판단한다.
+
+시범(생각 소리 내기)은 틀이 둘이다(docs/THINKING_PROCESS_REDESIGN_PLAN_2026-12-18.md 4.2절).
+  옛 틀: model이 장 3개의 배열. 새 틀: model이 질문·방법·걸음별 장을 담은 객체.
+시범 규칙 5개는 새 틀에서는 오류이고, 옛 틀에서는 오류로 치지 않고 끝의 요약에 수만 적는다(다시 쓸 양을 보는 용도).
 판단할 수 없는 것(개념의 학년 배치, 정답의 유일성, 문장의 자연스러움)은 사람이 읽는다.
 """
 import collections
@@ -34,6 +39,19 @@ META = re.compile(r"새 보기|보기에서|보기의|문항|선택지|집필|�
 HEDGE = re.compile(r"만으로[^.?!]{0,60}(없|않|어렵|못)")
 ABSOLUTE = re.compile(r"반드시|모든|모두|항상|언제나|절대|전혀|무조건|자동으로|영원히|틀림없이")
 OLD_MODEL = ("먼저 질문을 읽어 볼게", "내 설명이 근거에 맞는지 돌아볼게")
+# 시범 새 틀. webapp/shared/thinking-process.mjs · thinking-model.mjs 와 같은 값
+MOVES = ("notice", "connect", "judge", "express")
+MOVE_NAMES = {"notice": "단서 찾기", "connect": "관계 연결", "judge": "조건 확인", "express": "자기 설명"}
+MARK_MOVE = {"target": "notice", "evidence": "notice", "link": "connect", "condition": "judge", "question": "judge"}
+MODEL_MARKS = ("target", "evidence", "link", "condition")
+MODEL_STEPS = (3, 4)
+MODEL_SLIP_FROM = 3
+# 한 장의 길이 상한(문장 수, 글자 수). 임시 값이다(계획 10절).
+MODEL_LIMIT = {1: (2, 50), 2: (2, 50), 3: (3, 90), 4: (3, 90), 5: (4, 120), 6: (4, 120)}
+# 조건 확인 장이라면 들어 있을 말: 돌아보기·다시 읽기·고치기·빠뜨린 것 따지기
+CHECK_WORDS = re.compile(r"돌아|점검|확인|맞는지|다시 읽|다시 보|고칠|고쳐|따져|빠뜨|빠진|놓친|놓쳤|처음엔|처음에는")
+QUOTED = re.compile(r"[‘“'\"]([^‘’“”'\"]{2,})[’”'\"]")
+MODEL_RULES = {1: "시범 질문", 2: "문단 순서", 3: "조건 확인 장", 4: "스스로 질문 미리 풀기", 5: "한 장의 길이"}
 
 
 def standards():
@@ -159,10 +177,73 @@ def check_lesson(lesson, std, out):
             if not any(e in top_ids for q in ch for e in q["evidence"]):
                 err("도전글 문항이 도전 문단을 한 번도 근거로 쓰지 않음")
 
-    # 시범
-    for m in lesson["model"]:
-        if not any(m["quote"] in p["text"] for p in layers["supported"] if p["id"] == m["paragraph"]):
-            err(f"시범 인용이 해당 문단에 없음: {m['quote'][:20]}")
+    check_model(lesson, out)
+
+
+def squeeze(text):
+    return re.sub(r"\s+", "", text or "").strip(".?!")
+
+
+def model_steps(model):
+    """(틀, 장 목록). 옛 틀의 걸음은 표시 종류에서 가져온다."""
+    if isinstance(model, list):
+        return "legacy", [dict(m, move=MARK_MOVE.get(m.get("kind"), "notice")) for m in model]
+    return "steps", [m for m in (model or {}).get("steps") or [] if isinstance(m, dict)]
+
+
+def check_model(lesson, out):
+    """시범. 꼴과 옛 규칙은 두 틀 모두 오류. 새 규칙 5개는 새 틀에서만 오류이고 옛 틀에서는 'model'로 모아 수만 센다."""
+    lid, g = lesson["id"], lesson["grade"]
+    core = lesson["layers"]["supported"]
+    place = {p["id"]: i for i, p in enumerate(core)}
+    body = {p["id"]: p["text"] for p in core}
+    qs = lesson["questions"]
+    model = lesson.get("model")
+    frame, steps = model_steps(model)
+    new = frame == "steps"
+    err = lambda m: out.append(("error", lid, m))
+    rule = lambda n, m: out.append(("error" if new else "model", lid, f"시범 규칙 {n}({MODEL_RULES[n]}): {m}"))
+    out.append(("frame", lid, frame))
+    if not steps:
+        err("시범 장이 없음")
+        return
+
+    # 틀의 꼴. webapp/shared/thinking-model.mjs 의 modelProblems 와 같은 내용이다.
+    if new:
+        strategy = model.get("strategy") or {}
+        if not (strategy.get("name") or "").strip() or not (strategy.get("when") or "").strip():
+            err("시범: 읽는 방법의 이름(strategy.name)과 쓰는 때(strategy.when) 없음")
+        if not MODEL_STEPS[0] <= len(steps) <= MODEL_STEPS[1]:
+            err(f"시범 {len(steps)}장({MODEL_STEPS[0]}~{MODEL_STEPS[1]}장이어야 함)")
+        if "slip" in model:
+            slip = model["slip"] or {}
+            if not (slip.get("thought") or "").strip() or not (slip.get("fix") or "").strip():
+                err("시범: 흔한 잘못 읽기(slip)의 생각과 고치는 말 없음")
+            if g < MODEL_SLIP_FROM:
+                err(f"시범: 흔한 잘못 읽기(slip)는 {MODEL_SLIP_FROM}학년부터")
+    for i, m in enumerate(steps, 1):
+        marked = not new or any(k in m for k in ("paragraph", "quote", "kind"))
+        if not (m.get("thought") or "").strip():
+            err(f"시범 {i}장 생각이 비어 있음")
+            m["thought"] = ""
+        if new and m.get("move") not in MOVES:
+            err(f"시범 {i}장 걸음(move) 오류")
+        if marked:
+            if m.get("kind") not in (MODEL_MARKS if new else MARK_MOVE):
+                err(f"시범 {i}장 표시 종류 오류")
+            if not m.get("quote") or m["quote"] not in body.get(m.get("paragraph"), ""):
+                err(f"시범 인용이 해당 문단에 없음: {(m.get('quote') or '')[:20]}")
+        elif m.get("move") != "express":
+            err(f"시범 {i}장 본문 표시 없음(자기 설명 장만 생략할 수 있음)")
+        if "predict" in m:
+            pre = m["predict"] or {}
+            opts = pre.get("options")
+            if not (pre.get("ask") or "").strip() or not isinstance(opts, list) or len(opts) < 2 \
+                    or any(not (o or "").strip() for o in opts) or not isinstance(pre.get("answer"), int) or not 0 <= pre["answer"] < len(opts):
+                err(f"시범 {i}장 예상하기(predict) 꼴 오류")
+
+    # 두 틀 모두 오류인 옛 규칙
+    for m in steps:
         if m["thought"].startswith(OLD_MODEL):
             err("옛 시범 문틀(답을 그대로 말함)")
         for q in qs:
@@ -176,6 +257,66 @@ def check_lesson(lesson, std, out):
             last = quoted.strip()[-1]
             if "가" <= last <= "힣" and (((ord(last) - 0xAC00) % 28 != 0) != (particle == "을")):
                 err(f"시범 조사 오류: ‘{quoted[-8:]}’{particle}")
+
+    level_sets = list((lesson.get("levelQuestions") or {}).values())
+    every = qs + [q for lqs in level_sets for q in lqs]
+    later = qs[2:] + [q for lqs in level_sets for q in lqs[2:]]
+
+    # 규칙 1. 시범이 푸는 질문이 있고, 같이 해보기(1·2번)의 계단 가운데 하나이며, 수업의 질문을 그대로 풀지 않는다.
+    # 처음에는 1번의 계단만 받았다. 5학년 6편을 써 보니 다섯 편은 2번의 계단이어야 그 수업의 읽는 방법을 보여 줄 수 있었다.
+    question = (model.get("question") or "").strip() if new else ""
+    if not question:
+        rule(1, "시범이 푸는 질문(question)이 없음")
+    else:
+        guided = [q["skill"] for q in qs[:2]]
+        if model.get("skill") not in guided:
+            rule(1, f"시범 질문의 계단(skill)이 같이 해보기(1·2번)의 {'·'.join(guided)}이 아님")
+        for q in every:
+            if squeeze(q["prompt"]) == squeeze(question):
+                rule(1, f"시범 질문이 {q['id']}의 질문과 같은 문장")
+
+    # 규칙 2. 장이 문단 순서대로 나온다. 앞 문단으로 돌아가는 장은 조건 확인만 된다.
+    last = -1
+    for i, m in enumerate(steps, 1):
+        at = place.get(m.get("paragraph"))
+        if at is None:
+            continue
+        if at < last and m.get("move") != "judge":
+            rule(2, f"{i}장이 앞 문단으로 돌아감({last + 1}문단 → {at + 1}문단)")
+        last = at
+
+    # 규칙 3. 마지막 두 장 안에 조건 확인 장이 있고, 그 말에 질문의 조건이나 원문 대조가 들어 있다.
+    def checks(m):
+        if CHECK_WORDS.search(m["thought"]):
+            return True
+        source = question + " " + " ".join(body.values())
+        return any(part in source for part in QUOTED.findall(m["thought"]))
+    if new:
+        judges = [m for m in steps[-2:] if m.get("move") == "judge"]
+        if not judges:
+            rule(3, "마지막 두 장 안에 조건 확인(judge) 장이 없음")
+        elif not any(checks(m) for m in judges):
+            rule(3, "조건 확인 장에 질문의 조건이나 원문 대조가 없음")
+    elif not CHECK_WORDS.search(steps[-1]["thought"]):
+        rule(3, "마지막 장에 돌아보는 말이 없음(옛 틀에는 조건 확인 장이 따로 없다)")
+
+    # 규칙 4. 스스로 푸는 3~5번의 풀이를 미리 말하지 않는다(예시 답의 문장, 힌트).
+    for i, m in enumerate(steps, 1):
+        for q in later:
+            parts = [x.strip() for x in sentences(q.get("explanation") or "")] + [h.strip() for h in q.get("hints", [])]
+            hit = next((x for x in parts if len(x) >= 12 and x in m["thought"]), None)
+            if hit:
+                rule(4, f"{i}장이 {q['id']}의 풀이 문장을 그대로 말함: {hit[:20]}")
+        # 막지는 않고 사람이 본다: 스스로 질문의 근거 문단을 짚는 장
+        if any(m.get("paragraph") in q["evidence"] for q in qs[2:]):
+            out.append(("look", lid, f"시범 {i}장({MOVE_NAMES.get(m.get('move'), '?')})이 스스로 질문(3~5번)의 근거 문단을 짚음"))
+
+    # 규칙 5. 한 장의 길이.
+    most, limit = MODEL_LIMIT[g]
+    for i, m in enumerate(steps, 1):
+        n, c = len(sentences(m["thought"])), len(m["thought"].strip())
+        if n > most or c > limit:
+            rule(5, f"{i}장 {n}문장·{c}자({g}학년 상한 {most}문장·{limit}자)")
 
 
 def check_group(lessons, out, label):
@@ -231,11 +372,33 @@ def main(argv):
         if ids is None:
             check_group(lessons, out, Path(f).name)
     errors = [o for o in out if o[0] == "error"]
+    warns = [o for o in out if o[0] == "warn"]
+    shown = ("error", "warn", "model", "look") if "--model" in argv else ("error", "warn")
     for level, where, msg in out:
-        print(f"[{level}] {where}: {msg}")
+        if level in shown:
+            print(f"[{level}] {where}: {msg}")
+    model_summary(out)
     by_lesson = len({w for l, w, _ in errors})
-    print(f"\n검사: 오류 {len(errors)}건({by_lesson}곳), 경고 {len(out) - len(errors)}건")
+    print(f"\n검사: 오류 {len(errors)}건({by_lesson}곳), 경고 {len(warns)}건")
     return 0 if report or not errors else 1
+
+
+def model_summary(out):
+    """시범 틀의 현황. 옛 틀이 새 규칙에 걸리는 수는 오류가 아니라 다시 쓸 양이다."""
+    frames = collections.Counter(msg for level, _, msg in out if level == "frame")
+    if not frames:
+        return
+    print(f"\n시범: 새 틀 {frames['steps']}편, 옛 틀 {frames['legacy']}편")
+    old = [(where, msg) for level, where, msg in out if level == "model"]
+    if old:
+        cells = []
+        for n, name in MODEL_RULES.items():
+            hits = [where for where, msg in old if msg.startswith(f"시범 규칙 {n}(")]
+            cells.append(f"{n} {name} {len(set(hits))}편({len(hits)}건)")
+        print("  옛 틀이 새 규칙에 걸리는 수: " + " · ".join(cells))
+    looks = [where for level, where, _ in out if level == "look"]
+    if looks:
+        print(f"  사람이 볼 것: 스스로 질문(3~5번)의 근거 문단을 짚는 장 {len(looks)}개({len(set(looks))}편). --model 로 목록을 본다")
 
 
 if __name__ == "__main__":

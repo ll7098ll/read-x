@@ -4,6 +4,7 @@ import { Avatar, Button, Card, Chip, Meter, Notice, SampleMark, ScreenPreview, S
 import { masterData } from "../data/lessonCatalog";
 import { Choice, Group, Passage } from "./learningParts";
 import { BookTile } from "./parts";
+import { lessonCloseLabel, lessonStageLabels } from "../../shared/thinking-process.mjs";
 
 /**
  * 첫 화면의 '배움의 여정': 출발점부터 기록까지 여섯 단계.
@@ -42,7 +43,7 @@ export function CoursePreview() {
       <div className="lp-pv__col">
         <p className="lp-pv__top"><Chip tone="ink">오늘의 읽기</Chip><span>과학 · 3회째</span></p>
         <strong className="lp-pv__title">물의 여행</strong>
-        <Stages on="today" steps={stages(["시범 보기", "같이 해보기", "스스로"], 0)} />
+        <Stages on="today" steps={stages(lessonStageLabels, 0)} />
       </div>
       <Button size="lg">읽기 시작<ArrowRight size={22} /></Button>
     </Card>
@@ -58,7 +59,7 @@ export function CoursePreview() {
 
 function LessonPreview() {
   return <div className="lp-pv">
-    <Stages label="수업 네 단계" steps={stages(["시범 보기", "함께 읽기", "혼자 읽기", "돌아보기"], 1)} />
+    <Stages label="수업 네 단계" steps={stages([...lessonStageLabels, lessonCloseLabel], 1)} />
     <Passage title="물의 여행" paragraphs={[
       "햇볕을 받은 바닷물은 수증기가 되어 하늘로 올라가요.",
       "하늘 높이 올라간 수증기는 차가워져서 작은 물방울이 돼요. 그래서 구름이 생겨요.",
@@ -121,9 +122,9 @@ const steps: Step[] = [
   { title: "나의 코스", text: "출발점에 맞춰 4주 동안 8회 수업이 정해집니다. 아이는 매번 오늘 할 수업 하나만 보면 됩니다.",
     links: [{ href: "#/student", label: "학생 홈 자세히 보기" }],
     caption: "예시 화면: 학생 홈의 오늘의 읽기와 8회 코스 중 2회를 마친 모습", preview: <CoursePreview /> },
-  { title: "오늘의 수업", text: "한 편의 수업은 시범 보기, 함께 읽기, 혼자 읽기, 돌아보기 순서로 진행됩니다. 도움을 점점 줄여 아이가 스스로 읽게 합니다.",
+  { title: "오늘의 수업", text: `한 편의 수업은 ${[...lessonStageLabels, lessonCloseLabel].join(", ")} 순서로 진행됩니다. 도움을 점점 줄여 아이가 스스로 읽게 합니다.`,
     links: [{ href: "#/student/library", label: "읽기 수업 자세히 보기" }],
-    caption: "예시 화면: 함께 읽기 단계의 지문과 생각 안내", preview: <LessonPreview /> },
+    caption: `예시 화면: ${lessonStageLabels[1]} 단계의 지문과 생각 안내`, preview: <LessonPreview /> },
   { title: "맞춤 보충", text: "어려워한 질문은 더 쉬운 글과 힌트로 다시 연습합니다. 같은 읽기 방법을 도움을 받아 한 번 더 익힙니다.",
     links: [{ href: clinicHref, label: "맞춤 보충 자세히 보기" }],
     caption: "예시 화면: 도움 글과 힌트가 켜진 보충 문항", preview: <ClinicPreview /> },

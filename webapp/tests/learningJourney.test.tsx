@@ -18,7 +18,6 @@ import {
   responseChanged,
 } from "../src/services/learningJourney";
 import { useLearningJourney } from "../src/store/useLearningJourney";
-import { LearningJourneyStudio } from "../src/components/student/LearningJourneyStudio";
 import { LearningEvidenceReport } from "../src/components/common/LearningEvidenceReport";
 
 const now = "2026-10-14T12:00:00Z";
@@ -153,7 +152,8 @@ test("기기 저장 재수화가 현재 위치·도움·노출·교사 메모·�
   ]);
 });
 
-test("8개 학습 과정과 교사·학부모·학생 기록 화면이 저장된 응답으로 렌더된다", () => {
+// 옛 대표 수업의 화면은 방법 수업으로 바뀌었다(tests/methodLesson.test.tsx). 남긴 기록은 기록 화면에서 그대로 읽는다.
+test("옛 대표 수업에 남긴 응답은 교사·학부모·학생 기록 화면에서 그대로 읽힌다", () => {
   // SSR reads Zustand's initial snapshot; point it at each explicit test fixture.
   const initialSnapshot = useLearningJourney.getInitialState();
   const originalInitial = { ...initialSnapshot };
@@ -164,16 +164,9 @@ test("8개 학습 과정과 교사·학부모·학생 기록 화면이 저장된
       "render",
       now,
     );
-    for (const stage of journeyStages) {
-      useLearningJourney.setState({
-        attempts: [{ ...a, stage: stage.id }],
-        activeId: a.id,
-      });
-      Object.assign(initialSnapshot, useLearningJourney.getState());
-      const html = renderToStaticMarkup(<LearningJourneyStudio />);
-      assert.match(html, new RegExp(stage.label));
-      assert.ok(!html.includes("NaN"));
-    }
+    assert.equal(journeyStages.length, 8);
+    useLearningJourney.setState({ attempts: [a], activeId: a.id });
+    Object.assign(initialSnapshot, useLearningJourney.getState());
     for (const audience of ["teacher", "parent", "student"] as const) {
       const html = renderToStaticMarkup(
         <LearningEvidenceReport audience={audience} />,

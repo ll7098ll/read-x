@@ -45,13 +45,16 @@ export function selectedTextAnchor(container: HTMLElement, sentenceId: string, t
 function RangePicker({ text, sentenceId, value, onChange, label }: { text: string; sentenceId: string; value: TextAnchor; onChange: (anchor: TextAnchor) => void; label: string }) {
   const tokens = [...text.matchAll(/\S+\s*/g)].map(m => ({ text: m[0], start: m.index!, end: m.index! + m[0].trimEnd().length }));
   const change = (start: number, end: number) => { const a = makeTextAnchor(sentenceId, text, start, end); if (a) onChange(a); };
+  // 범위는 글에서 끌어서 고른 것을 그대로 쓴다. 어절 목록은 고치고 싶을 때만 연다.
+  const [open, setOpen] = useState(false);
   return <div className="rd-range">
     <p className="rd-range__quote"><span>{label}</span><q>{text.slice(value.start, value.end)}</q></p>
-    <div className="ui-form__row">
+    <Button variant="ghost" size="sm" className="rd-range__edit" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "범위 목록 닫기" : "범위 고치기"}</Button>
+    {open && <><div className="ui-form__row">
       <Field label="시작 어절"><Select value={tokens.findIndex(t => t.start <= value.start && t.end >= value.start)} onChange={e => { const t = tokens[+e.target.value]; change(t.start, Math.max(t.end, value.end)); }}>{tokens.map((t, i) => <option key={t.start} value={i}>{i + 1}. {t.text.trim()}</option>)}</Select></Field>
       <Field label="끝 어절"><Select value={tokens.findIndex(t => t.start < value.end && t.end >= value.end)} onChange={e => { const t = tokens[+e.target.value]; change(Math.min(value.start, t.start), t.end); }}>{tokens.map((t, i) => <option key={t.start} value={i}>{i + 1}. {t.text.trim()}</option>)}</Select></Field>
     </div>
-    <p className="rd-quiet">글에서 끌어서 고른 범위를 쓰거나, 시작과 끝 어절로 맞춰요.</p>
+    <p className="rd-quiet">시작과 끝 어절로 범위를 맞춰요. 글에서 다시 끌어서 골라도 돼요.</p></>}
   </div>;
 }
 
@@ -61,18 +64,18 @@ export function AnnotationEditor({ passage, sentenceId, onSave, onClose, guided,
 }) {
   const sentences = passage.paragraphs.flatMap(p => p.sentences);
   const sentence = sentences.find(s => s.id === sentenceId)!;
-  const [kind, setKind] = useState<JourneyAnnotation["kind"]>(annotation?.kind || "evidence");
+  const [kind, setKind] = useState<JourneyAnnotation["kind"]>(annotation?.kind || (!kinds?.length || kinds.includes("evidence") ? "evidence" : kinds[0]));
   const [anchor, setAnchor] = useState<TextAnchor>(() => annotation?.anchor || initialAnchor || makeTextAnchor(sentenceId, sentence.text, 0, sentence.text.length)!);
   const [note, setNote] = useState(annotation?.note || "");
   const [linkedId, setLinkedId] = useState(annotation?.linkedAnchor?.sentenceId || annotation?.linkedSentenceId || sentenceId);
   const [linkedAnchor, setLinkedAnchor] = useState<TextAnchor | undefined>(annotation?.linkedAnchor);
-  const [more, setMore] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => { title.current?.focus(); }, []);
   const target = sentences.find(s => s.id === linkedId)!;
   const destination = linkedAnchor || makeTextAnchor(linkedId, target.text, 0, target.text.length)!;
-  const basic: JourneyAnnotation["kind"][] = kinds || (guided ? ["target", "evidence", "link"] : ["evidence", "condition", "link"]);
-  const tools = more ? Object.keys(annotationKinds) as JourneyAnnotation["kind"][] : [...new Set([...basic, kind])];
+  // 표시 종류는 수업이 정한 2~3개만 보여 준다. 예전에 다른 종류로 남긴 표시는 고칠 때 그 종류가 함께 보인다.
+  const basic: JourneyAnnotation["kind"][] = kinds?.length ? kinds : guided ? ["target", "evidence", "link"] : ["evidence", "condition", "link"];
+  const tools = [...new Set([...basic, ...(annotation ? [annotation.kind] : [])])];
   const draft: JourneyAnnotation = { id: annotation?.id || "draft", passageId: passage.id, passageVersion: passage.version, sentenceId, quote: anchor.quote, kind, note: note.trim(), anchor, author: "student", ...(kind === "link" ? { linkedSentenceId: linkedId, linkedAnchor: destination } : {}) };
   return <section className="rd-noteform" aria-label="내 생각 표시 편집">
     <header className="rd-noteform__head">
@@ -83,7 +86,6 @@ export function AnnotationEditor({ passage, sentenceId, onSave, onClose, guided,
     <div className="rd-noteform__kinds">
       <FilterChips label="표시 종류" value={kind} onChange={setKind}
         options={tools.map(k => ({ value: k, label: `${annotationKinds[k].symbol} ${annotationKinds[k].label}` }))} />
-      <Button variant="ghost" size="sm" aria-expanded={more} onClick={() => setMore(!more)}>{more ? "기본 표시만" : "다른 표시"}</Button>
     </div>
     {kind === "link" && <div className="rd-noteform__link">
       <Field label="이어 읽을 문장"><Select value={linkedId} onChange={e => { setLinkedId(e.target.value); setLinkedAnchor(undefined); }}>{sentences.map((s, i) => <option key={s.id} value={s.id}>{i + 1}. {s.text}</option>)}</Select></Field>

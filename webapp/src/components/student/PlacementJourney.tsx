@@ -5,6 +5,7 @@ import { useActiveTime } from '../../services/activeTime';
 import { RecommendationComparison,CalibrationContextSummary } from '../common/CalibrationComparison';
 import { AssessmentGuide } from '../common/AssessmentGuide';
 import { CourseJourney } from './CourseJourney';
+import { thinkingModel } from '../../../shared/thinking-model.mjs';
 import { ReadingDisplay } from '../common/ReadingDisplay';
 import { AnswerProgress } from '../exam/AnswerProgress';
 import { courseNames as courses, placementProfiles, learningGrades } from '../../../shared/learning-config.mjs';
@@ -141,7 +142,7 @@ function Review({record:r,busy,act,onApproved}:any){
  </div>
  {preview&&<Disclosure open summary="첫 수업 본문·시범·문항 검토"><div className="ln-review">
   {['supported','standard','challenge'].slice(0,['supported','standard','challenge'].indexOf(level)+1).flatMap(l=>preview.lesson.layers[l]).map(p=><div key={p.id}><p>{p.text}</p><LessonFigures text={p.text}/></div>)}
-  {preview.lesson.model.map((m,i)=><p key={i}>생각 시범: {m.thought}</p>)}
+  {thinkingModel(preview.lesson.model).steps.map((m,i)=><p key={i}>생각 시범: {m.thought}</p>)}
   {(preview.lesson.levelQuestions?.[level]||preview.lesson.questions).map(q=><article key={q.id}><h4>{q.prompt}</h4><ol>{q.options.map((o,i)=><li key={i} data-answer={i===q.answer||undefined}>{o}{i===q.answer?' ✓':''}</li>)}</ol><p>{q.explanation}</p><p>근거: {q.evidence.join(', ')}</p></article>)}
  </div></Disclosure>}
  {preview?.paused&&<Notice tone="warn" role="status">배정이 중지된 자료입니다. 다른 수업을 선택해 주세요.</Notice>}

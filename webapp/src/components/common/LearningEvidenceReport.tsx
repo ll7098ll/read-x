@@ -10,18 +10,19 @@ import { Cover } from "../../ui/art";
 import {
   getSentence,
   JOURNEY_GOAL,
-  JOURNEY_SLOT,
   journeyTasks,
   journeyStages,
   type TaskId,
 } from "../../data/learningJourney";
 import { useLearningJourney } from "../../store/useLearningJourney";
-import { useCoursewareStore } from "../../store/useCoursewareStore";
-import { useReadingStorageStatus } from "../../store/useReadingWorkspace";
+import { useReadingStorageStatus, useReadingWorkspace } from "../../store/useReadingWorkspace";
+import { methodLessons } from "../../data/methodLessons";
+import { currentMethodLesson, lastMethodId, methodHref, methodProgress } from "../../services/methodLesson";
 import type { JourneySubmission } from "../../services/learningJourney";
 import { annotationKinds } from "../../services/learningJourney";
 import { readingLevelLabels } from "../../data/readingPolicy";
 import "../../next/report.css";
+import { reviewLabel, thinkingLessonName } from "../../../shared/thinking-process.mjs";
 
 function LocalReview({
   attemptId,
@@ -86,27 +87,28 @@ function LocalReview({
   );
 }
 
+/** 교사 화면에서 학생의 생각 과정 수업(방법 수업)으로 가는 길. 이 기기의 5학년 수업을 연다. */
 export function JourneyEntryCard() {
-  const { attempts, activeId } = useLearningJourney();
-  const attempt = attempts.find((a) => a.id === activeId);
-  const open = () => {
-    useCoursewareStore.getState().selectGradeAndSlot(5, JOURNEY_SLOT, "journey");
-    useCoursewareStore.getState().setActiveRole("student");
-  };
+  const sessions = useReadingWorkspace((s) => s.sessions);
+  const lesson = currentMethodLesson(5, undefined, lastMethodId(sessions));
+  if (!lesson) return null;
+  const progress = methodProgress(lesson, sessions);
+  // 주소가 학생 화면으로 바뀌면 역할과 화면도 그에 맞춰진다.
+  const open = () => { window.location.hash = `#/${methodHref()}`; };
   return (
     <section className="rp-entry">
       <Cover text="국어 도서관" className="rp-entry__cover" />
       <div className="rp-entry__text">
-        <p className="rp-entry__kicker">생각을 배우는 수업 · 5학년 대표 읽기</p>
-        <h2>{JOURNEY_GOAL}</h2>
+        <p className="rp-entry__kicker">{thinkingLessonName} · {lesson.grade}학년 글 {lesson.parts.length}편</p>
+        <h2>{lesson.strategy.name}</h2>
         <p>
-          {attempt
-            ? `${journeyStages.find((s) => s.id === attempt.stage)?.label}부터 이어갈 수 있어요.`
-            : "시범을 보고, 함께 연습하고, 다른 글에서 혼자 설명해 봐요."}
+          {progress.state === "doing"
+            ? `${progress.stage || "하던 곳"}부터 이어갈 수 있어요.`
+            : "읽는 방법 하나를 시범으로 보고, 글을 바꿔 가며 혼자 써 봐요."}
         </p>
       </div>
       <Button onClick={open}>
-        {attempt ? "학습 이어가기" : "생각 수업 시작"} <ArrowRight size={18} aria-hidden="true" />
+        {progress.state === "doing" ? "학습 이어가기" : `${thinkingLessonName} 시작`} <ArrowRight size={18} aria-hidden="true" />
       </Button>
     </section>
   );
@@ -194,7 +196,7 @@ export function LearningEvidenceReport({
       )}
       {!rows.length ? (
         <p className="ui-empty-note">
-          생각 수업에서 근거와 설명을 남기면, 도움과 수정 과정을 함께 볼 수
+          {thinkingLessonName}에서 근거와 설명을 남기면, 도움과 수정 과정을 함께 볼 수
           있어요.
         </p>
       ) : (
@@ -228,11 +230,7 @@ export function LearningEvidenceReport({
               }
               aside={
                 <Chip tone={last.review ? (last.review.outcome === "success" ? "ok" : "warn") : undefined}>
-                  {last.review
-                    ? last.review.outcome === "success"
-                      ? "이번 수행 확인"
-                      : "추가 지도 필요"
-                    : "설명 검토 전"}
+                  {reviewLabel(last.review)}
                 </Chip>
               }
             >
@@ -392,20 +390,21 @@ export function JourneyContentStatus() {
   return (
     <Disclosure
       className="rp-status"
-      summary="사고 과정 수업 · 제작 상태"
-      aside={<Chip>대표 목표 1개 / 지문 4편</Chip>}
+      summary={`${thinkingLessonName} · 제작 상태`}
+      aside={<Chip>읽는 방법 {methodLessons.length}가지 / 글 {methodLessons.reduce((n, m) => n + m.parts.length, 0)}편</Chip>}
     >
       <p>
-        정의·세부 정보 확인 부분을 다루는 체험 수업입니다. 기존 목표 전체의
+        읽는 방법 하나를 글 2~3편에서 이어 쓰는 수업입니다. 글과 질문은 정규 읽기
+        수업의 것을 그대로 쓰고, 같은 방법으로 시범을 쓴 글끼리 묶습니다. 목표 전체의
         성취나 교육과정 매핑을 인증하지 않습니다.
       </p>
       <p>
-        생각 시범 3장 · 연습/확인 활동 4개 · 단계별 도움 12개 · 읽기와 쓰기
-        연결 · 응답별 교사 검토
+        첫 글: 걸음별 시범과 반쯤 푼 질문 · 다음 글: 시범 없이 같은 계단의 질문 ·
+        마지막: 돌아보기. 응답은 정규 수업과 같은 꼴로 남습니다.
       </p>
       <p>
-        콘텐츠 버전 2 · 지문 네 편 × 세 수준 · 자체 작성 초안 · 정식 게시 전
-        교육·사실·학년 적합성 검토 필요
+        시범은 새 틀로 쓴 초안(교사 검토 전)입니다. 정식 게시 전 교육·사실·학년
+        적합성 검토가 필요합니다. 이전 대표 수업(지문 4편)의 기록은 읽기만 합니다.
       </p>
     </Disclosure>
   );

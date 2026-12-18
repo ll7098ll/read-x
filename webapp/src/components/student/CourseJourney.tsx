@@ -8,6 +8,7 @@ import { Busy, Button, Card, Checkbox, Chip, Disclosure, Field, Notice, Select, 
 import { Choice, Fail, Group, Passage, Sub } from '../../next/learningParts';
 import '../../next/learning.css';
 import { LessonFigures } from '../common/LessonFigures';
+import { thinkingModel } from '../../../shared/thinking-model.mjs';
 import { useActiveTime } from '../../services/activeTime';
 import { RubricInput, blankRubric, rubricReady, type RubricDraft } from '../common/RubricInput';
 const purposes={independent:'새 글 독립 확인',transfer:'새 상황 적용',maintenance:'유지 확인'};
@@ -50,7 +51,7 @@ export function CourseJourney({user,studentId,onStart,onChanged,onReady,onOpenRu
    <Disclosure summary="학습 수업 3개와 수준별 본문·문항"><div className="ln-review">{preview.bundle.training.map(l=><article key={l.id}>
     <h4>{l.title}</h4>
     {Object.entries(l.layers).map(([level,paragraphs]:any)=><div key={level}><h5>{levelNames[level]||level}</h5>{paragraphs.map(p=><div key={p.id}><p>{p.text}</p><LessonFigures text={p.text}/></div>)}</div>)}
-    {l.model.map((m,i)=><p key={i}>시범: {m.thought}</p>)}
+    {thinkingModel(l.model).steps.map((m,i)=><p key={i}>시범: {m.thought}</p>)}
     {Object.entries({standard:l.questions,...(l.levelQuestions||{})}).map(([level,qs]:any)=><div key={level}><h5>{levelNames[level]||level} 문항</h5>{qs.map(q=><p key={q.id}>{q.prompt} · {q.options.join(' / ')} · 정답: {q.options[q.answer]||'설명 검토'} · {q.explanation}</p>)}</div>)}
    </article>)}</div></Disclosure>
    <Disclosure summary="새 글 확인 자료 8개·정답·설명 준거"><div className="ln-review">{preview.bundle.checks.map(c=><article key={c.id}>

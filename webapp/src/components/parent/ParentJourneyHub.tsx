@@ -12,7 +12,7 @@ import type { GradeData, SubskillMeta } from "../../types/courseware";
 import "../../next/parent.css";
 import { goalDisplayName } from '../../data/goalNames';
 
-/* 이 기기의 학생 화면에서 직접 쓴 초안: 읽기 수업의 초안과 생각 수업의 문장. */
+/* 이 기기의 학생 화면에서 직접 쓴 초안: 읽기 수업의 초안과 생각 과정 수업의 문장. */
 function useDrafts() {
   const responseDrafts = useCoursewareStore((s) => s.responseDrafts);
   const journeyAttempts = useLearningJourney((s) => s.attempts);

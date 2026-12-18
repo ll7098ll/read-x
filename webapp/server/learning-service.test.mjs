@@ -331,6 +331,153 @@ test('notification pagination reports the full unread count and no longer includ
   assert.deepEqual(await f.student('/notifications'),{items:[],unread:0,next:null});
 });
 
+test('model participation is kept as a record of what the learner did and never rewrites the first guess',async t=>{
+  const f=await fixture(t);
+  const lessonId='corpus-v2:passage:G5-EXP-V2-2:001';
+  assert.ok((await f.teacher('/learning/catalog')).lessons.some(l=>l.id===lessonId));
+  const preview=await f.teacher('/learning/catalog/'+lessonId);
+  await f.teacher('/learning/approvals',{lessonId,contentHash:preview.contentHash,note:'새 틀 시범의 질문과 장을 검토했습니다.',pilot:true});
+  const {assignment}=await f.teacher('/learning/assignments',{lessonId,studentIds:[f.enrolled.student.id],level:'standard',dueAt:Date.now()+86400000});
+  const r=await f.student(`/learning/assignments/${assignment.id}/start`,{});
+  const steps=r.lesson.model.steps,guessAt=steps.findIndex(s=>s.predict),quote=steps.find(s=>s.quote).quote;
+  const save=(revision,mutationId,change,expected)=>{const run=structuredClone(r.run);change(run);return f.student(`/learning/runs/${r.id}/save`,{revision,mutationId,run,writing:''},expected);};
+  // The follow-along view is one step past the last thought; nothing lies beyond it.
+  await save(0,'too-far',run=>{run.modelStep=steps.length+1;},400);
+  const firstGuess=1-steps[guessAt].predict.answer;
+  const log={predict:{[guessAt]:firstGuess},echo:{quote,because:'앞 문장에서 한 일을 묶어 가리킨다는 것'},reviews:1};
+  const saved=await save(0,'log',run=>{run.modelStep=steps.length;run.modelLog={...log,score:100};});
+  assert.equal(saved.run.modelStep,steps.length);
+  assert.deepEqual(saved.run.modelLog,log);
+  const again=await save(1,'log-again',run=>{run.modelLog={predict:{[guessAt]:steps[guessAt].predict.answer},echo:{quote:'',because:''},reviews:0};});
+  assert.deepEqual(again.run.modelLog,log);
+  // A screen that does not send the record must not erase it.
+  assert.deepEqual((await save(2,'no-log',run=>{delete run.modelLog;})).run.modelLog,log);
+  await save(3,'bad-quote',run=>{run.modelLog={echo:{quote:'본문에 없는 말',because:'x'}};},400);
+  await save(3,'bad-guess',run=>{run.modelLog={predict:{[guessAt]:9}};},400);
+  assert.deepEqual((await f.student(`/learning/runs/${r.id}`)).run.modelLog,log);
+  // A lesson in the old frame has no follow-along view and keeps only the review count.
+  await approve(f);const old=await f.create();
+  const o=await f.student(`/learning/assignments/${old.assignment.id}/start`,{});
+  assert.ok(Array.isArray(o.lesson.model));
+  const oldRun=structuredClone(o.run);oldRun.modelStep=o.lesson.model.length;
+  await f.student(`/learning/runs/${o.id}/save`,{revision:0,mutationId:'old-far',run:oldRun,writing:''},400);
+  oldRun.modelStep=0;oldRun.modelLog={predict:{0:1},echo:{quote:o.lesson.model[0].quote,because:'x'},reviews:2};
+  assert.deepEqual((await f.student(`/learning/runs/${o.id}/save`,{revision:0,mutationId:'old-log',run:oldRun,writing:''})).run.modelLog,{reviews:2});
+});
+
+test('the first question keeps teacher-given evidence apart from evidence the learner found, and one-line reasons stay with picked paragraphs',async t=>{
+  const {paragraphSentences}=await import('../shared/guided-practice.mjs');
+  const f=await fixture(t);await approve(f);const {assignment}=await f.create();
+  const r=await f.student(`/learning/assignments/${assignment.id}/start`,{}),[q1,q2]=r.lesson.questions;
+  const ps=['supported','standard'].flatMap(level=>r.lesson.layers[level]);
+  const para=ps.find(p=>p.id===q1.evidence[0]),quote=paragraphSentences(para.text)[0].text,other=ps.find(p=>![...q1.evidence,...q2.evidence].includes(p.id));
+  const choice=q=>q.responseKind==='explanation'?null:q.answer;
+  const sub=(q,id,extra)=>({id,choice:choice(q),evidence:q.evidence,reason:'글의 문장을 보고 쓴 설명',hintLevel:0,...extra});
+  const response=(q,s,extra)=>({choice:choice(q),evidence:s.evidence,reason:s.reason,hintLevel:0,revealed:false,submissions:[s],...extra});
+  const save=(revision,mutationId,change,expected)=>{const run=structuredClone(r.run);run.phase='questions';change(run);return f.student(`/learning/runs/${r.id}/save`,{revision,mutationId,run,writing:''},expected);};
+  const clues=[{paragraph:para.id,quote}];
+  // Given evidence needs a sentence from the given paragraph, and only the first question can claim it.
+  await save(0,'no-clue',run=>{run.responses[q1.id]=response(q1,sub(q1,'a',{evidenceGiven:true}));},400);
+  await save(0,'bad-clue',run=>{run.responses[q1.id]=response(q1,sub(q1,'a',{evidenceGiven:true,clues:[{paragraph:para.id,quote:'글에 없는 문장입니다.'}]}));},400);
+  await save(0,'other-paragraph',run=>{run.responses[q1.id]=response(q1,sub(q1,'a',{evidenceGiven:true,clues:[{paragraph:other.id,quote:paragraphSentences(other.text)[0].text}]}));},400);
+  await save(0,'given-later',run=>{run.responses[q2.id]=response(q2,sub(q2,'b',{evidenceGiven:true,clues}));},400);
+  await save(0,'long-why',run=>{run.responses[q2.id]=response(q2,sub(q2,'b',{why:{[q2.evidence[0]]:'가'.repeat(201)}}));},400);
+  await save(0,'why-elsewhere',run=>{run.responses[q2.id]=response(q2,sub(q2,'b',{why:{'other-passage':'다른 글'}}));},400);
+  const saved=await save(0,'ok',run=>{
+    // Whatever paragraph the screen sent, a given-evidence submission is stored with the lesson's own evidence paragraphs.
+    run.responses[q1.id]=response(q1,sub(q1,'first',{evidence:[other.id],evidenceGiven:true,clues:[...clues,...clues]}),{clues});
+    run.responses[q2.id]=response(q2,sub(q2,'second',{why:{[q2.evidence[0]]:'  두 낱말이 함께 나온다  ',[other.id]:'고르지 않은 문단의 줄'}}),{why:{[q2.evidence[0]]:'두 낱말이 함께 나온다'}});
+  });
+  const first=saved.run.responses[q1.id].submissions[0],second=saved.run.responses[q2.id].submissions[0];
+  assert.deepEqual(first.evidence,q1.evidence);
+  assert.equal(first.evidenceMatch,null);
+  assert.equal(first.evidenceGiven,true);
+  assert.deepEqual(first.clues,clues);
+  assert.equal(first.choiceMatch,q1.responseKind==='explanation'?null:true);
+  assert.equal(first.support,'guided');
+  assert.deepEqual(saved.run.responses[q1.id].clues,clues);
+  assert.equal(second.evidenceMatch,true);
+  assert.equal(second.evidenceGiven,undefined);
+  assert.deepEqual(second.why,{[q2.evidence[0]]:'두 낱말이 함께 나온다'});
+  assert.deepEqual(saved.run.responses[q2.id].why,{[q2.evidence[0]]:'두 낱말이 함께 나온다'});
+  // The stored record can be sent back unchanged, and the teacher's view of the run carries the same lines.
+  const again=await f.student(`/learning/runs/${r.id}/save`,{revision:1,mutationId:'again',run:saved.run,writing:''});
+  assert.deepEqual(again.run.responses[q1.id].submissions[0],first);
+  const seen=(await f.teacher(`/learning/runs/${r.id}`)).report.rows;
+  assert.deepEqual(seen[0].submissions[0].clues,clues);
+  assert.deepEqual(seen[1].submissions[0].why,second.why);
+});
+
+test('self-check answers sit beside a submission, never change it, and freeze once the learner has revised',async t=>{
+  const f=await fixture(t);await approve(f);const {assignment}=await f.create();
+  const r=await f.student(`/learning/assignments/${assignment.id}/start`,{}),q=r.lesson.questions[1];
+  const choice=q.responseKind==='explanation'?null:q.answer;
+  const sub=(id,reason)=>({id,choice,evidence:q.evidence,reason,hintLevel:0});
+  const body=(revision,mutationId,submissions,selfChecks)=>{const run=structuredClone(r.run);run.phase='questions';
+    run.responses[q.id]={choice,evidence:q.evidence,reason:submissions.at(-1).reason,hintLevel:0,revealed:true,submissions,...(selfChecks===undefined?{}:{selfChecks})};
+    return {revision,mutationId,run,writing:''};};
+  const save=(...args)=>f.student(`/learning/runs/${r.id}/save`,body(...args.slice(0,4)),args[4]);
+  await save(0,'unknown',[sub('one','처음 쓴 설명')],{missing:{covers:'yes'}},400);
+  await save(0,'bad-answer',[sub('one','처음 쓴 설명')],{one:{covers:'maybe'}},400);
+  await save(0,'bad-shape',[sub('one','처음 쓴 설명')],{one:'yes'},400);
+  const first=await save(0,'first',[sub('one','처음 쓴 설명')],{one:{covers:'notyet',score:5}});
+  assert.deepEqual(first.run.responses[q.id].selfChecks,{one:{covers:'notyet'}});
+  assert.equal(first.run.responses[q.id].submissions[0].selfChecks,undefined);
+  // The answer to the latest submission may still change, and a save without the record keeps it.
+  assert.deepEqual((await save(1,'change',[sub('one','처음 쓴 설명')],{one:{covers:'yes',faithful:'notyet'}})).run.responses[q.id].selfChecks,{one:{covers:'yes',faithful:'notyet'}});
+  assert.deepEqual((await save(2,'silent',[sub('one','처음 쓴 설명')],undefined)).run.responses[q.id].selfChecks,{one:{covers:'yes',faithful:'notyet'}});
+  // After a revision the earlier answers are kept as first given; the new submission gets its own.
+  const revised=await save(3,'revised',[sub('one','처음 쓴 설명'),sub('two','물은 것을 모두 넣어 고친 설명')],{one:{covers:'notyet',faithful:'yes'},two:{covers:'yes',faithful:'yes'}});
+  assert.deepEqual(revised.run.responses[q.id].selfChecks,{one:{covers:'yes',faithful:'notyet'},two:{covers:'yes',faithful:'yes'}});
+  assert.equal(revised.run.responses[q.id].submissions[0].reason,'처음 쓴 설명');
+  const row=(await f.teacher(`/learning/runs/${r.id}`)).report.rows[1];
+  assert.deepEqual(row.selfChecks,revised.run.responses[q.id].selfChecks);
+  assert.deepEqual((await f.teacher(`/learning/runs/${r.id}`)).report.rows[0].selfChecks,{});
+});
+
+test('four-step records read the same saved work for teacher, learner and guardian, and the optional rubric stays with the review',async t=>{
+  const f=await fixture(t);await approve(f);const {assignment}=await f.create();
+  const r=await f.student(`/learning/assignments/${assignment.id}/start`,{}),qs=r.lesson.questions;
+  const run=structuredClone(r.run);run.phase='questions';run.modelLog={reviews:2};
+  for(const [i,q] of qs.entries()){
+    const choice=q.responseKind==='explanation'?null:q.answer;
+    const sub=id=>({id,choice,evidence:q.evidence,reason:'근거를 이어 쓴 설명 '+id,hintLevel:0,...(i===2?{why:{[q.evidence[0]]:'여기에서 알 수 있다'}}:{})});
+    const submissions=i===3?[sub('a'+i),sub('b'+i)]:[sub('a'+i)];
+    run.responses[q.id]={choice,evidence:q.evidence,reason:submissions.at(-1).reason,hintLevel:0,revealed:false,submissions,
+      ...(i===3?{selfChecks:{['a'+i]:{covers:'notyet',faithful:'yes'},['b'+i]:{covers:'yes',faithful:'yes'}}}:{})};
+  }
+  const saved=await f.student(`/learning/runs/${r.id}/save`,{revision:0,mutationId:'all',run,writing:'오늘 배운 것을 내 말로 쓴 글'});
+  await f.student(`/learning/runs/${r.id}/submit`,{revision:saved.revision});
+  const reviews=Object.fromEntries(qs.map(q=>[q.id,{outcome:'success',note:'근거와 설명이 이어졌습니다.'}]));
+  // The rubric is optional; a malformed one is refused and nothing is saved.
+  await f.teacher(`/learning/runs/${r.id}/review`,{revision:2,reviews:{...reviews,[qs[2].id]:{...reviews[qs[2].id],rubric:[3,0,0,0]}},note:'종합 의견'},400);
+  await f.teacher(`/learning/runs/${r.id}/review`,{revision:2,reviews:{...reviews,[qs[2].id]:{...reviews[qs[2].id],rubric:[2,1]}},note:'종합 의견'},400);
+  const scored={...reviews,[qs[2].id]:{...reviews[qs[2].id],rubric:[2,1,2,1]}};
+  const draft=await f.teacher(`/learning/runs/${r.id}/review`,{revision:2,reviews:scored,note:'종합 의견'});
+  assert.deepEqual(draft.report.rows[2].review.rubric,[2,1,2,1]);
+  assert.equal(draft.report.rows[0].review.rubric,undefined);
+  const published=await f.teacher(`/learning/runs/${r.id}/review`,{revision:draft.revision,reviews:scored,note:'종합 의견',publish:true});
+  const cell=(moves,move)=>moves.find(c=>c.move===move);
+  // Teacher dashboard: every submitted question, with the two process counts that are never scores.
+  const teacher=(await f.teacher('/overview')).teacher;
+  assert.deepEqual(cell(teacher.moves,'notice'),{move:'notice',alone:3,helped:2,none:0,total:5});
+  assert.deepEqual(cell(teacher.moves,'connect'),{move:'connect',alone:1,helped:0,none:4,total:5});
+  assert.deepEqual(cell(teacher.moves,'judge'),{move:'judge',alone:1,helped:0,none:4,total:5,revised:1});
+  assert.deepEqual(cell(teacher.moves,'express'),{move:'express',alone:2,helped:3,none:0,total:5,pending:0,again:0});
+  assert.deepEqual(teacher.process,{modelReview:2,revisedAfterSelfCheck:1});
+  // The learner reads the same four cells; the guardian gets only the two counts, from the released snapshot.
+  const own=await f.student('/overview'),guardian=await f.parent('/overview');
+  assert.deepEqual(own.family[0].moves,teacher.moves);
+  assert.deepEqual(guardian.family[0].moves,teacher.moves.map(({move,alone,helped})=>({move,alone,helped})));
+  assert.ok(!JSON.stringify(guardian).includes('modelReviews')&&!JSON.stringify(own).includes('modelReviews'));
+  // Changing only the rubric after release is a change the teacher must republish.
+  const queue=()=>f.teacher('/review-queue',{kind:'reading'});
+  assert.deepEqual((await queue()).items,[]);
+  await f.teacher(`/learning/runs/${r.id}/review`,{revision:published.revision,reviews:{...scored,[qs[2].id]:{...scored[qs[2].id],rubric:[2,2,2,2]}},note:'종합 의견'});
+  assert.equal((await queue()).items[0].stage,'reading_republish');
+  assert.deepEqual((await f.parent(`/learning/runs/${r.id}`)).report.rows[2].review.rubric,[2,1,2,1]);
+});
+
 test('queued later hints do not rewrite the hint level of the first response',async t=>{
   const f=await fixture(t);await approve(f);const {assignment}=await f.create();
   const r=await f.student(`/learning/assignments/${assignment.id}/start`,{}),q=r.lesson.questions[0],run=structuredClone(r.run);

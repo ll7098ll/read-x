@@ -63,7 +63,7 @@ npm run dev:firebase   # --mode firebase-emulator 개발 서버
 | 위치 | 명령 | 범위 |
 | --- | --- | --- |
 | 루트 | `python -X utf8 scripts/check_repository.py` | 공개 대상·비밀 패턴·Markdown 상대 링크 |
-| 루트 | `python -I -X utf8 scripts/check_reading_lessons.py` | 개정 읽기 144편 + 추가 정규 수업 글 150편 원고·문항 검사 |
+| 루트 | `python -I -X utf8 scripts/check_reading_lessons.py` | 개정 읽기 144편 + 추가 정규 수업 글 150편 원고·문항·시범 검사. 끝에 시범 틀의 현황(새 틀·옛 틀 편수, 옛 틀이 새 규칙에 걸리는 수)이 나온다. `--model`을 붙이면 한 줄씩 본다 |
 | webapp | `npm run build` | 콘텐츠 준비→TypeScript→UI/도메인→서버→Vite→경계 검사 |
 | webapp | `npm test` | UI·학습 도메인 검사 |
 | webapp | `npm run test:exam` | 계정·학습·보안·복구 서버 검사 |

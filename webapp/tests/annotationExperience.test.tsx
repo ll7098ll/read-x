@@ -5,8 +5,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { makeTextAnchor, resolveMarkRange, validAnnotation, rememberAnnotations, undoAnnotations, type ReadingAnnotation } from "../src/services/annotations";
 import { MarkedSentence } from "../src/components/student/ReadingAnnotations";
 import type { JourneyPassage } from "../src/data/learningJourney";
-import { progressiveLessons } from "../src/data/progressiveReading";
-import { createProgressiveRun, editProgressiveResponse, submitProgressiveResponse, restartProgressive } from "../src/services/progressiveReading";
+import { progressiveLessons, progressivePassage } from "../src/data/progressiveReading";
+import { createProgressiveRun, editProgressiveResponse, givenParagraphs, submitProgressiveResponse, restartProgressive } from "../src/services/progressiveReading";
+import { paragraphSentences } from "../shared/guided-practice.mjs";
 import { collectThinkingRecords } from "../src/components/common/ThinkingPortfolio";
 
 const text="열린 문과 닫힌 문, 두 문은 상태가 다르다.";
@@ -51,7 +52,8 @@ test("다시 연습을 시작해도 교사의 기록 목록에서 당시 본문�
   const lesson=structuredClone(progressiveLessons[0]);
   lesson.title="제출 당시의 글 제목";
   const q=lesson.questions[0], originalPrompt=q.prompt;
-  let run=editProgressiveResponse(createProgressiveRun(),q.id,{choice:q.answer,evidence:q.evidence,reason:"글의 조건과 내 판단을 연결했다."});
+  const given=givenParagraphs(progressivePassage(lesson,"standard"),q);
+  let run=editProgressiveResponse(createProgressiveRun(),q.id,{choice:q.answer,clues:[{paragraph:given[0].id,quote:paragraphSentences(given[0].text)[0].text}],reason:"글의 조건과 내 판단을 연결했다."});
   run=submitProgressiveResponse(run,lesson,"standard",q.id,"snapshot-test","2026-10-15T03:00:00Z");
   lesson.title="나중에 바뀐 제목";q.prompt="나중에 바뀐 질문";
   const restarted=restartProgressive(run);

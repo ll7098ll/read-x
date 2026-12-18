@@ -2,6 +2,7 @@
 // 보호자에게 가는 것: 교사가 공개한 읽기 수업·모의고사, 교사가 승인한 시작 코스와 기능 상태 말, 교사가 검토한 성취 확인의 개수.
 // 진단의 원응답·정답·맞힌 수, 확인 활동의 글과 답은 보내지 않는다.
 import { ratio, firstResponseMetrics, statusWords } from '../shared/report-metrics.mjs';
+import { moveSummary, moveSummaryForParent } from '../shared/move-record.mjs';
 import { skillOrder, skillLabels, skillCourseNames, skillByBehavior } from '../shared/taxonomy.mjs';
 import { conditionKey, examConditionLabel } from '../shared/exam-support.mjs';
 import { attainment } from './course-service.mjs';
@@ -77,6 +78,8 @@ export function familyOverview({ db, user: u, state: s, childIds, records, obser
       readCount: lessons.length,
       evidenceFound: os.filter(o => o.first?.evidenceMatch === true).length,
       teacherExplanation: firstResponseMetrics(os).teacherExplanation,
+      // 생각의 네 걸음. 보호자에게는 도움 없이 한 걸음과 도움 받아 한 걸음의 수만 간다(공개된 수업만).
+      moves: parent ? moveSummaryForParent(moveSummary(os.map(o => o.moves))) : moveSummary(os.map(o => o.moves)),
       start: decided ? { course: decided.decision.course, courseName: skillCourseNames[decided.decision.course], at: decided.decision.at } : null,
       position, skills,
       independent: ratio(independent.filter(c => checkOutcome(c) === 'success').length, independent.length),

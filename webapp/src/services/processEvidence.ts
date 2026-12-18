@@ -1,4 +1,5 @@
-import type { ProcessObservation, ThinkingStage } from '../types/contentLibrary';
+import type { ProcessObservation } from '../types/contentLibrary';
+import { moveOrder } from '../../shared/thinking-process.mjs';
 
 /** Describes observed performance, without inventing calibrated mastery thresholds. */
 export function summarizeProcessEvidence(observations: ProcessObservation[], learnerId: string, goalId: string) {
@@ -8,8 +9,7 @@ export function summarizeProcessEvidence(observations: ProcessObservation[], lea
     // Preserve the first received event; duplicate delivery cannot increase counts.
     if (!unique.has(observation.eventId)) unique.set(observation.eventId, observation);
   }
-  const stages: ThinkingStage[] = ['notice','connect','judge','express'];
-  return stages.map(stage => {
+  return moveOrder.map(stage => {
     const rows = [...unique.values()].filter(o => o.stage === stage);
     const guided = rows.filter(o => o.support !== 'independent' && o.outcome === 'success');
     const independent = rows.filter(o => o.support === 'independent' && o.purpose !== 'practice' && o.outcome === 'success');
