@@ -68,8 +68,13 @@ export const methodLessonById = (id: string) => methodLessons.find(m => m.id ===
  * (옛 대표 수업의 목표를 잇는 '뜻을 정해 주는 문장 찾기'는 두 글이 같은 내용을 다루어 고르기 화면에만 둔다.)
  */
 export const FEATURED_METHOD_SOURCE = "corpus-v2:passage:G5-EXP-V1-3:001";
+/**
+ * 한 학년의 방법 수업. 2026-12-19부터 여섯 학년 모두 제 학년의 수업이 있다(없는 학년은 5학년 수업을 연다).
+ * 차례: 5학년의 먼저 보여 주는 수업 → 글 3편짜리(시범 → 스스로 → 새 글에서가 다 드러난다) → 2편짜리.
+ */
 export const methodLessonsForGrade = (grade: number) => {
   const mine = methodLessons.filter(m => m.grade === grade);
   const list = mine.length ? mine : methodLessons.filter(m => m.grade === 5);
-  return [...list.filter(m => m.parts[0].sourceId === FEATURED_METHOD_SOURCE), ...list.filter(m => m.parts[0].sourceId !== FEATURED_METHOD_SOURCE)];
+  const rank = (m: MethodLesson) => m.parts[0].sourceId === FEATURED_METHOD_SOURCE ? 0 : m.parts.length >= methodPartLimit ? 1 : 2;
+  return [...list].sort((a, b) => rank(a) - rank(b));
 };

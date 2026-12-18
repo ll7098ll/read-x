@@ -67,7 +67,7 @@ class ReadingModelRuleTests(unittest.TestCase):
     def test_the_rewritten_lessons_pass_every_rule(self):
         files = [ROOT / f'data/curriculum_2022/{d}/grade-{g}.json' for d in ('revisions', 'additions') for g in range(1, 7)]
         rewritten = [l for f in files if f.exists() for l in json.loads(f.read_text(encoding='utf-8')) if isinstance(l['model'], dict)]
-        self.assertGreaterEqual(len(rewritten), 48)  # 2026-12-18: 5학년 48편(개정 26 + 추가 22)
+        self.assertEqual(len(rewritten), 294)  # 2026-12-18: 5학년 48편, 2026-12-19: 나머지 246편
         for made in rewritten:
             self.assertEqual(findings(made), [], made['id'])
             self.assertEqual(made.get('modelRevision', {}).get('state'), 'draft', made['id'])

@@ -186,7 +186,8 @@ test("자료실에서 고른 수준은 이전 수업의 수준 선호보다 우�
 
 test("사고구술은 사례 소개 문장 대신 실제 수치·조건에 표시하고 충분한 직접 근거를 인정한다",()=>{
   const speed=corpusLessons.find(l=>l.sourcePassageId==="P22-G6-S1-01")!;
-  assert.ok(thinkingModel(speed.model).steps[0].quote!.includes("20미터를 10초"));
+  // 2026-12-19: 6학년 시범을 새 틀로 다시 썼다. 수와 조건이 든 문장을 짚는 장은 관계 연결 장이다.
+  assert.ok(thinkingModel(speed.model).steps[1].quote!.includes("걸린 시간은 1분, 곧 60초"));
   const fossil=revisedLessonForSlot("G5-EXP-V2-2")!;
   assert.ok(thinkingModel(fossil.model).steps[1].quote!.includes("알갱이들이 서로 단단히 붙습니다"));
   const q=fossil.questions[0];
