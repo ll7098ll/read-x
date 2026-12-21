@@ -169,4 +169,4 @@ Firebase 웹 설정(`apiKey` 등)은 공개 식별자이며 데이터 보호는 
 
 운영 준비 검사는 `webapp`의 `npm run check:readiness`입니다. 현재 `ready:false`가 기대 상태이며 실제 담당자·검토·보관/키 운영·현장 검증 증거 없이 통과시키지 않습니다. [배포](docs/DEPLOYMENT.md) · [복구 운영 절차](docs/RECOVERY_OPERATIONS_2026-11-18.md) · [보안](SECURITY.md)을 확인하세요.
 
-포괄적인 오픈소스 재사용 라이선스는 아직 지정하지 않았습니다. 코드·학습 자료·외부 인용·폰트 등의 이용 범위는 [권리 안내](RIGHTS.md), 변경 제안은 [기여 안내](CONTRIBUTING.md)를 따릅니다.
+소프트웨어 소스 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 학습 자료·외부 인용·교육과정 원문·폰트 등의 이용 범위는 [권리 안내](RIGHTS.md), 변경 제안은 [기여 안내](CONTRIBUTING.md)를 따릅니다.
