@@ -20,8 +20,9 @@ const proseRange = {
   '언어·매체': { 1: [80, 220], 2: [150, 380], 3: [300, 600], 4: [420, 760], 5: [600, 1000], 6: [650, 1050] },
 };
 const poemLines = { 1: [6, 10], 2: [8, 12], 3: [10, 14], 4: [12, 16], 5: [12, 20], 6: [12, 20] };
-const absolute = /반드시|언제나|항상|절대|무조건|전혀|틀림없이|100%|어떤 경우에도|영원히/;
-const authorSpeak = /새 보기|문항|보기에서|가상 기록|집필|출제|정답/;
+const absolute = /반드시|언제나|항상|절대|무조건|전혀|틀림없이|100%|어떤 경우에도|영원히|모든|모두|아무|(?:^|[\s‘“'"])늘(?=\s+(?!(?:것|수|때|줄|지|만큼|거|게|뿐|텐데)))/;
+const authorSpeak = /새 보기|문항|보기에서|가상 기록|집필|출제|정답|학습용 가상|연습용 가상/;
+const poemSlash = / \/ .* \/ /;
 const negativePrompt = /않은 것|아닌 것|없는 것|틀린 것|않는 것|못한 것/;
 const len = value => Array.from(value).length;
 const isPoem = passage => passage.paragraphs.some(p => p.text.includes('\n'));
@@ -54,7 +55,7 @@ function choiceRules(item, where, issues, stats) {
  * @param registry achievement_standards.json의 배열(없으면 코드 확인을 건너뛴다)
  */
 export function auditExamForm(form, standards = {}, registry) {
-  const issues = [], warnings = [], stats = { choices: 0, longestCorrect: 0, passages: [] };
+  const issues = [], warnings = [], stats = { choices: 0, longestCorrect: 0, transferChoices: 0, transferLongestCorrect: 0, passages: [] };
   try { validateExamForm(structuredClone(form)); } catch (error) { return { issues: [error.message], warnings, stats }; }
   const spec = examFormSpec[form.grade], where = form.id;
   if (!new RegExp(`^g${form.grade}-0[1-9]$`).test(form.id)) issues.push(`${where}: id는 g${form.grade}-01 형식`);
@@ -72,7 +73,7 @@ export function auditExamForm(form, standards = {}, registry) {
   for (const p of form.passages) {
     const at = `${where}.${p.id}`, body = p.paragraphs.map(row => row.text).join(' ');
     if (!Object.keys(spec.domains).includes(p.domain)) issues.push(`${at}: 영역은 독서·문학·언어·매체 중 하나`);
-    if (authorSpeak.test(body) || authorSpeak.test(p.title)) issues.push(`${at}: 본문이나 제목에 시험·집필 지칭`);
+    if (authorSpeak.test(body) || authorSpeak.test(p.title) || (p.table && authorSpeak.test(p.table.caption))) issues.push(`${at}: 본문·제목·표 제목에 시험·집필 지칭`);
     if (/[가-힣]\d/.test(body.replace(/초\d/g, ''))) warnings.push(`${at}: 한글 뒤에 숫자가 붙은 곳(띄어쓰기 확인)`);
     if (isPoem(p)) {
       const lines = p.paragraphs.flatMap(row => row.text.split('\n')).length, [lo, hi] = poemLines[form.grade];
@@ -88,7 +89,23 @@ export function auditExamForm(form, standards = {}, registry) {
     else if (registry) for (const code of codes) {
       const row = registry.find(standard => standard.id === code);
       if (!row) issues.push(`${at}: 성취기준 ${code}가 원장에 없음`);
-      else if (!row.gradeBand.includes(form.grade)) issues.push(`${at}: 성취기준 ${code}의 학년군이 ${form.grade}학년과 다름`);
+      else {
+        if (!row.gradeBand.includes(form.grade)) issues.push(`${at}: 성취기준 ${code}의 학년군이 ${form.grade}학년과 다름`);
+        for (const kw of row.excludedKeywords || []) {
+          if (body.includes(kw)) issues.push(`${at}: 성취기준 ${code} 배제 내용 '${kw}' 포함`);
+        }
+      }
+    }
+    // 같은 지문 문항 간 발문·정답 단서 노출 경고
+    for (const q of p.questions) {
+      const key = q.options[q.answer].trim().replace(/[.?!]$/, '');
+      if (len(key) >= 12) {
+        for (const other of p.questions) {
+          if (other.id !== q.id && (other.prompt.includes(key) || (other.scenario || '').includes(key))) {
+            warnings.push(`${where}.q${other.number}: 발문·보기에 q${q.number} 정답 문자열 포함`);
+          }
+        }
+      }
     }
   }
 
@@ -113,15 +130,22 @@ export function auditExamForm(form, standards = {}, registry) {
   if (Math.max(...skills.values()) / items.length > 0.45) issues.push(`${where}: 한 기능이 문항의 45%를 넘음`);
   if (form.grade >= 3 && items.filter(item => item.scenario).length < 2) issues.push(`${where}: 보기(scenario)를 쓴 문항 2개 이상`);
 
+  const transferStats = { choices: 0, longestCorrect: 0 };
   form.transfers.forEach((t, i) => {
     const at = `${where}.transfer${i + 1}`;
     if (t.options.length !== 3) issues.push(`${at}: 새 글 확인 선지는 3개`);
-    if (authorSpeak.test(t.text)) issues.push(`${at}: 본문에 시험·집필 지칭`);
+    if (authorSpeak.test(t.text) || (t.table && authorSpeak.test(t.table.caption))) issues.push(`${at}: 본문·표 제목에 시험·집필 지칭`);
+    if (poemSlash.test(t.text)) issues.push(`${at}: 시·줄바꿈 글을 ' / '로 이어 적음(줄바꿈 사용)`);
     if (len(t.explanation) < 12) issues.push(`${at}: 해설은 12자 이상`);
     const [lo, hi] = [40, { 1: 200, 2: 260, 3: 320, 4: 380, 5: 450, 6: 450 }[form.grade]];
     if (len(t.text) < lo || len(t.text) > hi) issues.push(`${at}: 본문 ${len(t.text)}자(범위 ${lo}~${hi})`);
-    choiceRules(t, at, issues, { choices: 0, longestCorrect: 0 });
+    choiceRules(t, at, issues, transferStats);
   });
+  stats.transferChoices = transferStats.choices;
+  stats.transferLongestCorrect = transferStats.longestCorrect;
+  if (transferStats.choices && transferStats.longestCorrect / transferStats.choices > 0.35) {
+    issues.push(`${where}: 새 글 확인 정답이 혼자 가장 긴 선지 ${transferStats.longestCorrect}/${transferStats.choices}(35% 이하)`);
+  }
   const transferAnswers = form.transfers.map(t => t.answer);
   if (new Set(transferAnswers).size < 3) issues.push(`${where}: 새 글 확인의 정답 위치가 세 자리 모두에 있어야 함(${transferAnswers.map(a => a + 1).join('')})`);
   return { issues, warnings, stats };

@@ -61,6 +61,18 @@ export function AssessmentEntryCards({ grade }: { grade: number }) {
   </section>;
 }
 
+/** 초1~4 학생 평가 화면: 보관된 구형 CBT 대신 학년별 문해력 모의고사(초1~6)와 출발점 확인으로 안내한다. */
+export function ElementaryAssessmentHub({ grade }: { grade: number }) {
+  return <>
+    <PageHeader title="평가" sub={`초등 ${grade}학년 문해력 모의고사와 읽기 출발점 확인으로 지금의 읽기 힘을 살펴봐요.`} />
+    <ExamEntryCard role="student" />
+    <StartCheckLink />
+    <Notice tone="sample">
+      초등 1~4학년 정식 문해력 모의고사(학년별 2회차)와 시작 진단은 위 ‘나의 모의고사’ 화면에서 진행해요. 5~6학년용 독서 미니 모의고사는 학년을 5·6학년으로 바꾸면 체험할 수 있어요.
+    </Notice>
+  </>;
+}
+
 export function StudentAssessmentHub() {
   const store = useStudentAssessment();
   const { activeGradeIdx, setActiveGradeIdx } = useCoursewareStore();

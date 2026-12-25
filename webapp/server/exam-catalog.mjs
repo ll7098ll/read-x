@@ -46,6 +46,13 @@ function validateChoices(item) {
     item.answer >= 0 && item.answer < item.options.length;
 }
 
+function validateTable(t) {
+  return keys(t, ['id','caption','columns','rows']) && id(t.id) && text(t.caption, 160) &&
+    list(t.columns, 1, 10) && t.columns.every(column => text(column, 100)) &&
+    list(t.rows, 1, 30) && t.rows.every(row => list(row, t.columns.length, t.columns.length) &&
+      row.every(cell => text(cell, 200)));
+}
+
 export function validateExamForm(form) {
   requireShape(keys(form, ['id','version','grade','title','durationSec','editorialNotice','passages','transfers']) &&
     id(form.id) && form.id !== 'g5-01' && Number.isSafeInteger(form.version) && form.version > 0 &&
@@ -67,12 +74,8 @@ export function validateExamForm(form) {
       return paragraph.id;
     });
     if (passage.table !== undefined) {
-      const t = passage.table;
-      requireShape(keys(t, ['id','caption','columns','rows']) && id(t.id) && text(t.caption, 160) &&
-        list(t.columns, 1, 10) && t.columns.every(column => text(column, 100)) &&
-        list(t.rows, 1, 30) && t.rows.every(row => list(row, t.columns.length, t.columns.length) &&
-          row.every(cell => text(cell, 200))), '표');
-      evidenceIds.push(t.id);
+      requireShape(validateTable(passage.table), '표');
+      evidenceIds.push(passage.table.id);
     }
     if (passage.illustration !== undefined) {
       const figure = passage.illustration;
@@ -99,10 +102,11 @@ export function validateExamForm(form) {
 
   const transferIds = [], transferGoals = [];
   for (const transfer of form.transfers) {
-    requireShape(keys(transfer, ['id','familyId','goal','title','text','prompt','options','answer','evidence','explanation']) &&
+    requireShape(keys(transfer, ['id','familyId','goal','title','text','prompt','options','answer','evidence','explanation','table']) &&
       id(transfer.id) && id(transfer.familyId) && goals.has(transfer.goal) && text(transfer.title, 120) &&
       text(transfer.text, 6000) && text(transfer.prompt, 1200) && validateChoices(transfer) &&
-      text(transfer.evidence, 1000) && transfer.text.includes(transfer.evidence) && text(transfer.explanation, 1800), '새 글 확인');
+      text(transfer.evidence, 1000) && transfer.text.includes(transfer.evidence) && text(transfer.explanation, 1800) &&
+      (transfer.table === undefined || validateTable(transfer.table)), '새 글 확인');
     transferIds.push(transfer.id);
     transferGoals.push(transfer.goal);
   }

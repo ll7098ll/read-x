@@ -12703,7 +12703,7 @@
       "paragraphs": [
         {
           "id": "PV2-G6-literature-05-S5-A-p1",
-          "text": "장면. 작은 합창 연습실. 우재는 자기 목이 쉰 것을 알아차리고 남은 물을 종이컵에 따른다. 목을 가다듬는 같은 모둠의 가율이 문 밖으로 나가려 한다.",
+          "text": "장면. 작은 합창 연습실. 우재는 자기 목이 쉰 것을 알아차리고 남은 물을 종이컵에 따른다. 목을 가다듬는 같은 모둠의 가율이 문밖으로 나가려 한다.",
           "sentences": [
             {
               "id": "PV2-G6-literature-05-S5-A-p1-s1",
@@ -12719,7 +12719,7 @@
             },
             {
               "id": "PV2-G6-literature-05-S5-A-p1-s4",
-              "text": "목을 가다듬는 같은 모둠의 가율이 문 밖으로 나가려 한다."
+              "text": "목을 가다듬는 같은 모둠의 가율이 문밖으로 나가려 한다."
             }
           ]
         },
@@ -12788,8 +12788,8 @@
           ]
         }
       ],
-      "charCount": 355,
-      "contentHash": "bbaead341efd7ee509510dfb84fa63576d9de21cda51499007adc8512a9f4867",
+      "charCount": 354,
+      "contentHash": "d561a624d0acb9cf8f8ff5a5ae033cca83bedba2e008343aeb64326b899732ae",
       "textDemand": {
         "format": "자체 창작 극본",
         "gradeCondition": "복합 구조·다중 자료·반례와 불확실성. 새 독자·매체·목적에 맞게 종합하고 수정.",

@@ -542,14 +542,14 @@
           ],
           "acceptableResponses": "예시와 말이 달라도 작품의 행동·표현과 답이 이어지면 수용한다. 직접 제시된 일과 짐작한 일은 구별한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "날개가 있는 제비예요.",
+          "expectedAnswer": "제비예요.",
           "rubric": [
             {
               "criterion": "호재가 그려 온 새는 무엇인가요?",
               "levels": {
                 "0": "오리예요",
                 "1": "새라고만 함",
-                "2": "날개가 있는 제비예요."
+                "2": "제비예요."
               }
             }
           ],
@@ -12931,11 +12931,11 @@
         },
         {
           "id": "PV2-G6-literature-06-S5-A-p11",
-          "text": "나오는 길에는 옛 창 떨리던 소리를 한번 흉내 냈다",
+          "text": "나오는 길에는 옛 창 떨리던 소리를 한 번 흉내 냈다",
           "sentences": [
             {
               "id": "PV2-G6-literature-06-S5-A-p11-s1",
-              "text": "나오는 길에는 옛 창 떨리던 소리를 한번 흉내 냈다"
+              "text": "나오는 길에는 옛 창 떨리던 소리를 한 번 흉내 냈다"
             }
           ]
         },
@@ -12974,8 +12974,8 @@
           ]
         }
       ],
-      "charCount": 418,
-      "contentHash": "af25771dfee075ce7390a0a31049e73e4c6b40cc7092ba55fb3c8389dbd4e2e5",
+      "charCount": 419,
+      "contentHash": "5c78cdf08fd6389617d604eee7d408a440de550047b960ec99540112bebda8ec",
       "textDemand": {
         "format": "자체 창작시",
         "gradeCondition": "복합 구조·다중 자료·반례와 불확실성. 새 독자·매체·목적에 맞게 종합하고 수정.",
@@ -13023,7 +13023,7 @@
               "version": 2,
               "paragraphId": "PV2-G6-literature-06-S5-A-p11",
               "sentenceId": "PV2-G6-literature-06-S5-A-p11-s1",
-              "quote": "옛 창 떨리던 소리를 한번 흉내 냈다",
+              "quote": "옛 창 떨리던 소리를 한 번 흉내 냈다",
               "start": 8
             },
             {
@@ -13185,7 +13185,7 @@
               "version": 2,
               "paragraphId": "PV2-G6-literature-06-S5-A-p11",
               "sentenceId": "PV2-G6-literature-06-S5-A-p11-s1",
-              "quote": "나오는 길에는 옛 창 떨리던 소리를 한번 흉내 냈다",
+              "quote": "나오는 길에는 옛 창 떨리던 소리를 한 번 흉내 냈다",
               "start": 0
             }
           ],
@@ -13328,14 +13328,14 @@
             "내 발은 낮은 창 앞에 먼저 멈췄다",
             "나는 먼 데 사는 조카 이름을 처음 거기에 적었다",
             "서두르라는 사람은 내 뒤에 아무도 없었는데",
-            "나오는 길에는 옛 창 떨리던 소리를 한번 흉내 냈다",
+            "나오는 길에는 옛 창 떨리던 소리를 한 번 흉내 냈다",
             "낮은 창 아래 어린 손이 봉투를 높이 들었다",
             "그 손이 봉투를 안으로 건넬 때까지 나는 옆으로 비켜섰다"
           ],
           "authorship": "자체 창작시"
         }
       ],
-      "poetryHash": "e3df44ad926550837dec29d159ac4830412b956a41591293dff06388e72ffc57"
+      "poetryHash": "7169c1276c5f060b46ffde3fbb34ff30eeece46d8eeef9fd397529497724a0e1"
     },
     {
       "id": "PV2-G6-literature-06-S6-A",

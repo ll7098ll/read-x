@@ -37,7 +37,7 @@ GENERIC_PROMPT = "글의 원리와 보기의 조건을 함께 고려한 판단�
 # 본문에 들어가면 안 되는 시험·집필 지칭
 META = re.compile(r"새 보기|보기에서|보기의|문항|선택지|집필|초등 단계|이번 수준|학습용 가상|연습용 가상|가상 기록|정답")
 HEDGE = re.compile(r"만으로[^.?!]{0,60}(없|않|어렵|못)")
-ABSOLUTE = re.compile(r"반드시|모든|모두|항상|언제나|절대|전혀|무조건|자동으로|영원히|틀림없이")
+ABSOLUTE = re.compile(r"반드시|모든|모두|항상|언제나|절대|전혀|무조건|자동으로|영원히|틀림없이|아무|(?:^|[\s‘“'\"])늘(?=\s+(?!(?:것|수|때|줄|지|만큼|거|게|뿐|텐데)))")
 OLD_MODEL = ("먼저 질문을 읽어 볼게", "내 설명이 근거에 맞는지 돌아볼게")
 # 시범 새 틀. webapp/shared/thinking-process.mjs · thinking-model.mjs 와 같은 값
 MOVES = ("notice", "connect", "judge", "express")
@@ -71,6 +71,30 @@ def is_writing_goal(lesson):
     return any(re.search(r"-W\d", g) for g in lesson.get("goalIds", []))
 
 
+def vocab_stems(word):
+    """ProgressiveReadingStudio.tsx의 vocabStems와 같은 어간 후보 생성(활용형·축약형 허용)."""
+    w = (word or "").strip()
+    stems = {w}
+    if w.endswith("하다") and len(w) > 2:
+        stems.add(w[:-2])
+    if w.endswith("다") and len(w) > 1:
+        base = w[:-1]
+        stems.add(base)
+        if len(w) > 2:
+            stems.add(w[:-2])
+        last = base[-1]
+        if "가" <= last <= "힣":
+            code = ord(last) - 0xAC00
+            cho, jung, jong = code // 588, (code % 588) // 28, code % 28
+            if jong == 0:
+                stems.add(base[:-1] + chr(ord(last) + 4))   # -ㄴ 관형형 (사귀→사귄)
+                stems.add(base[:-1] + chr(ord(last) + 8))   # -ㄹ 관형형
+                if jung == 20:  # 모음 'ㅣ' → 'ㅕ' / 'ㅕㅆ' 축약 (받치→받쳐/받쳤)
+                    stems.add(base[:-1] + chr(0xAC00 + cho * 588 + 6 * 28))
+                    stems.add(base[:-1] + chr(0xAC00 + cho * 588 + 6 * 28 + 20))
+    return stems
+
+
 def check_lesson(lesson, std, out):
     lid, g = lesson["id"], lesson["grade"]
     err = lambda m: out.append(("error", lid, m))
@@ -88,6 +112,11 @@ def check_lesson(lesson, std, out):
 
     # 본문 표현
     body = [p["text"] for l in LEVELS for p in layers[l]]
+    joined_body = " ".join(body)
+    cum_text = {
+        lv: " ".join(p["text"] for l in LEVELS[: i + 1] for p in layers[l])
+        for i, lv in enumerate(LEVELS)
+    }
     sents = [s for t in body for s in sentences(t)]
     for t in body:
         m = META.search(t)
@@ -97,25 +126,42 @@ def check_lesson(lesson, std, out):
     if sents and hedges / len(sents) > 0.15:
         err(f"'~만으로 … 없다' 꼴 한정문 {hedges}/{len(sents)}문장(15% 초과)")
 
-    # 성취기준
+    # 성취기준 및 2022 교육과정 배제 요소
     codes = lesson.get("standardIds") or []
+    all_prompts = " ".join(
+        q.get("prompt", "")
+        for q in lesson["questions"] + [q for lqs in (lesson.get("levelQuestions") or {}).values() for q in lqs]
+    )
     if not codes:
         err("standardIds(2022 성취기준 코드) 없음")
     for c in codes:
         row = std.get(c)
         if not row:
             err(f"없는 성취기준 코드 {c}")
-        elif g not in range(row["gradeBand"][0], row["gradeBand"][1] + 1):
-            err(f"성취기준 {c}의 학년군 {row['gradeBand']}이 {g}학년과 다름")
+        else:
+            if g not in range(row["gradeBand"][0], row["gradeBand"][1] + 1):
+                err(f"성취기준 {c}의 학년군 {row['gradeBand']}이 {g}학년과 다름")
+            for kw in row.get("excludedKeywords") or []:
+                if kw in joined_body or kw in all_prompts:
+                    err(f"성취기준 {c} 배제 내용 '{kw}' 포함")
 
-    # 어휘
+    # 어휘 및 층위(minLevel) 정합성
     if len(lesson.get("vocabulary", [])) < KEY_TERMS_MIN[g]:
         warn(f"어휘 풀이 {len(lesson.get('vocabulary', []))}개: {g}학년 하한 {KEY_TERMS_MIN[g]}개 미만")
 
     for v in lesson.get("vocabulary", []):
-        stem = v["word"][:-2] if v["word"].endswith("다") and len(v["word"]) > 2 else v["word"]  # 활용형 허용
-        if not any(stem in t for t in body):
-            warn(f"어휘 '{v['word']}'이(가) 본문에 나오지 않음")
+        stems = vocab_stems(v["word"])
+        ml = v.get("minLevel")
+        if ml is not None:
+            if ml not in LEVELS:
+                err(f"어휘 '{v['word']}'의 minLevel '{ml}' 오류")
+            elif not any(s in cum_text[ml] for s in stems):
+                warn(f"어휘 '{v['word']}'이(가) minLevel '{ml}' 누적 본문에 나오지 않음")
+        else:
+            if not any(s in joined_body for s in stems):
+                warn(f"어휘 '{v['word']}'이(가) 본문에 나오지 않음")
+            elif not any(s in cum_text["supported"] for s in stems):
+                warn(f"어휘 '{v['word']}'이(가) 도움글(supported)에 없는데 minLevel이 지정되지 않음")
 
     # 문항
     qsets = [("기본", lesson["questions"], "supported")]
@@ -127,6 +173,7 @@ def check_lesson(lesson, std, out):
             continue
         if [q["skill"] for q in qs] != LADDER:
             err(f"{label} 문항의 단계 표시가 {LADDER} 순서가 아님")
+        mc_answers = []
         for q in qs:
             allowed = core_ids if label == "기본" else visible[lv]
             if not q.get("evidence") or any(e not in allowed for e in q["evidence"]):
@@ -140,6 +187,8 @@ def check_lesson(lesson, std, out):
                     err(f"{q['id']} 선지 {len(opts)}개: {g}학년은 {OPTIONS[g]}개")
                 if not (0 <= q.get("answer", -1) < len(opts)) or len(q.get("optionReasons", [])) != len(opts):
                     err(f"{q['id']} 정답 번호 또는 선지별 이유 오류")
+                else:
+                    mc_answers.append(q["answer"])
                 if q["skill"] == "새 상황 적용" and not q.get("scenario"):
                     err(f"{q['id']} 새 상황 적용 문항에 보기 없음")
                 if q["prompt"].strip() == GENERIC_PROMPT:
@@ -148,6 +197,8 @@ def check_lesson(lesson, std, out):
                 err(f"{q['id']} 힌트 3단계가 아님")
             elif q.get("explanation") and any(q["explanation"].strip() and q["explanation"].strip() in h for h in q["hints"]):
                 err(f"{q['id']} 힌트가 예시 답을 그대로 담음")
+        if len(mc_answers) >= 3 and len(set(mc_answers)) == 1:
+            err(f"{label} 문항의 선택형 정답 번호가 모두 {mc_answers[0] + 1}번으로 같음")
 
     qs = lesson["questions"]
     if not any(q.get("goalAction") for q in qs):
@@ -165,7 +216,7 @@ def check_lesson(lesson, std, out):
         if open_n > limit:
             err(f"1·2학년 서술형 {open_n}개(쓰기 목표 3개, 그 밖 2개까지)")
 
-    # 수준별 문항: 기준글·도전글을 읽어야 풀리는 문항
+    # 수준별 문항: 기준글·도전글을 읽어야 풀리는 문항 및 도전글 난도·쓰기 과제 보존
     ch = (lesson.get("levelQuestions") or {}).get("challenge")
     if g >= 3:
         if not ch:
@@ -176,6 +227,30 @@ def check_lesson(lesson, std, out):
             top_ids = {p["id"] for p in layers["challenge"]}
             if not any(e in top_ids for q in ch for e in q["evidence"]):
                 err("도전글 문항이 도전 문단을 한 번도 근거로 쓰지 않음")
+    if ch:
+        if is_writing_goal(lesson):
+            ch_writing = [q for q in ch if q.get("taskKind") == "writing"]
+            if not ch_writing:
+                err("쓰기 목표인데 도전글(challenge) 문항에 쓰기 과제(taskKind: writing) 없음")
+            for q in ch_writing:
+                if q.get("responseKind") != "explanation" or len(q.get("rubric") or []) < 3:
+                    err(f"{q['id']} 도전글 쓰기 과제는 서술형 칸과 채점 기준 3개(내용·구성·표현)가 있어야 함")
+        base_open = sum(1 for q in qs if q.get("responseKind") == "explanation")
+        ch_open = sum(1 for q in ch if q.get("responseKind") == "explanation")
+        if ch_open < base_open:
+            err(f"도전글(challenge) 서술형 {ch_open}개로 기본 문항({base_open}개)보다 적음(난도 하향)")
+
+    # 기준글·도전글 추가 문단이 기본 문항의 답안을 그대로 노출하는지 경고
+    sup_text = cum_text["supported"]
+    for lv in ("standard", "challenge"):
+        add_text = " ".join(p["text"] for p in layers[lv])
+        for q in qs:
+            ex = (q.get("explanation") or "").strip()
+            if len(ex) >= 16 and ex in add_text and ex not in sup_text:
+                warn(f"추가 층위({lv}) 본문에 기본 문항 {q['id']}의 예시 답 문자열 노출")
+            key = q["options"][q["answer"]].strip(" .") if q.get("options") else ""
+            if len(key) >= 14 and key in add_text and key not in sup_text:
+                warn(f"추가 층위({lv}) 본문에 기본 문항 {q['id']}의 정답 선지 문자열 노출")
 
     check_model(lesson, out)
 

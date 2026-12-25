@@ -19,9 +19,11 @@ interface EnrolledStudentRow {
   parentPhone: string;
   enrolledAt: string;
   progressPercent: number;
-  kread: number;
+  readingStage: string;
   seatActive: boolean;
 }
+
+const stageLabel = (score: number) => score >= 85 ? '도전글' : score >= 70 ? '기준글' : '도움글';
 
 /** 학원 좌석과 원생 명단 예시. 계약·연락처·진도는 모두 지어낸 값이고, 바꾼 내용은 화면을 떠나면 사라진다. */
 export const AcademySeatBillingCard: React.FC<AcademySeatBillingCardProps> = ({
@@ -37,7 +39,7 @@ export const AcademySeatBillingCard: React.FC<AcademySeatBillingCardProps> = ({
     parentPhone: `010-${(1234 + idx * 77).toString().padStart(4, '0')}-${(5678 + idx * 33).toString().padStart(4, '0')}`,
     enrolledAt: `2026.0${(idx % 9) + 1}.15`,
     progressPercent: Math.min(100, Math.floor(st.smart_score * 0.9 + (idx % 15))),
-    kread: st.kread,
+    readingStage: stageLabel(st.smart_score),
     seatActive: true,
   }));
 
@@ -77,7 +79,7 @@ export const AcademySeatBillingCard: React.FC<AcademySeatBillingCardProps> = ({
           parentPhone: parts[2] || '010-0000-0000',
           enrolledAt: '2026.10.13',
           progressPercent: 0,
-          kread: 850,
+          readingStage: '진단 전',
           seatActive: true,
         });
       }
@@ -148,7 +150,7 @@ export const AcademySeatBillingCard: React.FC<AcademySeatBillingCardProps> = ({
                   <th scope="col">학년</th>
                   <th scope="col">보호자 연락처</th>
                   <th scope="col">등록일</th>
-                  <th scope="col">읽기 지수</th>
+                  <th scope="col">읽기 단계</th>
                   <th scope="col">수업 진도</th>
                   <th scope="col">좌석</th>
                   {onOpenReportModal && <th scope="col" className="no-print"><span className="sr-only">상담 보고서</span></th>}
@@ -161,7 +163,7 @@ export const AcademySeatBillingCard: React.FC<AcademySeatBillingCardProps> = ({
                     <td className="num">{st.grade}</td>
                     <td className="num">{st.parentPhone}</td>
                     <td className="num">{st.enrolledAt}</td>
-                    <td className="num">{st.kread}</td>
+                    <td>{st.readingStage}</td>
                     <td>
                       <span className="am-roster__progress">
                         <Meter value={st.progressPercent} max={100} label={`${st.name} 수업 진도 ${st.progressPercent}퍼센트`} />

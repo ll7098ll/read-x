@@ -693,7 +693,7 @@
               }
             },
             {
-              "criterion": "한별의 말",
+              "criterion": "한별이의 말",
               "levels": {
                 "0": "한별이가 이미 밖에 혼자 나갔다고 함",
                 "1": "밖이라고만 함",
@@ -781,7 +781,7 @@
         {
           "id": "PV2-G1-language-10-S3-A-Q4",
           "kind": "explanation",
-          "prompt": "다온이는 한별의 말에 어떤 행동을 했나요?",
+          "prompt": "다온이는 한별이의 말에 어떤 행동을 했나요?",
           "evidence": [
             {
               "materialId": "PV2-G1-language-10-S3-A",
@@ -797,7 +797,7 @@
           "expectedAnswer": "고개를 끄덕이고 나갈 준비를 했어요.",
           "rubric": [
             {
-              "criterion": "다온이는 한별의 말에 어떤 행동을 했나요?",
+              "criterion": "다온이는 한별이의 말에 어떤 행동을 했나요?",
               "levels": {
                 "0": "고개를 저으며 다시 들어왔어요",
                 "1": "움직였다고만 함",

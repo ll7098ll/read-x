@@ -23776,7 +23776,8 @@
           }
         ]
       },
-      "subskill_code": "V2-3"
+      "subskill_code": "V2-3",
+      "status": "archived"
     },
     {
       "id": "g4-exp-v2-4",
@@ -29741,7 +29742,8 @@
           }
         ]
       },
-      "subskill_code": "V3-2"
+      "subskill_code": "V3-2",
+      "status": "archived"
     },
     {
       "id": "g5-exp-v3-3",
@@ -36821,7 +36823,8 @@
           }
         ]
       },
-      "subskill_code": "W5"
+      "subskill_code": "W5",
+      "status": "archived"
     }
   ],
   "common_slots_36": [

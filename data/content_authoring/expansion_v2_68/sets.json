@@ -615,39 +615,31 @@
       "paragraphs": [
         {
           "id": "PV2-G1-language-05-S3-A-p1",
-          "text": "가 카드에는 책가방 그림이 있어요. 학교에 갈 때 책을 넣고 등에 메요.",
+          "text": "민수는 아침마다 ‘책가방’에 공책과 책을 넣고 등에 메고 학교에 가요.",
           "sentences": [
             {
               "id": "PV2-G1-language-05-S3-A-p1-s1",
-              "text": "가 카드에는 책가방 그림이 있어요."
-            },
-            {
-              "id": "PV2-G1-language-05-S3-A-p1-s2",
-              "text": "학교에 갈 때 책을 넣고 등에 메요."
+              "text": "민수는 아침마다 ‘책가방’에 공책과 책을 넣고 등에 메고 학교에 가요."
             }
           ]
         },
         {
           "id": "PV2-G1-language-05-S3-A-p2",
-          "text": "나 카드에는 책꽂이 그림이 있어요. 집에서 읽고 난 책을 세워 둘 수 있어요. 등에 메고 걷는 물건은 아니에요.",
+          "text": "방 안 벽에는 ‘책꽂이’가 있어요. 민수는 다 읽은 책을 책꽂이에 나란히 세워 둬요.",
           "sentences": [
             {
               "id": "PV2-G1-language-05-S3-A-p2-s1",
-              "text": "나 카드에는 책꽂이 그림이 있어요."
+              "text": "방 안 벽에는 ‘책꽂이’가 있어요."
             },
             {
               "id": "PV2-G1-language-05-S3-A-p2-s2",
-              "text": "집에서 읽고 난 책을 세워 둘 수 있어요."
-            },
-            {
-              "id": "PV2-G1-language-05-S3-A-p2-s3",
-              "text": "등에 메고 걷는 물건은 아니에요."
+              "text": "민수는 다 읽은 책을 책꽂이에 나란히 세워 둬요."
             }
           ]
         }
       ],
-      "charCount": 103,
-      "contentHash": "fd24152ff691720a6133131bf722a1f27d76e6703cc82e5a69418beda83fa0e0",
+      "charCount": 87,
+      "contentHash": "20041a49cc2cea0c2568a7ffcb4e574d8f060192158bf5d0cd7cc069739e271f",
       "textDemand": {
         "format": "자체 집필한 가상 상황·메모·대화·문장",
         "gradeCondition": "생활어·짧은 문장·직접 관찰 가능한 대상. 두 특징이나 행동을 연결하고 한두 문장으로 표현.",
@@ -671,31 +663,23 @@
               "version": 2,
               "paragraphId": "PV2-G1-language-05-S3-A-p1",
               "sentenceId": "PV2-G1-language-05-S3-A-p1-s1",
-              "quote": "책가방 그림이 있어요",
-              "start": 7
-            },
-            {
-              "materialId": "PV2-G1-language-05-S3-A",
-              "version": 2,
-              "paragraphId": "PV2-G1-language-05-S3-A-p1",
-              "sentenceId": "PV2-G1-language-05-S3-A-p1-s2",
-              "quote": "책을 넣고 등에 메요",
-              "start": 8
+              "quote": "‘책가방’에 공책과 책을 넣고 등에 메고",
+              "start": 9
             },
             {
               "materialId": "PV2-G1-language-05-S3-A",
               "version": 2,
               "paragraphId": "PV2-G1-language-05-S3-A-p2",
               "sentenceId": "PV2-G1-language-05-S3-A-p2-s1",
-              "quote": "책꽂이 그림이 있어요",
-              "start": 7
+              "quote": "방 안 벽에는 ‘책꽂이’가 있어요",
+              "start": 0
             },
             {
               "materialId": "PV2-G1-language-05-S3-A",
               "version": 2,
               "paragraphId": "PV2-G1-language-05-S3-A-p2",
               "sentenceId": "PV2-G1-language-05-S3-A-p2-s2",
-              "quote": "읽고 난 책을 세워 둘 수 있어요",
+              "quote": "다 읽은 책을 책꽂이에 나란히 세워 둬요",
               "start": 4
             }
           ],
@@ -731,31 +715,44 @@
         },
         {
           "id": "PV2-G1-language-05-S3-A-Q2",
-          "kind": "short_answer",
-          "prompt": "가 그림의 이름은?",
+          "kind": "single_choice",
+          "prompt": "‘책가방’과 ‘책꽂이’에 똑같이 들어 있는 글자는 무엇인가요?",
           "evidence": [
             {
               "materialId": "PV2-G1-language-05-S3-A",
               "version": 2,
               "paragraphId": "PV2-G1-language-05-S3-A-p1",
               "sentenceId": "PV2-G1-language-05-S3-A-p1-s1",
-              "quote": "가 카드에는 책가방 그림이 있어요",
-              "start": 0
-            }
-          ],
-          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
-          "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "책가방이에요.",
-          "rubric": [
+              "quote": "‘책가방’",
+              "start": 9
+            },
             {
-              "criterion": "가 그림의 이름은?",
-              "levels": {
-                "0": "책꽂이",
-                "1": "가방이라고만 함",
-                "2": "책가방이에요."
-              }
+              "materialId": "PV2-G1-language-05-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-05-S3-A-p2",
+              "sentenceId": "PV2-G1-language-05-S3-A-p2-s1",
+              "quote": "‘책꽂이’",
+              "start": 8
             }
           ],
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다.",
+          "feedbackVisibility": "after_first_response",
+          "options": [
+            {
+              "text": "가방",
+              "reason": "‘가방’은 책가방에만 들어 있어요."
+            },
+            {
+              "text": "책",
+              "reason": "두 낱말 모두 ‘책’으로 시작해서 책과 관련 있는 물건임을 알 수 있어요."
+            },
+            {
+              "text": "꽂이",
+              "reason": "‘꽂이’는 책꽂이에만 들어 있어요."
+            }
+          ],
+          "correctIndex": 1,
+          "explanation": "두 낱말 모두 ‘책’으로 시작해서 책과 관련 있는 물건임을 알 수 있어요.",
           "version": 2,
           "curriculumCoverage": {
             "state": "preparation_or_related_activity",
@@ -766,27 +763,43 @@
         {
           "id": "PV2-G1-language-05-S3-A-Q3",
           "kind": "explanation",
-          "prompt": "학교에 갈 때 가 그림의 물건을 어떻게 쓰나요?",
+          "prompt": "책을 넣고 등에 메는 물건과, 다 읽은 책을 세워 두는 물건의 이름을 각각 써요.",
           "evidence": [
             {
               "materialId": "PV2-G1-language-05-S3-A",
               "version": 2,
               "paragraphId": "PV2-G1-language-05-S3-A-p1",
-              "sentenceId": "PV2-G1-language-05-S3-A-p1-s2",
-              "quote": "학교에 갈 때 책을 넣고 등에 메요",
-              "start": 0
+              "sentenceId": "PV2-G1-language-05-S3-A-p1-s1",
+              "quote": "‘책가방’에 공책과 책을 넣고 등에 메고",
+              "start": 9
+            },
+            {
+              "materialId": "PV2-G1-language-05-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G1-language-05-S3-A-p2",
+              "sentenceId": "PV2-G1-language-05-S3-A-p2-s2",
+              "quote": "다 읽은 책을 책꽂이에 나란히 세워 둬요",
+              "start": 4
             }
           ],
-          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "책을 담아 등에 메요.",
+          "expectedAnswer": "등에 메는 물건은 책가방이고, 세워 두는 물건은 책꽂이예요.",
           "rubric": [
             {
-              "criterion": "학교에 갈 때 가 그림의 물건을 어떻게 쓰나요?",
+              "criterion": "등에 메는 물건",
               "levels": {
-                "0": "책을 세워 두고 나가요",
-                "1": "책을 넣어요라고만 함",
-                "2": "책을 담아 등에 메요."
+                "0": "책꽂이라고 함",
+                "1": "가방이라고만 함",
+                "2": "책가방을 등에 메는 물건으로 짚음"
+              }
+            },
+            {
+              "criterion": "세워 두는 물건",
+              "levels": {
+                "0": "책가방이라고 함",
+                "1": "꽂이라고만 함",
+                "2": "책꽂이를 책을 세워 두는 물건으로 짚음"
               }
             }
           ],
@@ -799,28 +812,44 @@
         },
         {
           "id": "PV2-G1-language-05-S3-A-Q4",
-          "kind": "short_answer",
-          "prompt": "나 그림에서 책은 어떤 모양으로 두나요?",
+          "kind": "explanation",
+          "prompt": "‘책’이 들어가는 다른 물건 이름을 하나 떠올려 써 보고, 무엇을 하는 물건인지 말해 봐요.",
           "evidence": [
             {
               "materialId": "PV2-G1-language-05-S3-A",
               "version": 2,
+              "paragraphId": "PV2-G1-language-05-S3-A-p1",
+              "sentenceId": "PV2-G1-language-05-S3-A-p1-s1",
+              "quote": "‘책가방’",
+              "start": 9
+            },
+            {
+              "materialId": "PV2-G1-language-05-S3-A",
+              "version": 2,
               "paragraphId": "PV2-G1-language-05-S3-A-p2",
-              "sentenceId": "PV2-G1-language-05-S3-A-p2-s2",
-              "quote": "읽고 난 책을 세워 둘 수 있어요",
-              "start": 4
+              "sentenceId": "PV2-G1-language-05-S3-A-p2-s1",
+              "quote": "‘책꽂이’",
+              "start": 8
             }
           ],
-          "acceptableResponses": "예시와 표현이 달라도 핵심 의미와 근거 관계를 충족하면 수용한다. 문자열 일치만으로 채점하지 않는다.",
+          "acceptableResponses": "책상, 책장, 책갈피 등 ‘책’과 관련된 물건과 쓰임을 알맞게 연결하면 수용한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "세워서 둬요.",
+          "expectedAnswer": "책상 — 책을 펴고 공부하는 곳이에요. 책장, 책갈피처럼 ‘책’과 관련된 물건과 쓰임을 잘 연결하면 수용한다.",
           "rubric": [
             {
-              "criterion": "나 그림에서 책은 어떤 모양으로 두나요?",
+              "criterion": "‘책’이 들어간 낱말",
               "levels": {
-                "0": "등에 걸어요",
-                "1": "둔다고만 함",
-                "2": "세워서 둬요."
+                "0": "‘책’과 무관한 물건을 씀",
+                "1": "낱말만 씀",
+                "2": "책상·책장·책갈피처럼 ‘책’이 들어간 물건 이름을 씀"
+              }
+            },
+            {
+              "criterion": "물건의 쓰임",
+              "levels": {
+                "0": "쓰임을 쓰지 않음",
+                "1": "모호하게 씀",
+                "2": "책과 이어지는 물건의 쓰임을 알맞게 설명함"
               }
             }
           ],
@@ -2308,7 +2337,7 @@
         {
           "id": "PV2-G2-language-02-S2-A-Q1",
           "kind": "explanation",
-          "prompt": "원래 문장에 있는 공백을 각각 눈으로 짚어요. 그 자리와 똑같이 가른 표시를 골라, ‘가’나 ‘을’ 중 하나가 어느 말과 함께 놓였는지 말해요.",
+          "prompt": "원래 문장에 있는 띄어 쓴 곳을 각각 눈으로 짚어요. 그 자리와 똑같이 가른 표시를 골라, ‘가’나 ‘을’ 중 하나가 어느 말과 함께 놓였는지 말해요.",
           "evidence": [
             {
               "materialId": "PV2-G2-language-02-S2-A",
@@ -2344,7 +2373,7 @@
               "levels": {
                 "0": "나를 고름",
                 "1": "가만 말함",
-                "2": "가를 고르고 두 공백을 찾음"
+                "2": "가를 고르고 두 띄어 쓴 곳을 찾음"
               }
             },
             {
@@ -2388,7 +2417,7 @@
             },
             {
               "text": "창 가까이에 앉은 고양이예요.",
-              "reason": "원래 문장에서 고양이가라는 말이 창을 보는 주체를 나타낸다."
+              "reason": "원래 문장에서 ‘고양이가’라는 말이 창을 보는 대상을 나타내요."
             },
             {
               "text": "고양이를 보고 있는 지수예요.",
@@ -2402,7 +2431,7 @@
             "linkIds": [],
             "notFullStandardAchievement": true
           },
-          "explanation": "원래 문장에서 고양이가라는 말이 창을 보는 주체를 나타낸다."
+          "explanation": "원래 문장에서 ‘고양이가’라는 말이 창을 보는 대상을 나타내요."
         },
         {
           "id": "PV2-G2-language-02-S2-A-Q3",

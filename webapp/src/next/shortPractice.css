@@ -66,10 +66,63 @@
 }
 .spr-poem {
   margin-block: var(--s-2);
+  padding: var(--s-4) var(--s-5);
+  border-left: 3px solid var(--action-soft);
+  border-radius: 0 var(--r-control) var(--r-control) 0;
+  background: var(--surface-sunk);
 }
 .spr-poem .spr-poem__title {
-  margin-bottom: var(--s-2);
+  margin-bottom: var(--s-3);
   font-weight: 700;
+}
+.spr-poem__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spr-poem__line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  font-size: var(--fs-20);
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.spr-poem__num {
+  flex: none;
+  min-width: 1.5em;
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  user-select: none;
+}
+.spr-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  padding: var(--s-4);
+  border-top: 2px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+}
+.spr-notes__label {
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.spr-notes__item {
+  color: var(--text);
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .spr-questions {
   display: flex;
@@ -81,10 +134,59 @@
   align-items: flex-start;
 }
 .spr-q > [role="status"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
   width: 100%;
 }
 .spr-q > [role="status"]:empty {
   display: none;
+}
+.spr-example .ui-notice__text p {
+  white-space: pre-line;
+}
+.spr-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-control);
+  background: var(--surface-sunk);
+}
+.spr-details__label {
+  margin-bottom: var(--s-2);
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+.spr-evidence__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spr-evidence__quote {
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-control);
+  background: var(--evidence);
+  color: var(--text);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.spr-rubric__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin: 0;
+  padding-left: var(--s-5);
+  color: var(--text);
+  font-size: var(--fs-small);
+  line-height: 1.65;
+  word-break: keep-all;
 }
 .spr-q__prompt {
   display: flex;
@@ -128,5 +230,8 @@
   .spr-text,
   .spr-q {
     padding: var(--s-4);
+  }
+  .spr-poem {
+    padding: var(--s-3) var(--s-4);
   }
 }

@@ -167,11 +167,41 @@ test("432개 수준에서 선택한 문항과 본문을 렌더하고 응답 전 
   useReadingWorkspace.setState({sessions:{},lastSlotId:null});
 });
 
-test("단계별 읽기 학년 선택에는 해당 학년의 모든 개정 지문과 기존 전략 연습을 제공한다",()=>{
+test("단계별 읽기 학년 선택에는 해당 학년의 모든 개정 지문만 제공하고 구형 6편은 학생 목록에서 감춘다",()=>{
   useReadingWorkspace.getState().save("progressive-preferences","grade",6);
   const html=renderToStaticMarkup(<ProgressiveReadingStudio/>);
   for(const l of corpusLessons.filter(l=>l.grade===6)) assert.ok(html.includes(l.title));
-  assert.ok(html.includes(`교과 읽기 지문 ${corpusLessons.length}편`));assert.ok(html.includes("읽기 전략 연습"));
+  assert.ok(html.includes(`교과 읽기 지문 ${corpusLessons.length}편`));
+  assert.ok(!html.includes("읽기 전략 연습"));
+  useReadingWorkspace.setState({sessions:{},lastSlotId:null});
+});
+
+test("낱말 풀이는 현재 수준에 없는 낱말과 V2-1 풀이 전 표적어를 가린다",()=>{
+  const base=corpusLessons.find(l=>l.goalIds?.includes("G5-EXP-V2-1"))!;
+  const q0=base.questions[0];
+  const sampleWord="표적어예시";
+  const challengeOnly="도전전용어";
+  const custom={
+    ...base,
+    layers:{
+      ...base.layers,
+      supported:[{...base.layers.supported[0],text:`${base.layers.supported[0].text} ${sampleWord}.`},...base.layers.supported.slice(1)],
+      challenge:[{...base.layers.challenge[0],text:`${base.layers.challenge[0].text} ${challengeOnly}.`},...base.layers.challenge.slice(1)],
+    },
+    vocabulary:[
+      ...base.vocabulary,
+      {word:sampleWord,meaning:"가려야 할 표적어 뜻"},
+      {word:challengeOnly,meaning:"도전글에서만 보이는 낱말 뜻",minLevel:"challenge" as const},
+    ],
+    questions:[{...q0,prompt:`문맥에서 ‘${sampleWord}’의 뜻으로 알맞은 것은?`},...base.questions.slice(1)],
+  };
+  useReadingWorkspace.getState().save(`${custom.id}-supported`,"progressive-v1",{...createProgressiveRun(),phase:"questions",index:0,reached:0});
+  const htmlBefore=renderToStaticMarkup(<ProgressiveLessonPlayer lesson={custom} level="supported"/>);
+  assert.ok(!htmlBefore.includes("가려야 할 표적어 뜻"));
+  assert.ok(!htmlBefore.includes("도전글에서만 보이는 낱말 뜻"));
+  useReadingWorkspace.getState().save(`${custom.id}-challenge`,"progressive-v1",{...createProgressiveRun(),phase:"model",modelStep:0});
+  const htmlChallenge=renderToStaticMarkup(<ProgressiveLessonPlayer lesson={custom} level="challenge"/>);
+  assert.ok(htmlChallenge.includes("도전글에서만 보이는 낱말 뜻"));
   useReadingWorkspace.setState({sessions:{},lastSlotId:null});
 });
 

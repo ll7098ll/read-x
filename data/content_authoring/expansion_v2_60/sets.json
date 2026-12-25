@@ -8364,10 +8364,10 @@
             }
           ],
           "id": "PV2-G5-information-14-S1-A-MP1",
-          "accessibleDescription": "수리 상담 접수표。수리 부분 | 시작 | 마침。지퍼 | 오후 2시 | 오후 2시 30분。가방 끈 | 오후 3시 | 오후 3시 40분。가방 끈 | 오후 4시 | 오후 4시 30분"
+          "accessibleDescription": "수리 상담 접수표. 수리 부분 | 시작 | 마침. 지퍼 | 오후 2시 | 오후 2시 30분. 가방 끈 | 오후 3시 | 오후 3시 40분. 가방 끈 | 오후 4시 | 오후 4시 30분"
         }
       ],
-      "mediaHash": "18194d4a7c698ecabe9d6abcf4c0ef459033e89479ad2ce5ecf70db7f985d740",
+      "mediaHash": "4bf334c4517a67af9123cdd061ea8d7b9b43726a5db3759964deda1c6e0e7b36",
       "batch": "expansion-v2-60",
       "learnerStageLabel": "요구를 확인하고 조건에 맞는 한 줄 고르기",
       "readingExercise": {
@@ -8741,10 +8741,10 @@
             }
           ],
           "id": "PV2-G5-information-14-S2-A-MP1",
-          "accessibleDescription": "목요일 보관 장소와 대여 시작。장소 | 빌리는 물건 | 대여 시작。도구방 | 긴 자 | 오후 1시。채움방 | 상자 모형과 긴 자 | 오후 2시。기록방 | 상자 모형과 긴 자 | 오후 3시"
+          "accessibleDescription": "목요일 보관 장소와 대여 시작. 장소 | 빌리는 물건 | 대여 시작. 도구방 | 긴 자 | 오후 1시. 채움방 | 상자 모형과 긴 자 | 오후 2시. 기록방 | 상자 모형과 긴 자 | 오후 3시"
         }
       ],
-      "mediaHash": "d858d333401d8dd49eb03ef5ea08c669fe70dd590cc1a01d5ce059596de34c01",
+      "mediaHash": "f22e57cc866712f468d651825922f0f0e165cead001b8111abbfb4b020e19dec",
       "batch": "expansion-v2-60",
       "learnerStageLabel": "두 가지에 맞는 표의 칸 짚기",
       "readingExercise": {
@@ -9104,10 +9104,10 @@
             }
           ],
           "id": "PV2-G5-information-14-S3-A-MP1",
-          "accessibleDescription": "비 오는 날 살펴본 자리。자리 | 비가 들이치는지 | 공연 자리와 출입 통로。돌바닥 마당 | 들이침 | 의자 앞과 통로가 따로 있음。긴 지붕 쉼터 | 들이치지 않음 | 의자 앞과 통로가 따로 있음。가운데 정자 | 들이치지 않음 | 관람석과 가운데 길이 겹침"
+          "accessibleDescription": "비 오는 날 살펴본 자리. 자리 | 비가 들이치는지 | 공연 자리와 출입 통로. 돌바닥 마당 | 들이침 | 의자 앞과 통로가 따로 있음. 긴 지붕 쉼터 | 들이치지 않음 | 의자 앞과 통로가 따로 있음. 가운데 정자 | 들이치지 않음 | 관람석과 가운데 길이 겹침"
         }
       ],
-      "mediaHash": "dfe5f9d8adbf53257fcfbeb46c821c169e9f1324be0b425860509a002db261d3",
+      "mediaHash": "b02651c9a7ce6329bdfa27037565cdf44880445bf23fee764144ebe18d66936d",
       "batch": "expansion-v2-60",
       "learnerStageLabel": "서로 다른 요구를 하나의 계획으로 잇기",
       "readingExercise": {
@@ -9500,10 +9500,10 @@
             }
           ],
           "id": "PV2-G5-information-14-S4-A-MP1",
-          "accessibleDescription": "녹음 일정과 공개 동의 확인표。사람 | 녹음 가능한 날 | 전시장 공개。박솔 | 금요일 | 아직 묻지 않음。강별 | 금요일 | 동의。권들 | 토요일 | 동의"
+          "accessibleDescription": "녹음 일정과 공개 동의 확인표. 사람 | 녹음 가능한 날 | 전시장 공개. 박솔 | 금요일 | 아직 묻지 않음. 강별 | 금요일 | 동의. 권들 | 토요일 | 동의"
         }
       ],
-      "mediaHash": "21c1d2623f7dddf148e683fbacf754efb4a0ab30af86d90c939d79b1e9ac0cf1",
+      "mediaHash": "c38e76b74e44a5135f70c82f4f47f5beb2d7c880f46f7c571e5f59d3223b51f7",
       "batch": "expansion-v2-60",
       "learnerStageLabel": "결정 전에 확인해야 할 숨은 조건 읽기",
       "readingExercise": {
@@ -9927,10 +9927,10 @@
             }
           ],
           "id": "PV2-G5-information-14-S5-A-MP1",
-          "accessibleDescription": "토요일 첫 강연 직전 기록。구역 | 서 있는 사람 | 뒤편의 빈 의자。마루방 쪽 | 5명 | 6개。큰 창 쪽 | 0명 | 4개"
+          "accessibleDescription": "토요일 첫 강연 직전 기록. 구역 | 서 있는 사람 | 뒤편의 빈 의자. 마루방 쪽 | 5명 | 6개. 큰 창 쪽 | 0명 | 4개"
         }
       ],
-      "mediaHash": "ad0ebda00311e4b255df2cc331c096520ee57e354865d7c042eab6a452d98469",
+      "mediaHash": "75762e3bfc098e1e290b0688402a0f767b508610dc96755e3086d08cb805fc02",
       "batch": "expansion-v2-60",
       "learnerStageLabel": "한 번의 기록으로 두 제안을 고를 수 있는지 따지기",
       "readingExercise": {
@@ -10422,10 +10422,10 @@
             }
           ],
           "id": "PV2-G5-information-14-S6-A-MP1",
-          "accessibleDescription": "1층 정문 안쪽의 이동 표。시설 | 가는 곳 | 지금 사용할 수 있는지。왼쪽 승강기 | 1층과 2층 | 사용 가능。가운데 계단 | 1층과 2층 | 사용 가능。오른쪽 승강기 | 1층과 2층 | 오후 3시까지 쉼"
+          "accessibleDescription": "1층 정문 안쪽의 이동 표. 시설 | 가는 곳 | 지금 사용할 수 있는지. 왼쪽 승강기 | 1층과 2층 | 사용 가능. 가운데 계단 | 1층과 2층 | 사용 가능. 오른쪽 승강기 | 1층과 2층 | 오후 3시까지 쉼"
         }
       ],
-      "mediaHash": "4cd4111a98e781cf3a5289ebec38e07e1dd2003368f094bf83885d588fbd0cb2",
+      "mediaHash": "3684ec37f80d49af947eb1b57b18ad9140dac61cfb4136adc7da27f30f92895d",
       "batch": "expansion-v2-60",
       "learnerStageLabel": "자료를 골라 다른 사람에게 다른 길을 안내하기",
       "readingExercise": {

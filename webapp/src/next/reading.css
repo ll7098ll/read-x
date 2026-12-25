@@ -686,6 +686,7 @@ button.rd-para__no:active > span {
   font-weight: 800;
   line-height: 1.4;
   text-wrap: pretty;
+  white-space: pre-line;
 }
 .rd-scenario {
   padding: var(--s-4);

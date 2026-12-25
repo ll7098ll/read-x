@@ -88,9 +88,9 @@ const names = [
 ];
 const initialAnswers = [
   "물체와 물질은 둘 다 물건을 부르는 말이에요.",
-  "자석이 서로 가까워졌다는 뜻이에요.",
-  "모래와 소금이 모두 거름종이에 남았어요.",
-  "봉지 안에 물방울이 생겼다는 뜻이에요.",
+  "자석이 서로 달라붙는다는 뜻이에요.",
+  "거름종이로 모래와 소금을 한꺼번에 거르는 방법이에요.",
+  "잎이 있는 봉지에 물방울이 맺히는 일이에요.",
 ];
 export const demoStudents: DemoStudent[] = names.map((name, i) => {
   const c = demoClasses[Math.floor(i / 6)],

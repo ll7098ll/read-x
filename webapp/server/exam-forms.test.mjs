@@ -52,6 +52,42 @@ test('the audit blocks a long correct option, an absolute foil and a lopsided an
   }
 });
 
+test('hardened exam-form-rules blocks poem slashes, table caption authorSpeak, excludedKeywords, and transfer longest-correct skew', () => {
+  const options = (correct, foil = '다른 것을 고릅니다') => [
+    [correct, '글에 나온 내용과 같다.'],
+    [foil, '글의 내용과 다르다.'],
+    ['또 다른 것을 봅니다', '글에 없는 내용이다.'],
+    ['네 번째 선택지입니다', '글의 설명과 다르다.'],
+  ];
+  const item = (skill, prompt, choice = options('알맞은 것을 고릅니다')) => q(skill, prompt, choice, 0, [1], '글의 첫 문단에서 단서를 찾아 답과 잇는다.');
+  const { form, standards } = build({ id: 'g4-01', grade: 4, title: '강화 규칙 견본', minutes: 35 }, [
+    passage('a', '독서', '목표 가', '첫 글', ['4과01-04'], ['지레의 원리 ' + '가'.repeat(530)], [
+      item('직접 확인', '하나를 고르세요.'),
+      item('정보 연결', '둘을 고르세요.', options('알맞은 것을 고릅니다', '늘 다른 것입니다')),
+      item('추론', '셋을 고르세요.', options('알맞은 것을 고릅니다', '학생이 늘 것 같아서')),
+      item('근거 판단', '넷을 고르세요.'),
+    ], { caption: '가상 기록 표', columns: ['항목', '값'], rows: [['가', '1']] }),
+    passage('b', '독서', '목표 나', '둘째 글', ['4국02-01'], ['나'.repeat(540)], [item('직접 확인', '다섯'), item('정보 연결', '여섯'), item('추론', '일곱'), item('새 상황 적용', '여덟')]),
+    passage('c', '문학', '목표 다', '셋째 글', ['4국05-01'], ['다'.repeat(500)], [item('직접 확인', '아홉'), item('정보 연결', '열'), item('추론', '열하나'), item('근거 판단', '열둘')]),
+    passage('d', '문학', '목표 라', '넷째 글', ['4국05-02'], ['줄1\n줄2\n줄3\n줄4\n줄5\n줄6', '줄7\n줄8\n줄9\n줄10\n줄11\n줄12'], [item('직접 확인', '열셋'), item('정보 연결', '열넷'), item('추론', '열다섯')]),
+    passage('e', '언어·매체', '목표 마', '다섯째 글', ['4국06-01'], ['마'.repeat(450)], [item('직접 확인', '열여섯'), item('정보 연결', '열일곱'), item('추론', '열여덟'), item('근거 판단', '열아홉'), item('새 상황 적용', '스물')]),
+  ], ['목표 가', '목표 나', '목표 다', '목표 라', '목표 마'].map((goal, i) => transfer(
+    goal,
+    '새 글 ' + i,
+    i === 0 ? '첫 줄입니다 / 둘째 줄입니다 / 셋째 줄입니다 / 넷째 줄입니다. 근거가 되는 문장입니다. ' + '라'.repeat(15) : '라'.repeat(20 + i) + ' 근거가 되는 문장입니다. ' + '마'.repeat(20 + i),
+    '무엇인가요?',
+    i % 3 === 0 ? ['조금 더 긴 정답 선지입니다', '짧은 오답', '짧은 둘째'] : i % 3 === 1 ? ['짧은 오답', '조금 더 긴 정답 선지입니다', '짧은 둘째'] : ['짧은 오답', '짧은 둘째', '조금 더 긴 정답 선지입니다'],
+    i % 3,
+    '근거가 되는 문장입니다.',
+    '근거가 되는 문장에서 답을 찾는다.',
+  )));
+  const { issues } = auditExamForm(form, standards, registry);
+  for (const expected of ['배제 내용 \'지레의 원리\'', '표 제목에 시험·집필 지칭', '줄바꿈 사용', '새 글 확인 정답이 혼자 가장 긴 선지', '오답에 단정어 "늘 다른 것입니다"']) {
+    assert.ok(issues.some(issue => issue.includes(expected)), `${expected} not in ${JSON.stringify(issues)}`);
+  }
+  assert.equal(issues.some(issue => issue.includes('학생이 늘 것 같아서')), false, 'verb 늘 것 must not false-positive as adverb 늘');
+});
+
 test('the demo assigns the first round of every grade and grades a lower-grade form on the device', async () => {
   const entries = new Map(), at = Date.UTC(2026, 11, 14);
   const client = createLocalExamClient({ storage: { getItem: key => entries.get(key), setItem: (key, value) => entries.set(key, value) }, now: () => at });

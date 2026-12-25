@@ -66,6 +66,9 @@ function Player({r,busy,save,submit}:any){
  const [index,setIndex]=useState(()=>Math.max(0,r.form.questions.findIndex(q=>!r.answers[q.id]))),[draft,setDraft]=useState<any>(null);
  const q=r.form.questions[index],p=r.form.passages.find(p=>p.id===q.passageId),saved=r.answers[q.id],a=draft||saved||{choice:null,text:'',evidence:[]};
  const change=patch=>setDraft({...a,...patch});const go=i=>{setIndex(i);setDraft(null);};const oral=r.grade<=2&&a.responseMode==='oral_requested';const valid=q.options.length?Number.isInteger(a.choice):(oral||a.text?.trim())&&a.evidence?.length;
+ const firstExplainIdx=r.form.questions.findIndex((item:any)=>!item.options.length);
+ const inExplainStage=firstExplainIdx>=0&&index>=firstExplainIdx;
+ const canGoPrev=index>0&&(!inExplainStage||index>firstExplainIdx);
  const unanswered=r.form.questions.some(q=>!r.answers[q.id]),finish=!unanswered&&!draft; // 주요 버튼은 하나: 다 저장했으면 제출, 아니면 저장
  useActiveTime('/learning/placement/pulse',{questionId:q.id},[q.id]);
  return <ReadingDisplay>
@@ -88,8 +91,9 @@ function Player({r,busy,save,submit}:any){
      <p role="status" className="ln-quiet">{draft?'현재 입력은 저장 버튼을 눌러 주세요.':saved?'서버에 저장된 답이에요.':'아직 저장하지 않았어요.'}</p>
     </fieldset>
    </div>
+   {inExplainStage&&index===firstExplainIdx&&<p className="ln-quiet">설명 문항에 들어온 뒤에는 앞의 선택형 문항으로 돌아갈 수 없어요.</p>}
    <div className="ln-actions ln-actions--bar">
-    <Button variant="secondary" disabled={busy||!!draft||index===0} onClick={()=>go(index-1)}>이전 문제</Button>
+    <Button variant="secondary" disabled={busy||!!draft||!canGoPrev} onClick={()=>go(index-1)}>이전 문제</Button>
     <Button variant="secondary" disabled={busy||!!draft||!saved||index===r.form.questions.length-1} onClick={()=>go(index+1)}>다음 문제</Button>
     <Button variant={finish?'primary':'secondary'} disabled={busy||!!draft||unanswered} onClick={submit}>{r.branch?'진단 제출하고 코스 추천받기':'추가 진단으로'}</Button>
    </div>

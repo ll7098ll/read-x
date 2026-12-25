@@ -85,10 +85,15 @@ test('개정 원고: 선지 수, 문단 글, 교과 개념, 수업 목표, 정�
  }
 });
 
-test('원고 검사는 4지 선지, 순환하는 정답 번호, 단정어 오답, 짧은 글을 막는다',()=>{
- const audit=change=>{const data=structuredClone(authoredGrades[5]);change(data);return auditAuthoredGrade(data,5).issues.join('\n');};
+test('원고 검사는 4지 선지, 순환하는 정답 번호, 단정어 오답, 짧은 글, 교육과정 배제 요소, 서술형 정답 노출을 막는다',()=>{
+ const standards=JSON.parse(readFileSync(new URL('../../data/curriculum_2022/achievement_standards.json',import.meta.url)));
+ const audit=change=>{const data=structuredClone(authoredGrades[5]);change(data);return auditAuthoredGrade(data,5,{standards}).issues.join('\n');};
  assert.match(audit(d=>d.checks.words[0].options.pop()),/선지는 5개/);
  assert.match(audit(d=>d.checks.words.forEach((c,i)=>{c.answer=i%5;})),/순환/);
  assert.match(audit(d=>{const c=d.checks.words[0],i=(c.answer+1)%5;c.options[i]='반드시 '+c.options[i];}),/단정어/);
+ assert.match(audit(d=>{const c=d.checks.words[0],i=(c.answer+1)%5;c.options[i]='늘 같은 결과만 나온다';}),/단정어/);
+ assert.doesNotMatch(audit(d=>{const c=d.checks.words[0],i=(c.answer+1)%5;c.options[i]='이용하는 학생이 늘 것 같다';}),/단정어/);
  assert.match(audit(d=>d.checks.words.slice(0,4).forEach(c=>{c.paragraphs=['짧은 글이다.'];c.evidence=[0];})),/문단 글/);
+ assert.match(audit(d=>{const c=d.checks.words[0];c.standard='6과11-01';c.paragraphs[0]+=' 동물 세포도 함께 관찰했다.';}),/배제 내용 '동물 세포'/);
+ assert.match(audit(d=>{const p=d.diagnostic.support[0];const ans=p.questions[0].options[p.questions[0].answer].trim().replace(/[.?!]$/,'');d.diagnostic.explain.support[0].prompt=`글에서 "${ans}"가 맞는 까닭을 쓰세요.`;if(Array.from(ans).length<12){p.questions[0].options[p.questions[0].answer]='아주 길고 구체적인 선택형 정답 문장';d.diagnostic.explain.support[0].prompt='글에서 "아주 길고 구체적인 선택형 정답 문장"이 맞는 까닭을 쓰세요.';}}),/직전 선택형 정답/);
 });

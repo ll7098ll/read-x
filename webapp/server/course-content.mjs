@@ -3,7 +3,8 @@ import { courseLessonIds, legacyCourseLessonIds, lessonIdOf, courseOrder, course
 import { gradeChecks } from './grade-checks.mjs';
 import { reviewCourseCheck } from './assessment-review.mjs';
 import { authoredChecks } from './assessment-2026-12/index.mjs';
-export { courseOrder, courseNames };
+import { supplementaryCheckPool } from './check-passages-adapter.mjs';
+export { courseOrder, courseNames, supplementaryCheckPool as supplementaryChecks };
 // g16-course-5: 코스에 이은 수업 글을 대응표대로 다시 잇고 성취 확인 목표 번호를 다시 단다. 글·문항·채점은 g16-course-4와 같다.
 export const coursePolicy = 'g16-course-5';
 export const coursePolicies = [coursePolicy, 'g16-course-4', 'g16-course-3'];

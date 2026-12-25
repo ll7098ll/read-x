@@ -139,8 +139,12 @@ export const ItemBankAdminStudio: React.FC<ItemBankAdminStudioProps> = ({ data }
   return (
     <>
       <PageHeader title="문항 편집"
-        sub="초등 1~6학년 수업 자료를 살펴보고, 고친 초안을 이 기기에 저장하거나 파일로 내보내요."
+        sub="초기 보관 슬롯(132건)을 살펴보고, 고친 초안을 이 기기에 저장하거나 파일로 내보내요."
         aside={<Button variant="secondary" onClick={handleExportFirestoreJson}><Download size={18} aria-hidden="true" />자료 파일 내보내기</Button>} />
+
+      <Notice tone="warn" title="보관 자료(초기 132슬롯)예요">
+        현재 학생 정규 수업은 2022 개정 교육과정 정규 지문 294편을 사용해요. 이 화면의 초기 슬롯은 과거 구조 참고 및 보관용 자료예요.
+      </Notice>
 
       <div className="ui-ld am-bank" data-view={pane}>
         <Card className="ui-ld__list am-bank__list">
@@ -170,7 +174,7 @@ export const ItemBankAdminStudio: React.FC<ItemBankAdminStudioProps> = ({ data }
                       <span className="am-item__top">
                         <span className="am-item__code num">{slot.slot_id}</span>
                         {customSlotsById[slot.slot_id] && <Chip tone="warn">고침</Chip>}
-                        <span className="am-item__level num">읽기 지수 {slot.complexity_metrics.current_kread}</span>
+                        <span className="am-item__level">초{slot.grade_num} · 보관</span>
                       </span>
                       <b>{slot.real_csat_test?.passage_title}</b>
                       <small>{slot.curriculum_concept?.subject} · {goalDisplayName(slot.slot_id, slot.sub_skill_name)}</small>

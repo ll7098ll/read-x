@@ -44,7 +44,7 @@ export const BrandedCounselingReportModal: React.FC<BrandedCounselingReportModal
     },
     {
       title: '심화 읽기',
-      text: `${currentStudent?.name || '학생'} 학생은 읽기 지수 ${currentStudent?.kread || 980}으로 학년 수준의 글을 안정적으로 읽고 있습니다. 글의 구조를 그림으로 요약하고 반대 의견을 다시 써 보는 활동을 중심으로, 과학·철학 주제의 긴 글 읽기로 넓혀 가도록 권합니다.`,
+      text: `${currentStudent?.name || '학생'} 학생은 학년 기준글을 안정적으로 읽고 있습니다. 글의 구조를 그림으로 요약하고 반대 의견을 다시 써 보는 활동을 중심으로, 과학·사회 주제의 도전글 읽기로 넓혀 가도록 권합니다.`,
     },
   ];
 
@@ -59,6 +59,8 @@ export const BrandedCounselingReportModal: React.FC<BrandedCounselingReportModal
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 3000);
   };
+
+  const readingStage = (score = 75) => score >= 85 ? '도전글' : score >= 70 ? '기준글' : '도움글';
 
   // Domain radar scores approximation
   const domains = [
@@ -89,7 +91,7 @@ export const BrandedCounselingReportModal: React.FC<BrandedCounselingReportModal
             <Select value={selectedStudentId} onChange={(e) => setSelectedStudentId(e.target.value)}>
               {roster.map((st) => (
                 <option key={st.student_id} value={st.student_id}>
-                  {st.name} ({st.grade} · 읽기 지수 {st.kread} · {st.triage_label})
+                  {st.name} ({st.grade} · {readingStage(st.smart_score)} · {st.triage_label})
                 </option>
               ))}
             </Select>
@@ -129,7 +131,7 @@ export const BrandedCounselingReportModal: React.FC<BrandedCounselingReportModal
 
         <dl className="am-report__profile">
           <div><dt>학생 · 학년</dt><dd>{currentStudent?.name || '홍길동'} 학생 ({currentStudent?.grade || '초등 5학년'})</dd></div>
-          <div><dt>읽기 지수</dt><dd className="num">{currentStudent?.kread || 940} <small>목표 {currentStudent?.kread_target || 1050}</small></dd></div>
+          <div><dt>읽기 단계</dt><dd>{readingStage(currentStudent?.smart_score)} <small>학년 기준 예시</small></dd></div>
           <div><dt>종합 점수</dt><dd className="num">{currentStudent?.smart_score || 82}점</dd></div>
           <div><dt>지금 상태</dt><dd>{currentStudent?.triage_label || '위태형 (주의)'}</dd></div>
         </dl>

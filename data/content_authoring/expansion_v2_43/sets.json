@@ -475,7 +475,7 @@
         {
           "id": "PV2-G1-language-09-S2-A-Q4",
           "kind": "explanation",
-          "prompt": "꽃을 건네 준 사람은 누구인가요?",
+          "prompt": "꽃을 건네준 사람은 누구인가요?",
           "evidence": [
             {
               "materialId": "PV2-G1-language-09-S2-A",
@@ -491,7 +491,7 @@
           "expectedAnswer": "진서가 수민에게 꽃을 주었어요.",
           "rubric": [
             {
-              "criterion": "꽃을 건네 준 사람은 누구인가요?",
+              "criterion": "꽃을 건네준 사람은 누구인가요?",
               "levels": {
                 "0": "수민이 먼저 꽃을 주었어요",
                 "1": "수민과 진서를 함께 말함",
@@ -2683,7 +2683,7 @@
         {
           "id": "PV2-G2-language-12-S3-A-Q2",
           "kind": "short_answer",
-          "prompt": "처음 도장을 찍은 종이는 크기가 어떠했나요?",
+          "prompt": "처음 도장을 찍은 종이는 크기가 어땠나요?",
           "evidence": [
             {
               "materialId": "PV2-G2-language-12-S3-A",
@@ -2699,7 +2699,7 @@
           "expectedAnswer": "큰 종이예요.",
           "rubric": [
             {
-              "criterion": "처음 도장을 찍은 종이는 크기가 어떠했나요?",
+              "criterion": "처음 도장을 찍은 종이는 크기가 어땠나요?",
               "levels": {
                 "0": "작은 쪽지예요",
                 "1": "종이라고만 함",

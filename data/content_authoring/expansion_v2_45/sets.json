@@ -263,10 +263,10 @@
             }
           ],
           "id": "PV2-G1-media-03-S1-A-MP1",
-          "accessibleDescription": "체험 상자 물건표。물건 | 있는 곳。물병 | 아래 칸。작은 종 | 위 칸。수건 | 가운데 칸"
+          "accessibleDescription": "체험 상자 물건표. 물건 | 있는 곳. 물병 | 아래 칸. 작은 종 | 위 칸. 수건 | 가운데 칸"
         }
       ],
-      "mediaHash": "c09d056fb75d2a279b15c0bae035891148827bfe762e69d757142e939636de22",
+      "mediaHash": "179a59b7b8de58e72a4e181f20355180de54897f1436dc66dbfcefc54f377fb8",
       "presentationOrder": [
         "PV2-G1-media-03-S1-A-Q1",
         "PV2-G1-media-03-S1-A-Q2",
@@ -602,10 +602,10 @@
             }
           ],
           "id": "PV2-G1-media-03-S2-A-MP1",
-          "accessibleDescription": "양말 그림 놓는 표。그림 속 양말 | 돌려놓는 곳。파란 양말 | 긴 바구니。빨간 양말 | 둥근 통。노란 양말 | 낮은 상자"
+          "accessibleDescription": "양말 그림 놓는 표. 그림 속 양말 | 돌려놓는 곳. 파란 양말 | 긴 바구니. 빨간 양말 | 둥근 통. 노란 양말 | 낮은 상자"
         }
       ],
-      "mediaHash": "df92cb282ca20d64fb4debd2083cb932211ff35b34a2aed0b99a6385208d7b06",
+      "mediaHash": "b5629da758eb5359fcc396e90dac74e7f4a97992b0469564c7290a9517b8c0ae",
       "presentationOrder": [
         "PV2-G1-media-03-S2-A-Q1",
         "PV2-G1-media-03-S2-A-Q2",
@@ -917,7 +917,7 @@
             }
           ],
           "id": "PV2-G1-media-03-S3-A-MP1",
-          "accessibleDescription": "모둠이 쓸 물건。모둠 | 준비할 물건。연두 모둠 | 가는 붓。분홍 모둠 | 색연필"
+          "accessibleDescription": "모둠이 쓸 물건. 모둠 | 준비할 물건. 연두 모둠 | 가는 붓. 분홍 모둠 | 색연필"
         },
         {
           "title": "물건이 있는 곳",
@@ -940,10 +940,10 @@
             }
           ],
           "id": "PV2-G1-media-03-S3-A-MP2",
-          "accessibleDescription": "물건이 있는 곳。물건 | 있는 곳。가는 붓 | 긴 서랍。색연필 | 짧은 통"
+          "accessibleDescription": "물건이 있는 곳. 물건 | 있는 곳. 가는 붓 | 긴 서랍. 색연필 | 짧은 통"
         }
       ],
-      "mediaHash": "c3bdaa38d6187304af4a666c4aef703e61053e678338dfe29b840f1584f89127",
+      "mediaHash": "791295b793e679234dadb3761c4a795c225ce488a93362b6b5147f588eee7b42",
       "presentationOrder": [
         "PV2-G1-media-03-S3-A-Q1",
         "PV2-G1-media-03-S3-A-Q2",
@@ -1257,7 +1257,7 @@
             }
           ],
           "id": "PV2-G1-media-03-S4-A-MP1",
-          "accessibleDescription": "색 천 반납표。천 | 놓는 곳。초록 천 | 낮은 선반。빈칸이 있는 열은 놓는 곳 · 파란 천 | 。흰 천 | 작은 상자"
+          "accessibleDescription": "색 천 반납표. 천 | 놓는 곳. 초록 천 | 낮은 선반. 빈칸이 있는 열은 놓는 곳 · 파란 천 | . 흰 천 | 작은 상자"
         },
         {
           "title": "표 밑에 붙은 쪽지",
@@ -1270,10 +1270,10 @@
             }
           ],
           "id": "PV2-G1-media-03-S4-A-MP2",
-          "accessibleDescription": "표 밑에 붙은 쪽지。빈칸은 놓는 곳을 아직 정하지 않았다는 뜻이에요. 선생님에게 먼저 물어요."
+          "accessibleDescription": "표 밑에 붙은 쪽지. 빈칸은 놓는 곳을 아직 정하지 않았다는 뜻이에요. 선생님에게 먼저 물어요."
         }
       ],
-      "mediaHash": "3bbb12a24a51860370dcd774dbb7530eda4f7e86fdae568a85e340ef629a3ca7",
+      "mediaHash": "7f9dd26592946c4fbac7d991686bb48f498f8c29b75085c10422ed1b200c5262",
       "presentationOrder": [
         "PV2-G1-media-03-S4-A-Q1",
         "PV2-G1-media-03-S4-A-Q2",
@@ -1635,10 +1635,10 @@
             }
           ],
           "id": "PV2-G1-media-03-S5-A-MP1",
-          "accessibleDescription": "단추를 담는 표。단추 | 넣는 곳。작은 빨간 단추 | 낮은 통。큰 빨간 단추 | 긴 상자。큰 보라 단추 | 둥근 바구니"
+          "accessibleDescription": "단추를 담는 표. 단추 | 넣는 곳. 작은 빨간 단추 | 낮은 통. 큰 빨간 단추 | 긴 상자. 큰 보라 단추 | 둥근 바구니"
         }
       ],
-      "mediaHash": "d12f6e73e22c8ea8a744746b098323f98cb18c68636ec251e691496bb34bd76f",
+      "mediaHash": "551ce2302f88325d3bad14ed65bed7aadd347846d8756c087d601a87dce65af0",
       "presentationOrder": [
         "PV2-G1-media-03-S5-A-Q1",
         "PV2-G1-media-03-S5-A-Q2",
@@ -2050,7 +2050,7 @@
             }
           ],
           "id": "PV2-G1-media-03-S6-A-MP1",
-          "accessibleDescription": "책 번호표。책 번호 | 책 이름。2번 | 달을 본 토끼。3번 | 우산을 쓴 오리"
+          "accessibleDescription": "책 번호표. 책 번호 | 책 이름. 2번 | 달을 본 토끼. 3번 | 우산을 쓴 오리"
         },
         {
           "title": "요일별로 책을 놓는 곳",
@@ -2073,10 +2073,10 @@
             }
           ],
           "id": "PV2-G1-media-03-S6-A-MP2",
-          "accessibleDescription": "요일별로 책을 놓는 곳。요일 | 반납하는 곳。월요일 | 창 아래 상자。화요일 | 문 옆 바구니"
+          "accessibleDescription": "요일별로 책을 놓는 곳. 요일 | 반납하는 곳. 월요일 | 창 아래 상자. 화요일 | 문 옆 바구니"
         }
       ],
-      "mediaHash": "192db68268bb85093fcba584d22cb88ee5828f8e620df29e7ebe331a4d404eeb",
+      "mediaHash": "7710cb8980dc9c95936e90768bbece9be44479c0e55312c4281fd12cc2713f26",
       "presentationOrder": [
         "PV2-G1-media-03-S6-A-Q1",
         "PV2-G1-media-03-S6-A-Q2",
@@ -2356,7 +2356,7 @@
             }
           ],
           "id": "PV2-G2-media-07-S1-A-MP1",
-          "accessibleDescription": "가 · 입구에 붙인 글。말풍선 그림 · 큰 글씨: 내 손으로 인형을 움직여 봐요!。나무 인형을 한 번 움직여 볼 수 있어요."
+          "accessibleDescription": "가 · 입구에 붙인 글. 말풍선 그림 · 큰 글씨: 내 손으로 인형을 움직여 봐요! 나무 인형을 한 번 움직여 볼 수 있어요."
         },
         {
           "title": "나 · 찾아오는 길",
@@ -2374,10 +2374,10 @@
             }
           ],
           "id": "PV2-G2-media-07-S1-A-MP2",
-          "accessibleDescription": "나 · 찾아오는 길。나무 인형을 움직여 보는 곳은 작은 마루예요.。입구에서 왼쪽으로 가요."
+          "accessibleDescription": "나 · 찾아오는 길. 나무 인형을 움직여 보는 곳은 작은 마루예요. 입구에서 왼쪽으로 가요."
         }
       ],
-      "mediaHash": "cb8e413593a4e7c80111b8fb2ea57c1c1abde7e31221d267ead8711dbe4a3451",
+      "mediaHash": "6def96e6e997e1c4e94404ed9b74e69ed4f41c87dddb92a61c961e12099f0922",
       "presentationOrder": [
         "PV2-G2-media-07-S1-A-Q1",
         "PV2-G2-media-07-S1-A-Q2",
@@ -2696,7 +2696,7 @@
             }
           ],
           "id": "PV2-G2-media-07-S2-A-MP1",
-          "accessibleDescription": "가 · 만들기 마당。큰 글씨: 내가 꾸미는 종이 기차!。색종이를 접고 바퀴 그림을 골라요.。만드는 곳은 둥근 탁자예요."
+          "accessibleDescription": "가 · 만들기 마당. 큰 글씨: 내가 꾸미는 종이 기차! 색종이를 접고 바퀴 그림을 골라요. 만드는 곳은 둥근 탁자예요."
         },
         {
           "title": "나 · 마을 열차",
@@ -2714,10 +2714,10 @@
             }
           ],
           "id": "PV2-G2-media-07-S2-A-MP2",
-          "accessibleDescription": "나 · 마을 열차。오늘 첫 열차는 오전 11시에 출발해요.。타려면 낮은 담 앞에서 기다려요."
+          "accessibleDescription": "나 · 마을 열차. 오늘 첫 열차는 오전 11시에 출발해요. 타려면 낮은 담 앞에서 기다려요."
         }
       ],
-      "mediaHash": "5dc03cc9bc4326bd24574d9d75518f81a64690011f512ec784a54d78c3c94f43",
+      "mediaHash": "f67bb5c08775c82e124b71117f191e16233b5fda8c90901430d5bea709e52769",
       "presentationOrder": [
         "PV2-G2-media-07-S2-A-Q1",
         "PV2-G2-media-07-S2-A-Q2",
@@ -3049,7 +3049,7 @@
             }
           ],
           "id": "PV2-G2-media-07-S3-A-MP1",
-          "accessibleDescription": "가 · 꾸미는 곳。붓 그림 · 큰 글씨: 내가 고른 무늬로 돌을 꾸며요!。처음 오는 친구도 긴 붓을 빌려 쓸 수 있어요."
+          "accessibleDescription": "가 · 꾸미는 곳. 붓 그림 · 큰 글씨: 내가 고른 무늬로 돌을 꾸며요! 처음 오는 친구도 긴 붓을 빌려 쓸 수 있어요."
         },
         {
           "title": "나 · 쓴 도구를 두는 자리",
@@ -3069,10 +3069,10 @@
             }
           ],
           "id": "PV2-G2-media-07-S3-A-MP2",
-          "accessibleDescription": "나 · 쓴 도구를 두는 자리。붓 그림 · 다 쓴 붓은 물에 헹궈요.。손잡이가 위로 향하게 통에 세워요."
+          "accessibleDescription": "나 · 쓴 도구를 두는 자리. 붓 그림 · 다 쓴 붓은 물에 헹궈요. 손잡이가 위로 향하게 통에 세워요."
         }
       ],
-      "mediaHash": "6350657c255b6c7fcc9f6a714f6737fc255b9399ad1aba605eaf245eae9519cb",
+      "mediaHash": "7eb3c17ede506424395428e9cd1584d4e6f42043aa24a0f45803fb49c0a153ab",
       "presentationOrder": [
         "PV2-G2-media-07-S3-A-Q1",
         "PV2-G2-media-07-S3-A-Q2",
@@ -3379,7 +3379,7 @@
             }
           ],
           "id": "PV2-G2-media-07-S4-A-MP1",
-          "accessibleDescription": "가 · 문 앞에 붙인 글。큰 글씨: 커다란 나비 사진을 보러 오세요!。날개를 가까이에서 볼 수 있어요."
+          "accessibleDescription": "가 · 문 앞에 붙인 글. 큰 글씨: 커다란 나비 사진을 보러 오세요! 날개를 가까이에서 볼 수 있어요."
         },
         {
           "title": "나 · 탁자 옆 표지",
@@ -3397,10 +3397,10 @@
             }
           ],
           "id": "PV2-G2-media-07-S4-A-MP2",
-          "accessibleDescription": "나 · 탁자 옆 표지。사진은 자리에서 눈으로 보아요. 손으로 들지 않아요.。들고 보고 싶으면 옆의 작은 그림 카드를 골라요."
+          "accessibleDescription": "나 · 탁자 옆 표지. 사진은 자리에서 눈으로 보아요. 손으로 들지 않아요. 들고 보고 싶으면 옆의 작은 그림 카드를 골라요."
         }
       ],
-      "mediaHash": "e9497829b428505c2255b9cf1f6940c97642ba7ef688cced3b7b862432820796",
+      "mediaHash": "e65047fd59fb0ca455d080495359aa111e1b2eb17b4621e6cbc38362e0c640ab",
       "presentationOrder": [
         "PV2-G2-media-07-S4-A-Q1",
         "PV2-G2-media-07-S4-A-Q2",
@@ -3737,7 +3737,7 @@
             }
           ],
           "id": "PV2-G2-media-07-S5-A-MP1",
-          "accessibleDescription": "가 · 나무 북 체험 광고。큰 글씨: 모두 와서 북을 쳐 봐요!。마당 나무 탁자에서 만나요."
+          "accessibleDescription": "가 · 나무 북 체험 광고. 큰 글씨: 모두 와서 북을 쳐 봐요! 마당 나무 탁자에서 만나요."
         },
         {
           "title": "나 · 나무 탁자에 놓인 약속",
@@ -3755,10 +3755,10 @@
             }
           ],
           "id": "PV2-G2-media-07-S5-A-MP2",
-          "accessibleDescription": "나 · 나무 탁자에 놓인 약속。한 사람이 북을 한 번씩 쳐요.。먼저 온 사람이 끝나면 다음 사람 차례예요."
+          "accessibleDescription": "나 · 나무 탁자에 놓인 약속. 한 사람이 북을 한 번씩 쳐요. 먼저 온 사람이 끝나면 다음 사람 차례예요."
         }
       ],
-      "mediaHash": "68de55131bb5a7c64bafee0bf0112c07678bf8f0c8ddda07dc99dca342bc4d4f",
+      "mediaHash": "f8fab986e3fa36cf7a24dda194f173b5904bc6461c346f617e23fb345dccd7c0",
       "presentationOrder": [
         "PV2-G2-media-07-S5-A-Q1",
         "PV2-G2-media-07-S5-A-Q2",
@@ -4157,7 +4157,7 @@
             }
           ],
           "id": "PV2-G2-media-07-S6-A-MP1",
-          "accessibleDescription": "가 · 창 그림 포스터。큰 글씨: 달 모양 창에 비친 그림을 만나 봐요!。오늘 오후 작은 정원에서 만나요."
+          "accessibleDescription": "가 · 창 그림 포스터. 큰 글씨: 달 모양 창에 비친 그림을 만나 봐요! 오늘 오후 작은 정원에서 만나요."
         },
         {
           "title": "나 · 줄 서는 곳의 알림",
@@ -4175,10 +4175,10 @@
             }
           ],
           "id": "PV2-G2-media-07-S6-A-MP2",
-          "accessibleDescription": "나 · 줄 서는 곳의 알림。정원 입구의 돌 뒤쪽에서 줄을 서요.。창을 한 번 본 뒤 뒤쪽 친구에게 자리를 내줘요."
+          "accessibleDescription": "나 · 줄 서는 곳의 알림. 정원 입구의 돌 뒤쪽에서 줄을 서요. 창을 한 번 본 뒤 뒤쪽 친구에게 자리를 내줘요."
         }
       ],
-      "mediaHash": "f9af63476e85d64d3927ce08d8c2b46b59d5953d1a9295fb2b511ac931c1b0f9",
+      "mediaHash": "c1992c60e39babf5334ec5511bd5bb22083f46d23b68c58681ac43e090d29fe5",
       "presentationOrder": [
         "PV2-G2-media-07-S6-A-Q1",
         "PV2-G2-media-07-S6-A-Q2",
@@ -4464,7 +4464,7 @@
             }
           ],
           "id": "PV2-G3-media-04-S1-A-MP1",
-          "accessibleDescription": "가 · 복도에 옮긴 줄。때 | 작은 종을 울린 횟수。아침 | 두 번"
+          "accessibleDescription": "가 · 복도에 옮긴 줄. 때 | 작은 종을 울린 횟수. 아침 | 두 번"
         },
         {
           "title": "나 · 문 옆의 하루 기록",
@@ -4492,10 +4492,10 @@
             }
           ],
           "id": "PV2-G3-media-04-S1-A-MP2",
-          "accessibleDescription": "나 · 문 옆의 하루 기록。때 | 작은 종을 울린 횟수。아침 | 두 번。낮 | 한 번。저녁 | 세 번"
+          "accessibleDescription": "나 · 문 옆의 하루 기록. 때 | 작은 종을 울린 횟수. 아침 | 두 번. 낮 | 한 번. 저녁 | 세 번"
         }
       ],
-      "mediaHash": "7f371f2cbaec30e7dc290a052c2383e8f543fd9cabf427d57f8bd68680872826",
+      "mediaHash": "97ee8c8bc85bf1b080c57bc117c49c8ee0cec58bb03887171301989e556a0f18",
       "presentationOrder": [
         "PV2-G3-media-04-S1-A-Q1",
         "PV2-G3-media-04-S1-A-Q2",
@@ -4809,7 +4809,7 @@
             }
           ],
           "id": "PV2-G3-media-04-S2-A-MP1",
-          "accessibleDescription": "가 · 짧게 옮긴 사진 설명。이 문은 열려 있어요."
+          "accessibleDescription": "가 · 짧게 옮긴 사진 설명. 이 문은 열려 있어요."
         },
         {
           "title": "나 · 사진 아래의 전체 글",
@@ -4832,10 +4832,10 @@
             }
           ],
           "id": "PV2-G3-media-04-S2-A-MP2",
-          "accessibleDescription": "나 · 사진 아래의 전체 글。사진에 보이는 곳은 작업 마당의 동쪽 문이에요.。이 문은 열려 있어요.。작은 글씨: 서쪽 문은 사진에 나오지 않아요."
+          "accessibleDescription": "나 · 사진 아래의 전체 글. 사진에 보이는 곳은 작업 마당의 동쪽 문이에요. 이 문은 열려 있어요. 작은 글씨: 서쪽 문은 사진에 나오지 않아요."
         }
       ],
-      "mediaHash": "0ad63f40998558c214430da0e69b8e1cda01d7cb327661d1e33fb95e7e4919c6",
+      "mediaHash": "54ef8b9da5cf236b224715778e135fba6f60311f1c5f46153d10aa2b163693a5",
       "presentationOrder": [
         "PV2-G3-media-04-S2-A-Q1",
         "PV2-G3-media-04-S2-A-Q2",
@@ -5166,7 +5166,7 @@
             }
           ],
           "id": "PV2-G3-media-04-S3-A-MP1",
-          "accessibleDescription": "가 · 고를 색 재료。새의 부분 | 색종이。날개 | 파란 종이。꼬리 | 노란 종이"
+          "accessibleDescription": "가 · 고를 색 재료. 새의 부분 | 색종이. 날개 | 파란 종이. 꼬리 | 노란 종이"
         },
         {
           "title": "나 · 새 모형 준비표",
@@ -5194,10 +5194,10 @@
             }
           ],
           "id": "PV2-G3-media-04-S3-A-MP2",
-          "accessibleDescription": "나 · 새 모형 준비표。할 일 | 재료와 도구。몸통 받치기 | 두꺼운 판。날개와 꼬리의 색 | 가 표에서 찾아요。공통으로 붙이기 | 풀"
+          "accessibleDescription": "나 · 새 모형 준비표. 할 일 | 재료와 도구. 몸통 받치기 | 두꺼운 판. 날개와 꼬리의 색 | 가 표에서 찾아요. 공통으로 붙이기 | 풀"
         }
       ],
-      "mediaHash": "68f2772e700b9254f21056d0422690f6a607c44cb502aac5ba5d2f211c560917",
+      "mediaHash": "046d45e02cbc190c75d800dfe3fdbe8900d580504068a4649977ff7e5b4ba1bd",
       "presentationOrder": [
         "PV2-G3-media-04-S3-A-Q1",
         "PV2-G3-media-04-S3-A-Q2",
@@ -5508,7 +5508,7 @@
             }
           ],
           "id": "PV2-G3-media-04-S4-A-MP1",
-          "accessibleDescription": "가 · 한 장의 설명。찍은 때 | 오전 9시。입구의 교환 상자가 비어 있음."
+          "accessibleDescription": "가 · 한 장의 설명. 찍은 때 | 오전 9시. 입구의 교환 상자가 비어 있음."
         },
         {
           "title": "나 · 교환 상자 살핀 때",
@@ -5536,10 +5536,10 @@
             }
           ],
           "id": "PV2-G3-media-04-S4-A-MP2",
-          "accessibleDescription": "나 · 교환 상자 살핀 때。살핀 때 | 상자 안。오전 9시 | 비어 있음。오전 11시 | 목도리 한 개가 들어 있음。오후 1시 | 비어 있음"
+          "accessibleDescription": "나 · 교환 상자 살핀 때. 살핀 때 | 상자 안. 오전 9시 | 비어 있음. 오전 11시 | 목도리 한 개가 들어 있음. 오후 1시 | 비어 있음"
         }
       ],
-      "mediaHash": "b5f66fdbff9b6a13179d620fe53ec4ab54d00314bec81d332568fbdfb6bd637b",
+      "mediaHash": "1494b7a9d25c36bb2d6a943bac796ce21b41dd4874a8d67075492c6dd6b1553f",
       "presentationOrder": [
         "PV2-G3-media-04-S4-A-Q1",
         "PV2-G3-media-04-S4-A-Q2",
@@ -5903,7 +5903,7 @@
             }
           ],
           "id": "PV2-G3-media-04-S5-A-MP1",
-          "accessibleDescription": "가 · 친구의 옮긴 말。큰 글씨: 우리 반이 붙인 여우 그림은 모두 다섯 장!。작은 글씨: 보라 모둠의 발표 한 줄을 옮김."
+          "accessibleDescription": "가 · 친구의 옮긴 말. 큰 글씨: 우리 반이 붙인 여우 그림은 모두 다섯 장! 작은 글씨: 보라 모둠의 발표 한 줄을 옮김."
         },
         {
           "title": "나 · 모둠별로 붙인 여우 그림",
@@ -5931,10 +5931,10 @@
             }
           ],
           "id": "PV2-G3-media-04-S5-A-MP2",
-          "accessibleDescription": "나 · 모둠별로 붙인 여우 그림。모둠 | 여우 그림。보라 모둠 | 다섯 장。회색 모둠 | 두 장。연두 모둠 | 세지 않음"
+          "accessibleDescription": "나 · 모둠별로 붙인 여우 그림. 모둠 | 여우 그림. 보라 모둠 | 다섯 장. 회색 모둠 | 두 장. 연두 모둠 | 세지 않음"
         }
       ],
-      "mediaHash": "710db3a4c47b29252bb467a7e3961a2261d19bc60ba2ff0952a9e34c181a4791",
+      "mediaHash": "72d80f9616abfe571a17594cd271a8435993d343f7f3b8d146e91eafe966f925",
       "presentationOrder": [
         "PV2-G3-media-04-S5-A-Q1",
         "PV2-G3-media-04-S5-A-Q2",
@@ -6332,7 +6332,7 @@
             }
           ],
           "id": "PV2-G3-media-04-S6-A-MP1",
-          "accessibleDescription": "가 · 먼저 보낸 한 줄。휴대용 불빛을 빌려서 어두운 벽의 그림을 찾아봐요."
+          "accessibleDescription": "가 · 먼저 보낸 한 줄. 휴대용 불빛을 빌려서 어두운 벽의 그림을 찾아봐요."
         },
         {
           "title": "나 · 전시장 도구 빌리기",
@@ -6360,10 +6360,10 @@
             }
           ],
           "id": "PV2-G3-media-04-S6-A-MP2",
-          "accessibleDescription": "나 · 전시장 도구 빌리기。어떤 사람 | 빌리는 곳과 도구。별표가 있는 사람 | 입구 왼쪽 · 휴대용 불빛。별표가 없는 사람 | 입구 오른쪽 · 종이 그림 카드。다 쓴 도구 | 같은 곳에 돌려줘요"
+          "accessibleDescription": "나 · 전시장 도구 빌리기. 어떤 사람 | 빌리는 곳과 도구. 별표가 있는 사람 | 입구 왼쪽 · 휴대용 불빛. 별표가 없는 사람 | 입구 오른쪽 · 종이 그림 카드. 다 쓴 도구 | 같은 곳에 돌려줘요"
         }
       ],
-      "mediaHash": "2ae995e7a833b191af8182c1c84b4deb6ff7e5c9e375bd891b59188f713a9284",
+      "mediaHash": "b8a2b13faaa6958c768c5108e6185a79dfb4ba9661c7b62874ec514e87ac60fa",
       "presentationOrder": [
         "PV2-G3-media-04-S6-A-Q1",
         "PV2-G3-media-04-S6-A-Q2",
@@ -6674,7 +6674,7 @@
             }
           ],
           "id": "PV2-G4-media-03-S1-A-MP1",
-          "accessibleDescription": "가 · 문에 달린 표지。붓 그림 · 다 쓴 붓은 여기서 씻어요."
+          "accessibleDescription": "가 · 문에 달린 표지. 붓 그림 · 다 쓴 붓은 여기서 씻어요."
         },
         {
           "title": "나 · 체험 마루 안내 지도",
@@ -6693,7 +6693,7 @@
                 0,
                 2
               ],
-              "imageDescription": "지도 위치 가로1칸·세로3칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 3칸"
             },
             {
               "id": "hall",
@@ -6703,7 +6703,7 @@
                 0,
                 1
               ],
-              "imageDescription": "지도 위치 가로1칸·세로2칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 2칸"
             },
             {
               "id": "wash",
@@ -6713,7 +6713,7 @@
                 0,
                 0
               ],
-              "imageDescription": "지도 위치 가로1칸·세로1칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 1칸"
             },
             {
               "id": "story",
@@ -6723,7 +6723,7 @@
                 1,
                 1
               ],
-              "imageDescription": "지도 위치 가로2칸·세로2칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 2칸"
             },
             {
               "id": "first",
@@ -6765,10 +6765,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S1-A-MP2",
-          "accessibleDescription": "나 · 체험 마루 안내 지도。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로1칸·세로2칸 · 가운데。지도 위치 가로1칸·세로1칸 · 붓 그림。지도 위치 가로2칸·세로2칸 · 책 그림。입구와 가운데를 잇는 선; 열린 길 · 열림。가운데와 붓 그림을 잇는 선; 열린 길 · 열림。가운데와 책 그림을 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "나 · 체험 마루 안내 지도. 작은 글씨: 그림의 위 ↑. 지도 위치 가로 1칸·세로 3칸 · 입구. 지도 위치 가로 1칸·세로 2칸 · 가운데. 지도 위치 가로 1칸·세로 1칸 · 붓 그림. 지도 위치 가로 2칸·세로 2칸 · 책 그림. 입구와 가운데를 잇는 선; 열린 길 · 열림. 가운데와 붓 그림을 잇는 선; 열린 길 · 열림. 가운데와 책 그림을 잇는 선; 열린 길 · 열림. 작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "fd5b8161b35f5e1475520456212fd36080ce78390789831c2f6719f5d048bc68",
+      "mediaHash": "d429ba1b37dd85e42b301f8be944dd853af5ca164ef13e0c77d4281930860485",
       "presentationOrder": [
         "PV2-G4-media-03-S1-A-Q1",
         "PV2-G4-media-03-S1-A-Q2",
@@ -7123,7 +7123,7 @@
             }
           ],
           "id": "PV2-G4-media-03-S2-A-MP1",
-          "accessibleDescription": "가 · 물을 마시러 가는 글。물잔 그림 · 물을 마실 사람은 물잔 그림이 있는 곳으로 가요."
+          "accessibleDescription": "가 · 물을 마시러 가는 글. 물잔 그림 · 물을 마실 사람은 물잔 그림이 있는 곳으로 가요."
         },
         {
           "title": "나 · 마당에서 보는 길",
@@ -7142,7 +7142,7 @@
                 0,
                 1
               ],
-              "imageDescription": "지도 위치 가로1칸·세로2칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 2칸"
             },
             {
               "id": "center",
@@ -7152,7 +7152,7 @@
                 1,
                 1
               ],
-              "imageDescription": "지도 위치 가로2칸·세로2칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 2칸"
             },
             {
               "id": "cup",
@@ -7162,7 +7162,7 @@
                 2,
                 1
               ],
-              "imageDescription": "지도 위치 가로3칸·세로2칸"
+              "imageDescription": "지도 위치 가로 3칸·세로 2칸"
             },
             {
               "id": "up1",
@@ -7172,7 +7172,7 @@
                 0,
                 0
               ],
-              "imageDescription": "지도 위치 가로1칸·세로1칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 1칸"
             },
             {
               "id": "up2",
@@ -7182,7 +7182,7 @@
                 1,
                 0
               ],
-              "imageDescription": "지도 위치 가로2칸·세로1칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 1칸"
             },
             {
               "id": "up3",
@@ -7192,7 +7192,7 @@
                 2,
                 0
               ],
-              "imageDescription": "지도 위치 가로3칸·세로1칸"
+              "imageDescription": "지도 위치 가로 3칸·세로 1칸"
             },
             {
               "id": "mid1",
@@ -7267,10 +7267,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S2-A-MP2",
-          "accessibleDescription": "나 · 마당에서 보는 길。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로2칸 · 마당。지도 위치 가로2칸·세로2칸 · 안내대。지도 위치 가로3칸·세로2칸 · 물잔 그림。지도 위치 가로1칸·세로1칸 · 나무 옆。지도 위치 가로2칸·세로1칸 · 낮은 담。지도 위치 가로3칸·세로1칸 · 큰 화분。마당과 안내대를 잇는 선; 열린 길 · 열림。안내대와 물잔 그림을 잇는 선; 막힌 길·빗금 표시 · 막힘。마당과 나무 옆을 잇는 선; 열린 길 · 열림。나무 옆과 낮은 담을 잇는 선; 열린 길 · 열림。낮은 담과 큰 화분을 잇는 선; 열린 길 · 열림。큰 화분과 물잔 그림을 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "나 · 마당에서 보는 길. 작은 글씨: 그림의 위 ↑. 지도 위치 가로 1칸·세로 2칸 · 마당. 지도 위치 가로 2칸·세로 2칸 · 안내대. 지도 위치 가로 3칸·세로 2칸 · 물잔 그림. 지도 위치 가로 1칸·세로 1칸 · 나무 옆. 지도 위치 가로 2칸·세로 1칸 · 낮은 담. 지도 위치 가로 3칸·세로 1칸 · 큰 화분. 마당과 안내대를 잇는 선; 열린 길 · 열림. 안내대와 물잔 그림을 잇는 선; 막힌 길·빗금 표시 · 막힘. 마당과 나무 옆을 잇는 선; 열린 길 · 열림. 나무 옆과 낮은 담을 잇는 선; 열린 길 · 열림. 낮은 담과 큰 화분을 잇는 선; 열린 길 · 열림. 큰 화분과 물잔 그림을 잇는 선; 열린 길 · 열림. 작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "72b94a6a6ddf7eff4dbe1a6f8295fea7d1b244be1da6bf7951316259d85c0bc4",
+      "mediaHash": "7ce0c3047958b6942716c95c347cf11e3c438c564f689a40d64c4210453a9800",
       "presentationOrder": [
         "PV2-G4-media-03-S2-A-Q1",
         "PV2-G4-media-03-S2-A-Q2",
@@ -7618,7 +7618,7 @@
             }
           ],
           "id": "PV2-G4-media-03-S3-A-MP1",
-          "accessibleDescription": "가 · 다 쓴 물건。작은 종 그림 · 다 쓴 종은 바구니에 돌려주세요."
+          "accessibleDescription": "가 · 다 쓴 물건. 작은 종 그림 · 다 쓴 종은 바구니에 돌려주세요."
         },
         {
           "title": "나 · 그림을 읽는 곳",
@@ -7633,7 +7633,7 @@
             }
           ],
           "id": "PV2-G4-media-03-S3-A-MP2",
-          "accessibleDescription": "나 · 그림을 읽는 곳。펼친 책 그림 · 그림책은 이 방에서 읽어요."
+          "accessibleDescription": "나 · 그림을 읽는 곳. 펼친 책 그림 · 그림책은 이 방에서 읽어요."
         },
         {
           "title": "다 · 긴 복도 지도",
@@ -7652,7 +7652,7 @@
                 0,
                 2
               ],
-              "imageDescription": "지도 위치 가로1칸·세로3칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 3칸"
             },
             {
               "id": "bell",
@@ -7662,7 +7662,7 @@
                 0,
                 1
               ],
-              "imageDescription": "지도 위치 가로1칸·세로2칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 2칸"
             },
             {
               "id": "turn",
@@ -7672,7 +7672,7 @@
                 1,
                 1
               ],
-              "imageDescription": "지도 위치 가로2칸·세로2칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 2칸"
             },
             {
               "id": "book",
@@ -7682,7 +7682,7 @@
                 1,
                 0
               ],
-              "imageDescription": "지도 위치 가로2칸·세로1칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 1칸"
             },
             {
               "id": "end",
@@ -7692,7 +7692,7 @@
                 2,
                 1
               ],
-              "imageDescription": "지도 위치 가로3칸·세로2칸"
+              "imageDescription": "지도 위치 가로 3칸·세로 2칸"
             },
             {
               "id": "first",
@@ -7745,10 +7745,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S3-A-MP3",
-          "accessibleDescription": "다 · 긴 복도 지도。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 입구。지도 위치 가로1칸·세로2칸 · 종 그림。지도 위치 가로2칸·세로2칸 · 꺾이는 곳。지도 위치 가로2칸·세로1칸 · 책 그림。지도 위치 가로3칸·세로2칸 · 창가。입구와 종 그림을 잇는 선; 열린 길 · 열림。종 그림과 꺾이는 곳을 잇는 선; 열린 길 · 열림。꺾이는 곳과 책 그림을 잇는 선; 열린 길 · 열림。꺾이는 곳과 창가를 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "다 · 긴 복도 지도. 작은 글씨: 그림의 위 ↑. 지도 위치 가로 1칸·세로 3칸 · 입구. 지도 위치 가로 1칸·세로 2칸 · 종 그림. 지도 위치 가로 2칸·세로 2칸 · 꺾이는 곳. 지도 위치 가로 2칸·세로 1칸 · 책 그림. 지도 위치 가로 3칸·세로 2칸 · 창가. 입구와 종 그림을 잇는 선; 열린 길 · 열림. 종 그림과 꺾이는 곳을 잇는 선; 열린 길 · 열림. 꺾이는 곳과 책 그림을 잇는 선; 열린 길 · 열림. 꺾이는 곳과 창가를 잇는 선; 열린 길 · 열림. 작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "d9fce30d56dadd3867c649629aac60a97db37444753cabc17f4b73873ea210cc",
+      "mediaHash": "fa1844ef6123bb28de558ae8da92fcb5e2ac26ce964777cac65acf708b94c0d9",
       "presentationOrder": [
         "PV2-G4-media-03-S3-A-Q1",
         "PV2-G4-media-03-S3-A-Q2",
@@ -8099,7 +8099,7 @@
             }
           ],
           "id": "PV2-G4-media-03-S4-A-MP1",
-          "accessibleDescription": "가 · 연습 자리 표시。말풍선 그림 · 발표 연습은 말풍선 그림이 있는 방에서 해요."
+          "accessibleDescription": "가 · 연습 자리 표시. 말풍선 그림 · 발표 연습은 말풍선 그림이 있는 방에서 해요."
         },
         {
           "title": "나 · 안을 위에서 본 지도",
@@ -8118,7 +8118,7 @@
                 1,
                 2
               ],
-              "imageDescription": "지도 위치 가로2칸·세로3칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 3칸"
             },
             {
               "id": "mid",
@@ -8128,7 +8128,7 @@
                 1,
                 1
               ],
-              "imageDescription": "지도 위치 가로2칸·세로2칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 2칸"
             },
             {
               "id": "inside",
@@ -8138,7 +8138,7 @@
                 1,
                 0
               ],
-              "imageDescription": "지도 위치 가로2칸·세로1칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 1칸"
             },
             {
               "id": "talk",
@@ -8148,7 +8148,7 @@
                 0,
                 1
               ],
-              "imageDescription": "지도 위치 가로1칸·세로2칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 2칸"
             },
             {
               "id": "clay",
@@ -8158,7 +8158,7 @@
                 2,
                 1
               ],
-              "imageDescription": "지도 위치 가로3칸·세로2칸"
+              "imageDescription": "지도 위치 가로 3칸·세로 2칸"
             },
             {
               "id": "front_path",
@@ -8211,10 +8211,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S4-A-MP2",
-          "accessibleDescription": "나 · 안을 위에서 본 지도。작은 글씨: 그림의 위 ↑。지도 위치 가로2칸·세로3칸 · 현관。지도 위치 가로2칸·세로2칸 · 안내대。지도 위치 가로2칸·세로1칸 · 안쪽 문。지도 위치 가로1칸·세로2칸 · 말풍선 그림。지도 위치 가로3칸·세로2칸 · 작업 방。현관과 안내대를 잇는 선; 열린 길 · 열림。안쪽 문과 안내대를 잇는 선; 열린 길 · 열림。안내대와 말풍선 그림을 잇는 선; 열린 길 · 열림。안내대와 작업 방을 잇는 선; 열린 길 · 열림。작은 글씨: 두 아이는 얼굴이 향한 쪽을 앞이라고 해요."
+          "accessibleDescription": "나 · 안을 위에서 본 지도. 작은 글씨: 그림의 위 ↑. 지도 위치 가로 2칸·세로 3칸 · 현관. 지도 위치 가로 2칸·세로 2칸 · 안내대. 지도 위치 가로 2칸·세로 1칸 · 안쪽 문. 지도 위치 가로 1칸·세로 2칸 · 말풍선 그림. 지도 위치 가로 3칸·세로 2칸 · 작업 방. 현관과 안내대를 잇는 선; 열린 길 · 열림. 안쪽 문과 안내대를 잇는 선; 열린 길 · 열림. 안내대와 말풍선 그림을 잇는 선; 열린 길 · 열림. 안내대와 작업 방을 잇는 선; 열린 길 · 열림. 작은 글씨: 두 아이는 얼굴이 향한 쪽을 앞이라고 해요."
         }
       ],
-      "mediaHash": "ab605ef6631511d14e975c6421ac1123120ab3cbf05e776f499aed300787622a",
+      "mediaHash": "a4055e35a16b83a2c27342e85c6a8a49d451f47aefcaaf2868b405e49d87c622",
       "presentationOrder": [
         "PV2-G4-media-03-S4-A-Q1",
         "PV2-G4-media-03-S4-A-Q2",
@@ -8616,7 +8616,7 @@
             }
           ],
           "id": "PV2-G4-media-03-S5-A-MP1",
-          "accessibleDescription": "가 · 손 씻는 곳의 안내。안에서 손을 씻어요. 밖의 물병 그림이 있는 곳에서는 물만 받아 가요.。뚜껑이 있는 물병 그림 · 오늘은 큰 문 안쪽에서 손을 씻을 수 있어요."
+          "accessibleDescription": "가 · 손 씻는 곳의 안내. 안에서 손을 씻어요. 밖의 물병 그림이 있는 곳에서는 물만 받아 가요. 뚜껑이 있는 물병 그림 · 오늘은 큰 문 안쪽에서 손을 씻을 수 있어요."
         },
         {
           "title": "나 · 큰 문과 바깥길",
@@ -8635,7 +8635,7 @@
                 0,
                 2
               ],
-              "imageDescription": "지도 위치 가로1칸·세로3칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 3칸"
             },
             {
               "id": "outside",
@@ -8645,7 +8645,7 @@
                 1,
                 2
               ],
-              "imageDescription": "지도 위치 가로2칸·세로3칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 3칸"
             },
             {
               "id": "gate",
@@ -8655,7 +8655,7 @@
                 0,
                 1
               ],
-              "imageDescription": "지도 위치 가로1칸·세로2칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 2칸"
             },
             {
               "id": "hall",
@@ -8665,7 +8665,7 @@
                 1,
                 1
               ],
-              "imageDescription": "지도 위치 가로2칸·세로2칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 2칸"
             },
             {
               "id": "inside",
@@ -8675,7 +8675,7 @@
                 1,
                 0
               ],
-              "imageDescription": "지도 위치 가로2칸·세로1칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 1칸"
             },
             {
               "id": "near",
@@ -8739,10 +8739,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S5-A-MP2",
-          "accessibleDescription": "나 · 큰 문과 바깥길。작은 글씨: 그림의 위 ↑。지도 위치 가로1칸·세로3칸 · 도자기 마루。지도 위치 가로2칸·세로3칸 · 바깥 물병。지도 위치 가로1칸·세로2칸 · 큰 문。지도 위치 가로2칸·세로2칸 · 복도。지도 위치 가로2칸·세로1칸 · 안쪽 물병。도자기 마루와 바깥 물병을 잇는 선; 열린 길 · 열림。바깥 물병과 복도를 잇는 선; 막힌 길·빗금 표시 · 막힘。도자기 마루와 큰 문을 잇는 선; 열린 길 · 열림。큰 문과 복도를 잇는 선; 열린 길 · 열림。복도와 안쪽 물병을 잇는 선; 열린 길 · 열림。작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
+          "accessibleDescription": "나 · 큰 문과 바깥길. 작은 글씨: 그림의 위 ↑. 지도 위치 가로 1칸·세로 3칸 · 도자기 마루. 지도 위치 가로 2칸·세로 3칸 · 바깥 물병. 지도 위치 가로 1칸·세로 2칸 · 큰 문. 지도 위치 가로 2칸·세로 2칸 · 복도. 지도 위치 가로 2칸·세로 1칸 · 안쪽 물병. 도자기 마루와 바깥 물병을 잇는 선; 열린 길 · 열림. 바깥 물병과 복도를 잇는 선; 막힌 길·빗금 표시 · 막힘. 도자기 마루와 큰 문을 잇는 선; 열린 길 · 열림. 큰 문과 복도를 잇는 선; 열린 길 · 열림. 복도와 안쪽 물병을 잇는 선; 열린 길 · 열림. 작은 글씨: 위쪽은 그림의 위예요. 길의 길이는 실제 거리와 같지 않아요."
         }
       ],
-      "mediaHash": "14aa89bf27db5b404d8c4545e63c8942011f1c3be8bffa7a8358584b5084533b",
+      "mediaHash": "0d5e3cb5120fef78a4f10820ed782b36e969285853c62f3a3a850f7d9761b933",
       "presentationOrder": [
         "PV2-G4-media-03-S5-A-Q1",
         "PV2-G4-media-03-S5-A-Q2",
@@ -9209,7 +9209,7 @@
             }
           ],
           "id": "PV2-G4-media-03-S6-A-MP1",
-          "accessibleDescription": "가 · 공간의 그림 뜻。뚜껑이 있는 물병 그림 · 물병 그림은 물병을 채우는 자리예요.。말풍선 그림 · 말풍선 그림이 있는 곳에서 잃어버린 짐을 물어볼 수 있어요."
+          "accessibleDescription": "가 · 공간의 그림 뜻. 뚜껑이 있는 물병 그림 · 물병 그림은 물병을 채우는 자리예요. 말풍선 그림 · 말풍선 그림이 있는 곳에서 잃어버린 짐을 물어볼 수 있어요."
         },
         {
           "title": "나 · 천막 복도의 길",
@@ -9228,7 +9228,7 @@
                 1,
                 2
               ],
-              "imageDescription": "지도 위치 가로2칸·세로3칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 3칸"
             },
             {
               "id": "middle",
@@ -9238,7 +9238,7 @@
                 1,
                 1
               ],
-              "imageDescription": "지도 위치 가로2칸·세로2칸"
+              "imageDescription": "지도 위치 가로 2칸·세로 2칸"
             },
             {
               "id": "water",
@@ -9248,7 +9248,7 @@
                 0,
                 1
               ],
-              "imageDescription": "지도 위치 가로1칸·세로2칸"
+              "imageDescription": "지도 위치 가로 1칸·세로 2칸"
             },
             {
               "id": "talk",
@@ -9258,7 +9258,7 @@
                 2,
                 1
               ],
-              "imageDescription": "지도 위치 가로3칸·세로2칸"
+              "imageDescription": "지도 위치 가로 3칸·세로 2칸"
             },
             {
               "id": "garden",
@@ -9268,7 +9268,7 @@
                 2,
                 2
               ],
-              "imageDescription": "지도 위치 가로3칸·세로3칸"
+              "imageDescription": "지도 위치 가로 3칸·세로 3칸"
             },
             {
               "id": "entry_route",
@@ -9333,7 +9333,7 @@
             }
           ],
           "id": "PV2-G4-media-03-S6-A-MP2",
-          "accessibleDescription": "나 · 천막 복도의 길。작은 글씨: 그림의 위 ↑。지도 위치 가로2칸·세로3칸 · 입구。지도 위치 가로2칸·세로2칸 · 작은 벽。지도 위치 가로1칸·세로2칸 · 물병 그림。지도 위치 가로3칸·세로2칸 · 말풍선 그림。지도 위치 가로3칸·세로3칸 · 뒤뜰。입구와 작은 벽을 잇는 선; 열린 길 · 열림。작은 벽과 물병 그림을 잇는 선; 열린 길 · 열림。작은 벽과 말풍선 그림을 잇는 선; 시간 안내를 확인할 길 · 시간 확인。입구와 뒤뜰을 잇는 선; 열린 길 · 열림。뒤뜰과 말풍선 그림을 잇는 선; 열린 길 · 열림。작은 글씨: 시간 확인이라고 쓴 연결선은 다의 안내를 함께 확인해요."
+          "accessibleDescription": "나 · 천막 복도의 길. 작은 글씨: 그림의 위 ↑. 지도 위치 가로 2칸·세로 3칸 · 입구. 지도 위치 가로 2칸·세로 2칸 · 작은 벽. 지도 위치 가로 1칸·세로 2칸 · 물병 그림. 지도 위치 가로 3칸·세로 2칸 · 말풍선 그림. 지도 위치 가로 3칸·세로 3칸 · 뒤뜰. 입구와 작은 벽을 잇는 선; 열린 길 · 열림. 작은 벽과 물병 그림을 잇는 선; 열린 길 · 열림. 작은 벽과 말풍선 그림을 잇는 선; 시간 안내를 확인할 길 · 시간 확인. 입구와 뒤뜰을 잇는 선; 열린 길 · 열림. 뒤뜰과 말풍선 그림을 잇는 선; 열린 길 · 열림. 작은 글씨: 시간 확인이라고 쓴 연결선은 다의 안내를 함께 확인해요."
         },
         {
           "title": "다 · 공연 날 덧붙인 안내",
@@ -9351,10 +9351,10 @@
             }
           ],
           "id": "PV2-G4-media-03-S6-A-MP3",
-          "accessibleDescription": "다 · 공연 날 덧붙인 안내。공연이 끝나면 작은 벽과 말풍선 그림 사이의 길을 막아요.。그 뒤에는 입구에서 뒤뜰을 지나 말풍선 그림으로 갈 수 있어요."
+          "accessibleDescription": "다 · 공연 날 덧붙인 안내. 공연이 끝나면 작은 벽과 말풍선 그림 사이의 길을 막아요. 그 뒤에는 입구에서 뒤뜰을 지나 말풍선 그림으로 갈 수 있어요."
         }
       ],
-      "mediaHash": "35b7e22ebbc4376313fbe2b351088c9559f33bf551ee091ee137b48fa2d3aa3b",
+      "mediaHash": "34f4e0e44ab7ac9a0644f02d4d400bd1edd5174d309225b0d26bb796f85831a5",
       "presentationOrder": [
         "PV2-G4-media-03-S6-A-Q1",
         "PV2-G4-media-03-S6-A-Q2",
@@ -9660,7 +9660,7 @@
             "step": 2
           },
           "id": "PV2-G5-media-06-S1-A-MP1",
-          "accessibleDescription": "모형 날개 전시 기록。탁자에 올려 놓은 날개 수 (단위: 장)。첫 모임 | 4장。둘째 모임 | 8장"
+          "accessibleDescription": "모형 날개 전시 기록. 탁자에 올려 놓은 날개 수 (단위: 장). 첫 모임 | 4장. 둘째 모임 | 8장"
         },
         {
           "title": "전시 소식 초안",
@@ -9673,10 +9673,10 @@
             }
           ],
           "id": "PV2-G5-media-06-S1-A-MP2",
-          "accessibleDescription": "전시 소식 초안。큰 글씨: 우리 모둠의 날개 만드는 솜씨가 두 배가 됐다!"
+          "accessibleDescription": "전시 소식 초안. 큰 글씨: 우리 모둠의 날개 만드는 솜씨가 두 배가 됐다!"
         }
       ],
-      "mediaHash": "d8c61538e38298e08a3c27829202d4eb5579bbf0deb37778a7de9c7576221477",
+      "mediaHash": "f6ae6c4fbad8ecfd9090054bc7a9e6362c92b8f12761c4a18850ebeaeff7a04b",
       "presentationOrder": [
         "PV2-G5-media-06-S1-A-Q1",
         "PV2-G5-media-06-S1-A-Q2",
@@ -10043,7 +10043,7 @@
             "step": 5
           },
           "id": "PV2-G5-media-06-S2-A-MP1",
-          "accessibleDescription": "포스터에서 제목을 찾은 기록。제목을 찾는 데 걸린 평균 시간 (단위: 초)。가 포스터 | 18초。나 포스터 | 14초"
+          "accessibleDescription": "포스터에서 제목을 찾은 기록. 제목을 찾는 데 걸린 평균 시간 (단위: 초). 가 포스터 | 18초. 나 포스터 | 14초"
         },
         {
           "title": "담당자가 모둠에 보낸 글",
@@ -10061,10 +10061,10 @@
             }
           ],
           "id": "PV2-G5-media-06-S2-A-MP2",
-          "accessibleDescription": "담당자가 모둠에 보낸 글。큰 글씨: 나 포스터의 내용은 더 잘 이해할 수 있다.。세 사람이 제목을 찾는 데 걸린 평균 시간이 더 짧았다."
+          "accessibleDescription": "담당자가 모둠에 보낸 글. 큰 글씨: 나 포스터의 내용은 더 잘 이해할 수 있다. 세 사람이 제목을 찾는 데 걸린 평균 시간이 더 짧았다."
         }
       ],
-      "mediaHash": "25b132616136fbd9bb7665f77828f5e04fc0903142afeb41a88b48797e255009",
+      "mediaHash": "88e8ab2807df90131f9a9b4223ae4788d33a0a0b14e648a90983a3f0f364334e",
       "presentationOrder": [
         "PV2-G5-media-06-S2-A-Q1",
         "PV2-G5-media-06-S2-A-Q2",
@@ -10449,7 +10449,7 @@
             "step": 4
           },
           "id": "PV2-G5-media-06-S3-A-MP1",
-          "accessibleDescription": "관찰지 집계。토요일 모임에서 센 사람 수 (단위: 명)。가져간 사람 | 14명。제출한 사람 | 9명"
+          "accessibleDescription": "관찰지 집계. 토요일 모임에서 센 사람 수 (단위: 명). 가져간 사람 | 14명. 제출한 사람 | 9명"
         },
         {
           "title": "집계 방법",
@@ -10467,7 +10467,7 @@
             }
           ],
           "id": "PV2-G5-media-06-S3-A-MP2",
-          "accessibleDescription": "집계 방법。입구에서 관찰지를 한 장씩 받아 간 사람을 셌다.。마칠 때 완성한 관찰지를 걷어, 낸 사람을 한 번씩 셌다."
+          "accessibleDescription": "집계 방법. 입구에서 관찰지를 한 장씩 받아 간 사람을 셌다. 마칠 때 완성한 관찰지를 걷어, 낸 사람을 한 번씩 셌다."
         },
         {
           "title": "준서가 쓴 글",
@@ -10480,10 +10480,10 @@
             }
           ],
           "id": "PV2-G5-media-06-S3-A-MP3",
-          "accessibleDescription": "준서가 쓴 글。큰 글씨: 관찰지를 가져간 14명이 모두 관찰을 끝냈다."
+          "accessibleDescription": "준서가 쓴 글. 큰 글씨: 관찰지를 가져간 14명이 모두 관찰을 끝냈다."
         }
       ],
-      "mediaHash": "552dbe229e69e23060cb0fe9ed9deaa1ac25ad4d4ef0b8fea8e6d7b9bcad98d5",
+      "mediaHash": "a150e538871c304b5640033345daf9412db3739f84c606f4e6aa030307e83ccd",
       "presentationOrder": [
         "PV2-G5-media-06-S3-A-Q1",
         "PV2-G5-media-06-S3-A-Q2",
@@ -10856,7 +10856,7 @@
             "step": 1
           },
           "id": "PV2-G5-media-06-S4-A-MP1",
-          "accessibleDescription": "두 방에서 한 듣기 활동。소리가 바뀐 때에 맞게 붙인 표지 수 (단위: 개)。가 방 | 3개。나 방 | 5개"
+          "accessibleDescription": "두 방에서 한 듣기 활동. 소리가 바뀐 때에 맞게 붙인 표지 수 (단위: 개). 가 방 | 3개. 나 방 | 5개"
         },
         {
           "title": "잡지에 넣을 문장",
@@ -10869,10 +10869,10 @@
             }
           ],
           "id": "PV2-G5-media-06-S4-A-MP2",
-          "accessibleDescription": "잡지에 넣을 문장。큰 글씨: 우리 모둠 아이들은 나 방에서 들은 음악을 더 좋아했다."
+          "accessibleDescription": "잡지에 넣을 문장. 큰 글씨: 우리 모둠 아이들은 나 방에서 들은 음악을 더 좋아했다."
         }
       ],
-      "mediaHash": "71b9c56089c337ed903d6bd5514181602385848e1be1d5b94aed34b06383dabc",
+      "mediaHash": "1f2d415ab0ba70181971e597d1ba76de25572c5678a43f0e2751d4cdbe7ca009",
       "presentationOrder": [
         "PV2-G5-media-06-S4-A-Q1",
         "PV2-G5-media-06-S4-A-Q2",
@@ -11279,7 +11279,7 @@
             "step": 2
           },
           "id": "PV2-G5-media-06-S5-A-MP1",
-          "accessibleDescription": "출구 앞 줄의 기록。줄에 서서 통과하기까지 평균 시간 (단위: 분)。첫날 | 6분。둘째 날 | 3분"
+          "accessibleDescription": "출구 앞 줄의 기록. 줄에 서서 통과하기까지 평균 시간 (단위: 분). 첫날 | 6분. 둘째 날 | 3분"
         },
         {
           "title": "출구 앞에서 한 일",
@@ -11302,7 +11302,7 @@
             }
           ],
           "id": "PV2-G5-media-06-S5-A-MP2",
-          "accessibleDescription": "출구 앞에서 한 일。날 | 방향판 | 사람이 한 안내。첫날 | 작은 방향판 | 없음。둘째 날 | 큰 방향판 | 한 사람이 줄 앞에서 손짓함"
+          "accessibleDescription": "출구 앞에서 한 일. 날 | 방향판 | 사람이 한 안내. 첫날 | 작은 방향판 | 없음. 둘째 날 | 큰 방향판 | 한 사람이 줄 앞에서 손짓함"
         },
         {
           "title": "담당자의 문장",
@@ -11315,10 +11315,10 @@
             }
           ],
           "id": "PV2-G5-media-06-S5-A-MP3",
-          "accessibleDescription": "담당자의 문장。큰 글씨: 큰 방향판 덕분에 평균 시간이 절반으로 줄었다."
+          "accessibleDescription": "담당자의 문장. 큰 글씨: 큰 방향판 덕분에 평균 시간이 절반으로 줄었다."
         }
       ],
-      "mediaHash": "537f6ff679a565715b4a148374c937e5be2628ab48d84a23e0e1547502359669",
+      "mediaHash": "94f41eccbb6bf90a00c6dbcb543478ae3aba4e7daeb231a680c649023fb3167a",
       "presentationOrder": [
         "PV2-G5-media-06-S5-A-Q1",
         "PV2-G5-media-06-S5-A-Q2",
@@ -11777,7 +11777,7 @@
             "step": 3
           },
           "id": "PV2-G5-media-06-S6-A-MP1",
-          "accessibleDescription": "바느질 체험 기록。정해진 시간 안에 실을 한 번 넣은 사람 수 (단위: 명)。낮은 받침 | 5명。높은 받침 | 11명"
+          "accessibleDescription": "바느질 체험 기록. 정해진 시간 안에 실을 한 번 넣은 사람 수 (단위: 명). 낮은 받침 | 5명. 높은 받침 | 11명"
         },
         {
           "title": "기록 담당의 쪽지",
@@ -11795,7 +11795,7 @@
             }
           ],
           "id": "PV2-G5-media-06-S6-A-MP2",
-          "accessibleDescription": "기록 담당의 쪽지。수요일 오전 다섯째 모둠 12명이 두 받침을 모두 써 보았다.。같은 바늘과 실을 쓰고, 두 번에 똑같은 시간을 주었다. 여섯 명씩 먼저 써 보는 받침을 달리했다."
+          "accessibleDescription": "기록 담당의 쪽지. 수요일 오전 다섯째 모둠 12명이 두 받침을 모두 써 보았다. 같은 바늘과 실을 쓰고, 두 번에 똑같은 시간을 주었다. 여섯 명씩 먼저 써 보는 받침을 달리했다."
         },
         {
           "title": "바꾸기 전 제목",
@@ -11808,10 +11808,10 @@
             }
           ],
           "id": "PV2-G5-media-06-S6-A-MP3",
-          "accessibleDescription": "바꾸기 전 제목。큰 글씨: 높은 받침이면 누구나 쉽게 실을 넣을 수 있어요!"
+          "accessibleDescription": "바꾸기 전 제목. 큰 글씨: 높은 받침이면 누구나 쉽게 실을 넣을 수 있어요!"
         }
       ],
-      "mediaHash": "de8b636a3d810509d19fada329bffd671cf2d7495c3c8ef0a0e53a88f2a29fa4",
+      "mediaHash": "435df4c715953dc5e216ebb1c8054951798873dae7ef520067bbdc49506070a7",
       "presentationOrder": [
         "PV2-G5-media-06-S6-A-Q1",
         "PV2-G5-media-06-S6-A-Q2",
@@ -12115,7 +12115,7 @@
             }
           ],
           "id": "PV2-G6-media-04-S1-A-MP1",
-          "accessibleDescription": "학교 기구 대여。기구 | 빌린 횟수。줄넘기 | 6번。고무공 | 6번。고리 | 6번"
+          "accessibleDescription": "학교 기구 대여. 기구 | 빌린 횟수. 줄넘기 | 6번. 고무공 | 6번. 고리 | 6번"
         },
         {
           "title": "기록지 뒷면",
@@ -12133,10 +12133,10 @@
             }
           ],
           "id": "PV2-G6-media-04-S1-A-MP2",
-          "accessibleDescription": "기록지 뒷면。기록 날짜와 시간: 토요일 오전 9시부터 11시까지。큰 글씨: 우리 학교에서는 언제나 세 기구를 똑같이 빌린다."
+          "accessibleDescription": "기록지 뒷면. 기록 날짜와 시간: 토요일 오전 9시부터 11시까지. 큰 글씨: 우리 학교에서는 언제나 세 기구를 똑같이 빌린다."
         }
       ],
-      "mediaHash": "76ca60b096508859b7be8f135a0d8e65fb582adb33421b91b3289e0be277b1a5",
+      "mediaHash": "997f684263999b87d94ea2d2737482ccf4f996b32be0cb50135881b2cdf3e0db",
       "presentationOrder": [
         "PV2-G6-media-04-S1-A-Q1",
         "PV2-G6-media-04-S1-A-Q2",
@@ -12476,7 +12476,7 @@
             }
           ],
           "id": "PV2-G6-media-04-S2-A-MP1",
-          "accessibleDescription": "마감 때 분류한 질문지。분류 | 학생 수。하고 싶다 | 12명。하고 싶지 않다 | 5명。질문지를 돌려주지 않았다 | 13명"
+          "accessibleDescription": "마감 때 분류한 질문지. 분류 | 학생 수. 하고 싶다 | 12명. 하고 싶지 않다 | 5명. 질문지를 돌려주지 않았다 | 13명"
         },
         {
           "title": "모둠 게시판의 글",
@@ -12494,10 +12494,10 @@
             }
           ],
           "id": "PV2-G6-media-04-S2-A-MP2",
-          "accessibleDescription": "모둠 게시판의 글。큰 글씨: 하고 싶지 않은 학생은 18명이다.。하고 싶다고 답한 12명 빼고 모두 세었다."
+          "accessibleDescription": "모둠 게시판의 글. 큰 글씨: 하고 싶지 않은 학생은 18명이다. 하고 싶다고 답한 12명 빼고 모두 세었다."
         }
       ],
-      "mediaHash": "863d228ff2175f01328df73e05f934ab94ad9f5dc7d12db477823a8e0b7b84e2",
+      "mediaHash": "d7322e5d3f48e37afcef39c560948da01b4295d8d4d7e9da8fb82f8f4fc058e8",
       "presentationOrder": [
         "PV2-G6-media-04-S2-A-Q1",
         "PV2-G6-media-04-S2-A-Q2",
@@ -12852,7 +12852,7 @@
             }
           ],
           "id": "PV2-G6-media-04-S3-A-MP1",
-          "accessibleDescription": "산책로에서 살핀 일。때 | 살핀 구간 | 발견한 종이컵。화요일 오후 | 북쪽 나무문~돌다리 | 4개。목요일 오후 | 남쪽 긴 의자~꽃밭 | 0개"
+          "accessibleDescription": "산책로에서 살핀 일. 때 | 살핀 구간 | 발견한 종이컵. 화요일 오후 | 북쪽 나무문~돌다리 | 4개. 목요일 오후 | 남쪽 긴 의자~꽃밭 | 0개"
         },
         {
           "title": "목요일 사진 설명",
@@ -12870,10 +12870,10 @@
             }
           ],
           "id": "PV2-G6-media-04-S3-A-MP2",
-          "accessibleDescription": "목요일 사진 설명。긴 의자에서 꽃밭 사이를 걸으며 찍었다.。큰 글씨: 목요일 오후에는 산책로 어디에도 종이컵이 없었다."
+          "accessibleDescription": "목요일 사진 설명. 긴 의자에서 꽃밭 사이를 걸으며 찍었다. 큰 글씨: 목요일 오후에는 산책로 어디에도 종이컵이 없었다."
         }
       ],
-      "mediaHash": "48abe0af85911b53ebeb35067cf2c328e0291c4345b2e14596e33c322885d5ae",
+      "mediaHash": "cfddebbd23745a03a9b321fb23f798139192d9c8f25fc21522d7ba475e2bc6ce",
       "presentationOrder": [
         "PV2-G6-media-04-S3-A-Q1",
         "PV2-G6-media-04-S3-A-Q2",
@@ -13207,7 +13207,7 @@
             }
           ],
           "id": "PV2-G6-media-04-S4-A-MP1",
-          "accessibleDescription": "설명판을 읽은 시험 기록。자리 | 방법 | 읽은 결과。앞줄 | 서서 제자리에서 봄 | 조사한 4명이 작품 이름을 읽음。긴 의자 | 앉아 제자리에서 봄 | 이날은 조사하지 않음"
+          "accessibleDescription": "설명판을 읽은 시험 기록. 자리 | 방법 | 읽은 결과. 앞줄 | 서서 제자리에서 봄 | 조사한 4명이 작품 이름을 읽음. 긴 의자 | 앉아 제자리에서 봄 | 이날은 조사하지 않음"
         },
         {
           "title": "설명판 옆에 붙일 안내 초안",
@@ -13220,10 +13220,10 @@
             }
           ],
           "id": "PV2-G6-media-04-S4-A-MP2",
-          "accessibleDescription": "설명판 옆에 붙일 안내 초안。큰 글씨: 어디에서든 설명판의 작품 이름이 잘 보입니다."
+          "accessibleDescription": "설명판 옆에 붙일 안내 초안. 큰 글씨: 어디에서든 설명판의 작품 이름이 잘 보입니다."
         }
       ],
-      "mediaHash": "b457e1b31cc160ec113b3dd7c2b67647be3f5722b8eef1e0d345a7cf2de72dfb",
+      "mediaHash": "68b95676e851bdd33d33b0862358fd32ccbd82f83d5a84c148dd0e33b21e8975",
       "presentationOrder": [
         "PV2-G6-media-04-S4-A-Q1",
         "PV2-G6-media-04-S4-A-Q2",
@@ -13616,7 +13616,7 @@
             }
           ],
           "id": "PV2-G6-media-04-S5-A-MP1",
-          "accessibleDescription": "게시판에 모인 사진 일지。보낸 때 | 찍은 곳 | 사진에 담긴 상태。오전 8시 | 큰길의 정류장 앞 | 눈을 치운 자리。오전 9시 | 큰길의 상점 앞 | 눈을 치운 자리"
+          "accessibleDescription": "게시판에 모인 사진 일지. 보낸 때 | 찍은 곳 | 사진에 담긴 상태. 오전 8시 | 큰길의 정류장 앞 | 눈을 치운 자리. 오전 9시 | 큰길의 상점 앞 | 눈을 치운 자리"
         },
         {
           "title": "사진을 올려 달라고 보낸 글",
@@ -13634,7 +13634,7 @@
             }
           ],
           "id": "PV2-G6-media-04-S5-A-MP2",
-          "accessibleDescription": "사진을 올려 달라고 보낸 글。눈을 치운 곳에 계시면 치운 자리를 찍어 올려 주세요.。게시판은 그날 오전 10시에 닫았다."
+          "accessibleDescription": "사진을 올려 달라고 보낸 글. 눈을 치운 곳에 계시면 치운 자리를 찍어 올려 주세요. 게시판은 그날 오전 10시에 닫았다."
         },
         {
           "title": "기록 담당자 메모",
@@ -13647,10 +13647,10 @@
             }
           ],
           "id": "PV2-G6-media-04-S5-A-MP3",
-          "accessibleDescription": "기록 담당자 메모。큰 글씨: 올라온 사진이 모두 치운 자리라서 마을의 길은 다 정리됐다고 적자."
+          "accessibleDescription": "기록 담당자 메모. 큰 글씨: 올라온 사진이 모두 치운 자리라서 마을의 길은 다 정리됐다고 적자."
         }
       ],
-      "mediaHash": "2cdaebef2bcbba6e648a1052b1b9225640d4701dade7294451b27a6f0c4ccd64",
+      "mediaHash": "50061f0b20002e08be73b41eb8d049a46c4986d5d1e219f9f462cc1f3a872eae",
       "presentationOrder": [
         "PV2-G6-media-04-S5-A-Q1",
         "PV2-G6-media-04-S5-A-Q2",
@@ -14101,7 +14101,7 @@
             }
           ],
           "id": "PV2-G6-media-04-S6-A-MP1",
-          "accessibleDescription": "주민 모둠이 살핀 때와 곳。때 | 장소 | 문 상태。월요일 낮 12시 | 동쪽 책함 | 열림。화요일 낮 12시 | 서쪽 책함 | 열림"
+          "accessibleDescription": "주민 모둠이 살핀 때와 곳. 때 | 장소 | 문 상태. 월요일 낮 12시 | 동쪽 책함 | 열림. 화요일 낮 12시 | 서쪽 책함 | 열림"
         },
         {
           "title": "쪽지에 답한 사람",
@@ -14119,7 +14119,7 @@
             }
           ],
           "id": "PV2-G6-media-04-S6-A-MP2",
-          "accessibleDescription": "쪽지에 답한 사람。질문을 준 때 | 누구에게 주었나 | 적어 낸 답。화요일 낮 12시 | 서쪽 책함에서 빌린 3명 | 낮에 문을 여는 데 어려움 없었음"
+          "accessibleDescription": "쪽지에 답한 사람. 질문을 준 때 | 누구에게 주었나 | 적어 낸 답. 화요일 낮 12시 | 서쪽 책함에서 빌린 3명 | 낮에 문을 여는 데 어려움 없었음"
         },
         {
           "title": "소식지 초안",
@@ -14132,10 +14132,10 @@
             }
           ],
           "id": "PV2-G6-media-04-S6-A-MP3",
-          "accessibleDescription": "소식지 초안。큰 글씨: 동쪽과 서쪽 책함은 아침마다 열려 있고 누구나 쓰기 쉽습니다."
+          "accessibleDescription": "소식지 초안. 큰 글씨: 동쪽과 서쪽 책함은 아침마다 열려 있고 누구나 쓰기 쉽습니다."
         }
       ],
-      "mediaHash": "42d2a7196a947edd1f6983115eecdf90f36368b9f80930897576f2627285407f",
+      "mediaHash": "26f90f39030afab4aa7d1a0e174161249cf5c01b81806007eb89112ca6b152c4",
       "presentationOrder": [
         "PV2-G6-media-04-S6-A-Q1",
         "PV2-G6-media-04-S6-A-Q2",

@@ -2950,31 +2950,52 @@
         },
         {
           "id": "PV2-G2-literature-07-S3-A-Q2",
-          "kind": "short_answer",
-          "prompt": "화자와 동생은 어느 밭을 지나갔나요?",
+          "kind": "single_choice",
+          "prompt": "이 시에서 걷는 소리를 흉내 내어 되풀이한 말은 무엇인가요?",
           "evidence": [
             {
               "materialId": "PV2-G2-literature-07-S3-A",
               "version": 2,
-              "paragraphId": "PV2-G2-literature-07-S3-A-p2",
-              "sentenceId": "PV2-G2-literature-07-S3-A-p2-s1",
-              "quote": "복숭아밭을 지나",
+              "paragraphId": "PV2-G2-literature-07-S3-A-p3",
+              "sentenceId": "PV2-G2-literature-07-S3-A-p3-s1",
+              "quote": "사박, 내 발 하나",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G2-literature-07-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-literature-07-S3-A-p5",
+              "sentenceId": "PV2-G2-literature-07-S3-A-p5-s1",
+              "quote": "사박, 동생 발 하나",
+              "start": 0
+            },
+            {
+              "materialId": "PV2-G2-literature-07-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-literature-07-S3-A-p7",
+              "sentenceId": "PV2-G2-literature-07-S3-A-p7-s1",
+              "quote": "사박사박, 발자국이 줄을 선다",
               "start": 0
             }
           ],
-          "acceptableResponses": "예시와 말이 달라도 작품의 행동·표현과 답이 이어지면 수용한다. 직접 제시된 일과 짐작한 일은 구별한다.",
+          "acceptableResponses": "예시와 말이 달라도 작품의 행동·표현과 답이 이어지면 수용한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "복숭아밭이에요.",
-          "rubric": [
+          "options": [
             {
-              "criterion": "화자와 동생은 어느 밭을 지나갔나요?",
-              "levels": {
-                "0": "콩밭이에요",
-                "1": "밭이라고만 함",
-                "2": "복숭아밭이에요."
-              }
+              "text": "복숭아밭",
+              "reason": "복숭아밭은 지나간 장소 이름이에요."
+            },
+            {
+              "text": "사박 / 사박사박",
+              "reason": "둘째·넷째 줄의 ‘사박’과 마지막 줄의 ‘사박사박’이 걷는 소리를 실감 나게 들려줘요."
+            },
+            {
+              "text": "둑 아래",
+              "reason": "둑 아래는 뛰어 내려간 장소예요."
             }
           ],
+          "correctIndex": 1,
+          "explanation": "둘째·넷째 줄의 ‘사박’과 마지막 줄의 ‘사박사박’이 걷는 소리를 실감 나게 들려줘요.",
           "version": 2,
           "curriculumCoverage": {
             "state": "preparation_or_related_activity",
@@ -2984,9 +3005,17 @@
         },
         {
           "id": "PV2-G2-literature-07-S3-A-Q3",
-          "kind": "short_answer",
-          "prompt": "누가 나를 따라 둑을 올랐나요?",
+          "kind": "explanation",
+          "prompt": "시에서 ‘나’와 동생이 함께 지나간 곳과 마지막에 뛰어 내려간 곳을 찾아 써요.",
           "evidence": [
+            {
+              "materialId": "PV2-G2-literature-07-S3-A",
+              "version": 2,
+              "paragraphId": "PV2-G2-literature-07-S3-A-p2",
+              "sentenceId": "PV2-G2-literature-07-S3-A-p2-s1",
+              "quote": "복숭아밭을 지나",
+              "start": 0
+            },
             {
               "materialId": "PV2-G2-literature-07-S3-A",
               "version": 2,
@@ -2998,22 +3027,30 @@
             {
               "materialId": "PV2-G2-literature-07-S3-A",
               "version": 2,
-              "paragraphId": "PV2-G2-literature-07-S3-A-p5",
-              "sentenceId": "PV2-G2-literature-07-S3-A-p5-s1",
-              "quote": "사박, 동생 발 하나",
+              "paragraphId": "PV2-G2-literature-07-S3-A-p6",
+              "sentenceId": "PV2-G2-literature-07-S3-A-p6-s1",
+              "quote": "둑 아래 모래까지 뛰어 내려가니",
               "start": 0
             }
           ],
-          "acceptableResponses": "예시와 말이 달라도 작품의 행동·표현과 답이 이어지면 수용한다. 직접 제시된 일과 짐작한 일은 구별한다.",
+          "acceptableResponses": "예시와 말이 달라도 작품의 행동·표현과 답이 이어지면 수용한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "동생이에요.",
+          "expectedAnswer": "복숭아밭을 지나 둑을 오른 뒤, 둑 아래 모래까지 뛰어 내려갔어요.",
           "rubric": [
             {
-              "criterion": "누가 나를 따라 둑을 올랐나요?",
+              "criterion": "지나간 곳",
               "levels": {
-                "0": "어른이에요",
-                "1": "친구라고만 함",
-                "2": "동생이에요."
+                "0": "엉뚱한 장소를 씀",
+                "1": "밭이라고만 함",
+                "2": "복숭아밭을 지나 둑을 올랐다고 씀"
+              }
+            },
+            {
+              "criterion": "뛰어 내려간 곳",
+              "levels": {
+                "0": "장소를 쓰지 않음",
+                "1": "아래라고만 함",
+                "2": "둑 아래 모래까지 뛰어 내려갔다고 씀"
               }
             }
           ],
@@ -3027,16 +3064,8 @@
         {
           "id": "PV2-G2-literature-07-S3-A-Q4",
           "kind": "explanation",
-          "prompt": "마지막에 발자국이 길게 남는 곳은 어디인가요?",
+          "prompt": "만약 ‘사박사박’ 대신 ‘쿵쿵’이라고 바꾸어 읽으면 걷는 느낌이 어떻게 달라질까요?",
           "evidence": [
-            {
-              "materialId": "PV2-G2-literature-07-S3-A",
-              "version": 2,
-              "paragraphId": "PV2-G2-literature-07-S3-A-p6",
-              "sentenceId": "PV2-G2-literature-07-S3-A-p6-s1",
-              "quote": "둑 아래 모래까지 뛰어 내려가니",
-              "start": 0
-            },
             {
               "materialId": "PV2-G2-literature-07-S3-A",
               "version": 2,
@@ -3046,16 +3075,24 @@
               "start": 0
             }
           ],
-          "acceptableResponses": "예시와 말이 달라도 작품의 행동·표현과 답이 이어지면 수용한다. 직접 제시된 일과 짐작한 일은 구별한다.",
+          "acceptableResponses": "소리의 느낌 차이를 가벼움과 무거움 등으로 비교해 쓰면 수용한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "둑 아래 모래예요.",
+          "expectedAnswer": "가볍게 뛰어가는 느낌 대신 발걸음이 크고 무겁게 느껴져요.",
           "rubric": [
             {
-              "criterion": "마지막에 발자국이 길게 남는 곳은 어디인가요?",
+              "criterion": "원래 느낌",
               "levels": {
-                "0": "복숭아나무 위예요",
-                "1": "둑이라고만 함",
-                "2": "둑 아래 모래예요."
+                "0": "원래 소리를 언급하지 않음",
+                "1": "소리만 적음",
+                "2": "‘사박사박’의 가볍고 경쾌한 걷는 느낌을 짚음"
+              }
+            },
+            {
+              "criterion": "바뀐 느낌",
+              "levels": {
+                "0": "차이가 없다고 함",
+                "1": "다르다고만 함",
+                "2": "‘쿵쿵’으로 바꾸면 발걸음이 크고 무겁게 느껴진다고 설명함"
               }
             }
           ],

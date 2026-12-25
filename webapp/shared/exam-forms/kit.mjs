@@ -10,9 +10,10 @@ export const q = (skill, prompt, options, answer, evidence, explanation, scenari
 export const passage = (id, domain, goal, title, standards, paragraphs, questions, table) =>
   ({ id, domain, goal, title, standards, paragraphs, questions, table });
 
-/** 새 글 확인. 목표마다 하나. evidence는 text 안에 그대로 있는 문장. */
-export const transfer = (goal, title, text, prompt, options, answer, evidence, explanation) =>
-  ({ goal, title, text, prompt, options, answer, evidence, explanation });
+/** 새 글 확인. 목표마다 하나. evidence는 text 안에 그대로 있는 문장. table은 선택. */
+export const transfer = (goal, title, text, prompt, options, answer, evidence, explanation, table) =>
+  table ? { goal, title, text, prompt, options, answer, evidence, explanation, table }
+    : { goal, title, text, prompt, options, answer, evidence, explanation };
 
 export function build({ id, grade, title, minutes }, passages, transfers) {
   let number = 0;
@@ -42,7 +43,16 @@ export function build({ id, grade, title, minutes }, passages, transfers) {
       if (table) built.table = table;
       return built;
     }),
-    transfers: transfers.map((t, i) => ({ ...t, id: `${id}-transfer-${i + 1}`, familyId: `${id}-transfer-family-${i + 1}` })),
+    transfers: transfers.map((t, i) => {
+      const transferId = `${id}-transfer-${i + 1}`;
+      const built = {
+        goal: t.goal, title: t.title, text: t.text, prompt: t.prompt, options: t.options,
+        answer: t.answer, evidence: t.evidence, explanation: t.explanation,
+        id: transferId, familyId: `${id}-transfer-family-${i + 1}`,
+      };
+      if (t.table) built.table = { id: `${transferId}-table`, ...t.table };
+      return built;
+    }),
   };
   return { form, standards };
 }

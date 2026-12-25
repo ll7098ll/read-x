@@ -7,11 +7,10 @@ import { resolveActiveGradeAndSlotData } from "../services/firebaseDbService";
 import { useCoursewareStore } from "../store/useCoursewareStore";
 import { AdaptiveClinicStudio } from "../components/student/AdaptiveClinicStudio";
 import { CommonFoundationStudio } from "../components/student/ClinicActivities";
-import { CbtMockExamStudio } from "../components/student/CbtMockExamStudio";
 import { CorpusReadingStudio } from "../components/student/CorpusReadingStudio";
 import { ProgressiveReadingStudio } from "../components/student/ProgressiveReadingStudio";
 import { SplitScreenStudio } from "../components/student/SplitScreenStudio";
-import { StudentAssessmentHub } from "../components/student/StudentAssessmentHub";
+import { ElementaryAssessmentHub, StudentAssessmentHub } from "../components/student/StudentAssessmentHub";
 import { NotFound, RoleShell, StudioFrame, demoStudentName, go, useDemoGrade, usePrefs, type Route } from "./shell";
 import { StudentHome } from "./StudentHome";
 import { useCloudAccount } from "./cloudAccount";
@@ -71,8 +70,8 @@ export function StudentArea({ route }: { route: Route }) {
       {resolutionError
         ? <Notice tone="danger" title="수업을 열 수 없어요" action={<Button variant="secondary" onClick={exit}>학습 목록으로</Button>}>{resolutionError}</Notice>
         : activeCommonSlot ? <CommonFoundationStudio key={activeCommonSlot.code} data={activeCommonSlot} />
-          : page === "clinic" ? <AdaptiveClinicStudio key={activeGradeData.slot_id} gradeData={activeGradeData} />
-            : revised ? <CorpusReadingStudio key={revised.id} lesson={revised} />
+          : revised ? <CorpusReadingStudio key={revised.id} lesson={revised} />
+            : page === "clinic" ? <AdaptiveClinicStudio key={activeGradeData.slot_id} gradeData={activeGradeData} />
               : <SplitScreenStudio key={activeGradeData.slot_id} gradeData={activeGradeData} />}
     </StudioFrame>;
   }
@@ -89,7 +88,7 @@ export function StudentArea({ route }: { route: Route }) {
               ? <OnboardingCatModal key={grade} gradeData={activeGradeData} onClose={toPractice} />
               : grade >= 5
                 ? <StudentAssessmentHub key={window.location.hash} />
-                : <CbtMockExamStudio gradeData={activeGradeData} gradeSlots16={gradeSlots16} />)
+                : <ElementaryAssessmentHub grade={grade} />)
               : <NotFound home="student" />}
   </RoleShell>;
 }

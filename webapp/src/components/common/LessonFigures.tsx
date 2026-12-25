@@ -62,6 +62,42 @@ function Body({ f }: { f: LessonFigure }) {
       <circle cx={x(f.at)} cy={34} r={6} className="lf-point" data-open={f.included ? undefined : ''} />
     </svg>;
   }
+  if (f.kind === 'cylinders') {
+    return <svg viewBox="0 0 340 130" role="img" aria-label="그림 가: 평평한 부분이 바닥에 닿아 서 있는 둥근기둥 블록. 그림 나: 둥근 부분이 바닥에 닿아 누워 있는 둥근기둥 블록.">
+      <g>
+        <line x1="22" x2="152" y1="98" y2="98" className="lf-base" />
+        <ellipse cx="87" cy="90" rx="26" ry="8" className="lf-room" />
+        <rect x="61" y="34" width="52" height="56" className="lf-room" stroke="none" />
+        <line x1="61" x2="61" y1="34" y2="90" className="lf-line" />
+        <line x1="113" x2="113" y1="34" y2="90" className="lf-line" />
+        <ellipse cx="87" cy="34" rx="26" ry="8" className="lf-room" />
+        <text x="87" y="120" textAnchor="middle" className="lf-name">그림 ㉮ (서 있어요)</text>
+      </g>
+      <g>
+        <line x1="188" x2="318" y1="98" y2="98" className="lf-base" />
+        <ellipse cx="282" cy="74" rx="8" ry="22" className="lf-room" />
+        <rect x="220" y="52" width="62" height="44" className="lf-room" stroke="none" />
+        <line x1="220" x2="282" y1="52" y2="52" className="lf-line" />
+        <line x1="220" x2="282" y1="96" y2="96" className="lf-line" />
+        <ellipse cx="220" cy="74" rx="8" ry="22" className="lf-room" />
+        <text x="253" y="120" textAnchor="middle" className="lf-name">그림 ㉯ (누워 있어요)</text>
+      </g>
+    </svg>;
+  }
+  if (f.kind === 'parallelogram') {
+    return <svg viewBox="0 0 340 165" role="img" aria-label={`평행사변형 ㄱㄴㄷㄹ. 밑변 ㄴㄷ ${f.base}, 옆변 ㄱㄴ ${f.side}, 높이 ${f.height}`}>
+      <polygon points="100,32 280,32 230,126 50,126" className="lf-room" />
+      <line x1="100" x2="100" y1="32" y2="126" className="lf-line" strokeDasharray="5 4" />
+      <polyline points="100,114 112,114 112,126" fill="none" className="lf-base" />
+      <text x="92" y="24" textAnchor="end" className="lf-name">ㄱ</text>
+      <text x="42" y="138" textAnchor="end" className="lf-name">ㄴ</text>
+      <text x="238" y="138" textAnchor="start" className="lf-name">ㄷ</text>
+      <text x="288" y="24" textAnchor="start" className="lf-name">ㄹ</text>
+      <text x="64" y="76" textAnchor="end" className="lf-tick">{f.side}</text>
+      <text x="108" y="84" textAnchor="start" className="lf-tick">높이 {f.height}</text>
+      <text x="145" y="150" textAnchor="middle" className="lf-tick">밑변 {f.base}</text>
+    </svg>;
+  }
   return <svg viewBox="0 0 320 220" role="img" aria-label={f.edges.map(([a, b]) => `${f.nodes[a].name}와(과) ${f.nodes[b].name}이(가) 이어짐`).join(', ')}>
     {f.edges.map(([a, b]) => <line key={`${a}-${b}`} x1={f.nodes[a].x} y1={f.nodes[a].y} x2={f.nodes[b].x} y2={f.nodes[b].y} className="lf-path" />)}
     {f.nodes.map(n => <g key={n.name}><rect x={n.x - 56} y={n.y - 22} width={112} height={44} rx={22} className="lf-room" />

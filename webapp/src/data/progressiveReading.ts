@@ -21,7 +21,7 @@ export type ProgressiveLesson = {
   part?: LessonPart;
   version?: number; sourcePassageId?: string; goalIds?: string[]; standardIds?: string[];
   layers: Record<ReadingLevel, ReadingParagraph[]>;
-  vocabulary: { word: string; meaning: string }[];
+  vocabulary: { word: string; meaning: string; minLevel?: ReadingLevel }[];
   /** 시범. 옛 틀(장 3개)과 새 틀(질문·방법·걸음별 장)이 함께 있으므로 thinkingModel()로 읽는다. */
   model: LessonModelSource;
   questions: ProgressiveQuestion[];

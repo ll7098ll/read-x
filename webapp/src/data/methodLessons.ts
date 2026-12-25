@@ -20,9 +20,13 @@ const partKinds = (count: number): LessonPart["kind"][] => count >= 3 ? ["model"
 /** 목표의 기준글(passage:…)을 첫 글로 삼는다. 시범은 첫 글의 것만 쓴다. */
 const isBaseText = (lesson: ProgressiveLesson) => /:passage:/.test(lesson.id);
 
-/** 한 글에서 그 계단의 질문만 남긴다. 어느 수준에서든 그 질문의 근거 문단이 글에 있어야 쓴다. */
+/** 한 글에서 그 계단의 질문만 남긴다(목표 행동 문항 우선). 어느 수준에서든 그 질문의 근거 문단이 글에 있어야 쓴다. */
 function partLesson(lesson: ProgressiveLesson, skill: string, part: LessonPart): ProgressiveLesson | null {
-  const keep = <Q extends { skill: string }>(questions: Q[]) => questions.filter(q => q.skill === skill).slice(0, 1);
+  const keep = <Q extends { skill: string; goalAction?: boolean }>(questions: Q[]) => {
+    const matched = questions.filter(q => q.skill === skill);
+    const goal = matched.find(q => q.goalAction);
+    return goal ? [goal] : matched.slice(0, 1);
+  };
   const cut: ProgressiveLesson = {
     ...lesson, id: methodPartId(lesson.id), part, questions: keep(lesson.questions),
     ...(lesson.levelQuestions ? { levelQuestions: Object.fromEntries(Object.entries(lesson.levelQuestions).map(([level, questions]) => [level, keep(questions || [])])) } : {}),
@@ -33,6 +37,22 @@ function partLesson(lesson: ProgressiveLesson, skill: string, part: LessonPart):
     return !!question && question.evidence.length > 0 && question.evidence.every(id => paragraphs.includes(id));
   });
   return usable ? cut : null;
+}
+
+/** 4편 이상 묶인 전략은 2~3편씩(예: 4→2+2, 5→3+2, 6→3+3) 나누어 버려지는 글이 없도록 한다. */
+function chunkSources(items: ProgressiveLesson[]): ProgressiveLesson[][] {
+  if (items.length < 2) return [];
+  if (items.length <= methodPartLimit) return [items];
+  const chunks: ProgressiveLesson[][] = [];
+  let i = 0;
+  while (i < items.length) {
+    const remain = items.length - i;
+    const take = remain === 4 ? 2 : Math.min(methodPartLimit, remain);
+    if (take < 2) break;
+    chunks.push(items.slice(i, i + take));
+    i += take;
+  }
+  return chunks;
 }
 
 export function buildMethodLessons(lessons: ProgressiveLesson[]): MethodLesson[] {
@@ -48,13 +68,14 @@ export function buildMethodLessons(lessons: ProgressiveLesson[]): MethodLesson[]
     const ordered = [...group.filter(isBaseText), ...group.filter(l => !isBaseText(l))];
     const head = thinkingModel(ordered[0].model);
     const strategy = head.strategy!;
-    const sources = ordered.filter(lesson => partLesson(lesson, head.skill, { kind: "model", strategy })).slice(0, methodPartLimit);
-    if (sources.length < 2) return [];
-    const kinds = partKinds(sources.length);
-    return [{
-      id: `method:${sources[0].id}`, grade: sources[0].grade, strategy, skill: head.skill,
-      parts: sources.map((lesson, i) => ({ kind: kinds[i], sourceId: lesson.id, lesson: partLesson(lesson, head.skill, { kind: kinds[i], strategy })! })),
-    }];
+    const usable = ordered.filter(lesson => partLesson(lesson, head.skill, { kind: "model", strategy }));
+    return chunkSources(usable).map(sources => {
+      const kinds = partKinds(sources.length);
+      return {
+        id: `method:${sources[0].id}`, grade: sources[0].grade, strategy, skill: head.skill,
+        parts: sources.map((lesson, i) => ({ kind: kinds[i], sourceId: lesson.id, lesson: partLesson(lesson, head.skill, { kind: kinds[i], strategy })! })),
+      };
+    });
   });
 }
 

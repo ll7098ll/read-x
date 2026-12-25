@@ -144,7 +144,7 @@ export function createExamEngine({ demo = false, allowSetup = true, privacyMode 
     const excluded = gradingState(assignment.gradingRevisions).overrides.get(f.questionId)?.kind === 'void';
     return { id: f.id, attemptId: f.attemptId, studentId: f.studentId, questionId: f.questionId, goal: f.goal, assignedAt: f.assignedAt,
       excluded, reviewedAt: f.reviewedAt, completedAt: f.completedAt, reflection: f.reflection, result: f.completedAt ? { choice: f.choice, evidence: f.evidence, correct: f.correct, answer: t.answer, explanation: t.explanation, expectedEvidence: t.evidence } : null,
-      transfer: f.reviewedAt || u.role === 'teacher' ? { id: t.id, title: t.title, text: t.text, prompt: t.prompt, options: t.options } : undefined, fresh: f.fresh, teacherReview: f.teacherReview };
+      transfer: f.reviewedAt || u.role === 'teacher' ? { id: t.id, title: t.title, text: t.text, prompt: t.prompt, options: t.options, ...(t.table ? { table: t.table } : {}) } : undefined, fresh: f.fresh, teacherReview: f.teacherReview };
   };
   // 체험에서는 학년마다 첫 회차를 하나씩 미리 배정한다. 나머지 회차는 체험 선생님 화면에서 배정해 볼 수 있다.
   const demoForms = [...forms.values()].filter((form, i, all) => all.findIndex(other => other.grade === form.grade) === i).sort((a, b) => a.grade - b.grade);

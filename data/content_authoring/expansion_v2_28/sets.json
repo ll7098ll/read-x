@@ -2878,7 +2878,7 @@
         {
           "id": "PV2-G2-literature-06-S3-B-Q4",
           "kind": "explanation",
-          "prompt": "마지막 행에서 말하는 이가 다시 쌓을 자리에 한 행동은 무엇인가요?",
+          "prompt": "마지막 줄에서 말하는 이가 다시 쌓을 자리에 한 행동은 무엇인가요?",
           "evidence": [
             {
               "materialId": "PV2-G2-literature-06-S3-B",
@@ -2894,7 +2894,7 @@
           "expectedAnswer": "두 손으로 바닥을 가만히 쓸어 냈어요.",
           "rubric": [
             {
-              "criterion": "마지막 행에서 말하는 이가 다시 쌓을 자리에 한 행동은 무엇인가요?",
+              "criterion": "마지막 줄에서 말하는 이가 다시 쌓을 자리에 한 행동은 무엇인가요?",
               "levels": {
                 "0": "다 쌓은 돌을 다시 밀었다고 함",
                 "1": "손을 썼다고만 함",
@@ -7146,7 +7146,7 @@
       "stage": "S2",
       "stageLabel": "단서 짚기",
       "variant": "B",
-      "title": "빈 칸에도 놓이는 박자",
+      "title": "빈칸에도 놓이는 박자",
       "purpose": "practice",
       "familyId": "PV2-G4-literature-09-S2-B",
       "paragraphs": [

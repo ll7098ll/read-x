@@ -841,14 +841,14 @@
           ],
           "acceptableResponses": "예시와 말이 달라도 작품의 행동·표현과 답이 이어지면 수용한다. 직접 제시된 일과 짐작한 일은 구별한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "옷의 주머니 안에 다 넣었어요.",
+          "expectedAnswer": "주머니에 넣었어요.",
           "rubric": [
             {
               "criterion": "철문을 민 뒤 손은 어디에 두었나요?",
               "levels": {
                 "0": "철문 위에 올렸어요",
                 "1": "넣었다고만 함",
-                "2": "옷의 주머니 안에 다 넣었어요."
+                "2": "주머니에 넣었어요."
               }
             }
           ],

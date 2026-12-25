@@ -10,7 +10,7 @@ import { TextSizeControl, textScales, type TextScale } from "../common/ReadingDi
 import { EditorialLessonCover } from "./EditorialLessonCover";
 import { CauseAndResultExample } from "../brand/ReadingMethodDemo";
 import { StudentEvidenceReflection } from "./StudentEvidenceReflection";
-import { progressiveLessons, progressivePassage, progressiveLessonAtLevel, thinkingLadder, type ProgressiveLesson } from "../../data/progressiveReading";
+import { progressivePassage, progressiveLessonAtLevel, thinkingLadder, type ProgressiveLesson } from "../../data/progressiveReading";
 import { corpusLessons } from "../../data/corpusReading";
 import { readingLevels, readingLevelLabels, passageMetrics, type ReadingLevel } from "../../data/readingPolicy";
 import { useCoursewareStore } from "../../store/useCoursewareStore";
@@ -37,6 +37,47 @@ import { LessonFigures } from '../common/LessonFigures';
 const youngSkills = ["글에서 찾기", "이어 보기", "생각해 보기", "까닭 살피기", "새 상황에 쓰기"];
 const levelOptions = readingLevels.map(l => ({ value: l, label: readingLevelLabels[l] }));
 type Snap = "peek" | "half" | "full";
+
+function vocabStems(word: string): string[] {
+  const out = [word];
+  if (word.endsWith("하다") && word.length >= 3) out.push(word.slice(0, -2));
+  else if (word.endsWith("다") && word.length >= 2) {
+    const stem = word.slice(0, -1);
+    out.push(stem);
+    const code = stem.charCodeAt(stem.length - 1) - 0xAC00;
+    if (code >= 0 && code < 11172 && code % 28 === 0) {
+      const prefix = stem.slice(0, -1);
+      const cho = Math.floor(code / 588);
+      const jung = Math.floor((code % 588) / 28);
+      out.push(prefix + String.fromCharCode(0xAC00 + cho * 588 + jung * 28 + 4)); // -ㄴ 활용 (사귀다→사귄)
+      if (jung === 20) out.push(prefix + String.fromCharCode(0xAC00 + cho * 588 + 6 * 28)); // ㅣ→ㅕ 축약 (받치다→받쳐)
+    }
+    if (word.length >= 4) out.push(word.slice(0, -2));
+  }
+  return out.filter(s => s.length >= 2 || s === word);
+}
+
+/** 현재 수준 글에 실제로 나오고 minLevel 조건을 넘는 낱말만 남긴다. 문맥 어휘 추론(V2-1) 풀이 전에는 질문·선지 표적어를 가린다. */
+function filterVocabulary(
+  lesson: ProgressiveLesson,
+  passage: JourneyPassage,
+  level: ReadingLevel,
+  spoilerGuard?: { prompt: string; scenario?: string; options: string[] } | null,
+) {
+  const levelIdx = readingLevels.indexOf(level);
+  const fullText = passage.paragraphs.map(p => p.sentences[0].text).join("\n");
+  const isV21 = !!lesson.goalIds?.some(g => g.includes("-V2-1"));
+  const qText = spoilerGuard && isV21
+    ? [spoilerGuard.prompt, spoilerGuard.scenario || "", ...spoilerGuard.options].join(" ")
+    : "";
+  return lesson.vocabulary.filter(v => {
+    if (v.minLevel && readingLevels.indexOf(v.minLevel) > levelIdx) return false;
+    const stems = vocabStems(v.word);
+    if (!stems.some(s => fullText.includes(s))) return false;
+    if (qText && stems.some(s => qText.includes(s))) return false;
+    return true;
+  });
+}
 
 function useMedia(query: string) {
   const read = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia(query).matches;
@@ -95,10 +136,10 @@ export function ProgressiveReadingStudio() {
   const [reading,setReading] = useState(false);
   const sessions = useReadingWorkspace(s=>s.sessions);
   const safeGrade = [1,2,3,4,5,6].includes(grade) ? grade : 5;
-  const available = [...corpusLessons,...progressiveLessons].filter(l=>l.grade===safeGrade);
+  const available = corpusLessons.filter(l=>l.grade===safeGrade);
   const lesson = available.find(l=>l.id===selectedId) || available[0];
   const safeLevel = readingLevels.includes(level) ? level : "standard";
-  const tiles = useMemo(() => [...corpusLessons,...progressiveLessons].filter(l=>l.grade===safeGrade).map(l => tileOf(l, safeLevel, sessions)), [safeGrade, safeLevel, sessions]);
+  const tiles = useMemo(() => corpusLessons.filter(l=>l.grade===safeGrade).map(l => tileOf(l, safeLevel, sessions)), [safeGrade, safeLevel, sessions]);
   const top = useRef<HTMLDivElement>(null);
   // 목록에서 글을 열거나 목록으로 돌아오면 화면 첫머리부터 보여 준다.
   const firstShow = useRef(true);
@@ -118,8 +159,7 @@ export function ProgressiveReadingStudio() {
   </>;
 
   const groups = [
-    { title: "개정 교과 지문", cards: tiles.filter(c => c.lesson.sourcePassageId) },
-    { title: "읽기 전략 연습", cards: tiles.filter(c => !c.lesson.sourcePassageId) },
+    { title: "개정 교과 지문", cards: tiles },
   ];
   return <>
     <div ref={top} className="rd-anchor" aria-hidden="true"/>
@@ -323,17 +363,21 @@ export function ProgressiveLessonView({sourceLesson,level,run,setRun,serverManag
     return [...new Set<JourneyAnnotation["kind"]>([...used,...(used.length<2?["evidence","link"] as const:[])])].slice(0,3);
   },[demo]);
   const paraNo = (id:string) => passage.paragraphs.findIndex(p=>p.id===id)+1;
-  /** 낱말 풀이는 시범과 같이 해보기에서만 돕는다. 글에서 처음 나온 자리에만 표시한다. */
+  /** 낱말 풀이는 시범과 같이 해보기에서만 돕는다. 현재 수준 본문에 나오는 낱말만 남기고, 문맥 어휘 추론(V2-1) 풀이 전 표적어는 가린다. */
+  const visibleVocab = useMemo(
+    () => filterVocabulary(lesson, passage, level, !modelPhase && !r.revealed ? q : null),
+    [sourceLesson, level, modelPhase, r.revealed, q.id], // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const wordsAt = useMemo(()=>{
     const map = new Map<string,GlossWord[]>();
-    for (const v of lesson.vocabulary) for (const p of passage.paragraphs) {
+    for (const v of visibleVocab) for (const p of passage.paragraphs) {
       const start = p.sentences[0].text.indexOf(v.word);
       if (start < 0) continue;
       map.set(p.id,[...(map.get(p.id)||[]),{...v,start}]);
       break;
     }
     return map;
-  },[sourceLesson,level]); // eslint-disable-line react-hooks/exhaustive-deps
+  },[visibleVocab,sourceLesson,level]); // eslint-disable-line react-hooks/exhaustive-deps
   const rememberAnswerPosition = () => {
     if (modelPhase || pane !== "activity" || !stacked()) return;
     const input = reasonInput.current;
@@ -436,7 +480,7 @@ export function ProgressiveLessonView({sourceLesson,level,run,setRun,serverManag
   const style = { "--passage-scale": textScales[scale ?? prefs.scale], ...(dragHeight ? { "--sheet-h": `${dragHeight}px` } : {}) } as React.CSSProperties;
   const Title = `h${titleLevel}` as "h1" | "h2";
 
-  if(run.phase==="complete") return <LessonRecord lesson={lesson} passage={passage} run={run} fill={fill} titleLevel={titleLevel} style={style}
+  if(run.phase==="complete") return <LessonRecord lesson={lesson} passage={passage} level={level} run={run} fill={fill} titleLevel={titleLevel} style={style}
     actions={!serverManaged && <>
       <Button variant="secondary" onClick={()=>setRun(s=>restartProgressive(s,lesson))}><RotateCcw size={18} aria-hidden="true"/>기록을 보관하고 다시 연습</Button>
       {onChooseAnother && <Button size="lg" onClick={onChooseAnother}>{chooseAnotherLabel}<ArrowRight size={22} aria-hidden="true"/></Button>}
@@ -556,8 +600,8 @@ export function ProgressiveLessonView({sourceLesson,level,run,setRun,serverManag
             </div>
           </section>;
         })}
-        {helpWords && !!lesson.vocabulary.length && <Disclosure summary="낱말을 풀어 읽어요" className="rd-vocab">
-          <dl>{lesson.vocabulary.map(v=><div key={v.word}><dt>{v.word}</dt><dd>{v.meaning}</dd></div>)}</dl>
+        {helpWords && !!visibleVocab.length && <Disclosure summary="낱말을 풀어 읽어요" className="rd-vocab">
+          <dl>{visibleVocab.map(v=><div key={v.word}><dt>{v.word}</dt><dd>{v.meaning}</dd></div>)}</dl>
         </Disclosure>}
         {!modelPhase && pane==="text" && <div className="rd-return no-print"><Button variant="secondary" aria-controls={paneId+"-activity"} onClick={showActivity}>답안 이어 쓰기<ArrowRight size={18} aria-hidden="true"/></Button></div>}
       </div>
@@ -820,12 +864,13 @@ export function SelfCheckLine({ check, revised, grade }: { check?: SelfCheck; re
 }
 
 /** 수업을 끝낸 뒤의 기록: 질문마다 내가 고른 근거와 쓴 설명을 처음 답부터 고친 답까지 보여 준다. */
-function LessonRecord({ lesson, passage, run, fill, titleLevel, style, actions }: {
-  lesson: ProgressiveLesson; passage: JourneyPassage; run: ProgressiveRun; fill: boolean; titleLevel: 1 | 2; style: React.CSSProperties; actions: React.ReactNode;
+function LessonRecord({ lesson, passage, level, run, fill, titleLevel, style, actions }: {
+  lesson: ProgressiveLesson; passage: JourneyPassage; level: ReadingLevel; run: ProgressiveRun; fill: boolean; titleLevel: 1 | 2; style: React.CSSProperties; actions: React.ReactNode;
 }) {
   const Title = `h${titleLevel}` as "h1" | "h2";
   const Sub = `h${titleLevel + 1}` as "h2" | "h3";
   const Item = `h${titleLevel + 2}` as "h3" | "h4";
+  const seenVocab = useMemo(() => filterVocabulary(lesson, passage, level, null), [lesson, passage, level]);
   const answers = lesson.questions.map(question => ({ question, answer: run.responses[question.id], latest: run.responses[question.id]?.submissions.slice(-1)[0] }));
   const completed = answers.filter(a => a.latest).length;
   // 선생님이 짚어 준 문단은 '내가 고른 근거'로 세지 않는다.
@@ -872,9 +917,9 @@ function LessonRecord({ lesson, passage, run, fill, titleLevel, style, actions }
         </Disclosure>)}
         {!!run.annotations.length && <Disclosure summary={`내가 표시한 구절과 생각 ${run.annotations.length}개`}><AnnotationNotes annotations={run.annotations} passage={passage}/></Disclosure>}
       </section>
-      {!!lesson.vocabulary.length && <section className="rd-card" aria-label="이 글에서 만난 낱말">
+      {!!seenVocab.length && <section className="rd-card" aria-label="이 글에서 만난 낱말">
         <Sub className="rd-done__title">이 글에서 만난 낱말</Sub>
-        <ul className="rd-done__words">{lesson.vocabulary.map(v => <li key={v.word}><b>{v.word}</b>{v.meaning}</li>)}</ul>
+        <ul className="rd-done__words">{seenVocab.map(v => <li key={v.word}><b>{v.word}</b>{v.meaning}</li>)}</ul>
       </section>}
       {actions && <div className="rd-done__actions no-print">{actions}</div>}
     </div>

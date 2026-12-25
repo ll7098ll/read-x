@@ -1,5 +1,14 @@
 # 변경 기록
 
+## 2026-12-25 — 전체 문항 점검 및 P0~P3 일괄 수정·검증기 강화
+
+- **노출 정리 및 UI 안전장치**: 학생 학습실([`ProgressiveReadingStudio.tsx`](webapp/src/components/student/ProgressiveReadingStudio.tsx))에서 초기 예시 6편을 제외하고, 낱말 풀이의 `minLevel` 층위 제한 및 `V2-1` 어휘 추론 문항 정답 스포일러 가림을 적용했다. 진단 평가([`PlacementJourney.tsx`](webapp/src/components/student/PlacementJourney.tsx))는 서술형 진입 시 이전 선택형 이동을 잠갔고, 방법 수업([`methodLessons.ts`](webapp/src/data/methodLessons.ts))은 대표 목표(`goalAction`) 우선 선별 및 4편 이상 묶음 자동 분할(`chunkSources`)로 누락 없이 묶었다. 초1~4 평가 허브는 새 학년별 모의고사·확인 진입점으로 정비했고, 초기 132슬롯 보관 자료의 가짜 `읽기 지수` 표기를 제거하고 보관 안내를 추가했다. 데모 샘플 4종과 편집 읽기 목록을 v2 원고와 동기화했다.
+- **모의고사 12종 · 미니 시험 2종 · 진단 188 / 성취 확인 288**: 모의고사 새 글 확인(`transfers`)에 구조화 표(`table`) 지원과 시 줄바꿈(`\n`)을 전 구간 반영하고, 초5 1회 `editorialNotice`·초4 1회 구름 저항 과학 오류·초1~2 해요체 통일·단정어 오답·정답만 긴 선지 편향을 일괄 교정했다. 미니 시험 2종의 제목–본문 불일치·단정어 오답 46건+·지문 분량 초과를 고쳤고, 진단·성취 확인 476문항은 2022 과학 배제 요소(볼록렌즈 거리·동물 세포·정비례 등)와 `check-goals-v5.mjs` 목표 대응 28건·`distractor-types.mjs` 오답 유형 22건을 교정했다(옛 frozen 판본 해시 100% 보존).
+- **정규 수업 294편 및 시각 자료**: `revisions/`(144편)와 `additions/`(150편) 전량에서 2022 교육과정 배제 요소(`4과01-04` 지레의 원리·`6과11-01` 동물 세포 포함), `V2-1` 어휘 풀이 스포일러, 동일 정답 번호 편중, 도전글 쓰기 과제 누락·난도 하향, 부정 발문·단정어 오답을 일괄 교정하고 `minLevel`을 부착했다. 본문 연동 시각 자료([`lessonFigures.ts`](webapp/src/data/lessonFigures.ts))를 90종으로 확충하고 코퍼스를 재컴파일했다.
+- **국어 짧은 연습 109세트 · 원고 은행 V2**: 선별 109세트 중 P0 12세트를 교체·보완하고 시 행번호·주석 분리·제출 후 근거(`evidence`) 및 자기 점검 기준(`rubric`) 표시를 추가했다. 해시 잠금이 없는 원고 은행 V2 14개 배치의 기계적 오타·조사 오류 776건을 교정하고 3트랙 운영 전략을 [콘텐츠 안내](docs/CONTENT.md)에 명시했다.
+- **확인용 새 글 192편 및 코스 보조 풀 어댑터**: 1~6학년 192편(740문항)의 2022 과학 배제 조항 위반(지진 원인·조석 용어/원인·입자 모형·강수 과정·볼록렌즈 거리·중성), 문항 간 스포일러, 발문–루브릭 모순, 예시답 수치 오기(`10→5`), `저출생`·번데기 기간 쟁점을 일괄 수정하고 전 파일 `acceptance.notAccepted`를 배열로 정규화했다([검토 대기 목록](data/curriculum_2022/check_passages/REVIEW_QUEUE.md)). 코스 보조 풀 어댑터([`check-passages-adapter.mjs`](webapp/server/check-passages-adapter.mjs))를 추가해 36개 학년×코스 매핑을 연결하되 교사 승인 전 초안(`draft` · `unpublished`)은 기본 라이브 풀에서 자동 제외했다.
+- **자동 검사기 5종 + 학년 적합도 감사기 강화**: [성취기준 원장](data/curriculum_2022/achievement_standards.json)에 2022 과학 배제 키워드 8종(`excludedKeywords`)을 등록하고, [`exam-form-rules.mjs`](webapp/server/exam-form-rules.mjs), [`assessment-authoring-rules.mjs`](webapp/server/assessment-authoring-rules.mjs), [`check_reading_lessons.py`](scripts/check_reading_lessons.py), [`check_g12_check_passages.py`](scripts/check_g12_check_passages.py), [`audit_grade_fit.py`](scripts/audit_grade_fit.py)에 배제 요소 차단·단정어 확장·새 글 확인 최장정답/줄바꿈·서술형 스포일러·`notAccepted` 배열 강제·`additions/` 교차 검사를 추가했다. 모든 원고는 **AI 점검·수정 초안이며 교사 검토·학생 보정 전** 상태를 유지한다.
+
 ## 2026-12-14 — 정규 수업 새 글 150편(목표당 3편)
 
 - **글**: [글·문항 추가 계획](docs/PASSAGE_ITEM_ADDITION_PLAN_2026-12-14.md) 4-2에 따라, 정규 목표 96개 중 수업 글이 1편뿐이던 75개 목표에 2편씩 새로 썼다. 초1·2 각 28편, 초3·4 각 24편, 초5 22편, 초6 24편. 이제 모든 목표가 3편 이상이다. 글마다 도움글·기준글·도전글 3수준, 낱말 풀이, 사고 시범 3개, 기본 문항 5개, 도전글 교체 문항을 넣었다(기본 750문항 = 선택형 578·서술형 112·쓰기 과제 60, 서로 다른 문항 966개).

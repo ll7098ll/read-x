@@ -5350,11 +5350,11 @@
         },
         {
           "id": "PV2-G3-literature-06-S4-A-p6",
-          "text": "나를 한번 딛고 또 내려와",
+          "text": "나를 한 번 딛고 또 내려와",
           "sentences": [
             {
               "id": "PV2-G3-literature-06-S4-A-p6-s1",
-              "text": "나를 한번 딛고 또 내려와"
+              "text": "나를 한 번 딛고 또 내려와"
             }
           ]
         },
@@ -5399,8 +5399,8 @@
           ]
         }
       ],
-      "charCount": 146,
-      "contentHash": "53b9368085175d82dc6840df75a6256cd1493165585cda947a8dc62f39b39b83",
+      "charCount": 147,
+      "contentHash": "c71ba2f8de725753495e29e8931c862792547a2f9203fa0601fa57e4210c9600",
       "textDemand": {
         "format": "자체 창작시",
         "gradeCondition": "문단 중심 생각·기초 교과어·간단한 표. 중심과 세부, 문단 사이 관계를 짧은 글로 설명.",
@@ -5417,7 +5417,7 @@
         {
           "id": "PV2-G3-literature-06-S4-A-Q1",
           "kind": "explanation",
-          "prompt": "“나를 한번 딛고”라고 말하는 나는 무엇으로 보이나요? 마지막에 발이 모인 까닭을 화자가 본 일로 설명하세요.",
+          "prompt": "“나를 한 번 딛고”라고 말하는 나는 무엇으로 보이나요? 마지막에 발이 모인 까닭을 시에서 말하는 이가 본 일로 설명하세요.",
           "evidence": [
             {
               "materialId": "PV2-G3-literature-06-S4-A",
@@ -5440,7 +5440,7 @@
               "version": 2,
               "paragraphId": "PV2-G3-literature-06-S4-A-p6",
               "sentenceId": "PV2-G3-literature-06-S4-A-p6-s1",
-              "quote": "나를 한번 딛고 또 내려와",
+              "quote": "나를 한 번 딛고 또 내려와",
               "start": 0
             },
             {
@@ -5462,7 +5462,7 @@
           ],
           "acceptableResponses": "예시와 말이 달라도 작품의 행동·표현과 답이 이어지면 수용한다. 직접 제시된 일과 짐작한 일은 구별한다.",
           "feedbackVisibility": "after_first_response",
-          "expectedAnswer": "나는 골목의 세 번째 계단 같아요. 먼저 딛은 아이가 다시 내려가 뒤의 발을 기다려 주어서, 두 사람이 그 계단에 가까이 모인 것 같아요.",
+          "expectedAnswer": "나는 골목의 세 번째 계단 같아요. 먼저 디딘 아이가 다시 내려가 뒤의 발을 기다려 주어서, 두 사람이 그 계단에 가까이 모인 것 같아요.",
           "rubric": [
             {
               "criterion": "화자 추론",
@@ -5493,7 +5493,7 @@
         {
           "id": "PV2-G3-literature-06-S4-A-Q2",
           "kind": "explanation",
-          "prompt": "화자는 어느 곳에 있나요?",
+          "prompt": "시에서 말하는 이(‘나’)는 어느 곳에 있나요?",
           "evidence": [
             {
               "materialId": "PV2-G3-literature-06-S4-A",
@@ -5509,7 +5509,7 @@
           "expectedAnswer": "사람들이 오르는 골목 계단에 있어요.",
           "rubric": [
             {
-              "criterion": "화자는 어느 곳에 있나요?",
+              "criterion": "시에서 말하는 이(‘나’)는 어느 곳에 있나요?",
               "levels": {
                 "0": "교실 안이라고 함",
                 "1": "길이라고만 함",
@@ -5561,14 +5561,14 @@
         {
           "id": "PV2-G3-literature-06-S4-A-Q4",
           "kind": "explanation",
-          "prompt": "화자 자리에서 볼 수 있는 일 하나를 다른 말로 적으세요.",
+          "prompt": "시에서 말하는 이(‘나’)의 자리에서 볼 수 있는 일을 시의 표현과 다른 말로 써 보세요.",
           "evidence": [
             {
               "materialId": "PV2-G3-literature-06-S4-A",
               "version": 2,
               "paragraphId": "PV2-G3-literature-06-S4-A-p6",
               "sentenceId": "PV2-G3-literature-06-S4-A-p6-s1",
-              "quote": "나를 한번 딛고 또 내려와",
+              "quote": "나를 한 번 딛고 또 내려와",
               "start": 0
             }
           ],
@@ -5577,7 +5577,7 @@
           "expectedAnswer": "아이가 계단을 오르다 아래쪽을 향해 다시 내려오는 것을 볼 수 있어요.",
           "rubric": [
             {
-              "criterion": "화자 자리에서 볼 수 있는 일 하나를 다른 말로 적으세요.",
+              "criterion": "시에서 말하는 이(‘나’)의 자리에서 볼 수 있는 일을 시의 표현과 다른 말로 써 보세요.",
               "levels": {
                 "0": "학교에서 수업하는 장면을 봤다고 함",
                 "1": "발이라고만 함",
@@ -5699,7 +5699,7 @@
             "나는 발 하나를 받는다",
             "학교에서 돌아온 아이가",
             "오늘은 양쪽 어깨에 가방을 메고",
-            "나를 한번 딛고 또 내려와",
+            "나를 한 번 딛고 또 내려와",
             "뒤따르던 작은 발을 기다린다",
             "내 젖은 모서리 양쪽에",
             "큰 신발과 작은 신발이 나란하면",
@@ -5708,7 +5708,7 @@
           "authorship": "자체 창작시"
         }
       ],
-      "poetryHash": "bc319f5bc997d2a9b76bd62faa7e812d45fabf1f25c2744c97027db12403cdb7"
+      "poetryHash": "fc69d802c1f29d648016801f1fcf407850bdad94fd71cd1222fdbaba13926000"
     },
     {
       "id": "PV2-G3-literature-06-S5-A",

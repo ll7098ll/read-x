@@ -13,8 +13,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "data" / "curriculum_2022" / "check_passages"
 LESSONS = ROOT / "data" / "curriculum_2022" / "revisions"
+ADDITIONS = ROOT / "data" / "curriculum_2022" / "additions"
 STANDARDS = ROOT / "data" / "curriculum_2022" / "achievement_standards.json"
-STANDARD_IDS = {r["id"] for r in json.loads(STANDARDS.read_text(encoding="utf-8"))}
+STANDARDS_MAP = {r["id"]: r for r in json.loads(STANDARDS.read_text(encoding="utf-8"))}
+STANDARD_IDS = set(STANDARDS_MAP)
 MAX_LONGEST_SHARE = 0.4
 # webapp/src/data/readingPolicy.ts 의 기준글 범위
 LENGTH = {1: (250, 400), 2: (400, 600), 3: (600, 850), 4: (800, 1100), 5: (1100, 1500), 6: (1400, 1800)}
@@ -46,11 +48,15 @@ def ngrams(s: str, n: int = 8) -> set[str]:
 
 def practice_texts() -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
-    for grade in LENGTH:
-        for p in json.loads((LESSONS / f"grade-{grade}.json").read_text(encoding="utf-8")):
-            text = " ".join(x["text"] for layer in p["layers"].values() for x in layer)
-            for g in p["goalIds"]:
-                out.setdefault(g, []).append(text)
+    for folder in (LESSONS, ADDITIONS):
+        for grade in LENGTH:
+            path = folder / f"grade-{grade}.json"
+            if not path.exists():
+                continue
+            for p in json.loads(path.read_text(encoding="utf-8")):
+                text = " ".join(x["text"] for layer in p["layers"].values() for x in layer)
+                for g in p["goalIds"]:
+                    out.setdefault(g, []).append(text)
     return out
 
 
@@ -80,6 +86,7 @@ def check_passage(p: dict, practice: dict[str, list[str]], seen: set[str]) -> No
         para_ids.add(para.get("id"))
         texts[para.get("id")] = para.get("text", "")
     text = body(p)
+    all_prompts = " ".join(q.get("prompt", "") for q in p.get("items") or [])
     codes = p.get("standardIds") or []
     band = str((p["grade"] + 1) // 2 * 2)
     if not codes:
@@ -87,8 +94,12 @@ def check_passage(p: dict, practice: dict[str, list[str]], seen: set[str]) -> No
     for c in codes:
         if c not in STANDARD_IDS:
             block(pid, f"없는 성취기준 코드: {c}")
-        elif not c.startswith(band):
-            block(pid, f"학년군이 다른 성취기준 코드: {c}")
+        else:
+            if not c.startswith(band):
+                block(pid, f"학년군이 다른 성취기준 코드: {c}")
+            for kw in STANDARDS_MAP[c].get("excludedKeywords") or []:
+                if kw in text or kw in all_prompts:
+                    block(pid, f"성취기준 {c} 배제 내용 '{kw}' 포함")
     lo, hi = LENGTH[p["grade"]]
     n = len(text)
     if not lo <= n <= hi:
@@ -97,7 +108,7 @@ def check_passage(p: dict, practice: dict[str, list[str]], seen: set[str]) -> No
         if bad in text:
             block(pid, f"임시 문구: {bad}")
 
-    # 연습 글과 겹침
+    # 연습 글(revisions + additions)과 겹침
     mine = ngrams(text)
     for a in practice.get(p["goalId"], []):
         other = ngrams(a)
@@ -165,6 +176,10 @@ def check_passage(p: dict, practice: dict[str, list[str]], seen: set[str]) -> No
             for f in ("requiredMeaning", "acceptedExamples", "partial", "notAccepted", "followUpQuestion"):
                 if not acc.get(f):
                     block(qid, f"acceptance.{f} 없음")
+            if acc.get("notAccepted") and not isinstance(acc["notAccepted"], list):
+                block(qid, "acceptance.notAccepted는 배열(list)이어야 함")
+            if acc.get("acceptedExamples") and not isinstance(acc["acceptedExamples"], list):
+                block(qid, "acceptance.acceptedExamples는 배열(list)이어야 함")
         if rk == "writing":
             rub = q.get("rubric") or []
             if not 2 <= len(rub) <= 3:

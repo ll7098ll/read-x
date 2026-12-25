@@ -45,16 +45,28 @@ def spread(values):
     return {"min": min(values), "median": statistics.median(values), "max": max(values)}
 
 
+def model_frames_of(lesson):
+    """옛 틀(배열)과 새 틀(dict.steps) 시범 모두에서 장 목록을 꺼낸다."""
+    model = lesson.get("model")
+    if isinstance(model, dict):
+        return [s for s in (model.get("steps") or []) if isinstance(s, dict)]
+    return [s for s in (model or []) if isinstance(s, dict)]
+
+
 def revised_lessons():
-    """개정 읽기 144편 (data/curriculum_2022/revisions)."""
+    """정규 수업 전체 294편 (data/curriculum_2022/revisions 144 + additions 150)."""
     result = {}
     for grade in range(1, 7):
-        lessons = load(f"data/curriculum_2022/revisions/grade-{grade}.json")
+        rev = load(f"data/curriculum_2022/revisions/grade-{grade}.json")
+        add_path = ROOT / f"data/curriculum_2022/additions/grade-{grade}.json"
+        add = json.loads(add_path.read_text(encoding="utf-8")) if add_path.exists() else []
+        lessons = rev + add
         chars = [[], [], []]
         words, terms, subjects = [], [], collections.Counter()
         longest_correct = choice = wrong_option_count = sentence_out = 0
         choice_prompts, hint_shapes, model_frames = set(), collections.Counter(), collections.Counter()
-        writing_goal = writing_task = 0
+        writing_goal = writing_task = new_model_lessons = 0
+        missing_goal_action = []
         for lesson in lessons:
             layers = lesson["layers"]
             supported = [p["text"] for p in layers["supported"]]
@@ -68,11 +80,15 @@ def revised_lessons():
             sentence_out += not low <= per_sentence <= high
             terms.append(len(lesson.get("vocabulary", [])))
             subjects[subject(lesson["concept"])] += 1
-            is_writing = "-W" in lesson["goalIds"][0]
+            is_writing = any("-W" in g for g in lesson.get("goalIds", []))
             writing_goal += is_writing
             writing_task += is_writing and any("writing" in (q.get("responseKind"), q.get("taskKind")) for q in lesson["questions"])
-            for frame in lesson.get("model", []):
-                opening = frame["thought"]
+            if not any(q.get("goalAction") for q in lesson["questions"]):
+                missing_goal_action.append(lesson["id"])
+            if isinstance(lesson.get("model"), dict):
+                new_model_lessons += 1
+            for frame in model_frames_of(lesson):
+                opening = frame.get("thought", "")
                 model_frames[next((k for k in ("먼저 질문을 읽어 볼게", "이제 ", "내 설명이 근거에 맞는지") if opening.startswith(k)), opening[:8])] += 1
             for question in lesson["questions"]:
                 for hint in question.get("hints", []):
@@ -87,6 +103,9 @@ def revised_lessons():
                 longest_correct += lengths[question["answer"]] == max(lengths)
         result[grade] = {
             "lessons": len(lessons),
+            "revisions": len(rev),
+            "additions": len(add),
+            "newFrameModels": new_model_lessons,
             "chars": {name: spread(chars[i]) | {"policy": LENGTH[grade][i]} for i, name in enumerate(("supported", "standard", "challenge"))},
             "standardInLowerQuarterOfRange": sum(1 for c in chars[1] if c < LENGTH[grade][1][0] + (LENGTH[grade][1][1] - LENGTH[grade][1][0]) / 4),
             "wordsPerSentence": spread(words) | {"policy": SENTENCE_WORDS[grade], "outOfPolicy": sentence_out},
@@ -97,6 +116,7 @@ def revised_lessons():
             "hintTotal": sum(hint_shapes.values()), "hintDistinctShapes": len(hint_shapes),
             "thinkAloudTotal": sum(model_frames.values()), "thinkAloudDistinctOpenings": len(model_frames),
             "writingGoalLessons": writing_goal, "writingGoalLessonsWithWritingTask": writing_task,
+            "missingGoalActionLessons": missing_goal_action,
         }
     return result
 
@@ -111,6 +131,28 @@ def assessment_tasks():
         options = collections.Counter(len(i["question"].get("options") or []) for i in items)
         result[grade] = {"tasks": len(items), "stimulusChars": spread(chars), "optionCounts": dict(options), "policyOptions": OPTIONS[grade]}
     return result
+
+
+def mock_exams():
+    """모의고사 12회 (webapp/shared/g5-01.mjs + shared/exam-forms/g*.mjs)."""
+    import subprocess
+    script = (
+        "import { exam, transfers } from './shared/g5-01.mjs';"
+        "import { pilotForms } from './shared/exam-forms/index.mjs';"
+        "const forms = [{ ...exam, transfers }, ...pilotForms].sort((a,b) => a.id.localeCompare(b.id));"
+        "const out = forms.map(f => {"
+        "  const items = f.passages.flatMap(p => p.questions);"
+        "  const lc = items.filter(q => q.options.every((o,i) => i===q.answer || Array.from(o).length < Array.from(q.options[q.answer]).length)).length;"
+        "  const tlc = (f.transfers||[]).filter(t => t.options.every((o,i) => i===t.answer || Array.from(o).length < Array.from(t.options[t.answer]).length)).length;"
+        "  return { id: f.id, grade: f.grade, passages: f.passages.length, items: items.length, options: items[0]?.options.length || 0, longestCorrect: lc, transfers: (f.transfers||[]).length, transferLongestCorrect: tlc };"
+        "});"
+        "console.log(JSON.stringify(out));"
+    )
+    proc = subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT / "webapp", capture_output=True, text=True, check=False)
+    if proc.returncode != 0:
+        return {"error": proc.stderr.strip()}
+    rows = json.loads(proc.stdout)
+    return {row["id"]: row for row in rows}
 
 
 def check_passages():
@@ -173,16 +215,19 @@ def legacy_slots():
 
 
 def main():
-    report = {"asOf": "2026-12-10", "note": "자동으로 센 값. 학년 적합 판정이 아니다.",
-              "revisedLessons": revised_lessons(), "assessmentTasks": assessment_tasks(),
-              "checkPassages": check_passages(), "koreanBank": korean_bank(), "legacySlots": legacy_slots()}
+    report = {"asOf": "2026-12-25", "note": "자동으로 센 값. 학년 적합 판정이 아니다.",
+              "revisedLessons": revised_lessons(), "mockExams": mock_exams(),
+              "assessmentTasks": assessment_tasks(), "checkPassages": check_passages(),
+              "koreanBank": korean_bank(), "legacySlots": legacy_slots()}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     for grade, row in report["revisedLessons"].items():
-        print(f"개정 읽기 {grade}학년: 기준글 {row['chars']['standard']['median']}자, "
+        print(f"정규 수업 {grade}학년({row['lessons']}편): 기준글 {row['chars']['standard']['median']}자, "
               f"핵심어 정책 미달 {row['keyTerms']['belowPolicy']}/{row['lessons']}, "
               f"정답이 가장 긴 선지 {row['correctOptionIsLongest']}/{row['choiceItems']}, "
-              f"쓰기 목표 중 쓰기 과제 있음 {row['writingGoalLessonsWithWritingTask']}/{row['writingGoalLessons']}")
+              f"쓰기 목표 중 쓰기 과제 있음 {row['writingGoalLessonsWithWritingTask']}/{row['writingGoalLessons']}, "
+              f"대표목표 누락 {len(row['missingGoalActionLessons'])}편")
+    print(f"모의고사: {len(report['mockExams'])}회")
     print(f"저장: {OUT.relative_to(ROOT)}")
 
 

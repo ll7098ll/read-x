@@ -14,7 +14,7 @@
   },
   {
     "id": "corpus-v2:P22-G5-S2-01", "version": 2, "grade": 5,
-    "title": "평균이 같은 두 모둠의 다른 모습", "genre": "정보문", "goal": "두 모둠의 독서 기록을 비교하고 그 차이를 설명해요.",
+    "title": "평균으로 쓴 게시글, 믿어도 될까", "genre": "정보문", "goal": "평균 뒤에 숨은 기록의 차이와 글의 근거를 따져 읽어요.",
     "image": "reading-records.webp", "alt": "학교 도서관 책상에 닫힌 독서 기록장과 연필이 놓여 있어요.",
     "source": "data/curriculum_2022/revisions/grade-5.json"
   }
